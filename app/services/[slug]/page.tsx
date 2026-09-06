@@ -45,7 +45,7 @@ export default async function ServiceDetailPage({ params }: Props) {
   const session = await getSessionUser().catch(() => null);
   let defaultName = "";
   let defaultPhone = "";
-  let defaultEmail = session?.email || "";
+  const defaultEmail = session?.email || "";
   if (session?.customerId) {
     const profile = await prisma.customerProfile
       .findUnique({

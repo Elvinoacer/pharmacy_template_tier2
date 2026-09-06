@@ -1,6 +1,7 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getSessionUser } from "@/app/lib/auth";
+import { } from "@/app/lib/auth";
 import { AdminShell } from "@/app/components/admin/AdminShell";
 import { AdminPanel, AdminCard, AdminEmptyState } from "@/app/components/admin/AdminUI";
 import {

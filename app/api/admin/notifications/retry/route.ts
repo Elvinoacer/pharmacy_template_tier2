@@ -1,3 +1,4 @@
+import { requireAdminPermission } from "@/app/lib/admin-authorize";
 import { NextResponse } from "next/server";
 import { getSessionUser, isStaff } from "@/app/lib/auth";
 import { prisma } from "@/app/lib/db";
@@ -16,6 +17,9 @@ export const dynamic = "force-dynamic";
  * Returns a summary: { attempted, recovered, still_failed }.
  */
 export async function POST() {
+  try { await requireAdminPermission("customers.read"); }
+  catch { return Response.json({ error: "forbidden" }, { status: 403 }); }
+
   const user = await getSessionUser();
   if (!user || !isStaff(user.role)) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });

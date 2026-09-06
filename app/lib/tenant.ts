@@ -10,6 +10,7 @@ import {
   PUBLIC_PHARMACY_COOKIE,
   STAFF_PHARMACY_COOKIE,
   tenantAls,
+  ZERO_UUID,
   withPharmacy,
   withPlatformBypass,
   type TenantStore,
@@ -137,19 +138,35 @@ export async function listMarketplacePharmacies(opts?: {
 const STAFF_RESOLVABLE_STATUS = new Set(["approved", "active"]);
 const PUBLIC_RESOLVABLE_STATUS = new Set(["active"]);
 
+const tenantActor = cache(async () => {
+  const jar = await cookies();
+  const token = jar.get("aether_session")?.value;
+  if (!token) return null;
+  const { getSessionUserByToken } = await import("@/app/lib/auth");
+  // Sessions/memberships are network tables. An explicit empty scope prevents
+  // tenant resolution from recursively resolving itself through the DB pool.
+  return withPharmacy(ZERO_UUID, () => getSessionUserByToken(token));
+});
+
+async function maySelectStaffPharmacy(id: string) {
+  const actor = await tenantActor();
+  if (!actor) return false;
+  return actor.platformAdmin || actor.memberships.some(m => m.pharmacyId === id && m.status === "active");
+}
+
 export const getTenant = cache(async (): Promise<TenantStore> => {
   const fromAls = peekTenant();
   if (fromAls) return fromAls;
 
   try {
     const h = await headers();
-    if (h.get("x-platform-bypass") === "1") {
+    if (h.get("x-platform-bypass") === "1" && (await tenantActor())?.platformAdmin) {
       return { pharmacyId: null, slug: null, bypass: true };
     }
     const headerId = h.get("x-pharmacy-id")?.trim();
     if (headerId) {
       const row = await findPharmacyById(headerId);
-      if (row && STAFF_RESOLVABLE_STATUS.has(row.status)) {
+      if (row && STAFF_RESOLVABLE_STATUS.has(row.status) && await maySelectStaffPharmacy(row.id)) {
         return { pharmacyId: row.id, slug: row.slug, bypass: false };
       }
     }
@@ -169,13 +186,25 @@ export const getTenant = cache(async (): Promise<TenantStore> => {
     const staffId = jar.get(STAFF_PHARMACY_COOKIE)?.value;
     if (staffId) {
       const row = await findPharmacyById(staffId);
-      if (row && STAFF_RESOLVABLE_STATUS.has(row.status)) {
+      if (row && STAFF_RESOLVABLE_STATUS.has(row.status) && await maySelectStaffPharmacy(row.id)) {
         return { pharmacyId: row.id, slug: row.slug, bypass: false };
       }
     }
   } catch {
     // ignore
   }
+
+  try {
+    const h = await headers();
+    const pathname = h.get("x-pathname") || "";
+    if (pathname.startsWith("/portal") || pathname.startsWith("/api/")) {
+      const slug = (await cookies()).get(PUBLIC_PHARMACY_COOKIE)?.value;
+      const row = slug ? await findPharmacyBySlug(slug) : null;
+      if (row && PUBLIC_RESOLVABLE_STATUS.has(row.status)) {
+        return { pharmacyId: row.id, slug: row.slug, bypass: false };
+      }
+    }
+  } catch { /* No request context. */ }
 
   return { pharmacyId: null, slug: null, bypass: false };
 });

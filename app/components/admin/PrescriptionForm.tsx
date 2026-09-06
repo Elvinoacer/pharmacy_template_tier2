@@ -351,7 +351,7 @@ export default function PrescriptionForm({
 
   const [clinicalReports, setClinicalReports] = useState<Record<string, ClinicalSafetyReport>>({});
   const [clinicalLoading, setClinicalLoading] = useState<Record<string, boolean>>({});
-  const [duplicateAlerts, setDuplicateAlerts] = useState<{ hasDuplicates: boolean; duplicates: any[] } | null>(null);
+  const [duplicateAlerts, setDuplicateAlerts] = useState<{ hasDuplicates: boolean; duplicates: Array<{ id: string; medicineName: string; dosage?: string | null; startDate?: string | Date | null; createdAt: string | Date }> } | null>(null);
 
   // Live real-time duplicate therapy screening across customer active prescriptions
   useEffect(() => {
@@ -710,7 +710,7 @@ export default function PrescriptionForm({
                 This patient already has active prescription(s) for this medication or class:
               </p>
               <ul className="list-disc list-inside text-xs text-amber-900 dark:text-amber-200 font-medium pt-1 space-y-0.5">
-                {duplicateAlerts.duplicates.map((dup: any) => (
+                {duplicateAlerts.duplicates.map((dup) => (
                   <li key={dup.id}>
                     <strong>{dup.medicineName}</strong> (Dose: {dup.dosage || "—"}) · Started {formatDate(dup.startDate || dup.createdAt)}
                   </li>
@@ -854,7 +854,7 @@ export default function PrescriptionForm({
                   <ClinicalSafetyAlert
                     report={clinicalReports[drug.key] || null}
                     loading={clinicalLoading[drug.key] || false}
-                    onSelectAlternative={(alt) => onMedicationSelected(drug.key, alt as any)}
+                    onSelectAlternative={(alt) => onMedicationSelected(drug.key, alt)}
                   />
                 </div>
               )}

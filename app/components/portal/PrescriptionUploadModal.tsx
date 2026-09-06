@@ -28,7 +28,7 @@ export function PrescriptionUploadModal() {
     fd.append("notes", notes);
     fd.append("attachmentUrls", attachmentUrls);
 
-    const res = await portalUploadPrescriptionAction({} as any, fd);
+    const res = await portalUploadPrescriptionAction({}, fd);
     setIsPending(false);
 
     if (res.error) {

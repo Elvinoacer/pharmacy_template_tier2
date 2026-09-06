@@ -54,14 +54,14 @@ interface ScreeningRecordItem {
   spO2Percent?: number | null;
   poctType?: string | null;
   poctResult?: string | null;
-  poctValues?: any;
+  poctValues?: unknown;
   notes?: string | null;
   equipmentUsed?: string | null;
   requiresReferral: boolean;
   referralUrgency?: string | null;
   createdAt: string | Date;
   conductedBy?: { id: string; email: string; role: string } | null;
-  referrals?: any[];
+  referrals?: ReferralItem[];
 }
 
 interface ReferralItem {
@@ -82,7 +82,7 @@ interface ReferralItem {
   patientEmail?: string | null;
   patientGender?: string | null;
   referredBy?: { id: string; email: string; role: string } | null;
-  screening?: any;
+  screening?: ScreeningRecordItem | null;
 }
 
 export function PortalScreeningsView({

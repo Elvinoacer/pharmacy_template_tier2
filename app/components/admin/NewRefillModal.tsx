@@ -222,7 +222,7 @@ export function NewRefillModal({ onClose }: { onClose: () => void }) {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setSource(item.id as any)}
+                    onClick={() => setSource(item.id as typeof source)}
                     className={`flex items-center justify-center gap-1.5 rounded-xl border p-2.5 text-xs font-bold transition ${
                       active
                         ? "border-[var(--admin-accent)] bg-[var(--admin-accent-soft)] text-[var(--admin-text)] ring-2 ring-[var(--admin-accent)]/20"
@@ -313,7 +313,7 @@ export function NewRefillModal({ onClose }: { onClose: () => void }) {
           {selectedCustomer && (
             <div className="space-y-1.5 rounded-xl border border-[var(--admin-border)] bg-[var(--admin-inset)] p-3">
               <label className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
-                <Pill className="h-3 w-3" /> Select from Patient's Active Prescriptions:
+                <Pill className="h-3 w-3" /> Select from Patient&apos;s Active Prescriptions:
               </label>
 
               {loadingRxs ? (
@@ -409,7 +409,7 @@ export function NewRefillModal({ onClose }: { onClose: () => void }) {
               <label className="text-xs font-bold uppercase tracking-wider admin-soft">Fulfillment Method</label>
               <select
                 value={pickupPreference}
-                onChange={(e) => setPickupPreference(e.target.value as any)}
+                onChange={(e) => setPickupPreference(e.target.value as typeof pickupPreference)}
                 className="input-admin text-xs"
               >
                 <option value="pickup">Branch Pickup</option>

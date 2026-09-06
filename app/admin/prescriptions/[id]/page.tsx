@@ -1,6 +1,7 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getSessionUser } from "@/app/lib/auth";
+import { } from "@/app/lib/auth";
 import { prisma } from "@/app/lib/db";
 import {
   adminDeletePrescriptionAction,
@@ -381,7 +382,7 @@ export default async function PrescriptionDetailPage({
 
       {/* Prescription Lifecycle & Verification Cockpit */}
       <div className="mb-6">
-        <PrescriptionReviewCockpit rx={prescription as any} />
+        <PrescriptionReviewCockpit rx={prescription} />
       </div>
 
       {/* Priority 1: KPI strip */}

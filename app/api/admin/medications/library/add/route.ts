@@ -1,3 +1,4 @@
+import { requireAdminPermission } from "@/app/lib/admin-authorize";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSessionUser, isStaff, writeAuditLog } from "@/app/lib/auth";
@@ -31,6 +32,9 @@ const Body = z.object({
  * is already vetted. Only checks SKU uniqueness (DB-level unique index backs this up).
  */
 export async function POST(req: Request) {
+  try { await requireAdminPermission("inventory.write"); }
+  catch { return Response.json({ error: "forbidden" }, { status: 403 }); }
+
   const user = await getSessionUser();
   if (!user || !isStaff(user.role)) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });

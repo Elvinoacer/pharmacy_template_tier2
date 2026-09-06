@@ -1,4 +1,9 @@
 "use client";
+import type { getFollowUpHistory } from "@/app/lib/services/adherence-outreach";
+import type { getRefillSyncCandidates, getRefillSyncEnrollments, PatientSyncPlan } from "@/app/lib/services/refill-sync";
+import type { getMissingRefillsPatients } from "@/app/lib/services/refills";
+type SyncCandidate = Awaited<ReturnType<typeof getRefillSyncCandidates>>[number];
+
 
 import { useState } from "react";
 import Link from "next/link";
@@ -56,15 +61,15 @@ export function AdminAdherenceCommandCenter({
   initialLapsedPatients,
 }: {
   initialOutreachQueue: PendingOutreachItem[];
-  initialOutreachHistory: any[];
-  initialCandidates: any[];
-  initialEnrollments: any[];
+  initialOutreachHistory: Awaited<ReturnType<typeof getFollowUpHistory>>;
+  initialCandidates: SyncCandidate[];
+  initialEnrollments: Awaited<ReturnType<typeof getRefillSyncEnrollments>>;
   initialChronicData: {
     summary: ChronicCareSummary;
     chronicMedications: ChronicMedicationItem[];
     renewalNeededList: ChronicMedicationItem[];
   };
-  initialLapsedPatients: any[];
+  initialLapsedPatients: Awaited<ReturnType<typeof getMissingRefillsPatients>>;
 }) {
   const [activeTab, setActiveTab] = useState<"outreach" | "sync" | "chronic" | "lapsed">("outreach");
   const [searchQuery, setSearchQuery] = useState("");
@@ -91,9 +96,9 @@ export function AdminAdherenceCommandCenter({
   const [submittingRenewal, setSubmittingRenewal] = useState(false);
 
   // Med Sync modal state
-  const [syncModalCandidate, setSyncModalCandidate] = useState<any | null>(null);
+  const [syncModalCandidate, setSyncModalCandidate] = useState<SyncCandidate | null>(null);
   const [syncAnchorDay, setSyncAnchorDay] = useState(1);
-  const [syncPlanData, setSyncPlanData] = useState<any | null>(null);
+  const [syncPlanData, setSyncPlanData] = useState<PatientSyncPlan | null>(null);
   const [loadingSyncPlan, setLoadingSyncPlan] = useState(false);
   const [submittingSync, setSubmittingSync] = useState(false);
 
@@ -172,7 +177,7 @@ export function AdminAdherenceCommandCenter({
     }
   }
 
-  async function openSyncModal(candidate: any) {
+  async function openSyncModal(candidate: SyncCandidate) {
     setSyncModalCandidate(candidate);
     setSyncAnchorDay(candidate.anchorDay || 1);
     setLoadingSyncPlan(true);
@@ -218,7 +223,7 @@ export function AdminAdherenceCommandCenter({
         body: JSON.stringify({
           customerId: syncModalCandidate.customerId,
           anchorDay: syncAnchorDay,
-          prescriptionIds: syncPlanData.medications.map((m: any) => m.prescriptionId),
+          prescriptionIds: syncPlanData.medications.map((m) => m.prescriptionId),
           preferredPickup: "pickup",
           notes: "Enrolled by pharmacist via Med Sync command center",
         }),
@@ -669,7 +674,7 @@ export function AdminAdherenceCommandCenter({
                             {c.activeMedicationCount} maintenance prescriptions
                           </span>
                           <div className="flex flex-wrap gap-1 mt-1.5">
-                            {c.prescriptions.slice(0, 4).map((p: any) => (
+                            {c.prescriptions.slice(0, 4).map((p) => (
                               <span
                                 key={p.id}
                                 className="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
@@ -993,7 +998,7 @@ export function AdminAdherenceCommandCenter({
                 <label className="block font-bold text-[var(--admin-text)] mb-1">Call / Contact Outcome</label>
                 <select
                   value={callOutcome}
-                  onChange={(e) => setCallOutcome(e.target.value as any)}
+                  onChange={(e) => setCallOutcome(e.target.value as Parameters<typeof setCallOutcome>[0])}
                   className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 bg-[var(--admin-card)] text-[var(--admin-text)] focus:border-[#0d6e5a]"
                 >
                   <option value="reached_patient">Reached Patient</option>
@@ -1011,7 +1016,7 @@ export function AdminAdherenceCommandCenter({
                 </label>
                 <select
                   value={barrier}
-                  onChange={(e) => setBarrier(e.target.value as any)}
+                  onChange={(e) => setBarrier(e.target.value as Parameters<typeof setBarrier>[0])}
                   className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 bg-[var(--admin-card)] text-[var(--admin-text)] focus:border-[#0d6e5a]"
                 >
                   <option value="none">No Barrier / Routine Educational Check-in</option>
@@ -1031,7 +1036,7 @@ export function AdminAdherenceCommandCenter({
                 </label>
                 <select
                   value={clinicalAction}
-                  onChange={(e) => setClinicalAction(e.target.value as any)}
+                  onChange={(e) => setClinicalAction(e.target.value as Parameters<typeof setClinicalAction>[0])}
                   className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 bg-[var(--admin-card)] text-[var(--admin-text)] focus:border-[#0d6e5a]"
                 >
                   <option value="education">Provided Medication Education & Compliance Counseling</option>
@@ -1205,7 +1210,7 @@ export function AdminAdherenceCommandCenter({
 
                   <div className="space-y-2">
                     <span className="font-bold text-[var(--admin-text)] block">Prescriptions to Align</span>
-                    {syncPlanData.medications.map((m: any) => (
+                    {syncPlanData.medications.map((m) => (
                       <div
                         key={m.prescriptionId}
                         className="rounded-2xl border border-[var(--admin-border)] p-3 flex items-center justify-between"

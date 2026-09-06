@@ -1,6 +1,7 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getSessionUser } from "@/app/lib/auth";
+import { } from "@/app/lib/auth";
 import { getCustomerDetail } from "@/app/lib/services/crm";
 import { prisma } from "@/app/lib/db";
 import { refillStatusMeta } from "@/app/lib/types";

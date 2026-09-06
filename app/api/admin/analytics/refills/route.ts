@@ -1,3 +1,4 @@
+import { requireAdminPermission } from "@/app/lib/admin-authorize";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { computeRefillMetrics } from "@/app/lib/services/analytics/refills";
@@ -8,6 +9,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
+  try { await requireAdminPermission("reports.view"); }
+  catch { return Response.json({ error: "forbidden" }, { status: 403 }); }
+
   const auth = await requireStaffForAnalytics();
   if (!auth.ok) return NextResponse.json({ error: auth.error }, { status: auth.status });
   try {

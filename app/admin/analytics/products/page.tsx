@@ -1,5 +1,6 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import { redirect } from "next/navigation";
-import { getSessionUser } from "@/app/lib/auth";
+import { } from "@/app/lib/auth";
 import { computeProductProfitability } from "@/app/lib/services/analytics/products";
 import { defaultRange } from "@/app/lib/services/analytics/revenue";
 import {

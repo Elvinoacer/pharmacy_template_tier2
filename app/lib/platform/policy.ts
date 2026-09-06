@@ -52,7 +52,7 @@ export async function authorize(input: AuthorizeInput): Promise<SessionUser> {
   const tenantId = input.tenantId ?? (await getTenant().catch(() => ({ pharmacyId: null }))).pharmacyId;
   const membership = tenantId
     ? actor.memberships.find((m) => m.pharmacyId === tenantId && m.status === "active")
-    : actor.memberships.find((m) => m.status === "active");
+    : undefined;
 
   if (!membership) throw new AuthError("No active membership for this pharmacy", 403);
 

@@ -1,7 +1,8 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CheckCircle2, Circle, MapPin, Phone, ShieldCheck, Clock } from "lucide-react";
-import { getSessionUser } from "@/app/lib/auth";
+import { } from "@/app/lib/auth";
 import { prismaUnscoped } from "@/app/lib/db";
 import { goLiveAction } from "@/app/actions/tenant-admin";
 import { AdminShell } from "@/app/components/admin/AdminShell";

@@ -1,5 +1,6 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import { redirect } from "next/navigation";
-import { getSessionUser } from "@/app/lib/auth";
+import { } from "@/app/lib/auth";
 import { AdminShell } from "@/app/components/admin/AdminShell";
 import Link from "next/link";
 import { ArrowLeft, FileSpreadsheet } from "lucide-react";

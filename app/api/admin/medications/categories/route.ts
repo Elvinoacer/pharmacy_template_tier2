@@ -1,3 +1,4 @@
+import { requireAdminPermission } from "@/app/lib/admin-authorize";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSessionUser, isStaff, writeAuditLog } from "@/app/lib/auth";
@@ -99,6 +100,9 @@ const Body = z.discriminatedUnion("action", [
 ]);
 
 export async function GET() {
+  try { await requireAdminPermission("inventory.write"); }
+  catch { return Response.json({ error: "forbidden" }, { status: 403 }); }
+
   const user = await getSessionUser();
   if (!user || !isStaff(user.role)) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
@@ -121,6 +125,9 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  try { await requireAdminPermission("inventory.write"); }
+  catch { return Response.json({ error: "forbidden" }, { status: 403 }); }
+
   const user = await getSessionUser();
   if (!user || !isStaff(user.role)) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });

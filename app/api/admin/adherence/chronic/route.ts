@@ -1,3 +1,4 @@
+import { requireAdminPermission } from "@/app/lib/admin-authorize";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSessionUser } from "@/app/lib/auth";
@@ -16,6 +17,9 @@ const RenewalSchema = z.object({
 });
 
 export async function GET() {
+  try { await requireAdminPermission("prescriptions.dispense"); }
+  catch { return Response.json({ error: "forbidden" }, { status: 403 }); }
+
   const user = await getSessionUser();
   if (!user || user.role === "customer" || user.role === "caregiver") {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
@@ -26,6 +30,9 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  try { await requireAdminPermission("prescriptions.dispense"); }
+  catch { return Response.json({ error: "forbidden" }, { status: 403 }); }
+
   const user = await getSessionUser();
   if (!user || user.role === "customer" || user.role === "caregiver") {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });

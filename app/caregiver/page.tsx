@@ -160,10 +160,10 @@ export default async function CaregiverPortalPage() {
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h2 className="flex items-center gap-2 text-base font-semibold text-[#0c1a14]">
-              <CalendarDays className="h-4 w-4 text-[#0d6e5a]" /> Today's dose checklist
+              <CalendarDays className="h-4 w-4 text-[#0d6e5a]" /> Today&apos;s dose checklist
             </h2>
             <p className="mt-0.5 text-xs text-[#5a6b62]">
-              Tap "Taken" / "Missed" to log doses on behalf of patients who granted you adherence permission.
+              Tap &quot;Taken&quot; / &quot;Missed&quot; to log doses on behalf of patients who granted you adherence permission.
             </p>
           </div>
           <Link

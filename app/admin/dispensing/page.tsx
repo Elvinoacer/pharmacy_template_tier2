@@ -1,5 +1,6 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import { redirect } from "next/navigation";
-import { getSessionUser, requireStaff } from "@/app/lib/auth";
+import { requireStaff } from "@/app/lib/auth";
 import { AdminShell } from "@/app/components/admin/AdminShell";
 import { getDispensingRegister } from "@/app/lib/services/dispensing";
 import { DispensingRegisterTable } from "@/app/components/admin/DispensingRegisterTable";

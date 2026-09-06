@@ -3,8 +3,7 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { config as loadEnv } from "dotenv";
 
-loadEnv({ path: path.resolve(process.cwd(), ".env") });
-loadEnv({ path: path.resolve(process.cwd(), ".env.local"), override: true });
+if (!process.env.DATABASE_URL) loadEnv({ path: [path.resolve(process.cwd(), ".env.local"), path.resolve(process.cwd(), ".env")] });
 
 try {
   const serverOnlyPath = require.resolve("server-only");

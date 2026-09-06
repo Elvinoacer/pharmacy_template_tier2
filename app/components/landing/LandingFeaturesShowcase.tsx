@@ -66,7 +66,7 @@ export default function LandingFeaturesShowcase() {
             </span>
           </h2>
           <p className="mt-4 text-base text-slate-600 leading-relaxed">
-            Built on Kenya's most trusted pharmacy infrastructure. Every feature crafted to save time, 
+            Built on Kenya&apos;s most trusted pharmacy infrastructure. Every feature crafted to save time, 
             reduce costs, and improve health outcomes for patients nationwide.
           </p>
         </div>

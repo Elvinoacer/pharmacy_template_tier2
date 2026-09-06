@@ -309,7 +309,7 @@ export default function DeviceDosageViewer({
                   <CheckCircle2 className="h-4 w-4 text-emerald-700" /> Essential Do&apos;s
                 </h6>
                 <ul className="mt-2 space-y-1.5 text-xs text-emerald-900">
-                  {(activeGuide as any).crucialDoList.map((d: string, i: number) => (
+                  {activeGuide.crucialDoList.map((d: string, i: number) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
                       <span>{d}</span>
@@ -323,7 +323,7 @@ export default function DeviceDosageViewer({
                   <AlertOctagon className="h-4 w-4 text-rose-700" /> Crucial Don&apos;ts
                 </h6>
                 <ul className="mt-2 space-y-1.5 text-xs text-rose-900">
-                  {(activeGuide as any).crucialDontList.map((d: string, i: number) => (
+                  {activeGuide.crucialDontList.map((d: string, i: number) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-600" />
                       <span>{d}</span>
@@ -340,7 +340,7 @@ export default function DeviceDosageViewer({
                 <AlertTriangle className="h-4 w-4 text-amber-700" /> Device Safety Warnings &amp; Ranges:
               </h6>
               <ul className="mt-2 space-y-1 text-amber-900">
-                {(activeGuide as any).safetyWarnings.map((w: string, i: number) => (
+                {activeGuide.safetyWarnings.map((w: string, i: number) => (
                   <li key={i} className="flex items-start gap-2">
                     <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" />
                     <span>{w}</span>

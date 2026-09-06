@@ -4,8 +4,7 @@ import { defineConfig, env } from "prisma/config";
 
 // Load both files so CLI works whether secrets live in .env or .env.local.
 // .env.local wins on duplicate keys (Next.js convention).
-loadEnv({ path: path.resolve(process.cwd(), ".env") });
-loadEnv({ path: path.resolve(process.cwd(), ".env.local"), override: true });
+loadEnv({ path: [path.resolve(process.cwd(), ".env.local"), path.resolve(process.cwd(), ".env")] });
 
 /**
  * Build the datasource URL for Prisma CLI (migrate, diff, studio).

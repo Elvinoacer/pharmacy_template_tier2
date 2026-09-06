@@ -1,5 +1,6 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import { redirect } from "next/navigation";
-import { getSessionUser, isStaff } from "@/app/lib/auth";
+import { isStaff } from "@/app/lib/auth";
 import { prisma } from "@/app/lib/db";
 import {
   listAdminScreenings,

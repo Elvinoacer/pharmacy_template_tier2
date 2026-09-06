@@ -1,3 +1,4 @@
+import { requireAdminPermission } from "@/app/lib/admin-authorize";
 import { NextResponse } from "next/server";
 import { getSessionUser, isStaff } from "@/app/lib/auth";
 import { parseMedicationFormData } from "@/app/lib/services/medication-form-data";
@@ -13,6 +14,9 @@ export const runtime = "nodejs";
  * Used by the MedicationForm client component to show a review modal before final submit.
  */
 export async function POST(req: Request) {
+  try { await requireAdminPermission("inventory.write"); }
+  catch { return Response.json({ error: "forbidden" }, { status: 403 }); }
+
   const user = await getSessionUser();
   if (!user || !isStaff(user.role)) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });

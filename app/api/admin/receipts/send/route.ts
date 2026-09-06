@@ -1,8 +1,12 @@
+import { requireAdminPermission } from "@/app/lib/admin-authorize";
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser, requireStaff, writeAuditLog } from "@/app/lib/auth";
 import { sendReceiptEmail, sendReceiptSmsOrWhatsapp } from "@/app/lib/services/receipt";
 
 export async function POST(req: NextRequest) {
+  try { await requireAdminPermission("payments.collect"); }
+  catch { return Response.json({ error: "forbidden" }, { status: 403 }); }
+
   try {
     const user = await getSessionUser();
     requireStaff(user);
@@ -33,7 +37,8 @@ export async function POST(req: NextRequest) {
     } else {
       return NextResponse.json({ ok: false, error: result.error }, { status: 400 });
     }
-  } catch (err: any) {
+  } catch (caughtError) {
+    const err = caughtError instanceof Error ? caughtError : new Error(String(caughtError));
     return NextResponse.json(
       { ok: false, error: err.message || "Failed to send receipt." },
       { status: 500 }

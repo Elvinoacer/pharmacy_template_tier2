@@ -1,3 +1,4 @@
+import type { Prisma } from "@/app/generated/prisma/client";
 import "server-only";
 
 import { prisma } from "@/app/lib/db";
@@ -37,7 +38,7 @@ export type RecordScreeningInput = {
   spO2Percent?: number | null;
   poctType?: string | null;
   poctResult?: string | null;
-  poctValues?: Record<string, any>;
+  poctValues?: Record<string, Prisma.InputJsonValue>;
   notes?: string | null;
   equipmentUsed?: string | null;
   requiresReferral?: boolean;

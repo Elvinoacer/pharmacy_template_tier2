@@ -1,3 +1,4 @@
+import type { Prisma } from "@/app/generated/prisma/client";
 import "server-only";
 
 import bcrypt from "bcryptjs";
@@ -368,14 +369,7 @@ export async function registerCustomer(input: {
 }
 
 async function provisionCustomerAtPharmacy(
-  tx: {
-    customerPharmacy: { upsert: Function };
-    loyaltyAccount: { create: Function };
-    loyaltyTransaction: { create: Function };
-    timelineEvent: { create: Function };
-    segment: { findFirst: Function };
-    customerSegment: { create: Function };
-  },
+  tx: Prisma.TransactionClient,
   opts: {
     profileId: string;
     userId: string;

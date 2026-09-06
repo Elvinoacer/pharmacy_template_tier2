@@ -64,12 +64,12 @@ export async function checkRateLimitAsync(
   try {
     const rows = await prismaUnscoped.$queryRaw<Array<{ count: number; reset_at: Date }>>`
       INSERT INTO "rate_limit_counters" ("id", "bucket_key", "count", "reset_at", "updated_at")
-      VALUES (gen_random_uuid(), ${key}, 1, ${newResetAt}, NOW())
+      VALUES (gen_random_uuid(), ${key}, 1, ${newResetAt}, (CURRENT_TIMESTAMP AT TIME ZONE 'UTC'))
       ON CONFLICT ("bucket_key") DO UPDATE
       SET
-        "count" = CASE WHEN "rate_limit_counters"."reset_at" <= NOW() THEN 1 ELSE "rate_limit_counters"."count" + 1 END,
-        "reset_at" = CASE WHEN "rate_limit_counters"."reset_at" <= NOW() THEN ${newResetAt} ELSE "rate_limit_counters"."reset_at" END,
-        "updated_at" = NOW()
+        "count" = CASE WHEN "rate_limit_counters"."reset_at" <= (CURRENT_TIMESTAMP AT TIME ZONE 'UTC') THEN 1 ELSE "rate_limit_counters"."count" + 1 END,
+        "reset_at" = CASE WHEN "rate_limit_counters"."reset_at" <= (CURRENT_TIMESTAMP AT TIME ZONE 'UTC') THEN ${newResetAt} ELSE "rate_limit_counters"."reset_at" END,
+        "updated_at" = (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')
       RETURNING "count", "reset_at"
     `;
     const row = rows[0];

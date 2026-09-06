@@ -1,3 +1,4 @@
+import type { Prisma } from "@/app/generated/prisma/client";
 import "server-only";
 
 import { prisma } from "@/app/lib/db";
@@ -261,14 +262,7 @@ export async function screenClinicalSafety(input: {
   unitsPerDose?: number | null;
   concurrentMedicationIds?: string[];
 }): Promise<ClinicalSafetyReport> {
-  // Resolve the target medication
-  let masterRow: any = null;
-  let inventoryRow: any = null;
-
-  if (input.medicationId) {
-    inventoryRow = await prisma.pharmacyInventory.findUnique({
-      where: { id: input.medicationId },
-      include: {
+  const inventoryRowInclude = {
         medicationMaster: {
           include: {
             dosageForm: true,
@@ -279,44 +273,18 @@ export async function screenClinicalSafety(input: {
             interactionsB: { include: { medicationMaster: true } },
           },
         },
-      },
-    });
-    if (inventoryRow) {
-      masterRow = inventoryRow.medicationMaster;
-    }
-  } else if (input.medicationMasterId) {
-    masterRow = await prisma.medicationMaster.findUnique({
-      where: { id: input.medicationMasterId },
-      include: {
+      } as const;
+  type InventoryRowPayload = Prisma.PharmacyInventoryGetPayload<{ include: typeof inventoryRowInclude }>;
+  const masterRowInclude = {
         dosageForm: true,
         route: true,
         pregnancyCategory: true,
         activeIngredients: { include: { activeIngredient: true } },
         interactionsA: { include: { interactsWith: true } },
         interactionsB: { include: { medicationMaster: true } },
-      },
-    });
-  }
-
-  const interactions: DrugInteractionAlert[] = [];
-  const duplicates: DuplicateTherapyAlert[] = [];
-  const contraindications: PatientContraindicationAlert[] = [];
-
-  const targetGenericName = masterRow?.genericName || "";
-  const targetName = masterRow?.name || "";
-  const targetPregnancyCategory = masterRow?.pregnancyCategory?.value?.toUpperCase() || null;
-  const isControlled = Boolean(masterRow?.controlledDrug);
-  const controlledSchedule = masterRow?.controlledDrugSchedule || null;
-
-  // Retrieve customer profile if provided
-  let customerProfile: any = null;
-  let activePrescriptions: any[] = [];
-  let recentOrders: any[] = [];
-
-  if (input.customerId) {
-    customerProfile = await prisma.customerProfile.findUnique({
-      where: { id: input.customerId },
-      include: {
+      } as const;
+  type MasterRowPayload = Prisma.MedicationMasterGetPayload<{ include: typeof masterRowInclude }>;
+  const customerProfileInclude = {
         prescriptions: {
           where: { status: "active" },
           include: {
@@ -348,7 +316,47 @@ export async function screenClinicalSafety(input: {
             },
           },
         },
-      },
+      } as const;
+  type CustomerProfilePayload = Prisma.CustomerProfileGetPayload<{ include: typeof customerProfileInclude }>;
+
+  // Resolve the target medication
+  let masterRow: MasterRowPayload | null = null;
+  let inventoryRow: InventoryRowPayload | null = null;
+
+  if (input.medicationId) {
+    inventoryRow = await prisma.pharmacyInventory.findUnique({
+      where: { id: input.medicationId },
+      include: inventoryRowInclude,
+    });
+    if (inventoryRow) {
+      masterRow = inventoryRow.medicationMaster;
+    }
+  } else if (input.medicationMasterId) {
+    masterRow = await prisma.medicationMaster.findUnique({
+      where: { id: input.medicationMasterId },
+      include: masterRowInclude,
+    });
+  }
+
+  const interactions: DrugInteractionAlert[] = [];
+  const duplicates: DuplicateTherapyAlert[] = [];
+  const contraindications: PatientContraindicationAlert[] = [];
+
+  const targetGenericName = masterRow?.genericName || "";
+  const targetName = masterRow?.name || "";
+  const targetPregnancyCategory = masterRow?.pregnancyCategory?.value?.toUpperCase() || null;
+  const isControlled = Boolean(masterRow?.controlledDrug);
+  const controlledSchedule = masterRow?.controlledDrugSchedule || null;
+
+  // Retrieve customer profile if provided
+  let customerProfile: CustomerProfilePayload | null = null;
+  let activePrescriptions: CustomerProfilePayload["prescriptions"] = [];
+  let recentOrders: CustomerProfilePayload["orders"] = [];
+
+  if (input.customerId) {
+    customerProfile = await prisma.customerProfile.findUnique({
+      where: { id: input.customerId },
+      include: customerProfileInclude,
     });
 
     if (customerProfile) {
@@ -372,7 +380,7 @@ export async function screenClinicalSafety(input: {
   for (const rx of activePrescriptions) {
     const medMaster = rx.medication?.medicationMaster;
     const gen = medMaster?.genericName || rx.medicineName;
-    const ings = (medMaster?.activeIngredients || []).map((ai: any) => ai.activeIngredient?.name || "").filter(Boolean);
+    const ings = (medMaster?.activeIngredients || []).map((ai) => ai.activeIngredient?.name || "").filter(Boolean);
     concurrentDrugs.push({
       name: rx.medicineName,
       genericName: gen,
@@ -397,7 +405,7 @@ export async function screenClinicalSafety(input: {
     });
     for (const om of otherMeds) {
       const gen = om.medicationMaster?.genericName || om.medicationMaster?.name || "";
-      const ings = (om.medicationMaster?.activeIngredients || []).map((ai: any) => ai.activeIngredient?.name || "").filter(Boolean);
+      const ings = (om.medicationMaster?.activeIngredients || []).map((ai) => ai.activeIngredient?.name || "").filter(Boolean);
       concurrentDrugs.push({
         name: om.medicationMaster?.name || "Concurrent Medication",
         genericName: gen,
@@ -413,7 +421,7 @@ export async function screenClinicalSafety(input: {
   const normTargetGeneric = normalizeForMatch(targetGenericName);
   const normTargetName = normalizeForMatch(targetName);
   const targetIngredients = (masterRow?.activeIngredients || []).map(
-    (ai: any) => normalizeForMatch(ai.activeIngredient?.name)
+    (ai) => normalizeForMatch(ai.activeIngredient?.name)
   ).filter(Boolean);
 
   for (const cd of concurrentDrugs) {
@@ -463,12 +471,12 @@ export async function screenClinicalSafety(input: {
   // A. Check relational MedicationInteraction table
   if (masterRow) {
     const tableInteractions = [
-      ...(masterRow.interactionsA || []).map((i: any) => ({
+      ...(masterRow.interactionsA || []).map((i) => ({
         otherName: i.interactsWith?.name || i.interactsWith?.genericName || "",
         severity: (i.severity || "moderate") as InteractionSeverity,
         desc: i.description || "Drug interaction detected in pharmacy database.",
       })),
-      ...(masterRow.interactionsB || []).map((i: any) => ({
+      ...(masterRow.interactionsB || []).map((i) => ({
         otherName: i.medicationMaster?.name || i.medicationMaster?.genericName || "",
         severity: (i.severity || "moderate") as InteractionSeverity,
         desc: i.description || "Drug interaction detected in pharmacy database.",

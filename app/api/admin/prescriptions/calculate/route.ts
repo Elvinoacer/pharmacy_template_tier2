@@ -1,3 +1,4 @@
+import { requireAdminPermission } from "@/app/lib/admin-authorize";
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/app/lib/auth";
 import {
@@ -8,6 +9,9 @@ import {
 } from "@/app/lib/services/prescription-lifecycle";
 
 export async function POST(req: Request) {
+  try { await requireAdminPermission("prescriptions.dispense"); }
+  catch { return Response.json({ error: "forbidden" }, { status: 403 }); }
+
   try {
     const user = await getSessionUser();
     if (!user || (user.role !== "staff" && user.role !== "pharmacist" && user.role !== "manager")) {
@@ -17,7 +21,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const action = body.action || "all";
 
-    const results: Record<string, any> = {};
+    const results: Record<string, unknown> = {};
 
     // 1) Quantity Calculation
     if (action === "quantity" || action === "all") {

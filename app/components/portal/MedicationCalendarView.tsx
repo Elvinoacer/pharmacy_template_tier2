@@ -878,7 +878,7 @@ export function MedicationCalendarView({
                     activeDoseModal.prescriptionId,
                     activeDoseModal.status === "pending"
                       ? "taken"
-                      : (activeDoseModal.status as any),
+                      : (activeDoseModal.status as "taken" | "missed" | "skipped"),
                     activeDoseModal.timeOfDay
                   )
                 }

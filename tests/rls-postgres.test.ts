@@ -4,8 +4,7 @@ import { describe, it } from "node:test";
 import { config as loadEnv } from "dotenv";
 import { withPharmacy, withPlatformBypass } from "@/app/lib/tenant-context";
 
-loadEnv({ path: path.resolve(process.cwd(), ".env") });
-loadEnv({ path: path.resolve(process.cwd(), ".env.local"), override: true });
+if (!process.env.DATABASE_URL) loadEnv({ path: [path.resolve(process.cwd(), ".env.local"), path.resolve(process.cwd(), ".env")] });
 
 const hasDb = Boolean(process.env.DATABASE_URL);
 
@@ -36,11 +35,10 @@ describe("PostgreSQL RLS GUC", { skip: !hasDb }, () => {
 
   it("blocks tenant B from tenant A usage rows and denies empty context", async () => {
     const { prismaUnscoped } = await import("@/app/lib/db/prisma");
-    const pharmacies = await withPlatformBypass(() =>
-      prismaUnscoped.pharmacy.findMany({ take: 2, select: { id: true } }),
-    );
-    if (pharmacies.length < 2) return;
-
+    const pharmacies = await withPlatformBypass(() => prismaUnscoped.pharmacy.createManyAndReturn({
+      data: [0, 1].map(index => ({ name: `RLS test ${index}`, slug: `rls-${Date.now()}-${index}` })),
+      select: { id: true },
+    }));
     const [a, b] = pharmacies;
     const eventId = `rls-test:${Date.now()}:${Math.random().toString(16).slice(2)}`;
     await withPlatformBypass(async () =>
@@ -72,7 +70,10 @@ describe("PostgreSQL RLS GUC", { skip: !hasDb }, () => {
     assert.equal(asNone.length, 0);
     assert.equal(asPlatform.length, 1);
 
-    await withPlatformBypass(async () => prismaUnscoped.usageRecord.deleteMany({ where: { eventId } }));
+    await withPlatformBypass(async () => {
+      await prismaUnscoped.usageRecord.deleteMany({ where: { eventId } });
+      await prismaUnscoped.pharmacy.deleteMany({ where: { id: { in: pharmacies.map(p => p.id) } } });
+    });
   });
 
   it("aborts query and throws fatal error when SET ROLE fails in strict/production mode", async () => {
@@ -97,7 +98,8 @@ describe("PostgreSQL RLS GUC", { skip: !hasDb }, () => {
       );
     } finally {
       process.env.STRICT_RLS = prevStrict;
-      process.env.NODE_ENV = prevEnv;
+      if (prevEnv === undefined) delete process.env.NODE_ENV;
+      else Object.defineProperty(process.env, "NODE_ENV", { value: prevEnv, configurable: true, writable: true, enumerable: true });
     }
   });
 

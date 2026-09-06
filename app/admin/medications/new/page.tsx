@@ -1,5 +1,6 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import { redirect } from "next/navigation";
-import { getSessionUser } from "@/app/lib/auth";
+import { } from "@/app/lib/auth";
 import { adminCreateMedicationAction } from "@/app/actions/admin";
 import { listActiveCategoryOptions } from "@/app/lib/medication-categories";
 import {

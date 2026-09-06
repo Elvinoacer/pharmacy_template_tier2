@@ -1,5 +1,6 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import { redirect } from "next/navigation";
-import { getSessionUser } from "@/app/lib/auth";
+import { } from "@/app/lib/auth";
 import { getAnalyticsOverview, type OverviewPeriod } from "@/app/lib/services/analytics/overview";
 import { AdminCard } from "@/app/components/admin/AdminUI";
 import {

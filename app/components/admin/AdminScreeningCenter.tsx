@@ -78,7 +78,7 @@ interface AdminScreeningRow {
   createdAt: string;
   customer?: { id: string; fullName: string; phone?: string | null } | null;
   conductedBy?: { id: string; email: string } | null;
-  referrals?: any[];
+  referrals?: AdminReferralRow[];
 }
 
 interface AdminReferralRow {
@@ -100,7 +100,7 @@ interface AdminReferralRow {
   patientGender?: string | null;
   customer?: { id: string; fullName: string; phone?: string | null } | null;
   referredBy?: { id: string; email: string } | null;
-  screening?: any;
+  screening?: AdminScreeningRow | null;
 }
 
 export function AdminScreeningCenter({

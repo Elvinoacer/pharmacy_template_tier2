@@ -1,3 +1,4 @@
+import { requireAdminPermission } from "@/app/lib/admin-authorize";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSessionUser, isStaff } from "@/app/lib/auth";
@@ -12,6 +13,9 @@ const Body = z.object({
 });
 
 export async function POST(req: Request) {
+  try { await requireAdminPermission("customers.write"); }
+  catch { return Response.json({ error: "forbidden" }, { status: 403 }); }
+
   const user = await getSessionUser();
   if (!user || !isStaff(user.role)) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });

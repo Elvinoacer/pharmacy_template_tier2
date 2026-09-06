@@ -1,3 +1,4 @@
+import type { NotificationChannel } from "@/app/generated/prisma/client";
 import "server-only";
 
 import { prisma } from "@/app/lib/db";
@@ -836,7 +837,7 @@ export async function sendDirectRefillReminder(data: {
       type: "refill",
       title: subject,
       body,
-      channel: data.channel as any,
+      channel: data.channel as NotificationChannel,
       scheduledFor: new Date(),
       status: delivery.status === "failed" ? "failed" : "sent",
       sentAt: delivery.status === "failed" ? null : new Date(),
@@ -850,7 +851,7 @@ export async function sendDirectRefillReminder(data: {
   await prisma.notification.create({
     data: {
       customerId: data.customerId,
-      channel: data.channel as any,
+      channel: data.channel as NotificationChannel,
       type: "refill",
       title: subject,
       body,

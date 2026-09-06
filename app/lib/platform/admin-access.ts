@@ -74,17 +74,15 @@ function ruleMatches(rule: AdminAccessRule, pathname: string): boolean {
   return pathname === rule.prefix || pathname.startsWith(`${rule.prefix}/`);
 }
 
-function activeMembership(user: SessionUser) {
-  return (
-    user.memberships.find(
-      (membership) =>
-        membership.status === "active" &&
-        membership.pharmacyId === user.activePharmacyId,
-    ) ?? user.memberships.find((membership) => membership.status === "active")
+export function activeMembership(user: SessionUser) {
+  return user.memberships.find(
+    (membership) => membership.status === "active" &&
+      membership.pharmacyId === user.activePharmacyId,
   );
 }
 
 export function canAccessAdminPath(user: SessionUser, pathname: string): boolean {
+  pathname = pathname.split(/[?#]/, 1)[0].replace(/\/$/, "");
   if (user.platformAdmin) return true;
 
   const membership = activeMembership(user);

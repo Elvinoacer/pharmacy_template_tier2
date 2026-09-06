@@ -106,10 +106,10 @@ export default function LandingBentoGrid() {
               {/* Minimal Chat Bubble */}
               <div className="mt-6 space-y-2 text-xs">
                 <div className="rounded-lg bg-slate-800 p-2 text-slate-200 text-[11px] max-w-[85%]">
-                  "Refill my prescription slip please."
+                  &quot;Refill my prescription slip please.&quot;
                 </div>
                 <div className="rounded-lg bg-slate-700 p-2 text-white text-[11px] max-w-[85%] ml-auto">
-                  "Verified! Sending M-Pesa prompt. Delivery in 35m."
+                  &quot;Verified! Sending M-Pesa prompt. Delivery in 35m.&quot;
                 </div>
               </div>
             </div>

@@ -1,7 +1,8 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import Link from "next/link";
 import { AdminShell } from "@/app/components/admin/AdminShell";
 import { AdminSubmitButton } from "@/app/components/admin/AdminSubmitButton";
-import { getSessionUser, requireStaff } from "@/app/lib/auth";
+import { requireStaff } from "@/app/lib/auth";
 import { getTenant } from "@/app/lib/tenant";
 import { prismaUnscoped } from "@/app/lib/db";
 import { saveTenantIntegrationsAction } from "@/app/actions/tenant-admin";

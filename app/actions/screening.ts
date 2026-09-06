@@ -1,4 +1,5 @@
 "use server";
+import type { Prisma } from "@/app/generated/prisma/client";
 
 import { revalidatePath } from "next/cache";
 import { getSessionUser, isStaff } from "@/app/lib/auth";
@@ -68,7 +69,7 @@ export async function recordScreeningAction(
   const poctType = String(formData.get("poctType") || "").trim() || null;
   const poctResult = String(formData.get("poctResult") || "").trim() || null;
 
-  let poctValues: Record<string, any> = {};
+  let poctValues: Record<string, Prisma.InputJsonValue> = {};
   const poctValuesJson = String(formData.get("poctValuesJson") || "").trim();
   if (poctValuesJson) {
     try {
@@ -161,7 +162,8 @@ export async function recordScreeningAction(
       recordId: record.id,
       referralCode,
     };
-  } catch (err: any) {
+  } catch (caughtError) {
+    const err = caughtError instanceof Error ? caughtError : new Error(String(caughtError));
     console.error("[recordScreeningAction]", err);
     return { error: err.message || "Failed to record health screening." };
   }
@@ -233,7 +235,8 @@ export async function issueReferralAction(
       referralCode: ref.referenceCode,
       recordId: ref.id,
     };
-  } catch (err: any) {
+  } catch (caughtError) {
+    const err = caughtError instanceof Error ? caughtError : new Error(String(caughtError));
     console.error("[issueReferralAction]", err);
     return { error: err.message || "Failed to generate clinical referral slip." };
   }

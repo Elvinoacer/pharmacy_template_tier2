@@ -1,3 +1,4 @@
+import type { Prisma } from "@/app/generated/prisma/client";
 import "server-only";
 
 import { prisma } from "@/app/lib/db";
@@ -100,7 +101,7 @@ export async function getDispensingRegister(
   const end = filters.endDate ? new Date(filters.endDate + "T23:59:59.999Z") : undefined;
 
   // 1. Fetch Prescription Fills
-  const fillsWhere: any = {
+  const fillsWhere: Prisma.PrescriptionFillWhereInput = {
     ...(start || end
       ? {
           createdAt: {
@@ -442,7 +443,7 @@ export async function exportDispensingRegisterCsv(
     "Payment Ref",
   ];
 
-  const escapeCsv = (val: any) => {
+  const escapeCsv = (val: unknown) => {
     if (val == null) return '""';
     const s = String(val).replace(/"/g, '""');
     return `"${s}"`;

@@ -1,3 +1,4 @@
+import { requireAdminPermission } from "@/app/lib/admin-authorize";
 import { NextResponse } from "next/server";
 import { getSessionUser, isStaff } from "@/app/lib/auth";
 import { updateRefillStatus } from "@/app/lib/services/crm";
@@ -13,6 +14,9 @@ export const dynamic = "force-dynamic";
  * can show a toast on success without a full page reload.
  */
 export async function POST(req: Request) {
+  try { await requireAdminPermission("prescriptions.dispense"); }
+  catch { return Response.json({ error: "forbidden" }, { status: 403 }); }
+
   const user = await getSessionUser();
   if (!user || !isStaff(user.role)) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });

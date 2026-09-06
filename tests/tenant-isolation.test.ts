@@ -84,3 +84,25 @@ describe("platform roles", () => {
     assert.equal(platformRoleAllowed("owner", ["billing_admin"]), true);
   });
 });
+
+
+describe("tenant scope restoration", () => {
+  it("never leaves a bypass behind after synchronous work", () => {
+    const before = peekTenant();
+    withPlatformBypass(() => assert.equal(peekTenant()?.bypass, true));
+    assert.equal(peekTenant(), before);
+  });
+  it("restores the outer tenant after nested bypass and exceptions", async () => {
+    const before = peekTenant();
+    await withPharmacy("tenant-a", async () => {
+      await withPlatformBypass(async () => {
+        await Promise.resolve();
+        assert.equal(peekTenant()?.bypass, true);
+      });
+      assert.equal(peekTenant()?.pharmacyId, "tenant-a");
+      assert.throws(() => withPlatformBypass(() => { throw new Error("test"); }));
+      assert.equal(peekTenant()?.pharmacyId, "tenant-a");
+    });
+    assert.equal(peekTenant(), before);
+  });
+});

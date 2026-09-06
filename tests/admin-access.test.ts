@@ -99,3 +99,24 @@ describe("admin route access", () => {
     assert.equal(canAccessAdminPath(user, "/admin/future-undeclared-feature"), true);
   });
 });
+
+import { ADMIN_PAGES } from "../app/components/admin/admin-pages";
+
+describe("admin policy completeness", () => {
+  it("covers every registered admin destination for owners", () => {
+    const owner = sessionFor("owner");
+    for (const page of ADMIN_PAGES) assert.equal(canAccessAdminPath(owner, page.href), true, page.href);
+  });
+  it("does not borrow an unrelated membership when the active one is missing or revoked", () => {
+    const user = sessionFor("owner");
+    user.activePharmacyId = "unrelated";
+    assert.equal(canAccessAdminPath(user, "/admin/settings/location"), false);
+    user.activePharmacyId = "pharmacy-a";
+    user.memberships[0].status = "revoked";
+    assert.equal(canAccessAdminPath(user, "/admin/orders"), false);
+  });
+  it("uses the same policy for anchored shortcuts and normal routes", () => {
+    assert.equal(canAccessAdminPath(sessionFor("staff"), "/admin/orders#record-sale"), true);
+    assert.equal(canAccessAdminPath(sessionFor("staff"), "/admin/analytics?range=month"), false);
+  });
+});

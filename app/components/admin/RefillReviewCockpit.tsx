@@ -448,7 +448,7 @@ export function RefillReviewCockpit({
                     onChange={(e) => setMarkPreparing(e.target.checked)}
                     className="h-4 w-4 rounded border-[var(--admin-border)] text-emerald-600 focus:ring-emerald-500"
                   />
-                  <span className="text-xs font-bold admin-text">Move immediately to "Preparing"</span>
+                  <span className="text-xs font-bold admin-text">Move immediately to &quot;Preparing&quot;</span>
                 </label>
 
                 <label className="flex items-center gap-2.5 cursor-pointer rounded-lg bg-[var(--admin-card)] border border-[var(--admin-border)] p-2.5">
@@ -467,7 +467,7 @@ export function RefillReviewCockpit({
                   <span className="text-xs admin-soft">Payment Method:</span>
                   <select
                     value={paymentMethod}
-                    onChange={(e) => setPaymentMethod(e.target.value as any)}
+                    onChange={(e) => setPaymentMethod(e.target.value as typeof paymentMethod)}
                     className="rounded-lg border border-[var(--admin-border)] bg-[var(--admin-card)] px-2.5 py-1 text-xs admin-text"
                   >
                     <option value="cash">Cash Counter</option>

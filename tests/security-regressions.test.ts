@@ -55,7 +55,7 @@ describe("cron authentication", () => {
     const old = process.env.CRON_SECRET;
     const oldNodeEnv = process.env.NODE_ENV;
     process.env.CRON_SECRET = "test-cron-secret";
-    Object.defineProperty(process.env, "NODE_ENV", { value: "production", configurable: true });
+    Object.defineProperty(process.env, "NODE_ENV", { value: "production", configurable: true, writable: true, enumerable: true });
     try {
       const queryOnly = new Request("https://example.test/api/cron/job?secret=test-cron-secret");
       assert.equal(isCronAuthorized(queryOnly), false);
@@ -67,7 +67,7 @@ describe("cron authentication", () => {
     } finally {
       if (old === undefined) delete process.env.CRON_SECRET;
       else process.env.CRON_SECRET = old;
-      Object.defineProperty(process.env, "NODE_ENV", { value: oldNodeEnv, configurable: true });
+      Object.defineProperty(process.env, "NODE_ENV", { value: oldNodeEnv, configurable: true, writable: true, enumerable: true });
     }
   });
 });

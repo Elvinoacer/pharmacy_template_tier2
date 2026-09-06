@@ -1,5 +1,6 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import { redirect } from "next/navigation";
-import { getSessionUser } from "@/app/lib/auth";
+import { } from "@/app/lib/auth";
 import { prismaUnscoped } from "@/app/lib/db";
 import { AdminShell } from "@/app/components/admin/AdminShell";
 import LocationSettingsForm from "@/app/components/admin/LocationSettingsForm";

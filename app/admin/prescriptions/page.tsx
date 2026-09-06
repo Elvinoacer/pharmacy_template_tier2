@@ -114,9 +114,9 @@ export default async function AdminPrescriptionsPage({
   } as const;
 
   let total = 0;
-  let prescriptions: any[] = [];
-  let stageCounts: Record<string, number> = {};
-  let channelCounts: Record<string, number> = {};
+  let prescriptions: Awaited<ReturnType<typeof loadPrescriptions>> = [];
+  const stageCounts: Record<string, number> = {};
+  const channelCounts: Record<string, number> = {};
   let totalUnderReview = 0;
   let totalUnclear = 0;
   let totalReady = 0;

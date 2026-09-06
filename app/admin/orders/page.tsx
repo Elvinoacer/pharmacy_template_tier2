@@ -63,7 +63,7 @@ export default async function AdminOrdersPage({
 
   // Compute revenue stats for the selected period.
   const now = new Date();
-  let since = new Date();
+  const since = new Date();
   if (period === "today") since.setHours(0, 0, 0, 0);
   else if (period === "7d") since.setDate(now.getDate() - 7);
   else if (period === "30d") since.setDate(now.getDate() - 30);

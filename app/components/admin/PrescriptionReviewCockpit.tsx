@@ -121,28 +121,12 @@ export type PrescriptionReviewData = {
   clarificationLogs: ClarificationLogRow[];
 };
 
-function getChannelIcon(channelKey: string) {
-  switch (channelKey) {
-    case "whatsapp":
-      return MessageSquare;
-    case "email":
-      return Inbox;
-    case "patient_upload":
-      return UploadCloud;
-    case "doctor_referral":
-      return Stethoscope;
-    case "hospital_system":
-      return Building2;
-    case "electronic_prescription":
-      return QrCode;
-    case "phone_communication":
-      return PhoneCall;
-    case "in_person_consultation":
-      return Users;
-    default:
-      return FileText;
-  }
-}
+const CHANNEL_ICONS: Record<string, typeof FileText> = {
+  whatsapp: MessageSquare, email: Inbox, patient_upload: UploadCloud,
+  doctor_referral: Stethoscope, hospital_system: Building2,
+  electronic_prescription: QrCode, phone_communication: PhoneCall,
+  in_person_consultation: Users,
+};
 
 export function PrescriptionReviewCockpit({
   rx,
@@ -179,9 +163,9 @@ export function PrescriptionReviewCockpit({
 
   const currentLifecycle = rx.lifecycleStatus || (rx.status === "on_hold" ? "on_hold" : "received");
   const currentStageMeta = LIFECYCLE_STATUS_LABELS[currentLifecycle as keyof typeof LIFECYCLE_STATUS_LABELS] || LIFECYCLE_STATUS_LABELS.received;
-  const isExceptionStatus = EXCEPTION_LIFECYCLE_STATUSES.includes(currentLifecycle as any);
+  const isExceptionStatus = EXCEPTION_LIFECYCLE_STATUSES.some(status => status === currentLifecycle);
   const channelMeta = INTAKE_CHANNEL_LABELS[rx.intakeChannel as keyof typeof INTAKE_CHANNEL_LABELS] || INTAKE_CHANNEL_LABELS.in_person_consultation;
-  const ChannelIcon = getChannelIcon(rx.intakeChannel || "in_person_consultation");
+  const ChannelIcon = CHANNEL_ICONS[rx.intakeChannel || "in_person_consultation"] || FileText;
 
   // Handle Save Verification
   async function handleSaveVerification(e: React.FormEvent) {
@@ -819,7 +803,7 @@ export function PrescriptionReviewCockpit({
                   {log.doctorResponse && (
                     <div className="rounded-xl bg-[var(--admin-inset)] p-3 border border-[var(--admin-border)]">
                       <p className="font-semibold text-emerald-800 dark:text-emerald-300">
-                        Doctor's response / instruction:
+                        Doctor&apos;s response / instruction:
                       </p>
                       <p className="admin-text mt-0.5">{log.doctorResponse}</p>
                     </div>
@@ -923,7 +907,7 @@ export function PrescriptionReviewCockpit({
               </div>
 
               <div>
-                <label className="font-semibold admin-muted mb-1 block">Doctor's Response / Instructions</label>
+                <label className="font-semibold admin-muted mb-1 block">Doctor&apos;s Response / Instructions</label>
                 <textarea
                   rows={2}
                   value={doctorResponse}

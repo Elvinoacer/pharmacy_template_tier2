@@ -60,7 +60,7 @@ export function BarcodeScanFlow() {
       setCameraSupported(false);
     }
     return () => stopCamera();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, []);
 
   async function startCamera() {

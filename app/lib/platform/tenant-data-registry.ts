@@ -195,7 +195,7 @@ export async function verifyTenantDeletion(
   const remaining: CountResult[] = [];
 
   for (const policy of policies) {
-    const delegate = (prismaUnscoped as Record<string, any>)[policy.model];
+    const delegate = (prismaUnscoped as Record<string, { findMany(args: unknown): Promise<Array<{ id?: string } & Record<string, unknown>>>; count(args: unknown): Promise<number> }>)[policy.model];
     if (!delegate || typeof delegate.count !== "function") {
       // Model not present on client — skip rather than fail open.
       continue;

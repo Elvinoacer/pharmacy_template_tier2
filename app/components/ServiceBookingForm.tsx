@@ -312,7 +312,7 @@ export function ServiceBookingForm({
       )}
       {pushStatus === "on" && (
         <p className="flex items-center gap-1.5 text-xs text-emerald-700">
-          <Bell className="h-3.5 w-3.5" /> Push updates on — we'll notify you about this booking
+          <Bell className="h-3.5 w-3.5" /> Push updates on — we&apos;ll notify you about this booking
         </p>
       )}
 

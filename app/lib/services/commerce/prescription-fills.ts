@@ -1,3 +1,4 @@
+import type { BillingUnit } from "@/app/generated/prisma/client";
 import "server-only";
 
 import { prisma } from "@/app/lib/db";
@@ -117,7 +118,7 @@ export async function createPrescriptionFill(
       medicationId: med?.id ?? null,
       name: medName,
       quantity: qty,
-      billingUnit: billingUnit as any,
+      billingUnit: billingUnit as BillingUnit,
       unitPrice,
       discountApplied: discount,
       unitCostSnapshot: unitCost,
@@ -140,7 +141,7 @@ export async function createPrescriptionFill(
       refillRequestId: input.refillRequestId ?? null,
       fillNumber: nextFillNumber,
       quantity: qty,
-      billingUnit: billingUnit as any,
+      billingUnit: billingUnit as BillingUnit,
       unitPriceSnapshot: unitPrice,
       discountAmount: discount,
       netAmount,

@@ -1326,7 +1326,7 @@ export async function processDueReminders(): Promise<{ processedCount: number; f
         // and hit /api/portal/adherence without opening the app.
         let scheduleId = "";
         let scheduledTime = "";
-        let prescriptionId = reminder.relatedId || "";
+        const prescriptionId = reminder.relatedId || "";
         let drugImage: string | undefined;
         let pushTitle = reminder.title;
         let pushBody = reminder.body || reminder.title;

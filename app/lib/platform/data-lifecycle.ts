@@ -62,7 +62,7 @@ export async function requestDataDeletion(
 }
 
 /** Helper to fetch all records in paginated chunks without memory exhaustion or limits. */
-async function fetchAllPaginated<T = any>(
+async function fetchAllPaginated<T = Record<string, unknown>>(
   fetchChunk: (cursorId?: string, take?: number) => Promise<T[]>,
   chunkSize = 1000,
 ): Promise<T[]> {
@@ -109,7 +109,7 @@ export async function runDataExport(pharmacyId: string, requestId: string) {
     // Drive export from the authoritative registry so new tenant models cannot be forgotten.
     const tablesData: Record<string, unknown[]> = {};
     for (const policy of exportablePolicies()) {
-      const delegate = (prismaUnscoped as Record<string, any>)[policy.model];
+      const delegate = (prismaUnscoped as Record<string, { findMany(args: unknown): Promise<Array<{ id?: string } & Record<string, unknown>>>; count(args: unknown): Promise<number> }>)[policy.model];
       if (!delegate || typeof delegate.findMany !== "function") continue;
 
       try {

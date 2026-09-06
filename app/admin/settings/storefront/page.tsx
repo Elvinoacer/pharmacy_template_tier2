@@ -1,6 +1,7 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
-import { getSessionUser } from "@/app/lib/auth";
+import { } from "@/app/lib/auth";
 import { prisma } from "@/app/lib/db";
 import { getTenant } from "@/app/lib/tenant";
 import { AdminShell } from "@/app/components/admin/AdminShell";

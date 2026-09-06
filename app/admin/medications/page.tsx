@@ -1,7 +1,8 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Prisma } from "@/app/generated/prisma/client";
-import { getSessionUser } from "@/app/lib/auth";
+import { } from "@/app/lib/auth";
 import { prisma } from "@/app/lib/db";
 import { requireTenantId } from "@/app/lib/tenant";
 import { adminDeleteMedicationAction } from "@/app/actions/admin";

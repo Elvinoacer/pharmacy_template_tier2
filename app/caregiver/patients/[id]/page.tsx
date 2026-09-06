@@ -148,7 +148,7 @@ export default async function CaregiverPatientDetailPage({
       <section className="mt-6 card-premium p-5">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[#0c1a14]">
-            <CalendarDays className="h-4 w-4 text-[#0d6e5a]" /> Today's doses
+            <CalendarDays className="h-4 w-4 text-[#0d6e5a]" /> Today&apos;s doses
           </h2>
           {!link.canLogAdherence && (
             <span className="text-[10px] font-semibold text-[#8a9a92]">Read-only — patient has not granted adherence permission</span>

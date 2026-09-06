@@ -1,6 +1,7 @@
+import { getAdminPageUser as getSessionUser } from "@/app/lib/admin-authorize";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
-import { getSessionUser } from "@/app/lib/auth";
+import { } from "@/app/lib/auth";
 import { prisma } from "@/app/lib/db";
 import { adminCreateMedicationAction } from "@/app/actions/admin";
 import { listActiveCategoryOptions } from "@/app/lib/medication-categories";
