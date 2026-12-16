@@ -5,7 +5,7 @@ import { cookies, headers } from "next/headers";
 import AppChrome from "./components/AppChrome";
 import { Toaster } from "./components/Toaster";
 import JsonLd from "./components/JsonLd";
-import AfyviaCursor from "./components/AfyviaCursor";
+import EditorialBackdrop from "./components/EditorialBackdrop";
 import { platform } from "./lib/data";
 import { ensureEnvConfigured } from "./lib/ensure-env";
 import { getResolvedPharmacyOrNull } from "./lib/services/pharmacy-settings";
@@ -215,22 +215,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         data-tenant-theme={tenantStyle ? "true" : undefined}
         style={tenantStyle}
       >
-        <div className="afyvia-global-backdrop" aria-hidden="true">
-          <picture className="afyvia-global-picture">
-            <source media="(min-width: 768px)" srcSet="/images/afyvia_bg_pc.webp" />
-            <img
-              src="/images/afyvia_bg_mobile.jpg"
-              alt=""
-              className="afyvia-global-image"
-              decoding="async"
-              fetchPriority="high"
-            />
-          </picture>
-          <div className="afyvia-global-veil" />
-        </div>
+        <EditorialBackdrop />
         <div className="afyvia-app-layer">
           <ThemeProvider>
-            <AfyviaCursor />
             <JsonLd pharmacy={onStorefrontRewrite ? resolved : null} />
             <AppChrome
               sessionUser={sessionHint}

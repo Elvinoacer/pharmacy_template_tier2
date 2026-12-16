@@ -13,7 +13,6 @@ import type { PortalSessionHint } from "@/app/lib/portal-dest";
 import { publicSurface, unscopedPublicBrand, type PublicBrand } from "@/app/lib/brand";
 import { TenantBrandProvider } from "@/app/components/TenantBrand";
 import { platform } from "@/app/lib/data";
-import CareMotion from "./care/CareMotion";
 import CareMobileNav from "./care/CareMobileNav";
 import careStyles from "./care/CareExperience.module.css";
 import publicChromeStyles from "./landing/PublicChromeTheme.module.css";
@@ -128,7 +127,6 @@ export default function AppChrome({
         >
           <div key={pathname} className={isCarePage ? careStyles.enter : undefined}>
             {children}
-            {isCarePage && <CareMotion />}
           </div>
         </main>
         <div id="site-footer" className="shrink-0">

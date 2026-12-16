@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useId, useState } from "react";
 import type { SharedMedicationActionState } from "@/app/actions/shared-medications";
 import { toast } from "@/app/components/Toaster";
@@ -43,14 +44,18 @@ type Access = "otc" | "rx";
 export default function QuickMedicationForm({ action, dosageForms = [], categories = [] }: Props) {
   const fieldPrefix = useId();
   const [state, formAction, pending] = useActionState(action, {} as SharedMedicationActionState);
+  const router = useRouter();
   const [access, setAccess] = useState<Access>("rx");
   const validation = state?.validation as unknown as ValidationResult | undefined;
   const needsConfirmation = Boolean(state?.needsConfirmation);
 
   useEffect(() => {
-    if (state?.success) toast.success(state.success);
+    if (state?.success) {
+      toast.success(state.success);
+      router.push("/admin/medications");
+    }
     if (state?.error) toast.error(state.error);
-  }, [state]);
+  }, [state, router]);
 
   return (
     <form action={formAction} className="space-y-4">
