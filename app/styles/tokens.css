@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Afyvia Living Clinical Editorial — Canonical Semantic Design Tokens
+   Single source of truth across Editorial, Commerce, and Clinical Workspace.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  /* Surfaces */
+  --bg-canvas: #f6f8f7;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #eef3f0;
+  --bg-surface-elevated: #ffffff;
+  --bg-overlay: rgba(8, 13, 12, 0.42);
+
+  /* Borders */
+  --border-subtle: rgba(12, 26, 20, 0.08);
+  --border-strong: rgba(12, 26, 20, 0.16);
+  --border-focus: rgba(10, 107, 86, 0.45);
+
+  /* Typography */
+  --text-primary: #0b1a14;
+  --text-secondary: #4a5d54;
+  --text-tertiary: #65786f;
+
+  /* Brand */
+  --brand-primary: #0a6b56;
+  --brand-primary-hover: #085544;
+  --brand-soft: rgba(10, 107, 86, 0.09);
+  --brand-soft-strong: rgba(10, 107, 86, 0.16);
+  --brand-on-primary: #ffffff;
+
+  /* Warm editorial accent (PPB verification seals, loyalty accents) */
+  --accent-warm: #b88e1a;
+  --accent-warm-soft: rgba(184, 142, 26, 0.12);
+
+  /* Clinical status */
+  --status-success: #059669;
+  --status-success-soft: rgba(5, 150, 105, 0.11);
+  --status-warning: #d97706;
+  --status-warning-soft: rgba(217, 119, 6, 0.12);
+  --status-danger: #dc2626;
+  --status-danger-soft: rgba(220, 38, 38, 0.1);
+  --status-info: #2563eb;
+  --status-info-soft: rgba(37, 99, 235, 0.1);
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.375rem;
+  --radius-pill: 9999px;
+
+  /* Elevation (hairline-first, calm shadows) */
+  --elev-1: 0 1px 2px rgba(8, 28, 22, 0.04), 0 2px 6px rgba(8, 28, 22, 0.03);
+  --elev-2: 0 4px 14px rgba(8, 28, 22, 0.06), 0 1px 3px rgba(8, 28, 22, 0.04);
+  --elev-3: 0 16px 40px rgba(8, 28, 22, 0.12), 0 2px 8px rgba(8, 28, 22, 0.05);
+
+  /* Motion timings & springs */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-editorial: 520ms;
+}
+
+:root[data-theme="dark"],
+:root.dark,
+[data-theme="dark"],
+[data-admin-theme="dark"] {
+  /* Surfaces */
+  --bg-canvas: #080d0c;
+  --bg-surface: #101716;
+  --bg-surface-subtle: #16201e;
+  --bg-surface-elevated: #1b2624;
+  --bg-overlay: rgba(2, 6, 5, 0.68);
+
+  /* Borders */
+  --border-subtle: rgba(235, 245, 240, 0.09);
+  --border-strong: rgba(235, 245, 240, 0.18);
+  --border-focus: rgba(45, 212, 191, 0.55);
+
+  /* Typography */
+  --text-primary: #f2f7f5;
+  --text-secondary: #9fb0a8;
+  --text-tertiary: #758a80;
+
+  /* Brand */
+  --brand-primary: #2dd4bf;
+  --brand-primary-hover: #5eead4;
+  --brand-soft: rgba(45, 212, 191, 0.12);
+  --brand-soft-strong: rgba(45, 212, 191, 0.2);
+  --brand-on-primary: #07110e;
+
+  /* Warm editorial accent */
+  --accent-warm: #e6c35c;
+  --accent-warm-soft: rgba(230, 195, 92, 0.14);
+
+  /* Clinical status */
+  --status-success: #34d399;
+  --status-success-soft: rgba(52, 211, 153, 0.14);
+  --status-warning: #fbbf24;
+  --status-warning-soft: rgba(251, 191, 36, 0.14);
+  --status-danger: #f87171;
+  --status-danger-soft: rgba(248, 113, 113, 0.15);
+  --status-info: #60a5fa;
+  --status-info-soft: rgba(96, 165, 250, 0.15);
+
+  /* Elevation */
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.22);
+  --elev-2: 0 8px 24px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.24);
+  --elev-3: 0 20px 56px rgba(0, 0, 0, 0.54), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Multi-tenant storefront brand override bridge (/p/[slug]) */
+[data-tenant-theme="true"] {
+  --brand-primary: var(--tenant-brand-button-bg, #0a6b56);
+  --brand-primary-hover: var(--tenant-brand-button-bg-hover, #085544);
+  --brand-on-primary: #ffffff;
+}
+
+:root[data-theme="dark"] [data-tenant-theme="true"],
+:root.dark [data-tenant-theme="true"] {
+  --brand-primary: var(--tenant-brand-primary-text-dark, #2dd4bf);
+  --brand-primary-hover: var(--tenant-brand-primary-focus-dark, #5eead4);
+  --brand-on-primary: #07110e;
+}

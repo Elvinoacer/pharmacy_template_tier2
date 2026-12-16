@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { CSSProperties } from "react";
-import { DM_Sans, Fraunces, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Fraunces, JetBrains_Mono } from "next/font/google";
 import { cookies, headers } from "next/headers";
 import AppChrome from "./components/AppChrome";
 import { Toaster } from "./components/Toaster";
@@ -21,9 +21,9 @@ import { tenantBrandCssVars } from "./lib/accessibility/tenant-brand-contrast";
 
 ensureEnvConfigured();
 
-// DM Sans and Fraunces are variable fonts. Loading the variable range avoids
+// Plus Jakarta Sans and Fraunces are variable fonts. Loading the variable range avoids
 // shipping separate files for every declared weight.
-const dmSans = DM_Sans({
+const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
 });
@@ -42,8 +42,8 @@ const jetbrains = JetBrains_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f7f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#081410" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f8f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#080d0c" },
   ],
   colorScheme: "light dark",
 };
@@ -205,7 +205,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       data-theme={initialTheme}
       data-admin-theme={initialTheme}
       suppressHydrationWarning
-      className={`${dmSans.variable} ${fraunces.variable} ${jetbrains.variable} ${initialTheme === "dark" ? "dark " : ""}h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${fraunces.variable} ${jetbrains.variable} ${initialTheme === "dark" ? "dark " : ""}h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />

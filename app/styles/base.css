@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Afyvia Base Polish — Focus Rings, Tabular Numerals, Touch Targets, Motion
+   ========================================================================== */
+
+/* Crisp clinical numerals for KES prices, stock counts, dosages, and KPIs */
+.clinical-num {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Consistent accessible focus ring for UI primitives */
+.afyvia-focus-ring:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Tactile micro-compression for interactive controls (16ms first-frame feel) */
+.afyvia-tactile {
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.afyvia-tactile:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Prevent iOS/Android auto-zoom on form fields inside new UI primitives */
+@media (max-width: 767px) {
+  .afyvia-field-control {
+    font-size: 16px;
+  }
+}
+
+/* Subtle horizontal scroll container for dense clinical data tables */
+.afyvia-scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* Respect user reduced-motion preference globally */
+@media (prefers-reduced-motion: reduce) {
+  .afyvia-tactile,
+  .afyvia-animate-in,
+  .afyvia-toast-enter,
+  .afyvia-shimmer,
+  .afyvia-aurora-mesh {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
