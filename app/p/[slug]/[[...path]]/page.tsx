@@ -171,7 +171,11 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pro
   if (section === "preventive") {
     return <PreventiveLayout>{await PreventivePage()}</PreventiveLayout>;
   }
-  if (section === "how-do-you-feel") return HowDoYouFeelPage({});
+  if (section === "how-do-you-feel") {
+    return await HowDoYouFeelPage({
+      searchParams: Promise.resolve({ pharmacy: slug }),
+    });
+  }
   const medicines = section === "medicines" ? await publicStorefrontMedicines(slug, detail ? "" : q, page, detail) : null;
   const services = section === "services" ? await publicStorefrontServices(slug, detail) : null;
   if (detail && !(medicines?.length || services?.length)) notFound();
