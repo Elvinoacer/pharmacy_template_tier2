@@ -1,13 +1,14 @@
 "use client";
 
-import { distanceLabel } from "@/app/lib/proximity";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import styles from "./care/CarePages.module.css";
+import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { distanceLabel } from "@/app/lib/proximity";
 import TenantLink from "@/app/components/TenantLink";
 import { formatPrice } from "@/app/lib/format";
 import { resolveMedicineImage } from "@/app/lib/media-fallbacks";
 import { ResilientImage } from "@/app/components/listing/pieces";
+import { Badge } from "@/app/components/ui";
+import { INTERACTIVE_CARD_CLASS } from "@/app/lib/motion";
 
 /** Shape used by the public medicines grid (server catalog + image search). */
 export type MedicineCatalogItem = {
@@ -44,44 +45,112 @@ export default function MedicineCatalogCard({
   badge?: string | null;
 }) {
   const master = item.medicationMaster;
-  const inStock = (item.availableStock !== undefined ? item.availableStock : item.currentStock) > 0;
+  const inStock =
+    (item.availableStock !== undefined
+      ? item.availableStock
+      : item.currentStock) > 0;
   const href = item.href || `/medicines/${item.slug}`;
-  const resolvedImg = resolveMedicineImage(master.imageUrl, master.category, master.name);
+  const isRxOnly = item.prescriptionRequired && !item.overTheCounter;
+  const resolvedImg = resolveMedicineImage(
+    master.imageUrl,
+    master.category,
+    master.name,
+  );
   const fallbackImg = resolveMedicineImage(null, master.category, master.name);
+  const distText =
+    item.distanceKm != null ? distanceLabel(item.distanceKm) : null;
 
   return (
-    <article className={styles.serviceCard}>
-      <TenantLink href={href} className={styles.medicineImage} aria-label={`View ${master.name}`}>
+    <article
+      className={`group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)] ${INTERACTIVE_CARD_CLASS}`}
+    >
+      <TenantLink
+        href={href}
+        className="relative block aspect-[4/3] w-full overflow-hidden bg-[var(--bg-surface-subtle)]"
+        aria-label={`View ${master.name}`}
+      >
         <ResilientImage
           src={resolvedImg}
           fallbackSrc={fallbackImg}
           alt={master.name}
           sizes="(max-width: 640px) 50vw, 25vw"
-          className="object-cover transition-transform duration-300 hover:scale-105"
+          className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
         />
-        <span className={styles.badge}>
-          {item.prescriptionRequired && !item.overTheCounter ? "Prescription required" : "OTC"}
-        </span>
+        <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
+          <Badge
+            tone={isRxOnly ? "warning" : "success"}
+            className="backdrop-blur-md shadow-xs"
+          >
+            {isRxOnly ? "Rx Required" : "OTC"}
+          </Badge>
+        </div>
       </TenantLink>
-      <div className={styles.medicineBody}>
-        <span className={styles.medicineCategory}>{master.category?.replace(/[-_]+/g, " ") || "Medicine"}</span>
-        <TenantLink href={href}>
-          <h3>{master.name}</h3>
+
+      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
+        <div className="flex items-center justify-between gap-2">
+          <span className="truncate text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+            {master.category?.replace(/[-_]+/g, " ") || "Medicine"}
+          </span>
+          {distText && (
+            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[var(--brand-primary)]">
+              <MapPin className="h-3 w-3" aria-hidden="true" />
+              {distText}
+            </span>
+          )}
+        </div>
+
+        <TenantLink href={href} className="mt-1.5 block">
+          <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[var(--brand-primary)] sm:text-base">
+            {master.name}
+          </h3>
         </TenantLink>
-        {badge && <p>{badge}</p>}
-        {item.distanceKm != null && <p className="text-xs font-semibold text-[var(--brand)]">{distanceLabel(item.distanceKm)}</p>}
-        <span className={styles.medicineStock} data-stock={inStock}>
-          {inStock ? "Listed in stock" : "Currently unavailable"}
-        </span>
+
+        {badge && (
+          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+            {badge}
+          </p>
+        )}
+
+        <div className="mt-2.5 flex items-center gap-1.5 text-xs font-medium">
+          <span
+            className={`h-2 w-2 shrink-0 rounded-full ${
+              inStock
+                ? "bg-[var(--status-success)]"
+                : "bg-[var(--text-tertiary)]"
+            }`}
+            aria-hidden="true"
+          />
+          <span
+            className={
+              inStock
+                ? "text-[var(--status-success)]"
+                : "text-[var(--text-tertiary)]"
+            }
+          >
+            {inStock ? "In stock" : "Currently unavailable"}
+          </span>
+        </div>
+
         {item.pharmacy && (
-          <Link href={`/pharmacies/${item.pharmacy.slug}`} className={styles.provider}>
-            About {item.pharmacy.name}
-            <ArrowUpRight size={12} aria-hidden />
+          <Link
+            href={`/pharmacies/${item.pharmacy.slug}`}
+            className="mt-2 inline-flex items-center gap-1 truncate text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-primary)]"
+          >
+            <span className="truncate">{item.pharmacy.name}</span>
+            <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
           </Link>
         )}
-        <TenantLink href={href} className={styles.serviceFoot}>
-          <strong>KES {formatPrice(Number(item.price))}</strong>
-          <ArrowRight size={16} aria-hidden />
+
+        <TenantLink
+          href={href}
+          className="mt-auto flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[var(--text-primary)]"
+        >
+          <strong className="clinical-num text-sm font-semibold tracking-tight sm:text-base">
+            KES {formatPrice(Number(item.price))}
+          </strong>
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-[var(--brand-primary)] group-hover:text-[var(--brand-on-primary)]">
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </span>
         </TenantLink>
       </div>
     </article>
