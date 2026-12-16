@@ -6,7 +6,7 @@ import { PortalShell } from "@/app/components/portal/PortalShell";
 import { getMedicationCalendarData } from "@/app/lib/services/medication-calendar";
 import { MedicationCalendarView } from "@/app/components/portal/MedicationCalendarView";
 import Link from "next/link";
-import { Plus, RefreshCw, Pill } from "lucide-react";
+import { RefreshCw, Pill, Sunrise, TrendingUp } from "lucide-react";
 
 export const metadata = { title: "Medication Calendar & Dosing Schedule" };
 
@@ -47,8 +47,22 @@ export default async function PortalMedicationCalendarPage() {
       actions={
         <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
           <Link
-            href="/portal/sync"
+            href="/portal/today"
+            className="min-h-11 min-w-11 inline-flex items-center gap-2 rounded-xl bg-[#0d6e5a] px-3 py-2 text-sm font-semibold text-white hover:bg-[#084c3f] shadow-2xs transition"
+          >
+            <Sunrise className="h-3.5 w-3.5" />
+            <span>Today&apos;s board</span>
+          </Link>
+          <Link
+            href="/portal/adherence"
             className="min-h-11 min-w-11 inline-flex items-center gap-2 rounded-xl border border-[#e3ebe6] bg-white px-3 py-2 text-sm font-semibold text-[#0d6e5a] hover:bg-[#f2f7f4] shadow-2xs transition"
+          >
+            <TrendingUp className="h-3.5 w-3.5" />
+            <span>Insights</span>
+          </Link>
+          <Link
+            href="/portal/sync"
+            className="min-h-11 min-w-11 inline-flex items-center gap-2 rounded-xl border border-[#e3ebe6] bg-white px-3 py-2 text-sm font-semibold text-[#5a6b62] hover:bg-[#f2f7f4] shadow-2xs transition"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             <span>Med Sync</span>

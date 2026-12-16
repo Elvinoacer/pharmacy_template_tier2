@@ -87,6 +87,16 @@ export default function ListingChrome({
     inputRef.current?.focus({ preventScroll: true });
   }, [openSearch]);
 
+  // Open on demand when a global shortcut (pressing "/") asks for search.
+  useEffect(() => {
+    const onRequestFocus = () => {
+      setManuallyOpen(true);
+      window.requestAnimationFrame(() => inputRef.current?.focus());
+    };
+    window.addEventListener("afyvia:focus-search", onRequestFocus);
+    return () => window.removeEventListener("afyvia:focus-search", onRequestFocus);
+  }, []);
+
   useEffect(() => {
     if (!sheetOpen) return;
     const node = sheetRef.current;
@@ -156,6 +166,9 @@ export default function ListingChrome({
             autoComplete="off"
             className={styles.searchInput}
             onChange={(event) => onQueryChange(event.target.value)}
+            onFocus={() => {
+              if (!searchOpen) setManuallyOpen(true);
+            }}
             onKeyDown={(event) => {
               if (event.key === "Enter") event.currentTarget.blur();
             }}

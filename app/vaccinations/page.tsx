@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Syringe } from "lucide-react";
 import PageHero from "../components/PageHero";
 import CtaBanner from "../components/CtaBanner";
 import { VaccinationHub } from "../components/vaccination/VaccinationHub";
@@ -63,6 +65,23 @@ export default async function VaccinationsPage() {
           { label: "Services", href: "/services" },
           { label: "Vaccinations" },
         ]}
+        actions={
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href={pharmacy ? `/p/${pharmacy.slug}/vaccinations/book` : "/pharmacies"}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--brand-deep)] px-5 text-sm font-bold text-[var(--background)] shadow-md transition hover:scale-[1.02]"
+            >
+              <Syringe className="h-4 w-4" aria-hidden />
+              {pharmacy ? "Book a vaccine" : "Find a pharmacy to vaccinate"}
+            </Link>
+            <Link
+              href={pharmacy ? `/p/${pharmacy.slug}/vaccinations/schedule` : "/vaccinations/schedule"}
+              className="inline-flex min-h-11 items-center rounded-full border border-[var(--line-2)] bg-[var(--glass-fill)] px-5 text-sm font-semibold text-[var(--brand-deep)] transition hover:bg-[var(--brand-soft)]"
+            >
+              See walk-in days
+            </Link>
+          </div>
+        }
       />
       <section className="px-4 pb-16 sm:px-6">
         <div className="mx-auto max-w-6xl">

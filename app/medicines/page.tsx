@@ -49,11 +49,11 @@ export default async function MedicinesPage({
       <section className="px-4 pb-28 pt-[var(--public-header-offset)] sm:px-6">
         <div className="mx-auto max-w-7xl">
           <PageHead
-            kicker="The shelf"
+            kicker="Browse medicines"
             title="Medicines"
             aside={
               <Link className={listStyles.textLink} href="/prescription">
-                Prescription
+                Upload a prescription
               </Link>
             }
           />

@@ -1,8 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import TenantLink from "./TenantLink";
 import { faqs } from "../lib/data";
+import {
+  faqAnchor,
+  highlightTitle,
+  rankCatalog,
+} from "@/app/lib/search/catalog-search";
 
 export type FaqEntry = { category: string; question: string; answer: string };
 
@@ -21,18 +26,45 @@ export default function FaqAccordion({
   const [category, setCategory] = useState(initialCategory || "All");
   const [openId, setOpenId] = useState<number | null>(0);
 
-  const filtered = useMemo(() => {
-    let list = items;
-    if (category !== "All") list = list.filter((f) => f.category === category);
-    if (query.trim()) {
-      const q = query.toLowerCase();
-      list = list.filter(
-        (f) => f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q),
-      );
+  // Deep link: /faq#faq-<slug> opens and scrolls to that answer.
+  // Syncing React state from the URL hash requires the effect (external system).
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash.startsWith("#faq-")) return;
+    const index = items.findIndex((f) => `#${faqAnchor(f.question)}` === hash);
+    if (index === -1) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time URL → state sync
+    setOpenId(index);
+    const t = window.setTimeout(() => {
+      document.getElementById(faqAnchor(items[index].question))?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 120);
+    return () => window.clearTimeout(t);
+  }, [items]);
+
+  const ranked = useMemo(() => {
+    const trimmed = query.trim();
+    let list: Array<FaqEntry>;
+    if (trimmed) {
+      list = rankCatalog(trimmed, items, (f) => ({
+        title: f.question,
+        meta: f.category,
+        body: f.answer,
+      })).map((entry) => entry.item);
+    } else {
+      list = items;
     }
+    return list;
+  }, [items, query]);
+
+  const filtered = useMemo(() => {
+    let list = ranked;
+    if (category !== "All") list = list.filter((f) => f.category === category);
     if (limit) list = list.slice(0, limit);
     return list;
-  }, [items, category, query, limit]);
+  }, [ranked, category, limit]);
 
   const filterClass = (active: boolean) =>
     `shrink-0 rounded-full border px-3.5 py-2 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:text-xs ${
@@ -62,7 +94,7 @@ export default function FaqAccordion({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search questions…"
+            placeholder="Search questions — typos forgiven…"
             className="h-12 w-full min-w-0 rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--card-elev)] pl-10 pr-4 text-base text-[var(--foreground)] shadow-sm outline-none transition-colors placeholder:text-[var(--muted)] focus:border-[var(--brand)] focus:bg-[var(--card)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--brand)_28%,transparent)] sm:text-sm"
             aria-label="Search FAQs"
           />
@@ -104,10 +136,13 @@ export default function FaqAccordion({
         {filtered.map((faq, i) => {
           const id = items.indexOf(faq);
           const open = openId === id;
+          const anchor = faqAnchor(faq.question);
+          const highlight = query.trim() ? highlightTitle(faq.question, query.trim()) : null;
           return (
             <div
               key={`${faq.question}-${i}`}
-              className={`overflow-hidden rounded-2xl border transition-colors ${
+              id={anchor}
+              className={`scroll-mt-24 overflow-hidden rounded-2xl border transition-colors ${
                 open
                   ? "border-[var(--brand)] bg-[var(--card)]"
                   : "border-[color-mix(in_srgb,var(--foreground)_55%,var(--card))] bg-[var(--card)]"
@@ -125,7 +160,17 @@ export default function FaqAccordion({
                     {faq.category}
                   </span>
                   <span className="block break-words text-[13px] font-semibold leading-5 text-[var(--foreground)] sm:text-base sm:leading-6">
-                    {faq.question}
+                    {highlight ? (
+                      <>
+                        {highlight.before}
+                        <mark className="rounded bg-[var(--brand-soft)] px-0.5 text-[var(--brand-deep)]">
+                          {highlight.match}
+                        </mark>
+                        {highlight.after}
+                      </>
+                    ) : (
+                      faq.question
+                    )}
                   </span>
                 </span>
                 <span

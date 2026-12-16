@@ -8,6 +8,14 @@ import { PortalShell } from "@/app/components/portal/PortalShell";
 import { StatCard, Panel, Badge, EmptyState } from "@/app/components/portal/PortalWidgets";
 import { redirect } from "next/navigation";
 import { requireOnboarded } from "@/app/lib/require-onboarded";
+import {
+  getRefillRadarForCustomer,
+  RISK_META,
+  isActionable,
+  type RadarItem,
+} from "@/app/lib/services/refill-radar";
+import { getTodayDoseBoard } from "@/app/lib/services/dose-board";
+import { TodayStrip } from "@/app/components/portal/TodayStrip";
 
 import {
   FileText,
@@ -30,6 +38,11 @@ export default async function PortalDashboardPage() {
   await requireOnboarded();
 
   const data = await getCustomerDashboard(user.customerId);
+  const [radar, board] = await Promise.all([
+    getRefillRadarForCustomer(user.customerId),
+    getTodayDoseBoard(user.customerId),
+  ]);
+  const radarItems = radar.items.filter(isActionable);
   const activeRefills = data.refills.filter(
     (r) => !["collected", "cancelled"].includes(r.status),
   ).length;
@@ -49,6 +62,68 @@ export default async function PortalDashboardPage() {
     >
       <div className="mx-auto w-full max-w-[1280px] min-w-0">
       <PortalNextSteps readyForPickup={readyForPickup} />
+      {/* Emergency guidance — always visible, never intrusive */}
+      <p className="mb-5 flex items-center justify-center gap-1.5 rounded-xl border border-rose-200/70 bg-rose-50/70 px-3 py-2 text-center text-xs text-rose-900 sm:text-sm">
+        <Activity className="h-3.5 w-3.5 shrink-0" aria-hidden />
+        <span>
+          Medical emergency? Call <a href="tel:999" className="font-bold underline">999</a> or <a href="tel:112" className="font-bold underline">112</a>. This portal is not for urgent care.
+        </span>
+      </p>
+      {/* Today's medicines — the daily "did I take it?" moment, front and centre */}
+      <TodayStrip board={board} />
+      {/* Refill Radar — proactive days-of-supply warnings */}
+      {radarItems.length > 0 && (
+        <section className="card-premium mb-6 p-4 sm:p-6" aria-labelledby="refill-radar-heading">
+          <div className="mb-4 flex flex-col items-start gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div className="min-w-0">
+              <h2 id="refill-radar-heading" className="text-base font-bold text-[#0c1a14]">
+                Refill radar
+              </h2>
+              <p className="mt-1 text-sm font-semibold text-[#0d6e5a]">{radar.headline}</p>
+            </div>
+            <Link
+              href="/portal/trip?auto=1"
+              className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-[#0d6e5a] px-4 text-sm font-semibold text-white transition hover:bg-[#084c3f]"
+            >
+              <Pill className="h-4 w-4" /> Plan one trip for these
+            </Link>
+          </div>
+          <ul className="grid gap-2 lg:grid-cols-2">
+            {radarItems.map((item: RadarItem) => {
+              const meta = RISK_META[item.risk];
+              const days =
+                item.daysRemaining == null
+                  ? null
+                  : item.daysRemaining <= 0
+                    ? "likely finished"
+                    : item.daysRemaining === 1
+                      ? "1 day left"
+                      : `${item.daysRemaining} days left`;
+              return (
+                <li
+                  key={item.prescriptionId}
+                  className="flex flex-col justify-between gap-2 rounded-xl border border-[#e3ebe6] bg-white p-3 sm:flex-row sm:items-center"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-[#0c1a14]">
+                      {item.medicineName}
+                    </p>
+                    <p className="mt-0.5 text-sm text-[#5a6b62]">
+                      {days ? `${days} · ${meta.label.toLowerCase()}` : meta.label} — {item.note}
+                    </p>
+                  </div>
+                  <Link
+                    href={`/portal/refills/new?prescriptionId=${item.prescriptionId}`}
+                    className="inline-flex min-h-11 shrink-0 items-center gap-1 self-start rounded-xl bg-[#e6f4ef] px-3 text-sm font-semibold text-[#0d6e5a] transition hover:bg-[#d5efe6] sm:self-auto"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Request refill
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
       {/* Stat cards */}
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 [&_.card-stat_p:first-child]:!text-sm [&_.card-stat_p:nth-child(3)]:!text-sm">
         <StatCard
@@ -117,7 +192,7 @@ export default async function PortalDashboardPage() {
                   <div className="min-w-0">
                     <p className="font-semibold text-[var(--foreground)]">{p.medicineName}</p>
                     <p className="mt-1 break-words text-sm text-[var(--muted)]">
-                      {p.rxReference || "No Rx ref"} · {p.refillsRemaining ?? 0} refills left
+                      {p.rxReference || "No reference"} · {p.refillsRemaining ?? 0} refills left
                     </p>
                   </div>
                   <Link

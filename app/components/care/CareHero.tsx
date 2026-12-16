@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, FileUp, HeartPulse, Pill, RotateCw } from "lucide-react";
+import { FileUp, HeartPulse, Pill, RotateCw } from "lucide-react";
 import styles from "./CarePages.module.css";
 
 export type CareSection = "medicines" | "services" | "prescription" | "refill";
@@ -32,7 +32,7 @@ export default function CareHero({
     <section className={styles.hero}>
       <div className={styles.heroCopy}>
         <Link href="/" className={styles.crumb}>
-          Afyvia / Your care, connected
+          Afyvia / Care
         </Link>
         <p className={styles.kicker}>{eyebrow}</p>
         <h1>
@@ -72,9 +72,8 @@ export default function CareHero({
           <span>
             {section === "services"
               ? "A little care. A lot of possibility."
-              : "Your next step starts with availability."}
+              : "Live availability across verified pharmacies."}
           </span>
-          <ArrowUpRight size={18} aria-hidden />
         </div>
         <span className={styles.imageCredit}>Illustrative imagery</span>
       </div>

@@ -121,14 +121,6 @@ function GoogleMark() {
   );
 }
 
-function AppleMark() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.39 1.8-3.13 1.87-2.39 5.99.48 7.14-.57 1.5-1.3 2.99-2.52 4.08zM12.03 7.25C11.88 5.02 13.69 3.19 15.74 3c.29 2.58-2.29 4.5-3.71 4.25z" />
-    </svg>
-  );
-}
-
 export default function UnifiedAuthSurface({
   initialMode = "login",
   next = "",
@@ -417,7 +409,7 @@ export default function UnifiedAuthSurface({
                   </h2>
                   <p className={styles.storySubtitle}>
                     One sign-in for your prescriptions, consultations, or platform workspace.
-                    We’ll open the right portal for you.
+                    We’ll take you straight to the right place.
                   </p>
                 </>
               ) : (
@@ -774,16 +766,8 @@ export default function UnifiedAuthSurface({
                         className={styles.socialButton}
                       >
                         <GoogleMark />
-                        <span>Google</span>
+                        <span>Continue with Google</span>
                       </a>
-                      <button
-                        type="button"
-                        onClick={() => alert("Apple Sign-In is configured via web OAuth.")}
-                        className={styles.socialButton}
-                      >
-                        <AppleMark />
-                        <span>Apple</span>
-                      </button>
                     </div>
 
                     {/* Seamless Footer Switcher Link */}
@@ -1176,16 +1160,8 @@ export default function UnifiedAuthSurface({
                         className={styles.socialButton}
                       >
                         <GoogleMark />
-                        <span>Google</span>
+                        <span>Continue with Google</span>
                       </a>
-                      <button
-                        type="button"
-                        onClick={() => alert("Apple Sign-In is configured via web OAuth.")}
-                        className={styles.socialButton}
-                      >
-                        <AppleMark />
-                        <span>Apple</span>
-                      </button>
                     </div>
 
                     {/* Footer Switcher Link */}

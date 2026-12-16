@@ -497,7 +497,7 @@ export default async function PortalPrescriptionsPage() {
                 <div className="min-w-0">
                   <p className="break-words text-sm font-bold text-[#0c1a14] dark:text-slate-100">{p.medicineName}</p>
                   <p className="break-words text-sm text-[#5a6b62] dark:text-slate-400">
-                    {p.rxReference || "No Rx ref"} · {p.prescriber || "Staff pharmacist"}
+                    {p.rxReference || "No reference"} · {p.prescriber || "Staff pharmacist"}
                   </p>
                 </div>
                 <Badge className={STATUS_COLOR[p.status] || "bg-slate-100 text-slate-700 dark:bg-slate-700/50 dark:text-slate-300"}>

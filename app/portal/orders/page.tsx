@@ -81,7 +81,12 @@ export default async function PortalOrdersPage({
             <EmptyState
               icon={ShoppingCart}
               title="No orders yet"
-              description="Order OTC products online or pay for approved refills here."
+              description="Buy over-the-counter medicines online, or pay here when a refill order is approved by your pharmacy."
+              action={
+                <Link href="/medicines" className="btn-primary min-h-11 !py-2 text-sm">
+                  <Plus className="h-4 w-4" /> Start an OTC order
+                </Link>
+              }
             />
           </div>
         ) : (

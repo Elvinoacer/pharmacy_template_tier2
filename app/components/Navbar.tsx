@@ -316,6 +316,19 @@ export default function Navbar({
             </Link>
 
             <nav className="hidden shrink-0 items-center gap-1.5 lg:flex" aria-label="Main navigation">
+              {isPlatform ? (
+                <Link
+                  href="/pharmacies"
+                  className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-all ${
+                    isActive("/pharmacies")
+                      ? "bg-[var(--brand-soft)] text-[var(--brand-deep)]"
+                      : "text-[var(--foreground)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-deep)]"
+                  }`}
+                >
+                  <MapPin className="h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden />
+                  <span>Find a pharmacy</span>
+                </Link>
+              ) : null}
               {categories.map((cat, index) => {
                 const catActive = isCategoryActive(cat);
                 const isOpen = activeDropdown === cat.key;
@@ -443,7 +456,7 @@ export default function Navbar({
 
               <Link
                 href={portalCta.href}
-                className={`hidden items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-xs font-bold transition sm:flex ${
+                className={`flex h-10 w-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-xs font-bold transition sm:h-11 sm:w-auto sm:px-3 ${
                   onDarkHero
                     ? "text-white hover:bg-white/10"
                     : portalCta.kind === "guest"
@@ -451,9 +464,10 @@ export default function Navbar({
                       : "bg-[var(--brand-soft)] text-[var(--brand-deep)] hover:brightness-95"
                 }`}
                 title={portalCta.label}
+                aria-label={portalCta.label}
               >
                 <PortalIcon className="h-3.5 w-3.5 shrink-0" />
-                <span className="hidden md:inline">{portalCta.shortLabel}</span>
+                <span className="hidden sm:inline">{portalCta.shortLabel}</span>
               </Link>
 
               <div className="[&_.theme-toggle]:h-10 [&_.theme-toggle]:w-10 [&_.theme-toggle]:rounded-xl sm:[&_.theme-toggle]:h-11 sm:[&_.theme-toggle]:w-11 sm:[&_.theme-toggle]:rounded-full">

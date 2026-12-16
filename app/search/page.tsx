@@ -7,6 +7,7 @@ import { listPublicVaccines } from "@/app/lib/services/vaccination-service";
 import { searchVaccines } from "@/app/lib/vaccination-catalog";
 import { listPublicCategories } from "@/app/lib/medication-categories";
 import { buildPublicInventoryWhere } from "@/app/lib/services/public-medication-visibility";
+import { articles as healthArticles, faqs as faqCorpus } from "@/app/lib/data";
 
 export const metadata: Metadata = {
   title: "Search",
@@ -38,14 +39,10 @@ export default async function SearchPage({ searchParams }: Props) {
       query
         ? prismaUnscoped.pharmacyInventory.findMany({
             where: {
-              ...buildPublicInventoryWhere(),
-              OR: [
-                { medicationMaster: { name: { contains: query, mode: "insensitive" } } },
-                { medicationMaster: { genericName: { contains: query, mode: "insensitive" } } },
-                { medicationMaster: { brandName: { contains: query, mode: "insensitive" } } },
-                { medicationMaster: { description: { contains: query, mode: "insensitive" } } },
-                { slug: { contains: query, mode: "insensitive" } },
-              ],
+              // Synonym-aware: the builder expands Kenya brand↔generic terms
+              // (Panadol → paracetamol, Brufen → ibuprofen, …).
+              ...buildPublicInventoryWhere({ searchQuery: query }),
+              OR: [{ slug: { contains: query, mode: "insensitive" } }],
             },
             select: {
               slug: true,
@@ -138,8 +135,13 @@ export default async function SearchPage({ searchParams }: Props) {
       title: c.name,
       body: c.description || "",
     })),
-    articles: [],
-    faqs: [],
+    articles: healthArticles.map((a) => ({
+      slug: a.slug,
+      title: a.title,
+      body: a.excerpt,
+      meta: a.category,
+    })),
+    faqs: faqCorpus.map((f) => ({ question: f.question, answer: f.answer, category: f.category })),
   };
 
   const initial: SearchResults = {

@@ -459,7 +459,7 @@ export function MedicationCatalog({ rows, deleteAction }: Props) {
                         <Link href={`/admin/prescriptions?q=${encodeURIComponent(m.name)}`} className="inline-flex items-center gap-1 font-semibold text-violet-700 hover:underline dark:text-violet-300">
                           <FileText className="h-3 w-3" /> {m.prescriptionCount} Rx
                         </Link>
-                      ) : <span className="admin-soft">No Rx</span>}
+                      ) : <span className="admin-soft">OTC</span>}
                       {m.orderItemCount > 0 && <p className="inline-flex items-center gap-1 admin-soft"><Package className="h-3 w-3" /> {m.orderItemCount} orders</p>}
                     </div>
                   </td>

@@ -545,6 +545,10 @@ export function AdminPlanDashboardCard() {
   }
   if (!status) return null;
 
+  // A healthy Premium subscription needs no promotion above daily work.
+  // Plan status stays one click away in the header (AdminPlanStatusButton).
+  if (status.premium && !status.subscription.paymentAttention) return null;
+
   const periodEnd = formatDate(status.subscription.periodEnd);
 
   return (

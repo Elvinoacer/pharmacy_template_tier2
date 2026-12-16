@@ -229,8 +229,8 @@ export default function Footer({
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-bold leading-snug text-white sm:text-xs">Licensed neighbourhood pharmacies</p>
-                    <p className="mt-0.5 text-[10px] text-slate-400 sm:text-[11px]">Connecting communities across Kenya</p>
+                    <p className="text-[11px] font-bold leading-snug text-white sm:text-xs">Find a licensed pharmacy near you</p>
+                    <p className="mt-0.5 text-[10px] text-slate-400 sm:text-[11px]">Browse the verified network across Kenya</p>
                   </div>
                 </div>
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-yellow-500/40 bg-yellow-500/10 text-yellow-400 transition-all group-hover:bg-yellow-500 group-hover:text-black sm:h-9 sm:w-9">
@@ -333,6 +333,15 @@ export default function Footer({
                       We&apos;re here to help
                     </p>
                   </div>
+                </li>
+                <li className="rounded-xl border border-white/10 bg-black/40 p-2.5">
+                  <a href="tel:999" className="flex items-center gap-2.5 text-rose-300 transition hover:text-rose-200">
+                    <Headphones className="h-4 w-4 shrink-0" aria-hidden />
+                    <span>
+                      <span className="block text-[11px] font-bold">Medical emergency?</span>
+                      <span className="block text-[11px] text-slate-300">Call 999 or 112 — this site is not for emergencies.</span>
+                    </span>
+                  </a>
                 </li>
               </ul>
             </div>
@@ -467,9 +476,6 @@ export default function Footer({
               <Link href="/terms" className="transition hover:text-white">
                 Terms of Service
               </Link>
-              <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-[11px] text-slate-300">
-                Made with <span className="text-amber-300">💛</span>
-              </span>
             </div>
           </div>
         </div>

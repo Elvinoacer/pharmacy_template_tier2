@@ -45,10 +45,11 @@ function whatsappHref(pharmacy: DirectoryPharmacy) {
 }
 
 function placeMeta(pharmacy: Pharmacy) {
+  const [cityLabel] = [pharmacy.city, pharmacy.county].filter(Boolean);
   return joinMeta([
-    [pharmacy.city, pharmacy.county].filter(Boolean).join(", ") || pharmacy.country,
+    cityLabel || pharmacy.country,
     pharmacy.distance != null ? distanceLabel(pharmacy.distance) : null,
-    pharmacy.stockCount ? `${pharmacy.stockCount} on the shelf` : null,
+    pharmacy.stockCount ? `${pharmacy.stockCount} ${pharmacy.stockCount === 1 ? "medicine" : "medicines"} listed` : null,
     pharmacy.hasDelivery ? "Delivers" : null,
     pharmacy.hasSearchedMedicine ? `${pharmacy.searchedMedicineCount} stock match${pharmacy.searchedMedicineCount === 1 ? "" : "es"}` : null,
   ]);
@@ -306,12 +307,21 @@ export default function PharmacyDirectory({
           />
         </>
       ) : sorted.length === 0 ? (
-        <EmptyShelf title="No pharmacy matches">
-          <p>Try a town or a medicine name, or clear the refine.</p>
+        <EmptyShelf
+          title={query.trim() ? `No pharmacies match “${query.trim()}”` : "No pharmacies match these filters"}
+        >
+          <p>
+            {query.trim()
+              ? "Check the spelling, or try a town instead — e.g. “Nairobi” or “Kisumu” — then clear any filters to see the whole directory."
+              : "Try removing a filter, or clear them all to see every verified pharmacy on the network."}
+          </p>
           <div className={styles.emptyActions}>
             <button type="button" className={styles.primary} onClick={reset}>
-              Clear
+              Clear filters
             </button>
+            <Link href="/medicines" className={styles.ghost}>
+              Browse medicines instead
+            </Link>
           </div>
         </EmptyShelf>
       ) : (
@@ -328,7 +338,7 @@ export default function PharmacyDirectory({
             actions={[
               {
                 href: query.trim() ? `/p/${lead.slug}/medicines?q=${encodeURIComponent(query.trim())}` : `/p/${lead.slug}/medicines`,
-                label: "Medicines",
+                label: "Browse medicines",
               },
               ...(phoneHref(lead.phone) ? [{ href: phoneHref(lead.phone)!, label: "Call", external: true }] : []),
               ...(whatsappHref(lead) ? [{ href: whatsappHref(lead)!, label: "WhatsApp", external: true }] : []),
@@ -370,7 +380,7 @@ export default function PharmacyDirectory({
           <p className={styles.footnote}>
             Verified pharmacies on Afyvia.{" "}
             <Link href="/for-pharmacies" className={styles.textLink}>
-              List a pharmacy
+              List your pharmacy on Afyvia
             </Link>
           </p>
         </>

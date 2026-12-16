@@ -88,7 +88,6 @@ export default function CareFirstHero() {
                 to find your care.
               </strong>
             </div>
-            <ArrowUpRight size={20} aria-hidden />
           </div>
           <span className={styles.credit}>Illustrative imagery</span>
         </div>
@@ -119,7 +118,10 @@ export default function CareFirstHero() {
             <h2>Let’s find your medicines.</h2>
             <p>Upload a photo. Review the names. See what’s available.</p>
           </div>
-          <ArrowUpRight className={styles.pathArrow} size={23} aria-hidden />
+          <span className={styles.pathCta}>
+            Upload prescription
+            <ArrowUpRight size={16} aria-hidden />
+          </span>
         </Link>
         <Link className={glass.liquid} href="/refill">
           <span className={styles.pathIcon}>
@@ -130,7 +132,10 @@ export default function CareFirstHero() {
             <h2>Time for a refill?</h2>
             <p>Start with the medicine you need. We’ll check availability.</p>
           </div>
-          <ArrowUpRight className={styles.pathArrow} size={23} aria-hidden />
+          <span className={styles.pathCta}>
+            Check refill availability
+            <ArrowUpRight size={16} aria-hidden />
+          </span>
         </Link>
         <Link className={glass.liquid} href="/services">
           <span className={styles.pathIcon}>
@@ -138,10 +143,13 @@ export default function CareFirstHero() {
           </span>
           <div>
             <span className={styles.pathKicker}>MORE WAYS TO FEEL WELL</span>
-            <h2>Care beyond the counter.</h2>
-            <p>Explore screenings, vaccinations, and everyday services.</p>
+            <h2>Book screenings & vaccinations.</h2>
+            <p>Health checks, vaccines, and everyday pharmacy services near you.</p>
           </div>
-          <ArrowUpRight className={styles.pathArrow} size={23} aria-hidden />
+          <span className={styles.pathCta}>
+            Browse health services
+            <ArrowUpRight size={16} aria-hidden />
+          </span>
         </Link>
       </div>
       <div className={`${styles.note} flex-wrap`}>
@@ -152,7 +160,8 @@ export default function CareFirstHero() {
         </span>
         <span aria-hidden>·</span>
         <Link href="/pharmacies" className="font-semibold text-[var(--brand)]">
-          Looking for a specific pharmacy? Browse the directory.
+          Looking for a specific pharmacy? Browse the directory
+          <ArrowUpRight size={13} aria-hidden className="ml-0.5 inline-block align-[-1px]" />
         </Link>
       </div>
     </section>

@@ -10,11 +10,13 @@ export default function PageHero({
   title,
   description,
   crumbs,
+  actions,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   crumbs?: Crumb[];
+  actions?: React.ReactNode;
 }) {
   const slug = useTenantSlug();
   const homeHref = tenantHref(slug, "/");
@@ -78,6 +80,8 @@ export default function PageHero({
             {description}
           </p>
         )}
+
+        {actions ? <div className="mt-5">{actions}</div> : null}
       </div>
     </section>
   );

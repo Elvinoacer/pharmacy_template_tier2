@@ -286,10 +286,10 @@ export default function CareIntentNavigator({
                 <ArrowRight size={20} aria-hidden />
               </span>
               <div>
-                <strong>Choose one option to continue</strong>
+                <strong>Pick what you need above</strong>
                 <p>
-                  Your next step will appear here immediately, so you never have
-                  to hunt for what changed.
+                  Your next step appears here — we check live availability
+                  first, and you choose a pharmacy only when you’re ready.
                 </p>
               </div>
             </div>

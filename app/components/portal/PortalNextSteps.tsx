@@ -9,7 +9,7 @@ export default function PortalNextSteps({ readyForPickup }: { readyForPickup: nu
         signedIn
         compact
         title="What do you need today?"
-        description="Start with the task, not a pharmacy. We’ll connect availability and the right provider as you continue."
+        description="Tell us what you need — we check live availability first and only then ask you to choose a pharmacy."
       />
 
       <div className="grid gap-3 sm:grid-cols-2">

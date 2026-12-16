@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
@@ -56,6 +57,29 @@ export default function AppChrome({
 }) {
   const pathname = usePathname() || "/";
   const bare = BARE_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+
+  // Global "/" shortcut: jump into the page's search box from anywhere.
+  // Falls back to a custom event so collapsed search bars (ListingChrome on
+  // mobile) can open themselves; if nothing listens, nothing happens.
+  useEffect(() => {
+    const SEARCH_INPUT_SELECTOR = 'input[type="search"]:not([disabled]):not([readonly])';
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.isContentEditable || /^(input|textarea|select)$/i.test(target.tagName))) return;
+      const inputs = Array.from(document.querySelectorAll<HTMLInputElement>(SEARCH_INPUT_SELECTOR));
+      const visible = inputs.find((input) => input.getClientRects().length > 0);
+      event.preventDefault();
+      if (visible) {
+        visible.focus();
+        visible.select();
+        return;
+      }
+      window.dispatchEvent(new CustomEvent("afyvia:focus-search"));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   if (bare) return <>{children}</>;
 

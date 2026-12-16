@@ -282,6 +282,33 @@ export function PortalNotificationsPanel({
                 Open How do you feel
               </a>
             )}
+            {selected.type === "refill" && (
+              <a
+                href="/portal/refills"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0d6e5a] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#084c3f] sm:w-auto"
+              >
+                <Pill className="h-3.5 w-3.5" />
+                Track my refills
+              </a>
+            )}
+            {selected.type === "reminder" && (
+              <a
+                href="/portal/refills/new"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0d6e5a] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#084c3f] sm:w-auto"
+              >
+                <CalendarClock className="h-3.5 w-3.5" />
+                Request this refill
+              </a>
+            )}
+            {selected.type === "loyalty" && (
+              <a
+                href="/portal/loyalty"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0d6e5a] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#084c3f] sm:w-auto"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                View my rewards
+              </a>
+            )}
           </div>
         )}
       </Modal>

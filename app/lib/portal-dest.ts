@@ -46,8 +46,8 @@ export function resolvePortalCta(user: PortalSessionHint | null | undefined): Po
   if (user.platformAdmin) {
     return {
       href: "/platform",
-      label: "Network console",
-      shortLabel: "Network",
+      label: "Platform console",
+      shortLabel: "Console",
       kind: "admin",
     };
   }
@@ -73,7 +73,7 @@ export function resolvePortalCta(user: PortalSessionHint | null | undefined): Po
   return {
     href: "/portal",
     label: "My portal",
-    shortLabel: "Portal",
+    shortLabel: "My care",
     kind: "customer",
   };
 }

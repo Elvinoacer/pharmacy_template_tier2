@@ -55,7 +55,7 @@ export default async function OnboardingPage({
         </section>
 
         <form action={logoutAction} className={styles.accountForm}>
-          <button className={styles.accountButton}>Use a different account</button>
+          <button className={styles.accountButton}>Sign out — use a different account</button>
         </form>
       </div>
     </main>

@@ -294,7 +294,7 @@ export function MedicineTile({
         {isRx ? (
           <span className={styles.badgeRx}>Rx</span>
         ) : isOtc ? (
-          <span className={styles.badgeOtc}>No Rx</span>
+          <span className={styles.badgeOtc}>OTC</span>
         ) : null}
         <span className={styles.priceChip}>{priceLabel}</span>
       </span>

@@ -420,7 +420,9 @@ export default function PrescriptionFinder({
               <span className={styles.uploadIcon}>
                 <FileUp size={28} aria-hidden />
               </span>
-              <p className={styles.kicker}>A PHOTO IS A GOOD START</p>
+              <p className={styles.kicker}>
+                {mode === "refill" ? "OPTION 1 · HAVE THE PACK OR SCRIPT?" : "OPTION 1 · FASTEST — UPLOAD A PHOTO"}
+              </p>
               <h2 id="upload-heading">
                 Bring your prescription.
                 <br />
@@ -474,12 +476,20 @@ export default function PrescriptionFinder({
               </p>
             </section>
             <form className={styles.form} onSubmit={search}>
-              <p className={styles.kicker}>OR START WITH THE NAME</p>
+              <p className={styles.kicker}>
+                {mode === "refill" ? "OPTION 2 · KNOW THE NAME? TYPE IT" : "OPTION 2 · TYPE THE NAMES"}
+              </p>
               <h2>
                 {mode === "refill"
                   ? "What do you need to refill?"
                   : "Which medicines do you need?"}
               </h2>
+              {mode === "refill" && (
+                <p className={styles.helpHint}>
+                  Fastest for most people: type the medicine you already take.
+                  Use the photo if you have a new prescription.
+                </p>
+              )}
               <p>
                 Enter the names yourself, or review the names read from your
                 photo.

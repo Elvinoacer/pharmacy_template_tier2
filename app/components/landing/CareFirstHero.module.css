@@ -307,6 +307,26 @@
   color: var(--brand);
   width: 17px;
 }
+.pathCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand-deep);
+  background: var(--brand-soft);
+  border-radius: 999px;
+  padding: 7px 12px;
+  transition: filter 0.2s;
+}
+.paths > a:hover .pathCta {
+  filter: brightness(0.96);
+}
+.paths > a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
 .note {
   display: flex;
   align-items: center;

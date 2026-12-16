@@ -65,9 +65,9 @@ export default function MarketplacePage() {
           </div>
           <Link
             href="/medicines"
-            className="mt-8 inline-flex items-center gap-4 text-sm font-semibold text-[var(--brand)]"
+            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[var(--brand)] underline-offset-4 hover:underline"
           >
-            Find your next step <ArrowRight size={17} aria-hidden />
+            Browse medicines and prices <ArrowRight size={17} aria-hidden />
           </Link>
         </div>
       </section>

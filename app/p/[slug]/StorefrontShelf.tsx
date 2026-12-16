@@ -152,7 +152,7 @@ export function StorefrontMedicineShelf({
           },
           {
             id: "otc",
-            label: "No Rx",
+            label: "Over the counter",
             pressed: rx === "otc",
             onSelect: () => setRx((value) => (value === "otc" ? "all" : "otc")),
           },

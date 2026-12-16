@@ -15,6 +15,8 @@ import styles from "@/app/components/listing/listing.module.css";
 import CareRadar, { type RadarItem } from "@/app/components/radar/CareRadar";
 import { distanceKm, distanceLabel } from "@/app/lib/proximity";
 import { setBrowseLocation } from "@/app/actions/browse-location";
+import { brandInsight, didYouMean, scoreCatalogItem } from "@/app/lib/search/catalog-search";
+import { MATCH_QUALITY_RANK } from "@/app/lib/search/fuzzy";
 import type { NetworkCategoryOption, NetworkMedicineListing } from "@/app/lib/services/network-catalog";
 
 type Props = {
@@ -63,9 +65,10 @@ export default function MedicinesDirectory({
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [inStockOnly, setInStockOnly] = useState<boolean>(initialInStock);
   const [rxRequirement, setRxRequirement] = useState<"all" | "otc" | "rx">("all");
-  const [sort, setSort] = useState<"near" | "price-asc" | "price-desc" | "stock" | "name">(
+  const [sort, setSort] = useState<"relevance" | "near" | "price-asc" | "price-desc" | "stock" | "name">(
     initialLocation ? "near" : "stock",
   );
+  const [sortTouched, setSortTouched] = useState(false);
   const [position, setPosition] = useState<{ lat: number; lng: number } | null>(
     initialLocation ? { lat: initialLocation.latitude, lng: initialLocation.longitude } : null,
   );
@@ -93,6 +96,16 @@ export default function MedicinesDirectory({
     const timer = window.setTimeout(() => syncUrl(query, selectedCategory, inStockOnly), 350);
     return () => window.clearTimeout(timer);
   }, [query, selectedCategory, inStockOnly, searchParams, syncUrl]);
+
+  // While the user has a query, default the sort to relevance until they
+  // deliberately pick another one. Derived (not set in an effect) so there
+  // are no cascading renders: effectiveSort is what the list actually uses.
+  const effectiveSort = useMemo(() => {
+    if (sortTouched) return sort;
+    if (query.trim() && (sort === "stock" || sort === "near")) return "relevance";
+    if (!query.trim() && sort === "relevance") return initialLocation ? "near" : "stock";
+    return sort;
+  }, [sort, sortTouched, query, initialLocation]);
 
   const requestLocation = useCallback(() => {
     if (!navigator.geolocation) {
@@ -125,28 +138,46 @@ export default function MedicinesDirectory({
     });
   }, [initialItems, position]);
 
+  // Fuzzy + synonym-aware relevance per item for the current query.
+  // “Panadol” ranks Paracetamol products; typos still match.
+  const relevanceById = useMemo(() => {
+    const q = query.trim();
+    if (!q) return null;
+    const map = new Map<string, number>();
+    for (const item of itemsWithDistance) {
+      const master = item.medicationMaster;
+      const match = scoreCatalogItem(q, {
+        title: master.name,
+        meta: master.category,
+        body: master.description,
+        extra: [item.pharmacy.name, item.pharmacy.city],
+      });
+      if (match) map.set(item.id, MATCH_QUALITY_RANK[match.quality]);
+    }
+    return map;
+  }, [itemsWithDistance, query]);
+
   const filtered = useMemo(() => {
-    const qLower = query.trim().toLowerCase();
-    return itemsWithDistance.filter((item) => {
+    const base = itemsWithDistance.filter((item) => {
       if (inStockOnly && item.availableStock <= 0) return false;
       if (rxRequirement === "otc" && !item.overTheCounter) return false;
       if (rxRequirement === "rx" && !item.prescriptionRequired) return false;
       if (selectedCategory && item.medicationMaster.category !== selectedCategory) return false;
-      if (qLower) {
-        const master = item.medicationMaster;
-        const matchName = master.name.toLowerCase().includes(qLower);
-        const matchDesc = (master.description || "").toLowerCase().includes(qLower);
-        const matchCat = master.category.toLowerCase().includes(qLower);
-        const matchPharma = item.pharmacy.name.toLowerCase().includes(qLower);
-        const matchCity = (item.pharmacy.city || "").toLowerCase().includes(qLower);
-        if (!matchName && !matchDesc && !matchCat && !matchPharma && !matchCity) return false;
-      }
       return true;
     });
-  }, [itemsWithDistance, query, inStockOnly, rxRequirement, selectedCategory]);
+    if (!relevanceById) return base;
+    return base.filter((item) => relevanceById.has(item.id));
+  }, [itemsWithDistance, relevanceById, inStockOnly, rxRequirement, selectedCategory]);
 
   const sorted = useMemo(() => {
     return [...filtered].sort((a, b) => {
+      if (effectiveSort === "relevance") {
+        const rankA = relevanceById?.get(a.id) ?? 0;
+        const rankB = relevanceById?.get(b.id) ?? 0;
+        if (rankA !== rankB) return rankB - rankA;
+        if (a.availableStock <= 0 !== (b.availableStock <= 0)) return a.availableStock <= 0 ? 1 : -1;
+        return a.medicationMaster.name.localeCompare(b.medicationMaster.name);
+      }
       if (sort === "near") {
         const distA = a.calculatedDistance ?? Infinity;
         const distB = b.calculatedDistance ?? Infinity;
@@ -158,7 +189,7 @@ export default function MedicinesDirectory({
       if (sort === "name") return a.medicationMaster.name.localeCompare(b.medicationMaster.name);
       return 0;
     });
-  }, [filtered, sort]);
+  }, [filtered, sort, effectiveSort, relevanceById]);
 
   const shelf = useMemo(() => {
     const browsing = !query.trim() && !selectedCategory && rxRequirement === "all" && inStockOnly && sorted.length >= 4;
@@ -210,6 +241,19 @@ export default function MedicinesDirectory({
     syncUrl("", "", true);
   };
 
+  // Zero-result helpers: "did you mean" + brand↔generic education.
+  const noMatchSuggestion = useMemo(() => {
+    if (!query.trim() || sorted.length > 0) return null;
+    return didYouMean(
+      query.trim(),
+      itemsWithDistance.map((item) => item.medicationMaster.name),
+    );
+  }, [query, sorted.length, itemsWithDistance]);
+  const noMatchInsight = useMemo(
+    () => (query.trim() && sorted.length === 0 ? brandInsight(query) : null),
+    [query, sorted.length],
+  );
+
   const tuneCount = [selectedCategory ? 1 : 0, !inStockOnly ? 1 : 0, rxRequirement !== "all" ? 1 : 0].reduce((a, b) => a + b, 0);
   const summary = [!inStockOnly ? "Including out of stock" : null, locationState === "denied" ? "Location is off" : null]
     .filter(Boolean)
@@ -250,7 +294,7 @@ export default function MedicinesDirectory({
           },
           {
             id: "otc",
-            label: "No Rx",
+            label: "Over the counter",
             pressed: rxRequirement === "otc",
             onSelect: () => setRxRequirement((prev) => (prev === "otc" ? "all" : "otc")),
           },
@@ -263,20 +307,24 @@ export default function MedicinesDirectory({
         ]}
         count={sorted.length}
         countLabel={`${sorted.length} ${sorted.length === 1 ? "medicine" : "medicines"}`}
-        sortValue={sort}
+        sortValue={effectiveSort}
         sortOptions={[
+          { value: "relevance", label: query.trim() ? "Best match" : "Best match (type to search)" },
           { value: "stock", label: "In stock first" },
           { value: "near", label: position ? "Nearest" : "Nearest (turn on location)", disabled: !position },
           { value: "price-asc", label: "Price, low to high" },
           { value: "price-desc", label: "Price, high to low" },
           { value: "name", label: "Name A–Z" },
         ]}
-        onSort={(value) => setSort(value as typeof sort)}
+        onSort={(value) => {
+          setSortTouched(true);
+          setSort(value as typeof sort);
+        }}
         toggles={[
           { id: "stock", label: "In stock only", pressed: inStockOnly, onToggle: () => setInStockOnly((value) => !value) },
           {
             id: "rx",
-            label: "Prescription",
+            label: "Prescription only",
             pressed: rxRequirement === "rx",
             onToggle: () => setRxRequirement((prev) => (prev === "rx" ? "all" : "rx")),
           },
@@ -296,7 +344,7 @@ export default function MedicinesDirectory({
         <>
           <div className={styles.back}>
             <button type="button" className={styles.textLink} onClick={() => setViewMode("shelf")}>
-              Back to the shelf
+              Back to list view
             </button>
           </div>
           <CareRadar
@@ -310,14 +358,53 @@ export default function MedicinesDirectory({
           />
         </>
       ) : sorted.length === 0 ? (
-        <EmptyShelf title="Nothing on the shelf matches">
-          <p>Try another name, or clear the refine and look through the shelf again.</p>
+        <EmptyShelf
+          title={query ? `No matches for “${query}”` : "No medicines match these filters"}
+        >
+          {noMatchSuggestion && (
+            <p className="mb-3">
+              <button
+                type="button"
+                className="rounded-full border border-[var(--brand)] bg-[var(--card)] px-4 py-2 text-sm font-bold text-[var(--brand)] shadow-sm transition hover:bg-[var(--brand-tint)]"
+                onClick={() => {
+                  setQuery(noMatchSuggestion);
+                  setSortTouched(false);
+                }}
+              >
+                Did you mean “{noMatchSuggestion}”? →
+              </button>
+            </p>
+          )}
+          {noMatchInsight && (
+            <p className="mb-3 text-sm">
+              <span className="font-semibold capitalize">{noMatchInsight.brand}</span> is the brand name for{" "}
+              <button
+                type="button"
+                className="font-semibold text-[var(--brand)] underline underline-offset-2"
+                onClick={() => {
+                  setQuery(noMatchInsight.generic);
+                  setSortTouched(false);
+                }}
+              >
+                {noMatchInsight.generic}
+              </button>
+              . Searching the generic usually finds more options.
+            </p>
+          )}
+          <p>
+            {query
+              ? "Check the spelling, try the generic name (e.g. paracetamol), or clear the filters to see everything on the shelf."
+              : "Try removing a filter or two — you can also browse every category with the filters cleared."}
+          </p>
           <div className={styles.emptyActions}>
             <button type="button" className={styles.primary} onClick={resetFilters}>
-              Clear
+              Clear filters
             </button>
             <Link href="/prescription" className={styles.ghost}>
-              Prescription
+              Upload a prescription
+            </Link>
+            <Link href="/pharmacies" className={styles.ghost}>
+              Find a pharmacy
             </Link>
           </div>
         </EmptyShelf>

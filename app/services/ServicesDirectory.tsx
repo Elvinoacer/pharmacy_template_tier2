@@ -32,6 +32,7 @@ function serviceMeta(service: Service) {
     service.pharmacy.name,
     distance != null ? distanceLabel(distance) : null,
     service.duration,
+    service.price != null ? shelfPrice(service.price, false) : null,
   ]);
 }
 
@@ -197,12 +198,6 @@ export default function ServicesDirectory({ services, initialQuery, initialBooka
               setBookableOnly(false);
             },
           },
-          {
-            id: "book",
-            label: "Book",
-            pressed: bookableOnly,
-            onSelect: () => setBookableOnly((value) => !value),
-          },
           ...SERVICE_CATEGORIES.map((category) => ({
             id: category.id,
             label: category.label,
@@ -253,8 +248,13 @@ export default function ServicesDirectory({ services, initialQuery, initialBooka
           />
         </>
       ) : sorted.length === 0 ? (
-        <EmptyShelf title="No care matches that">
-          <p>Try another word, or clear the refine to see every published service.</p>
+        <EmptyShelf
+          title={query.trim() ? `No services match “${query.trim()}”` : "No services match these filters"}
+        >
+          <p>
+            Try another word — e.g. “screening”, “vaccine” or “consultation” — or
+            clear the filters to see every published service.
+          </p>
           <div className={styles.emptyActions}>
             <button type="button" className={styles.primary} onClick={resetFilters}>
               Show all care
@@ -272,7 +272,7 @@ export default function ServicesDirectory({ services, initialQuery, initialBooka
                 title={service.title}
                 imageUrl={service.imageUrl}
                 meta={serviceMeta(service)}
-                action={`${service.bookable ? "Book" : "View"} · ${shelfPrice(service.price, false)}`}
+                action={service.bookable ? "Book online" : "View details"}
                 priority={index === 0}
               />
             ))}

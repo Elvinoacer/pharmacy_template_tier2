@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { CheckCircle2, FileText, Loader2, MapPin, Pill, ShieldCheck, UserRound } from "lucide-react";
 import { FormSuccess, TextArea, TextInput } from "./FormField";
@@ -30,6 +30,16 @@ export default function RefillForm({
   const [result, setResult] = useState<RefillResult | null>(null);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const formRef = useRef<HTMLFormElement>(null);
+
+  // Pickup guard rails: can't choose a past date, and one-tap Today / Tomorrow.
+  const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const tomorrow = useMemo(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    return d.toISOString().slice(0, 10);
+  }, []);
+  const [pickupDate, setPickupDate] = useState("");
+  const pickupChip = pickupDate === today ? "today" : pickupDate === tomorrow ? "tomorrow" : null;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -165,9 +175,37 @@ export default function RefillForm({
       <section className="border-t border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] pt-6">
         <div className="mb-4 flex items-center gap-3">
           <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--brand-soft)] text-[var(--brand-deep)]"><MapPin className="h-4 w-4" aria-hidden="true" /></div>
-          <div><h3 className="text-sm font-bold text-[var(--foreground)]">Collection</h3><p className="text-xs text-[var(--muted)]">When would you like to collect it?</p></div>
+          <div><h3 className="text-sm font-bold text-[var(--foreground)]">Collection</h3><p className="text-xs text-[var(--muted)]">When would you like to collect it? Earliest is today.</p></div>
         </div>
-        <TextInput label="Preferred pickup date" id="pickupDate" type="date" required />
+        <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Quick pickup choices">
+          {([
+            { value: today, label: "Today" },
+            { value: tomorrow, label: "Tomorrow" },
+          ] as const).map((chip) => (
+            <button
+              key={chip.value}
+              type="button"
+              onClick={() => setPickupDate(chip.value)}
+              aria-pressed={pickupChip === chip.label.toLowerCase()}
+              className={`min-h-11 rounded-full border px-3.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+                pickupDate === chip.value
+                  ? "border-[var(--brand)] bg-[var(--brand)] text-white"
+                  : "border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--brand)]"
+              }`}
+            >
+              {chip.label}
+            </button>
+          ))}
+        </div>
+        <TextInput
+          label="Preferred pickup date"
+          id="pickupDate"
+          type="date"
+          required
+          min={today}
+          value={pickupDate}
+          onChange={(e) => setPickupDate(e.target.value)}
+        />
         <div className="mt-4">
           <TextArea label="Notes" id="notes" rows={3} placeholder="Anything the pharmacy should know? (optional)" />
         </div>

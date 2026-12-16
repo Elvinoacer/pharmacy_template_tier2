@@ -10,22 +10,33 @@ import {
 } from "@/app/actions/guest-order";
 import { toast } from "@/app/components/Toaster";
 import { MpesaPayButton } from "@/app/components/portal/MpesaPayButton";
+import { rankCatalog } from "@/app/lib/search/catalog-search";
 import {
   AlertCircle,
+  Bike,
   Check,
-  Hash,
-  Phone,
-  User,
   Mail,
+  Minus,
+  Phone,
+  Plus,
   Send,
   ShoppingBag,
   Bell,
-  X,
   Smartphone,
-  Search,
+  Store,
+  User,
+  X,
 } from "lucide-react";
 
 type Med = { id: string; name: string; price: number; stockQty: number; slug: string };
+
+const REASON_OPTIONS = [
+  { value: "for known condition", label: "Known condition", hint: "I take this regularly" },
+  { value: "recommended by pharmacist", label: "Pharmacist recommended", hint: "The pharmacy suggested it" },
+  { value: "returning customer", label: "Refill / returning customer", hint: "I have ordered this here before" },
+  { value: "self care", label: "Self-care for a symptom", hint: "Minor symptom I understand" },
+  { value: "other", label: "Other", hint: "I will explain in the notes" },
+] as const;
 
 export function GuestOrderForm({
   medications,
@@ -57,11 +68,13 @@ export function GuestOrderForm({
   const [quantity, setQuantity] = useState(1);
   const [payNow, setPayNow] = useState(onlinePaymentsEnabled);
   const [showLoginNudge, setShowLoginNudge] = useState(!isLoggedIn);
+  const [reason, setReason] = useState("");
+  const [pickup, setPickup] = useState<"pickup" | "delivery">("pickup");
 
   const selected = catalog.find((m) => m.id === medicationId) || medications.find((m) => m.id === medicationId);
   const total = selected ? selected.price * quantity : 0;
+  const maxQty = selected ? Math.max(1, Math.min(20, selected.stockQty || 1)) : 1;
 
-  // Clamp quantity whenever selected medication changes or has lower stock
   useEffect(() => {
     setCatalog(medications);
   }, [medications]);
@@ -92,13 +105,7 @@ export function GuestOrderForm({
   }, [state]);
 
   useEffect(() => {
-    if (!pharmacyId) {
-      const q = productSearch.trim().toLowerCase();
-      setCatalog(
-        q ? medications.filter((item) => item.name.toLowerCase().includes(q)) : medications,
-      );
-      return;
-    }
+    if (!pharmacyId) return;
     const timer = window.setTimeout(() => {
       void searchGuestOtcAction(pharmacyId, productSearch).then((rows) => {
         setCatalog((current) => {
@@ -202,8 +209,31 @@ export function GuestOrderForm({
     );
   }
 
+  // Card grid: fuzzy-ranked top matches; the selected card always stays visible.
+  // Plain computation (no hook) — this sits after early returns, and the
+  // ranking cost over a ≤40-row pool is trivial per keystroke.
+  const pool = pharmacyId ? catalog : medications;
+  const queryTerm = productSearch.trim();
+  let visibleProducts: Med[];
+  if (queryTerm) {
+    visibleProducts = rankCatalog(queryTerm, pool, (m) => ({ title: m.name }))
+      .slice(0, 6)
+      .map((entry) => entry.item);
+    if (visibleProducts.length === 0) {
+      visibleProducts = pool.filter((m) => m.stockQty > 0).slice(0, 6);
+    }
+  } else {
+    visibleProducts = pool.filter((m) => m.stockQty > 0).slice(0, 6);
+  }
+  if (selected && selected.stockQty > 0 && !visibleProducts.some((m) => m.id === selected.id)) {
+    visibleProducts = [selected, ...visibleProducts].slice(0, 7);
+  }
+
+  const poolSize = pharmacyId ? catalog.length : medications.length;
+  const showProductSearch = poolSize > 6 || !!pharmacyId;
+
   return (
-    <form action={formAction} className="space-y-4 text-[var(--foreground)]">
+    <form action={formAction} className="space-y-5 text-[var(--foreground)]">
       {pharmacyId ? <input type="hidden" name="pharmacyId" value={pharmacyId} /> : null}
       {pharmacySlug ? <input type="hidden" name="pharmacySlug" value={pharmacySlug} /> : null}
       {/* Soft login nudge — dismissible, never blocks checkout */}
@@ -235,115 +265,199 @@ export function GuestOrderForm({
         </div>
       )}
 
-      <div>
-        <div className="flex items-center justify-between">
-          <label className="label-premium">Product *</label>
-          {(medications.length > 8 || pharmacyId) && (
-            <div className="relative mb-1 flex items-center">
-              <Search className="pointer-events-none absolute left-2 h-3 w-3 text-[var(--muted)]" />
-              <input
-                type="text"
-                value={productSearch}
-                onChange={(e) => setProductSearch(e.target.value)}
-                placeholder="Search products…"
-                className="rounded-lg border border-[var(--public-flow-ui-border)] bg-[var(--card-elev)]/50 py-0.5 pl-6 pr-2 text-xs text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-1 focus:ring-[var(--brand)]"
-              />
-            </div>
-          )}
+      {/* ── Step 1: pick the product ─────────────────────────── */}
+      <fieldset className="min-w-0">
+        <legend className="label-premium">1 · What do you need? *</legend>
+        {showProductSearch && (
+          <div className="relative mb-3">
+            <input
+              type="search"
+              value={productSearch}
+              onChange={(e) => setProductSearch(e.target.value)}
+              placeholder="Search products — brands and typos work (panadol, brufen…)"
+              aria-label="Search products"
+              className="input-premium pr-4"
+            />
+          </div>
+        )}
+        <input type="hidden" name="medicationId" value={medicationId} />
+        <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Choose a product">
+          {visibleProducts.map((m) => {
+            const active = m.id === medicationId;
+            const out = m.stockQty <= 0;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                disabled={out}
+                onClick={() => handleMedicationChange(m.id)}
+                className={`min-w-0 rounded-xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+                  active
+                    ? "border-[var(--brand)] bg-[var(--brand-soft)]/40 shadow-sm"
+                    : "border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] hover:border-[var(--brand)]"
+                } ${out ? "cursor-not-allowed opacity-50" : ""}`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <span className="min-w-0 break-words text-sm font-semibold leading-5">{m.name}</span>
+                  <span
+                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                      active ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[var(--public-flow-ui-border)]"
+                    }`}
+                    aria-hidden
+                  >
+                    {active ? <Check className="h-3 w-3" /> : null}
+                  </span>
+                </div>
+                <div className="mt-1.5 flex items-center gap-2 text-xs text-[var(--muted)]">
+                  <span className="font-bold text-[var(--foreground)]">KES {m.price.toLocaleString()}</span>
+                  <span aria-hidden>·</span>
+                  <span>{out ? "Out of stock" : m.stockQty <= 3 ? `Only ${m.stockQty} left` : "In stock"}</span>
+                </div>
+              </button>
+            );
+          })}
         </div>
-        <select
-          name="medicationId"
-          required
-          value={medicationId}
-          onChange={(e) => handleMedicationChange(e.target.value)}
-          className="input-premium"
-        >
-          {catalog.map((m) => (
-            <option key={m.id} value={m.id} disabled={m.stockQty <= 0}>
-              {m.name} — KES {m.price.toLocaleString()} ({m.stockQty > 0 ? `${m.stockQty} available` : "Out of stock"})
-            </option>
-          ))}
-        </select>
-        {selected && selected.stockQty <= 0 && (
-          <p className="mt-1 text-xs font-medium text-rose-700 dark:text-rose-200">
-            All units for this product are currently reserved or out of stock. Please select another product or check back soon.
+        {productSearch.trim() && visibleProducts.length === 0 && (
+          <p className="mt-2 rounded-xl border border-dashed border-[var(--public-flow-ui-border)] px-3 py-3 text-xs text-[var(--muted)]">
+            Nothing matches “{productSearch.trim()}”. Try the generic name (e.g. paracetamol) or clear the search.
           </p>
         )}
-      </div>
+      </fieldset>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className="label-premium">Quantity *</label>
-          <div className="relative">
-            <Hash className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
-            <input
-              name="quantity"
-              type="number"
-              min={1}
-              max={Math.max(1, Math.min(20, selected?.stockQty || 1))}
-              value={quantity}
-              onChange={(e) => {
-                const maxAvailable = Math.max(1, Math.min(20, selected?.stockQty || 1));
-                const val = Number(e.target.value) || 1;
-                setQuantity(Math.max(1, Math.min(maxAvailable, val)));
-              }}
-              className="input-premium !pl-10"
-              required
-              disabled={!selected || selected.stockQty <= 0}
-            />
+      {/* ── Step 2: quantity + live total ────────────────────── */}
+      <fieldset className="min-w-0">
+        <legend className="label-premium">2 · How much? *</legend>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                disabled={quantity <= 1}
+                aria-label="Decrease quantity"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] transition hover:border-[var(--brand)] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Minus className="h-4 w-4" />
+              </button>
+              <input
+                name="quantity"
+                type="number"
+                min={1}
+                max={maxQty}
+                value={quantity}
+                onChange={(e) => {
+                  const val = Number(e.target.value) || 1;
+                  setQuantity(Math.max(1, Math.min(maxQty, val)));
+                }}
+                className="input-premium w-20 text-center font-bold"
+                required
+                disabled={!selected || selected.stockQty <= 0}
+                aria-label="Quantity"
+              />
+              <button
+                type="button"
+                onClick={() => setQuantity((q) => Math.min(maxQty, q + 1))}
+                disabled={quantity >= maxQty}
+                aria-label="Increase quantity"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] transition hover:border-[var(--brand)] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Plus className="h-4 w-4" />
+              </button>
+            </div>
+            {selected && selected.stockQty > 0 && selected.stockQty < 20 && (
+              <p className="mt-1 text-[11px] text-[var(--muted)]">Maximum available: {selected.stockQty}</p>
+            )}
           </div>
-          {selected && selected.stockQty > 0 && selected.stockQty < 20 && (
-            <p className="mt-1 text-[11px] text-[var(--muted)]">
-              Maximum available: {selected.stockQty}
+          <div className="flex flex-col justify-end rounded-xl border border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] px-4 py-3" aria-live="polite">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+              {selected ? selected.name : "Select a product"}
             </p>
-          )}
-        </div>
-        <div className="flex flex-col justify-end">
-          <p className="rounded-xl border border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] px-4 py-3 text-sm font-bold text-[var(--foreground)]">
-            Est. total: KES {total.toLocaleString()}
-          </p>
-        </div>
-      </div>
-
-      <div>
-        <label className="label-premium">Full name *</label>
-        <div className="relative">
-          <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
-          <input name="fullName" required className="input-premium !pl-10" placeholder="Jane Wanjiku" />
-        </div>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className="label-premium">Phone (M-Pesa) *</label>
-          <div className="relative">
-            <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
-            <input
-              name="phone"
-              type="tel"
-              required
-              className="input-premium !pl-10"
-              placeholder="07xx xxx xxx"
-            />
+            <p className="mt-0.5 text-sm font-bold">
+              {quantity} × KES {(selected?.price ?? 0).toLocaleString()}
+            </p>
+            <p className="mt-1 text-lg font-black text-[var(--brand)]">KES {total.toLocaleString()}</p>
           </div>
         </div>
-        <div>
-          <label className="label-premium">Email (optional)</label>
-          <div className="relative">
-            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
-            <input name="email" type="email" className="input-premium !pl-10" placeholder="you@email.com" />
+      </fieldset>
+
+      {/* ── Step 3: who is it for ───────────────────────────── */}
+      <fieldset className="min-w-0">
+        <legend className="label-premium">3 · Your details</legend>
+        <div className="space-y-4">
+          <div>
+            <label htmlFor="guest-full-name" className="label-premium !text-xs">Full name *</label>
+            <div className="relative">
+              <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
+              <input id="guest-full-name" name="fullName" required className="input-premium !pl-10" placeholder="Jane Wanjiku" autoComplete="name" />
+            </div>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="guest-phone" className="label-premium !text-xs">Phone (M-Pesa) *</label>
+              <div className="relative">
+                <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
+                <input
+                  id="guest-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  inputMode="tel"
+                  autoComplete="tel"
+                  className="input-premium !pl-10"
+                  placeholder="07xx xxx xxx"
+                />
+              </div>
+            </div>
+            <div>
+              <label htmlFor="guest-email" className="label-premium !text-xs">Email (optional)</label>
+              <div className="relative">
+                <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
+                <input id="guest-email" name="email" type="email" className="input-premium !pl-10" placeholder="you@email.com" autoComplete="email" />
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </fieldset>
 
-      <div>
-        <label className="label-premium">Pickup or delivery</label>
+      {/* ── Step 4: pickup or delivery ───────────────────────── */}
+      <fieldset className="min-w-0">
+        <legend className="label-premium">4 · Collect or deliver?</legend>
         {supportsDelivery ? (
           <>
-            <select name="pickupPreference" className="input-premium" defaultValue="pickup">
-              <option value="pickup">Collect in store</option>
-              <option value="delivery">Home delivery (we&apos;ll confirm fee)</option>
-            </select>
+            <input type="hidden" name="pickupPreference" value={pickup} />
+            <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Pickup or delivery">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={pickup === "pickup"}
+                onClick={() => setPickup("pickup")}
+                className={`flex min-h-11 items-center gap-2.5 rounded-xl border p-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+                  pickup === "pickup"
+                    ? "border-[var(--brand)] bg-[var(--brand-soft)]/40"
+                    : "border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] hover:border-[var(--brand)]"
+                }`}
+              >
+                <Store className="h-4 w-4 text-[var(--brand)]" aria-hidden />
+                Collect in store
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={pickup === "delivery"}
+                onClick={() => setPickup("delivery")}
+                className={`flex min-h-11 items-center gap-2.5 rounded-xl border p-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+                  pickup === "delivery"
+                    ? "border-[var(--brand)] bg-[var(--brand-soft)]/40"
+                    : "border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] hover:border-[var(--brand)]"
+                }`}
+              >
+                <Bike className="h-4 w-4 text-[var(--brand)]" aria-hidden />
+                Home delivery
+                <span className="font-normal text-[var(--muted)]">(fee confirmed after)</span>
+              </button>
+            </div>
             {deliveryRadiusKm ? (
               <p className="mt-1 text-xs text-[var(--muted)]">
                 Local delivery available within {deliveryRadiusKm} km.
@@ -360,32 +474,47 @@ export function GuestOrderForm({
             </div>
           </div>
         )}
-      </div>
+      </fieldset>
 
-      <div>
-        <label className="label-premium">Reason for this medication *</label>
-        <select name="reason" required className="input-premium" defaultValue="">
-          <option value="" disabled>
-            Select a reason…
-          </option>
-          <option value="for known condition">For a known condition</option>
-          <option value="recommended by pharmacist">Recommended by pharmacist</option>
-          <option value="returning customer">Returning customer / refill of OTC</option>
-          <option value="self care">Self-care / minor symptom</option>
-          <option value="other">Other (describe in notes)</option>
-        </select>
-        <p className="mt-1 text-xs text-[var(--muted)]">
-          Staff review this before dispatch so we know why the medicine is needed.
+      {/* ── Step 5: reason (chips) ───────────────────────────── */}
+      <fieldset className="min-w-0">
+        <legend className="label-premium">5 · Why do you need it? *</legend>
+        <input type="hidden" name="reason" value={reason} />
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Reason for this medication">
+          {REASON_OPTIONS.map((option) => {
+            const active = reason === option.value;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setReason(option.value)}
+                className={`min-h-11 rounded-full border px-3.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+                  active
+                    ? "border-[var(--brand)] bg-[var(--brand)] text-white"
+                    : "border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] text-[var(--foreground)] hover:border-[var(--brand)] hover:bg-[var(--brand-tint)]"
+                }`}
+                title={option.hint}
+              >
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-1.5 text-xs text-[var(--muted)]">
+          Staff review this before dispatch so we know why the medicine is needed. Pick the closest — staff can ask more later.
         </p>
-      </div>
+      </fieldset>
 
       <div>
-        <label className="label-premium">Delivery / pickup notes (optional)</label>
+        <label htmlFor="guest-notes" className="label-premium">Delivery / pickup notes (optional)</label>
         <textarea
+          id="guest-notes"
           name="notes"
           rows={2}
           className="input-premium"
-          placeholder="Landmark, preferred time, etc."
+          placeholder={reason === "other" ? "Tell us briefly why you need it, plus any landmark or preferred time…" : "Landmark, preferred time, etc."}
         />
       </div>
 
@@ -413,7 +542,7 @@ export function GuestOrderForm({
 
       <button
         type="submit"
-        disabled={pending || !selected || selected.stockQty <= 0}
+        disabled={pending || !selected || selected.stockQty <= 0 || !reason}
         className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-100 disabled:saturate-50"
       >
         {pending ? (
@@ -422,6 +551,7 @@ export function GuestOrderForm({
           <>
             <ShoppingBag className="h-4 w-4" />
             {onlinePaymentsEnabled && payNow ? "Reserve & pay" : "Reserve only"}
+            {total > 0 ? ` — KES ${total.toLocaleString()}` : ""}
             <Send className="h-4 w-4 opacity-70" />
           </>
         )}

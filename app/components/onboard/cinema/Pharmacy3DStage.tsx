@@ -195,15 +195,10 @@ export function Pharmacy3DStage({
 
       {/* Top Cinema Director HUD */}
       <header className={styles.directorHud}>
-        <div className="flex items-center gap-2">
-          <span className={styles.hudBadge}>
-            <span className={styles.recDot} aria-hidden="true" />
-            <span>REC {timecode}</span>
-          </span>
-          <span className="hidden sm:inline-flex text-[10px] font-bold text-emerald-400/80 bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-500/20">
-            3D SPATIAL ENGINE
-          </span>
-        </div>
+        <span className={styles.hudBadge}>
+          <span className={styles.recDot} aria-hidden="true" />
+          <span>Storefront preview</span>
+        </span>
 
         <div className="flex items-center gap-1.5">
           <button

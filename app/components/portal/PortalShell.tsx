@@ -18,6 +18,9 @@ import {
   Activity,
   Syringe,
   Store,
+  Route,
+  Sunrise,
+  TrendingUp,
 } from "lucide-react";
 import type { SessionUser } from "@/app/lib/types";
 import { WorkspaceShell } from "@/app/components/workspace/WorkspaceShell";
@@ -26,9 +29,12 @@ import { useTenantBrand } from "@/app/components/TenantBrand";
 export const PORTAL_LINKS = [
   { href: "/portal", label: "Dashboard", icon: LayoutDashboard, group: "overview" },
   { href: "/portal/pharmacies", label: "Nearby pharmacies", icon: Store, group: "overview" },
+  { href: "/portal/today", label: "Today's medicines", icon: Sunrise, group: "medications" },
   { href: "/portal/refills", label: "Refills", icon: Pill, group: "medications" },
+  { href: "/portal/trip", label: "One-trip planner", icon: Route, group: "medications" },
   { href: "/portal/prescriptions", label: "Prescriptions", icon: FileText, group: "medications" },
   { href: "/portal/calendar", label: "Medication Calendar", icon: Calendar, group: "medications" },
+  { href: "/portal/adherence", label: "Adherence insights", icon: TrendingUp, group: "medications" },
   { href: "/portal/sync", label: "Align refill dates", icon: RefreshCw, group: "medications" },
   { href: "/portal/counselling", label: "Medicine advice", icon: HeartPulse, group: "medications" },
   { href: "/portal/orders", label: "Orders", icon: ShoppingCart, group: "orders" },

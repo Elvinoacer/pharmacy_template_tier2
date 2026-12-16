@@ -148,7 +148,11 @@ export default async function PortalRefillsPage() {
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-[#5a6b62]">Supply Remaining:</span>
                       <strong className={isOverdue ? "text-rose-700" : isDue ? "text-amber-700" : "text-[#0d6e5a]"}>
-                        {metrics.daysRemaining > 0 ? `${metrics.daysRemaining} days left` : metrics.statusLabel}
+                        {metrics.daysRemaining > 0
+                          ? `${metrics.daysRemaining} days left`
+                          : rx.hasOpenRequest
+                            ? "Refill in progress"
+                            : metrics.statusLabel}
                       </strong>
                     </div>
                     <div className="h-2 w-full rounded-full bg-gray-100 overflow-hidden">
@@ -176,15 +180,18 @@ export default async function PortalRefillsPage() {
 
                   <div className="pt-2 border-t border-black/5 flex items-center justify-between">
                     {rx.hasOpenRequest ? (
-                      <span className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg w-full justify-center">
-                        <Sparkles className="h-3 w-3" /> Refill Processing in Queue
-                      </span>
+                      <Link
+                        href="#active-requests"
+                        className="inline-flex items-center justify-center gap-1 text-sm font-semibold text-emerald-700 bg-emerald-50 px-3 py-2 rounded-lg w-full hover:bg-emerald-100 transition"
+                      >
+                        <Sparkles className="h-3 w-3" /> Refill in progress — track status
+                      </Link>
                     ) : (
                       <Link
                         href={`/portal/refills/new?prescriptionId=${rx.id}&medicine=${encodeURIComponent(rx.medicineName)}&rx=${encodeURIComponent(rx.rxReference || "")}`}
                         className="btn-primary min-h-11 w-full justify-center !px-4 !py-2 text-center text-sm"
                       >
-                        Request This Refill
+                        {isOverdue ? "Request this refill now" : "Request This Refill"}
                       </Link>
                     )}
                   </div>
@@ -196,6 +203,7 @@ export default async function PortalRefillsPage() {
       </Panel>
 
       {/* ── Section 2: Active Requests in Progress ── */}
+      <div id="active-requests" className="scroll-mt-24">
       <Panel
         title="Active Refill Requests in Progress"
         description={`${active.length} request${active.length === 1 ? "" : "s"} currently being prepared.`}
@@ -332,6 +340,7 @@ export default async function PortalRefillsPage() {
           </div>
         )}
       </Panel>
+      </div>
 
       {/* ── Section 3: Past Refill History ── */}
       <Panel

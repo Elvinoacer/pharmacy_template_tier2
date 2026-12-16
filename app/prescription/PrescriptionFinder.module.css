@@ -566,3 +566,13 @@
     transform: none !important;
   }
 }
+
+.form > p.helpHint {
+  margin: -6px 0 18px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  background: var(--brand-soft);
+  border-radius: 10px;
+  padding: 8px 10px;
+}

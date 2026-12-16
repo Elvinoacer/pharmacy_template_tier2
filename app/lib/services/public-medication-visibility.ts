@@ -2,6 +2,7 @@ import "server-only";
 
 import { prismaUnscoped } from "@/app/lib/db";
 import { withPlatformBypass } from "@/app/lib/tenant-context";
+import { expandSearchTerms } from "@/app/lib/search/synonyms";
 
 /**
  * Platform standard for a qualifying public pharmacy.
@@ -69,9 +70,13 @@ export function buildPublicInventoryWhere(opts?: PublicInventoryFilterOptions) {
       ...(q
         ? {
             OR: [
-              { name: { contains: q, mode: "insensitive" as const } },
-              { genericName: { contains: q, mode: "insensitive" as const } },
-              { brandName: { contains: q, mode: "insensitive" as const } },
+              // Kenya brand ↔ generic bridging: a search for "Panadol"
+              // must surface paracetamol products and vice versa.
+              ...expandSearchTerms(q, 10).flatMap((term) => [
+                { name: { contains: term, mode: "insensitive" as const } },
+                { genericName: { contains: term, mode: "insensitive" as const } },
+                { brandName: { contains: term, mode: "insensitive" as const } },
+              ]),
               { description: { contains: q, mode: "insensitive" as const } },
             ],
           }

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useTransition, useState } from "react";
-import { Phone, Mail, Clock, Save, Check, ChevronRight, ShieldCheck, MessageSquare, FileText } from "lucide-react";
+import { Phone, Mail, Clock, ChevronRight, ShieldCheck, MessageSquare, FileText } from "lucide-react";
 import { toast } from "@/app/components/Toaster";
 import { REFILL_STATUSES, refillStatusMeta } from "@/app/lib/types";
 import { formatDateTime } from "@/app/lib/time";
@@ -34,7 +34,6 @@ export function RefillRow({
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  const [savedStatus, setSavedStatus] = useState<string | null>(null);
   const [showReview, setShowReview] = useState(false);
   const [showContact, setShowContact] = useState(false);
 
@@ -66,7 +65,6 @@ export function RefillRow({
         }
         const label = REFILL_STATUSES.find((s) => s.value === newStatus)?.label || newStatus;
         toast.success(`Refill status updated to "${label}"`);
-        setSavedStatus(newStatus);
         router.refresh();
       } catch {
         toast.error("Could not update status — please try again.");
@@ -175,10 +173,16 @@ export function RefillRow({
 
             <form action={onStatusChange} className="flex items-center gap-1">
               <input type="hidden" name="id" value={refill.id} />
+              <label className="sr-only" htmlFor={`refill-status-${refill.id}`}>
+                Set refill status for {refill.medicineName}
+              </label>
               <select
+                id={`refill-status-${refill.id}`}
                 name="status"
                 defaultValue={refill.status}
                 disabled={pending}
+                onChange={(e) => e.currentTarget.form?.requestSubmit()}
+                title="Change status — applies immediately"
                 className="min-h-11 rounded-lg border border-[var(--admin-border-2)] bg-[var(--admin-inset)] px-2 py-1 text-sm admin-text focus:border-[var(--admin-accent)] focus:outline-none disabled:opacity-60"
               >
                 {REFILL_STATUSES.map((s) => (
@@ -187,20 +191,6 @@ export function RefillRow({
                   </option>
                 ))}
               </select>
-              <button
-                type="submit"
-                disabled={pending}
-                title="Save status"
-                className="min-h-11 inline-flex items-center gap-1 rounded-lg bg-[var(--admin-accent-soft)] px-2 py-1 text-sm font-semibold admin-accent-text transition hover:bg-[var(--admin-accent-soft)] hover:brightness-110 disabled:opacity-50"
-              >
-                {pending ? (
-                  <><span className="typing-dot" /> Saving…</>
-                ) : savedStatus ? (
-                  <><Check className="h-3 w-3" /> Saved</>
-                ) : (
-                  <><Save className="h-3 w-3" /> Save</>
-                )}
-              </button>
             </form>
           </div>
         </td>

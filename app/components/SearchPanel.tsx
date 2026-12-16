@@ -2,8 +2,22 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import SearchAssistFallback from "./assist/SearchAssistFallback";
+import {
+  alsoSoldAs,
+  brandInsight,
+  didYouMean,
+  faqAnchor,
+  forgetRecentSearch,
+  highlightTitle,
+  intentShortcuts,
+  loadRecentSearches,
+  rankCatalog,
+  rememberRecentSearch,
+  type CatalogMatch,
+} from "@/app/lib/search/catalog-search";
+import type { MatchQuality } from "@/app/lib/search/fuzzy";
 
 export type SearchCorpus = {
   medicines: Array<{ slug: string; title: string; body: string; meta?: string; imageUrl?: string | null }>;
@@ -22,9 +36,11 @@ export type SearchResults = {
   articles: Array<{ slug: string; title: string; body: string; meta?: string; href: string }>;
 };
 
-function matches(haystacks: Array<string | undefined | null>, q: string): boolean {
-  const needle = q.toLowerCase();
-  return haystacks.some((h) => (h || "").toLowerCase().includes(needle));
+function takeTop<T>(
+  ranked: Array<{ item: T; match: CatalogMatch }>,
+  limit: number,
+): T[] {
+  return ranked.slice(0, limit).map((entry) => entry.item);
 }
 
 function search(corpus: SearchCorpus, base: string, q: string): SearchResults {
@@ -39,30 +55,35 @@ function search(corpus: SearchCorpus, base: string, q: string): SearchResults {
     };
   }
   return {
-    medicines: corpus.medicines
-      .filter((m) => matches([m.title, m.body, m.meta], query))
-      .slice(0, 10)
-      .map((m) => ({ ...m, href: `${base}/medicines/${m.slug}` })),
-    services: corpus.services
-      .filter((s) => matches([s.title, s.body], query))
-      .slice(0, 6)
-      .map((s) => ({ ...s, href: `${base}/services/${s.slug}` })),
-    vaccines: corpus.vaccines
-      .filter((v) => matches([v.title, v.body, v.meta], query))
-      .slice(0, 6)
-      .map((v) => ({ ...v, href: `${base}/vaccinations/${v.slug}` })),
-    categories: corpus.categories
-      .filter((c) => matches([c.title, c.body], query))
-      .slice(0, 6)
-      .map((c) => ({ ...c, href: `${base}/medicines/${c.slug}` })),
-    articles: corpus.articles
-      .filter((a) => matches([a.title, a.body, a.meta], query))
-      .slice(0, 5)
-      .map((a) => ({ ...a, href: `${base}/health/${a.slug}` })),
+    medicines: takeTop(
+      rankCatalog(query, corpus.medicines, (m) => ({ title: m.title, meta: m.meta, body: m.body })),
+      10,
+    ).map((m) => ({ ...m, href: `${base}/medicines/${m.slug}` })),
+    services: takeTop(
+      rankCatalog(query, corpus.services, (s) => ({ title: s.title, body: s.body })),
+      6,
+    ).map((s) => ({ ...s, href: `${base}/services/${s.slug}` })),
+    vaccines: takeTop(
+      rankCatalog(query, corpus.vaccines, (v) => ({ title: v.title, meta: v.meta, body: v.body })),
+      6,
+    ).map((v) => ({ ...v, href: `${base}/vaccinations/${v.slug}` })),
+    categories: takeTop(
+      rankCatalog(query, corpus.categories, (c) => ({ title: c.title, body: c.body })),
+      6,
+    ).map((c) => ({ ...c, href: `${base}/medicines/${c.slug}` })),
+    articles: takeTop(
+      rankCatalog(query, corpus.articles, (a) => ({ title: a.title, meta: a.meta, body: a.body })),
+      5,
+    ).map((a) => ({ ...a, href: `${base}/health/${a.slug}` })),
   };
 }
 
-const suggestions = ["refill", "vaccination", "delivery", "blood pressure"];
+const suggestions = ["panadol", "refill", "vaccination", "malaria", "delivery", "blood pressure"];
+
+const QUALITY_LABEL: Partial<Record<MatchQuality, string>> = {
+  fuzzy: "close spelling",
+  subsequence: "partial match",
+};
 
 export default function SearchPanel({
   base,
@@ -77,6 +98,15 @@ export default function SearchPanel({
 }) {
   const [query, setQuery] = useState(initialQuery);
   const [touched, setTouched] = useState(false);
+  const [recent, setRecent] = useState<string[]>([]);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    // localStorage is an external system; reading it in an effect (not the
+    // initial state) also avoids a hydration mismatch between SSR and client.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time external store read
+    setRecent(loadRecentSearches());
+  }, []);
 
   useEffect(() => {
     if (!touched) return;
@@ -87,14 +117,23 @@ export default function SearchPanel({
     return () => clearTimeout(t);
   }, [query, touched]);
 
+  const commitSearch = useCallback((value: string) => {
+    const trimmed = value.trim();
+    if (trimmed.length >= 2) setRecent(rememberRecentSearch(trimmed));
+  }, []);
+
   const results = useMemo(
     () => (touched || initialQuery.trim() ? search(corpus, base, query) : initial),
     [corpus, base, query, touched, initial, initialQuery],
   );
-  const faqHits = useMemo(
+  const faqRanked = useMemo(
     () =>
       query.trim()
-        ? corpus.faqs.filter((f) => matches([f.question, f.answer, f.category], query)).slice(0, 5)
+        ? rankCatalog(query.trim(), corpus.faqs, (f) => ({
+            title: f.question,
+            meta: f.category,
+            body: f.answer,
+          })).slice(0, 5)
         : [],
     [corpus.faqs, query],
   );
@@ -104,16 +143,42 @@ export default function SearchPanel({
     results.vaccines.length +
     results.categories.length +
     results.articles.length +
-    faqHits.length;
+    faqRanked.length;
+
+  const suggestion = useMemo(() => {
+    if (!query.trim() || total > 0) return null;
+    const titles = [
+      ...corpus.medicines.map((m) => m.title),
+      ...corpus.vaccines.map((v) => v.title),
+      ...corpus.categories.map((c) => c.title),
+      ...corpus.services.map((s) => s.title),
+    ];
+    return didYouMean(query.trim(), titles);
+  }, [query, total, corpus]);
+
+  const insight = useMemo(() => brandInsight(query), [query]);
+  const soldAs = useMemo(
+    () => (insight && insight.generic ? alsoSoldAs(insight.generic).slice(0, 4) : []),
+    [insight],
+  );
+  const intents = useMemo(() => intentShortcuts(query, base), [query, base]);
+
+  const applySuggestion = (value: string) => {
+    setQuery(value);
+    setTouched(true);
+    commitSearch(value);
+    window.requestAnimationFrame(() => inputRef.current?.focus());
+  };
 
   return (
-    <div className="min-w-0">
+    <div className="min-w-0" onClickCapture={() => commitSearch(query)}>
       <form
         action={`${base}/search`}
         method="GET"
         onSubmit={(e) => {
           e.preventDefault();
           setTouched(true);
+          commitSearch(query);
         }}
         className="liquid-glass care-glass rounded-2xl border !border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card-elev)] p-3 shadow-sm backdrop-blur-xl sm:rounded-3xl sm:p-4"
       >
@@ -133,6 +198,7 @@ export default function SearchPanel({
               <path d="M20 20l-3-3" strokeLinecap="round" />
             </svg>
             <input
+              ref={inputRef}
               type="search"
               name="q"
               value={query}
@@ -140,10 +206,20 @@ export default function SearchPanel({
                 setQuery(e.target.value);
                 setTouched(true);
               }}
-              placeholder="Search medicines, services, vaccines…"
-              className="min-h-12 w-full min-w-0 rounded-xl border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card)] py-3 pl-10 pr-3 text-base text-[var(--foreground)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--brand)] focus:bg-[var(--card)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--brand)_16%,transparent)] sm:text-sm"
+              onKeyDown={(e) => {
+                if (e.key === "Escape" && query) {
+                  e.preventDefault();
+                  setQuery("");
+                  setTouched(true);
+                }
+              }}
+              placeholder="Search medicines, brands (Panadol, Brufen), services…"
+              className="min-h-12 w-full min-w-0 rounded-xl border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card)] py-3 pl-10 pr-16 text-base text-[var(--foreground)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--brand)] focus:bg-[var(--card)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--brand)_16%,transparent)] sm:text-sm"
               aria-label={base ? "Search this pharmacy" : "Search medicines, services, and vaccines"}
             />
+            <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-[color-mix(in_srgb,var(--foreground)_30%,var(--card))] bg-[var(--card)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--muted)] sm:block" aria-hidden>
+              /
+            </kbd>
           </div>
           <button
             type="submit"
@@ -156,16 +232,56 @@ export default function SearchPanel({
 
       {!query.trim() && (
         <div className="mt-4 sm:mt-5">
+          {recent.length > 0 && (
+            <div className="mb-3">
+              <p className="text-xs leading-5 text-[var(--muted)]">Your recent searches</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {recent.map((entry) => (
+                  <span
+                    key={entry}
+                    className="group inline-flex min-h-11 items-center overflow-hidden rounded-full border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card-elev)]"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => applySuggestion(entry)}
+                      className="min-h-11 px-3.5 text-xs font-semibold text-[var(--foreground)] transition hover:bg-[var(--brand-tint)]"
+                    >
+                      {entry}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRecent(forgetRecentSearch(entry))}
+                      className="flex h-full min-h-11 w-7 items-center justify-center text-xs text-[var(--muted)] transition hover:bg-[var(--brand-tint)] hover:text-[var(--foreground)]"
+                      aria-label={`Remove ${entry} from recent searches`}
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRecent([]);
+                    try {
+                      window.localStorage.removeItem("afyvia:recent-searches");
+                    } catch {
+                      /* ignore */
+                    }
+                  }}
+                  className="min-h-11 px-1 text-xs font-semibold text-[var(--muted)] underline-offset-2 hover:text-[var(--brand)] hover:underline"
+                >
+                  Clear all
+                </button>
+              </div>
+            </div>
+          )}
           <p className="text-xs leading-5 text-[var(--muted)]">Popular searches</p>
           <div className="mt-2 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {suggestions.map((suggestion) => (
               <button
                 key={suggestion}
                 type="button"
-                onClick={() => {
-                  setQuery(suggestion);
-                  setTouched(true);
-                }}
+                onClick={() => applySuggestion(suggestion)}
                 className="min-h-11 shrink-0 rounded-full border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card-elev)] px-3.5 text-xs font-semibold capitalize text-[var(--foreground)] backdrop-blur-md transition hover:border-[var(--brand)] hover:bg-[var(--brand-tint)]"
               >
                 {suggestion}
@@ -173,7 +289,8 @@ export default function SearchPanel({
             ))}
           </div>
           <p className="mt-3 text-xs leading-5 text-[var(--muted)]">
-            Results come from this pharmacy&apos;s live catalogue plus network health information.
+            Brand names work too — try <span className="font-semibold text-[var(--foreground)]">Panadol</span> or{" "}
+            <span className="font-semibold text-[var(--foreground)]">Brufen</span>. Misspellings are forgiven.
           </p>
         </div>
       )}
@@ -197,14 +314,92 @@ export default function SearchPanel({
         </div>
       )}
 
+      {query.trim() && total === 0 && (
+        <div className="mt-4 space-y-4">
+          {suggestion && (
+            <div className="rounded-2xl border border-[color-mix(in_srgb,var(--brand)_40%,var(--card))] bg-[var(--brand-soft)]/40 px-4 py-3.5">
+              <p className="text-sm text-[var(--muted)]">Did you mean…</p>
+              <button
+                type="button"
+                onClick={() => applySuggestion(suggestion)}
+                className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--brand)] bg-[var(--card)] px-4 text-sm font-bold text-[var(--brand)] shadow-sm transition hover:bg-[var(--brand-tint)]"
+              >
+                {suggestion}
+                <span aria-hidden>→</span>
+              </button>
+            </div>
+          )}
+          {insight && (
+            <div className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card-elev)] px-4 py-3.5 text-sm">
+              <p className="text-[var(--muted)]">
+                <span className="font-semibold capitalize text-[var(--foreground)]">{insight.brand}</span> is a brand
+                name — its generic is{" "}
+                <button
+                  type="button"
+                  onClick={() => applySuggestion(insight.generic)}
+                  className="font-semibold text-[var(--brand)] underline underline-offset-2"
+                >
+                  {insight.generic}
+                </button>
+                . Searching for the generic usually finds more options.
+              </p>
+            </div>
+          )}
+          {intents.length > 0 && (
+            <div className="grid gap-2 sm:grid-cols-3">
+              {intents.map((intent) => (
+                <Link
+                  key={intent.href}
+                  href={intent.href}
+                  onClick={() => commitSearch(query)}
+                  className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card-elev)] px-4 py-3 transition hover:border-[var(--brand)] hover:shadow-md"
+                >
+                  <p className="text-sm font-semibold text-[var(--foreground)]">{intent.label}</p>
+                  <p className="mt-0.5 text-xs text-[var(--muted)]">{intent.description}</p>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
       {query.trim() && total === 0 && <SearchAssistFallback query={query} base={base} />}
+
+      {query.trim() && total > 0 && insight && (
+        <p className="mt-4 rounded-xl border border-[color-mix(in_srgb,var(--brand)_35%,var(--card))] bg-[var(--brand-soft)]/30 px-3.5 py-2.5 text-xs leading-5 text-[var(--muted)]">
+          <span className="font-semibold capitalize text-[var(--foreground)]">{insight.brand}</span> is the brand name
+          for{" "}
+          <button
+            type="button"
+            onClick={() => applySuggestion(insight.generic)}
+            className="font-semibold text-[var(--brand)] underline underline-offset-2"
+          >
+            {insight.generic}
+          </button>
+          {soldAs.length > 0 && (
+            <>
+              {" "}— also sold as {soldAs.join(", ")}
+            </>
+          )}
+          . Typos are forgiven too.
+        </p>
+      )}
 
       {(query.trim() || !touched) && total > 0 && (
         <div className="mt-7 space-y-8 sm:mt-8 sm:space-y-10">
           {results.medicines.length > 0 && (
             <ResultGroup title="Medicines" count={results.medicines.length}>
               {results.medicines.map((m) => (
-                <ResultCard key={m.slug} href={m.href} title={m.title} body={m.body} meta={m.meta} imageUrl={m.imageUrl} imageKind="medicine" />
+                <ResultCard
+                  key={m.slug}
+                  href={m.href}
+                  title={m.title}
+                  body={m.body}
+                  meta={m.meta}
+                  imageUrl={m.imageUrl}
+                  imageKind="medicine"
+                  query={query.trim()}
+                />
               ))}
               {query.trim() && (
                 <div className="pt-2 text-right">
@@ -221,43 +416,73 @@ export default function SearchPanel({
           {results.services.length > 0 && (
             <ResultGroup title="Services" count={results.services.length}>
               {results.services.map((s) => (
-                <ResultCard key={s.slug} href={s.href} title={s.title} body={s.body} imageUrl={s.imageUrl} imageKind="service" />
+                <ResultCard
+                  key={s.slug}
+                  href={s.href}
+                  title={s.title}
+                  body={s.body}
+                  imageUrl={s.imageUrl}
+                  imageKind="service"
+                  query={query.trim()}
+                />
               ))}
             </ResultGroup>
           )}
           {results.vaccines.length > 0 && (
             <ResultGroup title="Vaccines" count={results.vaccines.length}>
               {results.vaccines.map((v) => (
-                <ResultCard key={v.slug} href={v.href} title={v.title} body={v.body} meta={v.meta} />
+                <ResultCard key={v.slug} href={v.href} title={v.title} body={v.body} meta={v.meta} query={query.trim()} />
               ))}
             </ResultGroup>
           )}
           {results.categories.length > 0 && (
             <ResultGroup title="Medicine categories" count={results.categories.length}>
               {results.categories.map((c) => (
-                <ResultCard key={c.slug} href={c.href} title={c.title} body={c.body} />
+                <ResultCard key={c.slug} href={c.href} title={c.title} body={c.body} query={query.trim()} />
               ))}
             </ResultGroup>
           )}
           {results.articles.length > 0 && (
             <ResultGroup title="Health articles" count={results.articles.length}>
               {results.articles.map((a) => (
-                <ResultCard key={a.slug} href={a.href} title={a.title} body={a.body} meta={a.meta} />
+                <ResultCard key={a.slug} href={a.href} title={a.title} body={a.body} meta={a.meta} query={query.trim()} />
               ))}
             </ResultGroup>
           )}
-          {faqHits.length > 0 && (
-            <ResultGroup title="FAQs" count={faqHits.length}>
-              {faqHits.map((f) => (
+          {faqRanked.length > 0 && (
+            <ResultGroup title="FAQs" count={faqRanked.length}>
+              {faqRanked.map(({ item: f, match }) => (
                 <ResultCard
                   key={f.question}
-                  href={`${base}/faq`}
+                  href={`${base}/faq#${faqAnchor(f.question)}`}
                   title={f.question}
                   body={f.answer}
                   meta={f.category}
+                  quality={match.quality}
+                  query={query.trim()}
                 />
               ))}
             </ResultGroup>
+          )}
+          {intents.length > 0 && (
+            <section className="min-w-0">
+              <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--brand)] sm:text-xs sm:tracking-[0.18em]">
+                Do this next
+              </h2>
+              <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                {intents.map((intent) => (
+                  <Link
+                    key={intent.href}
+                    href={intent.href}
+                    onClick={() => commitSearch(query)}
+                    className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card-elev)] px-4 py-3 transition hover:border-[var(--brand)] hover:shadow-md"
+                  >
+                    <p className="text-sm font-semibold text-[var(--foreground)]">{intent.label}</p>
+                    <p className="mt-0.5 text-xs text-[var(--muted)]">{intent.description}</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
           )}
         </div>
       )}
@@ -288,6 +513,8 @@ function ResultCard({
   meta,
   imageUrl,
   imageKind,
+  query,
+  quality,
 }: {
   href: string;
   title: string;
@@ -295,7 +522,11 @@ function ResultCard({
   meta?: string;
   imageUrl?: string | null;
   imageKind?: "medicine" | "service";
+  query?: string;
+  quality?: MatchQuality;
 }) {
+  const highlight = query ? highlightTitle(title, query) : null;
+  const qualityLabel = quality ? QUALITY_LABEL[quality] : undefined;
   return (
     <Link
       href={href}
@@ -320,9 +551,26 @@ function ResultCard({
             className={`${meta ? "mt-1" : ""} break-words text-[15px] font-semibold leading-5 text-[var(--foreground)] sm:text-base`}
             style={{ fontFamily: "var(--font-display), serif" }}
           >
-            {title}
+            {highlight ? (
+              <>
+                {highlight.before}
+                <mark className="rounded bg-[var(--brand-soft)] px-0.5 text-[var(--brand-deep)]">{highlight.match}</mark>
+                {highlight.after}
+              </>
+            ) : (
+              title
+            )}
           </p>
-          {body && <p className="mt-1.5 line-clamp-2 text-[13px] leading-5 text-[var(--muted)] sm:text-sm sm:leading-relaxed">{body}</p>}
+          {body && (
+            <p className="mt-1.5 line-clamp-2 text-[13px] leading-5 text-[var(--muted)] sm:text-sm sm:leading-relaxed">
+              {body}
+            </p>
+          )}
+          {qualityLabel && (
+            <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+              matched by {qualityLabel}
+            </p>
+          )}
         </div>
         <span className="mt-1 shrink-0 text-lg leading-none text-[var(--muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--brand)]" aria-hidden>
           →

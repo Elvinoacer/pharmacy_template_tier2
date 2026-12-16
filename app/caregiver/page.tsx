@@ -150,7 +150,13 @@ export default async function CaregiverPortalPage() {
           href="/caregiver/adherence"
           icon={Activity}
           label="Doses pending today"
-          value={`${totalDosesPendingToday}/${totalDosesToday}`}
+          value={
+            totalDosesToday === 0
+              ? "None due"
+              : totalDosesPendingToday === 0
+                ? "All logged"
+                : `${totalDosesPendingToday} of ${totalDosesToday}`
+          }
           accent="neutral"
         />
       </div>
@@ -177,7 +183,17 @@ export default async function CaregiverPortalPage() {
         {totalDosesToday === 0 ? (
           <div className="rounded-xl border border-dashed border-[#e3ebe6] px-4 py-6 text-center">
             <Check className="mx-auto h-8 w-8 text-[#8a9a92]" />
-            <p className="mt-1 text-sm text-[#5a6b62]">No scheduled doses for today.</p>
+            <p className="mt-2 text-sm font-semibold text-[#0c1a14]">No doses scheduled for today</p>
+            <p className="mx-auto mt-1 max-w-md text-sm text-[#5a6b62]">
+              Doses appear here when a patient has a medication schedule with a dose due today.
+              You can review upcoming reminders and past adherence instead.
+            </p>
+            <Link
+              href="/caregiver/adherence"
+              className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-[#0d6e5a] px-4 text-sm font-semibold text-white hover:bg-[#084c3f]"
+            >
+              View adherence history
+            </Link>
           </div>
         ) : (
           <div className="space-y-4">
