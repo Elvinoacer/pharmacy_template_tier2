@@ -11,10 +11,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/how-do-you-feel" },
 };
 
-export default async function HowDoYouFeelPage(props?: {
-  searchParams?: Promise<{ pharmacy?: string }>;
+export default async function HowDoYouFeelPage(props: {
+  searchParams: Promise<{ pharmacy?: string }>;
 }) {
-  const searchParams = props?.searchParams ? await props.searchParams : undefined;
+  const searchParams = await props.searchParams;
   const tenant = await getTenant();
   const initialSlug = searchParams?.pharmacy?.trim() || tenant.slug || null;
   const rawPharmacies = await listMarketplacePharmacies();
