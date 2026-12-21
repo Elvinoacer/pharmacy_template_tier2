@@ -1,0 +1,2036 @@
+From 686d3974a87fa3f8d54124dedfcf741fedb2e4a6 Mon Sep 17 00:00:00 2001
+From: Elvin Omondi <omondielvin@gmail.com>
+Date: Wed, 16 Dec 2026 20:28:30 +0000
+Subject: [PATCH] UI overhaul phase 2: editorial hero, slash search bar,
+ flagship homepage, catalog cards, and refined footer
+
+---
+ app/components/Footer.tsx                     | 300 +++++-----
+ app/components/MedicineCatalogCard.tsx        | 121 +++-
+ .../landing/CareFirstHero.module.css          | 556 ------------------
+ app/components/landing/CareFirstHero.tsx      | 362 +++++++-----
+ app/components/landing/HeroSearchBar.tsx      |  97 +++
+ app/page.tsx                                  | 223 +++++--
+ 6 files changed, 734 insertions(+), 925 deletions(-)
+ delete mode 100755 app/components/landing/CareFirstHero.module.css
+ create mode 100644 app/components/landing/HeroSearchBar.tsx
+
+diff --git a/app/components/Footer.tsx b/app/components/Footer.tsx
+index 6f53b2d..de00144 100755
+--- a/app/components/Footer.tsx
++++ b/app/components/Footer.tsx
+@@ -33,7 +33,10 @@ import BrandMark from "@/app/components/BrandMark";
+ import { platform } from "@/app/lib/data";
+ import type { PublicBrand } from "@/app/lib/brand";
+ import { tenantHref } from "@/app/lib/public-storefront";
+-import { subscribeNewsletterAction, type NewsletterState } from "@/app/actions/newsletter";
++import {
++  subscribeNewsletterAction,
++  type NewsletterState,
++} from "@/app/actions/newsletter";
+ 
+ interface FooterProps {
+   surface?: "platform" | "storefront";
+@@ -83,7 +86,8 @@ export default function Footer({
+ }: FooterProps) {
+   const storefront = surface === "storefront" && Boolean(brand?.slug);
+   const slug = brand?.slug ?? null;
+-  const withBase = (href: string) => (storefront && slug ? tenantHref(slug, href) : href);
++  const withBase = (href: string) =>
++    storefront && slug ? tenantHref(slug, href) : href;
+ 
+   const explore = storefront ? STOREFRONT_EXPLORE : PLATFORM_EXPLORE;
+   const actions = storefront ? STOREFRONT_ACTIONS : PLATFORM_ACTIONS;
+@@ -93,12 +97,17 @@ export default function Footer({
+   const tagline =
+     storefront && brand
+       ? brand.tagline
+-      : "The trusted pharmacy network for Kenya. Connecting communities to quality care, every day.";
++      : "Kenya's connected pharmacy network. Real local stock, transparent KES pricing, and licensed care every day.";
+ 
+   const phone = storefront && brand?.phone ? brand.phone : "+254 790 670 542";
+-  const phoneHref = storefront && brand?.phoneHref ? brand.phoneHref : "tel:+254790670542";
+-  const email = storefront && brand?.email ? brand.email : "support@gtss.software";
+-  const address = storefront && brand?.addressFull ? brand.addressFull : "Licensed pharmacies across Kenya";
++  const phoneHref =
++    storefront && brand?.phoneHref ? brand.phoneHref : "tel:+254790670542";
++  const email =
++    storefront && brand?.email ? brand.email : "support@gtss.software";
++  const address =
++    storefront && brand?.addressFull
++      ? brand.addressFull
++      : "Licensed pharmacies across Kenya";
+ 
+   const [newsState, newsAction, newsPending] = useActionState(
+     subscribeNewsletterAction,
+@@ -107,145 +116,125 @@ export default function Footer({
+ 
+   return (
+     <footer
+-      className={`relative overflow-hidden bg-[#030907] px-3 pt-8 text-white sm:px-6 sm:pt-14 lg:px-8 ${
++      className={`relative overflow-hidden border-t border-white/10 bg-[#060d0b] px-4 pt-10 text-slate-100 sm:px-6 sm:pt-14 lg:px-8 ${
+         clearMobileActionBar
+           ? "pb-[calc(env(safe-area-inset-bottom)+7.5rem)] lg:pb-16"
+           : "pb-12 sm:pb-16"
+       }`}
+     >
+-      {/* Subtle background atmospheric glows */}
+-      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
+-        <div className="absolute -left-32 top-10 h-[30rem] w-[30rem] rounded-full bg-emerald-600/10 blur-[150px]" />
+-        <div className="absolute right-0 bottom-10 h-[32rem] w-[32rem] rounded-full bg-teal-500/10 blur-[160px]" />
+-        <div className="landing-grain opacity-[0.05]" />
+-      </div>
+-
+-      <div className="relative z-10 mx-auto max-w-7xl">
+-        {/* Large Rounded Frosted Card Container (Matches landing_page_designs/footer.png) */}
+-        <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-b from-[#051610]/85 via-[#030e0a]/92 to-[#020806] p-4 shadow-[0_25px_60px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.08)] backdrop-blur-2xl sm:rounded-[2.5rem] sm:p-10 lg:p-12">
+-          {/* Subtle dotted Kenya silhouette overlay */}
+-          <div
+-            className="pointer-events-none absolute left-4 top-4 h-56 w-56 opacity-15 sm:left-12 sm:top-6 sm:h-64 sm:w-64"
+-            aria-hidden
+-            style={{
+-              backgroundImage:
+-                "radial-gradient(circle, #2dd4bf 1px, transparent 1px)",
+-              backgroundSize: "16px 16px",
+-            }}
+-          />
+-
+-          {/* Top Section: 5 Grid Columns */}
+-          <div className="grid gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-12 lg:gap-8">
+-            {/* Column 1: Brand Logo, Description, Social Icons & Directory Link Card */}
++      <div className="mx-auto max-w-7xl">
++        <div className="rounded-[var(--radius-xl)] border border-white/10 bg-[#0b1512] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5)] sm:p-10 lg:p-12">
++          {/* Top Grid */}
++          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
++            {/* Brand Column */}
+             <div className="min-w-0 sm:col-span-2 lg:col-span-4 xl:col-span-3">
+-              {/* Brand Logo & Title */}
+-              <Link href={storefront ? `/p/${slug}` : "/"} className="flex min-w-0 items-center gap-3">
+-                <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/70 bg-white p-1.5 shadow-[0_8px_22px_rgba(0,0,0,0.28)] sm:h-16 sm:w-16 sm:p-2">
+-                  <BrandMark size={50} />
++              <Link
++                href={storefront ? `/p/${slug}` : "/"}
++                className="flex min-w-0 items-center gap-3"
++              >
++                <span className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white p-1.5 shadow-sm">
++                  <BrandMark size={42} />
+                 </span>
+                 <span className="flex min-w-0 flex-col leading-tight">
+                   <span
+-                    className="break-words text-2xl font-bold tracking-tight text-white sm:text-3xl"
++                    className="break-words text-2xl font-semibold tracking-tight text-white"
+                     style={{ fontFamily: "var(--font-display), serif" }}
+                   >
+                     {displayName}
+                   </span>
+-                  <span className="break-words text-[10px] font-bold uppercase tracking-[0.25em] text-[#2dd4bf]">
++                  <span className="break-words text-xs font-semibold uppercase tracking-[0.2em] text-teal-300">
+                     {displaySubtitle}
+                   </span>
+                 </span>
+               </Link>
+ 
+-              {/* Tagline */}
+-              <p className="mt-4 max-w-none text-xs leading-relaxed text-slate-300 sm:max-w-[280px] sm:text-sm">
++              <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                 {tagline}
+               </p>
+ 
+-              {/* Verified Badge */}
+-              <div className="mt-4 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-white/10 bg-black/40 px-3.5 py-1.5 text-xs text-slate-200 backdrop-blur-md">
+-                <ShieldCheck className="h-4 w-4 shrink-0 text-[#fde047]" />
++              <div className="mt-4 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-slate-200">
++                <ShieldCheck className="h-4 w-4 shrink-0 text-[#e6c35c]" />
+                 <span>
+-                  Licensed by the <strong className="text-[#fde047]">Pharmacy and Poisons Board</strong>
++                  Licensed by the{" "}
++                  <strong className="text-[#e6c35c]">
++                    Pharmacy and Poisons Board
++                  </strong>
+                 </span>
+               </div>
+ 
+-              {/* Social / Contact Icons Row */}
+-              <div className="mt-5 flex flex-wrap items-center gap-2.5">
++              {/* Social Links */}
++              <div className="mt-5 flex flex-wrap items-center gap-2">
+                 {platform.social.facebook && (
+                   <a
+                     href={platform.social.facebook}
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     aria-label="Facebook"
+-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-black/40 text-slate-300 shadow-sm transition-all hover:border-emerald-400/40 hover:bg-black/70 hover:text-white"
++                    className="afyvia-focus-ring flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-teal-400/40 hover:text-white"
+                   >
+                     <Facebook className="h-4 w-4" />
+                   </a>
+                 )}
+-
+                 {platform.social.instagram && (
+                   <a
+                     href={platform.social.instagram}
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     aria-label="Instagram"
+-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-black/40 text-slate-300 shadow-sm transition-all hover:border-emerald-400/40 hover:bg-black/70 hover:text-white"
++                    className="afyvia-focus-ring flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-teal-400/40 hover:text-white"
+                   >
+                     <Instagram className="h-4 w-4" />
+                   </a>
+                 )}
+-
+                 {platform.social.linkedin && (
+                   <a
+                     href={platform.social.linkedin}
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     aria-label="LinkedIn"
+-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-black/40 text-slate-300 shadow-sm transition-all hover:border-emerald-400/40 hover:bg-black/70 hover:text-white"
++                    className="afyvia-focus-ring flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-teal-400/40 hover:text-white"
+                   >
+                     <Linkedin className="h-4 w-4" />
+                   </a>
+                 )}
+-
+-                {/* WhatsApp */}
+                 <a
+                   href="https://wa.me/254790670542?text=Hello%20Afyvia%20Healthcare,%20I%20have%20an%20inquiry."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="WhatsApp"
+-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-black/40 text-slate-300 shadow-sm transition-all hover:border-emerald-400/40 hover:bg-black/70 hover:text-white"
++                  className="afyvia-focus-ring flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-teal-400/40 hover:text-white"
+                 >
+                   <MessageCircle className="h-4 w-4" />
+                 </a>
+               </div>
+ 
+-              {/* Pharmacy Network Banner Card */}
++              {/* Partner CTA Card */}
+               <Link
+                 href="/pharmacies"
+-                className="group mt-6 flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-950/40 p-3 shadow-sm backdrop-blur-md transition-all hover:border-emerald-400/60 hover:bg-emerald-950/60 sm:p-3.5"
++                className="group mt-6 flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-teal-500/25 bg-teal-950/35 p-3.5 transition-colors hover:border-teal-400/50 hover:bg-teal-950/55"
+               >
+-                <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-900/60 text-emerald-400 shadow-sm">
++                <div className="flex min-w-0 items-center gap-3">
++                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-300">
+                     <MapPin className="h-5 w-5" />
+                   </div>
+                   <div className="min-w-0">
+-                    <p className="text-[11px] font-bold leading-snug text-white sm:text-xs">Find a licensed pharmacy near you</p>
+-                    <p className="mt-0.5 text-[10px] text-slate-400 sm:text-[11px]">Browse the verified network across Kenya</p>
++                    <p className="text-xs font-semibold leading-snug text-white">
++                      Find a licensed pharmacy near you
++                    </p>
++                    <p className="mt-0.5 text-xs text-slate-400">
++                      Browse verified storefronts across Kenya
++                    </p>
+                   </div>
+                 </div>
+-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-yellow-500/40 bg-yellow-500/10 text-yellow-400 transition-all group-hover:bg-yellow-500 group-hover:text-black sm:h-9 sm:w-9">
+-                  <ArrowRight className="h-4 w-4" />
+-                </div>
++                <ArrowRight className="h-4 w-4 shrink-0 text-teal-300 transition-transform group-hover:translate-x-0.5" />
+               </Link>
+             </div>
+ 
+-            {/* Column 2: EXPLORE */}
++            {/* Explore Column */}
+             <div className="min-w-0 lg:col-span-2 xl:col-span-2">
+-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2dd4bf]">
++              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
+                 Explore
+               </p>
+-              <span className="mt-1.5 block h-0.5 w-6 rounded-full bg-[#fde047]" />
+-
+               <ul className="mt-4 space-y-2.5">
+                 {explore.map((item) => {
+                   const Icon = item.icon;
+@@ -253,10 +242,10 @@ export default function Footer({
+                     <li key={item.href}>
+                       <Link
+                         href={withBase(item.href)}
+-                        className="group flex items-center justify-between rounded-xl py-1 text-xs text-slate-300 transition-all hover:text-white"
++                        className="group flex items-center justify-between py-1 text-xs text-slate-300 transition-colors hover:text-white"
+                       >
+                         <span className="flex min-w-0 items-center gap-2">
+-                          <Icon className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-emerald-400" />
++                          <Icon className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-teal-300" />
+                           <span className="break-words">{item.label}</span>
+                         </span>
+                         <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+@@ -267,13 +256,11 @@ export default function Footer({
+               </ul>
+             </div>
+ 
+-            {/* Column 3: GET STARTED */}
++            {/* Get Started Column */}
+             <div className="min-w-0 lg:col-span-2 xl:col-span-2">
+-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2dd4bf]">
++              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
+                 Get Started
+               </p>
+-              <span className="mt-1.5 block h-0.5 w-6 rounded-full bg-[#fde047]" />
+-
+               <ul className="mt-4 space-y-2.5">
+                 {actions.map((item) => {
+                   const Icon = item.icon;
+@@ -281,10 +268,10 @@ export default function Footer({
+                     <li key={item.href}>
+                       <Link
+                         href={withBase(item.href)}
+-                        className="group flex items-center justify-between rounded-xl py-1 text-xs text-slate-300 transition-all hover:text-white"
++                        className="group flex items-center justify-between py-1 text-xs text-slate-300 transition-colors hover:text-white"
+                       >
+                         <span className="flex min-w-0 items-center gap-2">
+-                          <Icon className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-emerald-400" />
++                          <Icon className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-teal-300" />
+                           <span className="break-words">{item.label}</span>
+                         </span>
+                         <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+@@ -295,77 +282,93 @@ export default function Footer({
+               </ul>
+             </div>
+ 
+-            {/* Column 4: NETWORK */}
++            {/* Network & Emergency Column */}
+             <div className="min-w-0 lg:col-span-2 xl:col-span-2">
+-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2dd4bf]">
++              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
+                 Network
+               </p>
+-              <span className="mt-1.5 block h-0.5 w-6 rounded-full bg-[#fde047]" />
+-
+-              <ul className="mt-4 space-y-3.5 text-xs text-slate-300">
++              <ul className="mt-4 space-y-3 text-xs text-slate-300">
+                 <li className="flex items-start gap-2.5">
+-                  <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[#2dd4bf]" />
++                  <Globe className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                   <span className="min-w-0 break-words">{address}</span>
+                 </li>
+                 <li>
+                   <a
+                     href={phoneHref}
+-                    className="flex items-center gap-2.5 transition hover:text-white"
++                    className="clinical-num flex items-center gap-2.5 transition-colors hover:text-white"
+                   >
+-                    <Phone className="h-4 w-4 shrink-0 text-[#2dd4bf]" />
+-                    <span className="min-w-0 break-words font-medium">{phone}</span>
++                    <Phone className="h-4 w-4 shrink-0 text-teal-300" />
++                    <span className="min-w-0 break-words font-medium">
++                      {phone}
++                    </span>
+                   </a>
+                 </li>
+                 <li>
+                   <a
+                     href={`mailto:${email}`}
+-                    className="flex min-w-0 items-center gap-2.5 transition hover:text-white"
++                    className="flex min-w-0 items-center gap-2.5 transition-colors hover:text-white"
+                   >
+-                    <Mail className="h-4 w-4 shrink-0 text-[#2dd4bf]" />
+-                    <span className="min-w-0 break-all font-medium">{email}</span>
++                    <Mail className="h-4 w-4 shrink-0 text-teal-300" />
++                    <span className="min-w-0 break-all font-medium">
++                      {email}
++                    </span>
+                   </a>
+                 </li>
+                 <li className="flex items-start gap-2.5">
+-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#2dd4bf]" />
++                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                   <div>
+-                    <p>Mon – Sat: 8AM – 8PM</p>
+-                    <p className="mt-0.5 text-[11px] font-medium text-[#2dd4bf]">
+-                      We&apos;re here to help
++                    <p>Mon - Sat: 8AM - 8PM</p>
++                    <p className="mt-0.5 text-xs font-medium text-teal-300">
++                      Support available
+                     </p>
+                   </div>
+                 </li>
+-                <li className="rounded-xl border border-white/10 bg-black/40 p-2.5">
+-                  <a href="tel:999" className="flex items-center gap-2.5 text-rose-300 transition hover:text-rose-200">
+-                    <Headphones className="h-4 w-4 shrink-0" aria-hidden />
++                <li className="rounded-xl border border-rose-500/25 bg-rose-950/30 p-3">
++                  <a
++                    href="tel:999"
++                    className="flex items-start gap-2.5 text-rose-200 transition-colors hover:text-white"
++                  >
++                    <Headphones className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+                     <span>
+-                      <span className="block text-[11px] font-bold">Medical emergency?</span>
+-                      <span className="block text-[11px] text-slate-300">Call 999 or 112 — this site is not for emergencies.</span>
++                      <span className="block text-xs font-semibold text-rose-200">
++                        Medical emergency?
++                      </span>
++                      <span className="mt-0.5 block text-xs leading-snug text-slate-300">
++                        Call 999 or 112 immediately.
++                      </span>
+                     </span>
+                   </a>
+                 </li>
+               </ul>
+             </div>
+ 
+-            {/* Column 5: STAY IN THE LOOP Newsletter Card */}
++            {/* Newsletter Column */}
+             <div className="min-w-0 sm:col-span-2 lg:col-span-4 xl:col-span-3">
+-              <div className="rounded-3xl border border-white/10 bg-black/40 p-4 shadow-xl backdrop-blur-xl sm:p-6">
+-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2dd4bf]">
++              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
++                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
+                   Stay in the loop
+                 </p>
+-                <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
+-                  Get health tips, updates, and important news from the Afyvia network.
++                <p className="mt-2 text-xs leading-relaxed text-slate-300">
++                  Receive practical health tips and updates from the Afyvia
++                  network.
+                 </p>
+ 
+                 {newsState?.success ? (
+-                  <div className="mt-4 rounded-2xl border border-emerald-500/30 bg-emerald-950/60 p-4 text-center">
+-                    <p className="text-xs font-bold text-emerald-300">Thank you for subscribing!</p>
+-                    <p className="mt-1 text-[10px] text-slate-400">{newsState.message || "We will keep you updated."}</p>
++                  <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-950/50 p-4 text-center">
++                    <p className="text-xs font-semibold text-emerald-300">
++                      Subscribed
++                    </p>
++                    <p className="mt-1 text-xs text-slate-300">
++                      {newsState.message || "We will keep you updated."}
++                    </p>
+                   </div>
+                 ) : (
+                   <form action={newsAction} className="mt-4 space-y-3">
+-                    {slug ? <input type="hidden" name="pharmacySlug" value={slug} /> : null}
++                    {slug ? (
++                      <input type="hidden" name="pharmacySlug" value={slug} />
++                    ) : null}
+                     {newsState?.error && (
+-                      <p className="text-[11px] font-medium text-rose-400" role="alert">
++                      <p className="text-xs font-medium text-rose-300" role="alert">
+                         {newsState.error}
+                       </p>
+                     )}
+@@ -375,105 +378,112 @@ export default function Footer({
+                         name="email"
+                         required
+                         placeholder="Enter your email"
+-                        className="w-full rounded-2xl border border-white/40 bg-black/50 px-4 py-3 pr-10 text-xs text-white placeholder:text-slate-400 shadow-inner outline-none transition-colors focus:border-emerald-400"
++                        className="afyvia-field-control w-full rounded-xl border border-white/20 bg-black/40 px-3.5 py-2.5 pr-10 text-sm text-white placeholder:text-slate-400 outline-none transition-colors focus:border-teal-400"
+                       />
+-                      <Mail className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
++                      <Mail className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                     </div>
+ 
+                     <button
+                       type="submit"
+                       disabled={newsPending}
+-                      className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#d4af37] via-[#c2b036] to-[#22c55e] px-6 py-3.5 text-xs font-bold text-slate-950 shadow-lg shadow-emerald-950/40 transition-all hover:scale-[1.02] hover:brightness-110 active:scale-98 disabled:cursor-not-allowed disabled:saturate-50"
++                      className="afyvia-focus-ring afyvia-tactile flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#2dd4bf] px-5 text-sm font-semibold text-[#07110e] hover:bg-[#5eead4] disabled:cursor-not-allowed disabled:opacity-55 cursor-pointer"
+                     >
+-                      <span>{newsPending ? "Subscribing…" : "Subscribe"}</span>
+-                      <ArrowRight className="h-3.5 w-3.5" />
++                      <span>{newsPending ? "Subscribing..." : "Subscribe"}</span>
++                      <ArrowRight className="h-4 w-4" />
+                     </button>
+                   </form>
+                 )}
+ 
+-                <div className="mt-3 flex items-center justify-center gap-1.5 text-[10px] text-slate-400">
+-                  <Lock className="h-3 w-3 text-slate-500" />
++                <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-400">
++                  <Lock className="h-3.5 w-3.5 text-slate-500" />
+                   <span>We respect your privacy.</span>
+                 </div>
+               </div>
+             </div>
+           </div>
+ 
+-          {/* Middle 4-Pillar Proof Bar */}
+-          <div className="mt-10 rounded-2xl border border-white/10 bg-black/30 p-3 shadow-lg backdrop-blur-md sm:mt-12 sm:p-5">
++          {/* 4-Pillar Proof Strip */}
++          <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:mt-12 sm:p-5">
+             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-white/10">
+-              {/* Pillar 1: Quality Assured */}
+-              <div className="flex min-w-0 items-center gap-3 sm:gap-3.5 lg:px-4">
+-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-950/60 text-emerald-400 shadow-sm sm:h-11 sm:w-11">
++              <div className="flex min-w-0 items-center gap-3 lg:px-4">
++                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-300">
+                   <ShieldCheck className="h-5 w-5" />
+                 </div>
+                 <div className="min-w-0">
+-                  <p className="text-xs font-bold text-white sm:text-sm">Quality Assured</p>
+-                  <p className="mt-0.5 text-[11px] text-slate-400">
+-                    Verified pharmacies you can trust
++                  <p className="text-sm font-semibold text-white">
++                    Quality Assured
++                  </p>
++                  <p className="text-xs text-slate-400">
++                    Verified licensed pharmacies
+                   </p>
+                 </div>
+               </div>
+ 
+-              {/* Pillar 2: Fast & Reliable */}
+-              <div className="flex min-w-0 items-center gap-3 sm:gap-3.5 lg:px-4">
+-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-950/60 text-emerald-400 shadow-sm sm:h-11 sm:w-11">
++              <div className="flex min-w-0 items-center gap-3 lg:px-4">
++                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-300">
+                   <Truck className="h-5 w-5" />
+                 </div>
+                 <div className="min-w-0">
+-                  <p className="text-xs font-bold text-white sm:text-sm">Fast & Reliable</p>
+-                  <p className="mt-0.5 text-[11px] text-slate-400">
+-                    Quick service and doorstep delivery
++                  <p className="text-sm font-semibold text-white">
++                    Fast &amp; Reliable
++                  </p>
++                  <p className="text-xs text-slate-400">
++                    Pickup or doorstep delivery
+                   </p>
+                 </div>
+               </div>
+ 
+-              {/* Pillar 3: 24/7 Support */}
+-              <div className="flex min-w-0 items-center gap-3 sm:gap-3.5 lg:px-4">
+-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-950/60 text-emerald-400 shadow-sm sm:h-11 sm:w-11">
++              <div className="flex min-w-0 items-center gap-3 lg:px-4">
++                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-300">
+                   <Headphones className="h-5 w-5" />
+                 </div>
+                 <div className="min-w-0">
+-                  <p className="text-xs font-bold text-white sm:text-sm">24/7 Support</p>
+-                  <p className="mt-0.5 text-[11px] text-slate-400">
+-                    Our team is always here to help
++                  <p className="text-sm font-semibold text-white">
++                    Dedicated Support
++                  </p>
++                  <p className="text-xs text-slate-400">
++                    Real pharmacists when you need help
+                   </p>
+                 </div>
+               </div>
+ 
+-              {/* Pillar 4: Secure & Private */}
+-              <div className="flex min-w-0 items-center gap-3 sm:gap-3.5 lg:px-4">
+-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-950/60 text-emerald-400 shadow-sm sm:h-11 sm:w-11">
++              <div className="flex min-w-0 items-center gap-3 lg:px-4">
++                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-300">
+                   <Lock className="h-5 w-5" />
+                 </div>
+                 <div className="min-w-0">
+-                  <p className="text-xs font-bold text-white sm:text-sm">Secure & Private</p>
+-                  <p className="mt-0.5 text-[11px] text-slate-400">
+-                    Your health data is protected
++                  <p className="text-sm font-semibold text-white">
++                    Secure &amp; Private
++                  </p>
++                  <p className="text-xs text-slate-400">
++                    Your health records stay protected
+                   </p>
+                 </div>
+               </div>
+             </div>
+           </div>
+ 
+-          {/* Bottom Sub-Footer Bar */}
++          {/* Bottom Bar */}
+           <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-center text-xs text-slate-400 sm:flex-row sm:text-left">
+-            <p>© {new Date().getFullYear()} Afyvia Pharmacy Network. All rights reserved.</p>
++            <p>
++              &copy; {new Date().getFullYear()} Afyvia Pharmacy Network. All
++              rights reserved.
++            </p>
+ 
+             <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-slate-300 sm:justify-start">
+-              <Heart className="h-3.5 w-3.5 text-emerald-400 fill-emerald-400/30" />
++              <Heart className="h-3.5 w-3.5 fill-teal-400/30 text-teal-300" />
+               <span>
+                 Proudly serving communities across{" "}
+-                <span className="font-semibold text-emerald-400">Kenya</span>
++                <span className="font-semibold text-teal-300">Kenya</span>
+               </span>
+             </div>
+ 
+             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-400 sm:justify-end">
+-              <Link href="/privacy" className="transition hover:text-white">
++              <Link href="/privacy" className="transition-colors hover:text-white">
+                 Privacy Policy
+               </Link>
+-              <span>•</span>
+-              <Link href="/terms" className="transition hover:text-white">
++              <span aria-hidden="true">/</span>
++              <Link href="/terms" className="transition-colors hover:text-white">
+                 Terms of Service
+               </Link>
+             </div>
+diff --git a/app/components/MedicineCatalogCard.tsx b/app/components/MedicineCatalogCard.tsx
+index df8803d..7e3e65e 100755
+--- a/app/components/MedicineCatalogCard.tsx
++++ b/app/components/MedicineCatalogCard.tsx
+@@ -1,13 +1,14 @@
+ "use client";
+ 
+-import { distanceLabel } from "@/app/lib/proximity";
+ import Link from "next/link";
+-import { ArrowRight, ArrowUpRight } from "lucide-react";
+-import styles from "./care/CarePages.module.css";
++import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
++import { distanceLabel } from "@/app/lib/proximity";
+ import TenantLink from "@/app/components/TenantLink";
+ import { formatPrice } from "@/app/lib/format";
+ import { resolveMedicineImage } from "@/app/lib/media-fallbacks";
+ import { ResilientImage } from "@/app/components/listing/pieces";
++import { Badge } from "@/app/components/ui";
++import { INTERACTIVE_CARD_CLASS } from "@/app/lib/motion";
+ 
+ /** Shape used by the public medicines grid (server catalog + image search). */
+ export type MedicineCatalogItem = {
+@@ -44,44 +45,112 @@ export default function MedicineCatalogCard({
+   badge?: string | null;
+ }) {
+   const master = item.medicationMaster;
+-  const inStock = (item.availableStock !== undefined ? item.availableStock : item.currentStock) > 0;
++  const inStock =
++    (item.availableStock !== undefined
++      ? item.availableStock
++      : item.currentStock) > 0;
+   const href = item.href || `/medicines/${item.slug}`;
+-  const resolvedImg = resolveMedicineImage(master.imageUrl, master.category, master.name);
++  const isRxOnly = item.prescriptionRequired && !item.overTheCounter;
++  const resolvedImg = resolveMedicineImage(
++    master.imageUrl,
++    master.category,
++    master.name,
++  );
+   const fallbackImg = resolveMedicineImage(null, master.category, master.name);
++  const distText =
++    item.distanceKm != null ? distanceLabel(item.distanceKm) : null;
+ 
+   return (
+-    <article className={styles.serviceCard}>
+-      <TenantLink href={href} className={styles.medicineImage} aria-label={`View ${master.name}`}>
++    <article
++      className={`group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)] ${INTERACTIVE_CARD_CLASS}`}
++    >
++      <TenantLink
++        href={href}
++        className="relative block aspect-[4/3] w-full overflow-hidden bg-[var(--bg-surface-subtle)]"
++        aria-label={`View ${master.name}`}
++      >
+         <ResilientImage
+           src={resolvedImg}
+           fallbackSrc={fallbackImg}
+           alt={master.name}
+           sizes="(max-width: 640px) 50vw, 25vw"
+-          className="object-cover transition-transform duration-300 hover:scale-105"
++          className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+         />
+-        <span className={styles.badge}>
+-          {item.prescriptionRequired && !item.overTheCounter ? "Prescription required" : "OTC"}
+-        </span>
++        <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
++          <Badge
++            tone={isRxOnly ? "warning" : "success"}
++            className="backdrop-blur-md shadow-xs"
++          >
++            {isRxOnly ? "Rx Required" : "OTC"}
++          </Badge>
++        </div>
+       </TenantLink>
+-      <div className={styles.medicineBody}>
+-        <span className={styles.medicineCategory}>{master.category?.replace(/[-_]+/g, " ") || "Medicine"}</span>
+-        <TenantLink href={href}>
+-          <h3>{master.name}</h3>
++
++      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
++        <div className="flex items-center justify-between gap-2">
++          <span className="truncate text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
++            {master.category?.replace(/[-_]+/g, " ") || "Medicine"}
++          </span>
++          {distText && (
++            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[var(--brand-primary)]">
++              <MapPin className="h-3 w-3" aria-hidden="true" />
++              {distText}
++            </span>
++          )}
++        </div>
++
++        <TenantLink href={href} className="mt-1.5 block">
++          <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[var(--brand-primary)] sm:text-base">
++            {master.name}
++          </h3>
+         </TenantLink>
+-        {badge && <p>{badge}</p>}
+-        {item.distanceKm != null && <p className="text-xs font-semibold text-[var(--brand)]">{distanceLabel(item.distanceKm)}</p>}
+-        <span className={styles.medicineStock} data-stock={inStock}>
+-          {inStock ? "Listed in stock" : "Currently unavailable"}
+-        </span>
++
++        {badge && (
++          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
++            {badge}
++          </p>
++        )}
++
++        <div className="mt-2.5 flex items-center gap-1.5 text-xs font-medium">
++          <span
++            className={`h-2 w-2 shrink-0 rounded-full ${
++              inStock
++                ? "bg-[var(--status-success)]"
++                : "bg-[var(--text-tertiary)]"
++            }`}
++            aria-hidden="true"
++          />
++          <span
++            className={
++              inStock
++                ? "text-[var(--status-success)]"
++                : "text-[var(--text-tertiary)]"
++            }
++          >
++            {inStock ? "In stock" : "Currently unavailable"}
++          </span>
++        </div>
++
+         {item.pharmacy && (
+-          <Link href={`/pharmacies/${item.pharmacy.slug}`} className={styles.provider}>
+-            About {item.pharmacy.name}
+-            <ArrowUpRight size={12} aria-hidden />
++          <Link
++            href={`/pharmacies/${item.pharmacy.slug}`}
++            className="mt-2 inline-flex items-center gap-1 truncate text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-primary)]"
++          >
++            <span className="truncate">{item.pharmacy.name}</span>
++            <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+           </Link>
+         )}
+-        <TenantLink href={href} className={styles.serviceFoot}>
+-          <strong>KES {formatPrice(Number(item.price))}</strong>
+-          <ArrowRight size={16} aria-hidden />
++
++        <TenantLink
++          href={href}
++          className="mt-auto flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[var(--text-primary)]"
++        >
++          <strong className="clinical-num text-sm font-semibold tracking-tight sm:text-base">
++            KES {formatPrice(Number(item.price))}
++          </strong>
++          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-[var(--brand-primary)] group-hover:text-[var(--brand-on-primary)]">
++            <ArrowRight className="h-4 w-4" aria-hidden="true" />
++          </span>
+         </TenantLink>
+       </div>
+     </article>
+diff --git a/app/components/landing/CareFirstHero.module.css b/app/components/landing/CareFirstHero.module.css
+deleted file mode 100755
+index ab59d49..0000000
+--- a/app/components/landing/CareFirstHero.module.css
++++ /dev/null
+@@ -1,556 +0,0 @@
+-.search { composes: liquid from "../care/LiquidGlass.module.css"; }
+-.floatingNote { composes: liquid from "../care/LiquidGlass.module.css"; }
+-.hero {
+-  max-width: 1380px;
+-  margin: auto;
+-  min-width: 0;
+-  padding: calc(var(--public-header-offset) - 0.25rem) 35px 38px;
+-}
+-.topline {
+-  display: flex;
+-  justify-content: space-between;
+-  gap: 20px;
+-  align-items: center;
+-  margin-bottom: 24px;
+-  font-size: 9px;
+-  letter-spacing: 0.14em;
+-  color: var(--muted);
+-  font-weight: 650;
+-}
+-.topline > span,
+-.topline a {
+-  display: flex;
+-  align-items: center;
+-  gap: 9px;
+-}
+-.topline i {
+-  width: 6px;
+-  height: 6px;
+-  border-radius: 50%;
+-  background: var(--brand);
+-}
+-.topline a {
+-  letter-spacing: 0;
+-  font-size: 11px;
+-}
+-.scene {
+-  position: relative;
+-  min-height: 530px;
+-  display: grid;
+-  grid-template-columns: 1.05fr 1.15fr;
+-  align-items: center;
+-}
+-.copy {
+-  position: relative;
+-  z-index: 2;
+-  min-width: 0;
+-  padding: 40px 0 50px;
+-  pointer-events: none;
+-}
+-.copy > * {
+-  pointer-events: auto;
+-}
+-.eyebrow {
+-  font-size: 10px;
+-  letter-spacing: 0.16em;
+-  font-weight: 750;
+-  color: var(--brand);
+-  margin-bottom: 24px;
+-}
+-.copy h1 {
+-  font:
+-    450 clamp(42px, 4.7vw, 70px)/1.055 var(--font-display),
+-    Georgia,
+-    serif;
+-  letter-spacing: -0.055em;
+-  max-width: 650px;
+-  text-wrap: balance;
+-  white-space: nowrap;
+-}
+-.copy h1 em {
+-  font-weight: 400;
+-  color: var(--brand);
+-}
+-.intro {
+-  font-size: 15px;
+-  color: var(--muted);
+-  line-height: 1.9;
+-  margin: 25px 0 28px;
+-  max-width: 445px;
+-}
+-.photo {
+-  position: absolute;
+-  right: 0;
+-  top: 0;
+-  bottom: 0;
+-  width: 56%;
+-  border-radius: 34px;
+-  overflow: hidden;
+-  background: var(--brand-soft);
+-  box-shadow: 0 22px 65px #193b241c;
+-}
+-.photo > img {
+-  object-fit: cover;
+-  object-position: 64% 50%;
+-  transition: transform 1.2s;
+-}
+-.scene:hover .photo > img {
+-  transform: scale(1.025);
+-}
+-.photoShade {
+-  position: absolute;
+-  inset: 0;
+-  background: linear-gradient(90deg, var(--background), transparent 28%);
+-  pointer-events: none;
+-}
+-.search {
+-  display: flex;
+-  align-items: center;
+-  gap: 15px;
+-  border-radius: 20px;
+-  border: 1px solid var(--care-border);
+-  background: var(--care-glass);
+-  backdrop-filter: blur(28px);
+-  box-shadow: 0 14px 45px #16372516;
+-  padding: 14px 14px 14px 20px;
+-  width: calc(100% + 32px);
+-  position: relative;
+-  z-index: 3;
+-  max-width: 600px;
+-  min-width: 0;
+-}
+-.search > svg {
+-  color: var(--brand);
+-  flex-shrink: 0;
+-}
+-.search > div {
+-  min-width: 0;
+-  flex: 1;
+-}
+-.search label {
+-  display: block;
+-  font-size: 10px;
+-  font-weight: 650;
+-  color: var(--muted);
+-  margin-bottom: 6px;
+-}
+-.search input {
+-  background: transparent;
+-  font-size: 14px;
+-  width: 100%;
+-  color: var(--foreground);
+-  padding: 2px 0;
+-  outline: none;
+-  border: 0;
+-  box-shadow: none;
+-  border-radius: 0;
+-  -webkit-appearance: none;
+-}
+-.search input:focus,
+-.search input:focus-visible {
+-  outline: none;
+-  box-shadow: none;
+-  background: transparent;
+-}
+-.search input::placeholder {
+-  color: var(--muted);
+-  opacity: 1;
+-}
+-.search:focus-within {
+-  outline: none;
+-  border-color: var(--brand);
+-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 24%, transparent), 0 14px 45px #16372516;
+-}
+-.search button {
+-  width: 48px;
+-  height: 48px;
+-  flex-shrink: 0;
+-  display: grid;
+-  place-items: center;
+-  border-radius: 15px;
+-  background: var(--foreground);
+-  color: var(--background);
+-}
+-.searchFoot {
+-  display: flex;
+-  align-items: center;
+-  justify-content: space-between;
+-  gap: 14px;
+-  max-width: 525px;
+-  margin-top: 17px;
+-  font-size: 10px;
+-  color: var(--muted);
+-}
+-.searchFoot > span,
+-.searchFoot a {
+-  display: flex;
+-  align-items: center;
+-  gap: 5px;
+-}
+-.searchFoot a {
+-  color: var(--brand);
+-  font-weight: 650;
+-}
+-.floatingNote {
+-  position: absolute;
+-  bottom: 37px;
+-  left: 23%;
+-  right: 25px;
+-  display: flex;
+-  align-items: center;
+-  gap: 15px;
+-  background: var(--care-glass);
+-  backdrop-filter: blur(25px);
+-  border: 1px solid var(--care-border);
+-  border-radius: 20px;
+-  box-shadow: var(--glass-shadow);
+-  padding: 20px;
+-  color: var(--foreground);
+-}
+-.floatingNote > div {
+-  flex: 1;
+-}
+-.floatingNote > div > span {
+-  display: block;
+-  font-size: 8px;
+-  letter-spacing: 0.1em;
+-  margin-bottom: 7px;
+-  color: var(--muted);
+-}
+-.floatingNote strong {
+-  font:
+-    450 23px/1.15 var(--font-display),
+-    Georgia,
+-    serif;
+-  letter-spacing: -0.025em;
+-}
+-.roundIcon {
+-  display: grid;
+-  place-items: center;
+-  width: 45px;
+-  height: 45px;
+-  border-radius: 50%;
+-  background: var(--brand-soft);
+-  flex-shrink: 0;
+-}
+-.credit {
+-  position: absolute;
+-  right: 24px;
+-  bottom: 12px;
+-  color: #fff;
+-  text-shadow: 0 1px 4px #000;
+-  font-size: 8px;
+-}
+-.paths {
+-  display: grid;
+-  grid-template-columns: repeat(3, minmax(0, 1fr));
+-  gap: 16px;
+-  margin-top: 24px;
+-}
+-.paths > a {
+-  display: flex;
+-  gap: 15px;
+-  position: relative;
+-  min-width: 0;
+-  min-height: 44px;
+-  border-radius: 23px;
+-  padding: 27px 23px;
+-  background: var(--care-glass);
+-  border: 1px solid var(--care-border);
+-  backdrop-filter: blur(25px);
+-  box-shadow: 0 10px 35px #173c3009;
+-  transition:
+-    transform 0.25s,
+-    box-shadow 0.25s;
+-}
+-.paths > a:hover {
+-  transform: translateY(-5px);
+-  box-shadow: 0 20px 40px #173c3018;
+-}
+-.pathIcon {
+-  height: 42px;
+-  width: 42px;
+-  background: var(--brand-soft);
+-  color: var(--brand);
+-  border-radius: 13px;
+-  flex-shrink: 0;
+-  display: grid;
+-  place-items: center;
+-}
+-.pathKicker {
+-  display: block;
+-  font-size: 8px;
+-  letter-spacing: 0.11em;
+-  font-weight: 750;
+-  color: var(--muted);
+-  margin: 3px 20px 9px 0;
+-}
+-.paths h2 {
+-  font:
+-    450 23px/1.15 var(--font-display),
+-    Georgia,
+-    serif;
+-  letter-spacing: -0.035em;
+-  max-width: 240px;
+-}
+-.paths p {
+-  font-size: 11px;
+-  line-height: 1.8;
+-  color: var(--muted);
+-  margin-top: 12px;
+-  max-width: 230px;
+-}
+-.pathArrow {
+-  position: absolute;
+-  right: 18px;
+-  top: 22px;
+-  color: var(--brand);
+-  width: 17px;
+-}
+-.pathCta {
+-  display: inline-flex;
+-  align-items: center;
+-  gap: 6px;
+-  margin-top: 14px;
+-  font-size: 11px;
+-  font-weight: 700;
+-  color: var(--brand-deep);
+-  background: var(--brand-soft);
+-  border-radius: 999px;
+-  padding: 7px 12px;
+-  transition: filter 0.2s;
+-}
+-.paths > a:hover .pathCta {
+-  filter: brightness(0.96);
+-}
+-.paths > a:focus-visible {
+-  outline: 2px solid var(--brand);
+-  outline-offset: 2px;
+-}
+-.note {
+-  display: flex;
+-  align-items: center;
+-  justify-content: center;
+-  gap: 8px;
+-  font-size: 10px;
+-  color: var(--muted);
+-  margin-top: 25px;
+-  line-height: 1.8;
+-}
+-.note svg {
+-  flex-shrink: 0;
+-}
+-@media (min-width: 1450px) {
+-  .hero {
+-    padding-top: calc(var(--public-header-offset) + 1.25rem);
+-  }
+-  .scene {
+-    min-height: 570px;
+-  }
+-}
+-@media (max-width: 1040px) {
+-  .paths > a {
+-    display: block;
+-    padding: 23px;
+-  }
+-  .pathIcon {
+-    margin-bottom: 16px;
+-  }
+-  .copy h1 {
+-    font-size: 55px;
+-  }
+-  .floatingNote {
+-    left: 20%;
+-    padding: 16px;
+-    gap: 10px;
+-  }
+-  .floatingNote strong {
+-    font-size: 20px;
+-  }
+-  .roundIcon {
+-    display: none;
+-  }
+-  .scene {
+-    min-height: 500px;
+-  }
+-}
+-@media (max-width: 760px) {
+-  .hero {
+-    padding: calc(var(--public-header-offset) - 1rem) 18px 28px;
+-  }
+-  .topline {
+-    margin-bottom: 8px;
+-  }
+-  .topline > a {
+-    display: none;
+-  }
+-  .scene {
+-    display: flex;
+-    flex-direction: column;
+-    min-height: 0;
+-  }
+-  .copy {
+-    width: 100%;
+-    max-width: 100%;
+-    padding: 25px 2px 23px;
+-  }
+-  .eyebrow {
+-    font-size: 9px;
+-    margin-bottom: 18px;
+-  }
+-  .copy h1 {
+-    font-size: clamp(38px, 8.8vw, 58px);
+-    white-space: normal;
+-    letter-spacing: -0.055em;
+-  }
+-  .intro {
+-    font-size: 13px;
+-    line-height: 1.9;
+-    margin: 19px 0 22px;
+-  }
+-  .desktopBreak {
+-    display: none;
+-  }
+-  .search {
+-    width: 100%;
+-    padding: 12px;
+-    gap: 10px;
+-    border-radius: 17px;
+-  }
+-  .search input {
+-    font-size: 16px;
+-  }
+-  .search label {
+-    font-size: 9px;
+-  }
+-  .search button {
+-    height: 44px;
+-    width: 44px;
+-  }
+-  .searchFoot {
+-    font-size: 9px;
+-    gap: 7px;
+-  }
+-  .photo {
+-    position: relative;
+-    width: 100%;
+-    height: 305px;
+-    min-height: 305px;
+-    border-radius: 25px;
+-    margin-top: 4px;
+-  }
+-  .photoShade {
+-    background: linear-gradient(0deg, #112d282c, transparent 50%);
+-  }
+-  .photo > img {
+-    object-position: 65% center;
+-  }
+-  .floatingNote {
+-    left: 17px;
+-    right: 17px;
+-    bottom: 28px;
+-    padding: 16px;
+-  }
+-  .floatingNote strong {
+-    font-size: 21px;
+-  }
+-  .roundIcon {
+-    display: grid;
+-    width: 41px;
+-    height: 41px;
+-  }
+-  .floatingNote strong br {
+-    display: none;
+-  }
+-  .paths {
+-    grid-template-columns: 1fr;
+-    gap: 12px;
+-    margin-top: 17px;
+-  }
+-  .paths > a {
+-    display: flex;
+-    gap: 16px;
+-    padding: 22px;
+-  }
+-  .pathIcon {
+-    margin: 0;
+-  }
+-  .paths h2 {
+-    font-size: 25px;
+-    max-width: 270px;
+-  }
+-  .paths p {
+-    max-width: 270px;
+-    font-size: 12px;
+-    margin-top: 9px;
+-  }
+-  .pathKicker {
+-    font-size: 8px;
+-  }
+-  .note {
+-    align-items: flex-start;
+-    justify-content: flex-start;
+-    font-size: 10px;
+-    padding: 0 3px;
+-  }
+-  .note a {
+-    padding-block: 0.35rem;
+-  }
+-}
+-
+-/* The light landing theme places the hero over a photographic composition.
+-   Give the copy its own quiet reading surface so body text never depends on
+-   the image behind it for contrast. */
+-:global(html[data-theme="light"]) .hero .copy {
+-  margin: -16px 0 -16px -18px;
+-  padding: 56px 18px 66px;
+-  border: 1px solid color-mix(in srgb, var(--brand) 12%, var(--line-2));
+-  border-radius: 28px;
+-  background: color-mix(in srgb, var(--card-elev) 88%, transparent);
+-  box-shadow: var(--shadow-sm);
+-  -webkit-backdrop-filter: blur(18px);
+-  backdrop-filter: blur(18px);
+-}
+-
+-:global(html[data-theme="light"]) .hero .search {
+-  background: color-mix(in srgb, var(--card-elev) 92%, transparent);
+-  border-color: color-mix(in srgb, var(--brand) 18%, var(--line-2));
+-  box-shadow: var(--shadow-md);
+-}
+-
+-@media (max-width: 760px) {
+-  :global(html[data-theme="light"]) .hero .copy {
+-    margin: -8px -2px 0;
+-    padding: 34px 14px 28px;
+-    border-radius: 22px;
+-  }
+-}
+-@media (prefers-reduced-motion: reduce) {
+-  .paths > a,
+-  .photo > img {
+-    transition: none;
+-  }
+-  .paths > a:hover {
+-    transform: none;
+-  }
+-}
+-
+-.floatingNote { color: var(--foreground); animation: floatGlass 8s ease-in-out infinite; }
+-.floatingNote > div > span { color: var(--muted); }
+-.roundIcon { background: var(--care-glass); border: 1px solid var(--care-border); }
+-.copy > * { animation: riseIn .9s cubic-bezier(.16,1,.3,1) both; }
+-.copy > :nth-child(2) { animation-delay: 80ms; }
+-.copy > :nth-child(3) { animation-delay: 150ms; }
+-.copy > :nth-child(4) { animation-delay: 220ms; }
+-.paths > a:hover .pathIcon { rotate: -7deg; scale: 1.08; }
+-.pathIcon, .pathArrow { transition: rotate .45s, scale .45s, translate .45s; }
+-.paths > a:hover .pathArrow { translate: 3px -3px; }
+-@keyframes riseIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+-@keyframes floatGlass { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+-@media (prefers-reduced-motion: reduce) {
+-  .floatingNote, .copy > * { animation: none; }
+-  .pathIcon, .pathArrow { transition: none; }
+-  .paths > a:hover .pathIcon { rotate: none; scale: none; }
+-  .paths > a:hover .pathArrow { translate: none; }
+-  .scene:hover .photo > img { transform: none; }
+-}
+diff --git a/app/components/landing/CareFirstHero.tsx b/app/components/landing/CareFirstHero.tsx
+index 54e2bac..848cdee 100755
+--- a/app/components/landing/CareFirstHero.tsx
++++ b/app/components/landing/CareFirstHero.tsx
+@@ -1,168 +1,244 @@
+ import Image from "next/image";
+ import Link from "next/link";
+ import {
+-  ArrowRight,
+   ArrowUpRight,
+   Check,
+   FileUp,
+   HeartPulse,
+   Pill,
+   RotateCw,
+-  Search,
++  ShieldCheck,
++  Stethoscope,
+ } from "lucide-react";
+-import glass from "../care/LiquidGlass.module.css";
+-import styles from "./CareFirstHero.module.css";
++import { Badge } from "@/app/components/ui";
++import { INTERACTIVE_CARD_CLASS } from "@/app/lib/motion";
++import HeroSearchBar from "./HeroSearchBar";
++
++const CARE_PATHWAYS = [
++  {
++    href: "/prescription",
++    kicker: "Have a prescription?",
++    title: "Upload prescription",
++    description:
++      "Snap a photo, review the medicine names, and see real stock nearby.",
++    cta: "Upload photo",
++    icon: FileUp,
++  },
++  {
++    href: "/refill",
++    kicker: "Keep your care going",
++    title: "Request a refill",
++    description:
++      "Start with the medicine you take regularly and check live availability.",
++    cta: "Check refill",
++    icon: RotateCw,
++  },
++  {
++    href: "/services",
++    kicker: "Preventive care",
++    title: "Book screenings & vaccines",
++    description:
++      "Blood pressure checks, vaccines, and everyday clinical services near you.",
++    cta: "Browse services",
++    icon: HeartPulse,
++  },
++  {
++    href: "/how-do-you-feel",
++    kicker: "Not sure what you need?",
++    title: "Check your symptoms",
++    description:
++      "Guided self-care triage with safe OTC suggestions and pharmacist escalation.",
++    cta: "Start check-in",
++    icon: Stethoscope,
++  },
++] as const;
+ 
+ export default function CareFirstHero() {
+   return (
+-    <section className={styles.hero}>
+-      <div className={styles.topline}>
+-        <span>
+-          <i /> A LITTLE CLOSER TO FEELING BETTER
+-        </span>
+-        <Link href="/about">
+-          Care, connected <ArrowUpRight size={14} aria-hidden />
+-        </Link>
+-      </div>
+-      <div className={styles.scene}>
+-        <div className={styles.copy}>
+-          <p className={styles.eyebrow}>AFYVIA · KENYA&apos;S CONNECTED PHARMACY NETWORK</p>
+-          <h1>
+-            <span className="sr-only">Afyvia Pharmacy Network: </span>
+-            Find what you need.
+-            <br />
+-            <em>Feel cared for.</em>
+-          </h1>
+-          <p className={styles.intro}>
+-            Your medicines. Your refills. Your everyday care.
+-            <br className={styles.desktopBreak} /> Discover what’s available,
+-            all in one place.
+-          </p>
+-          <form
+-            action="/medicines"
+-            method="GET"
+-            className={styles.search}
+-            role="search"
++    <section className="surface-editorial overflow-hidden px-4 pb-12 pt-6 sm:px-6 md:pb-16 md:pt-10 lg:px-8">
++      <div className="afyvia-aurora-mesh" aria-hidden="true" />
++
++      <div className="mx-auto max-w-6xl">
++        {/* Subtle editorial topline */}
++        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4 text-xs text-[var(--text-secondary)]">
++          <div className="inline-flex items-center gap-2 font-medium">
++            <Badge tone="brand" dot pulse>
++              Kenya&apos;s Connected Pharmacy Network
++            </Badge>
++          </div>
++          <Link
++            href="/about"
++            className="inline-flex items-center gap-1 font-semibold text-[var(--brand-primary)] hover:underline underline-offset-4"
+           >
+-            <Search size={21} aria-hidden />
+-            <div>
+-              <label htmlFor="care-medicine">What can we help you find?</label>
+-              <input
+-                id="care-medicine"
+-                name="q"
+-                type="search"
+-                placeholder="Medicine name, brand or generic"
+-              />
++            How Afyvia connects care
++            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
++          </Link>
++        </div>
++
++        {/* Asymmetric 2-column flagship editorial hero */}
++        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
++          <div className="afyvia-animate-in lg:col-span-7">
++            <h1
++              className="text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)] sm:text-5xl lg:text-[3.5rem]"
++              style={{ fontFamily: "var(--font-display), Georgia, serif" }}
++            >
++              <span className="sr-only">Afyvia Pharmacy Network: </span>
++              Find what you need.
++              <br />
++              <em className="font-normal italic text-[var(--brand-primary)]">
++                Feel cared for.
++              </em>
++            </h1>
++
++            <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
++              Your medicines, refills, and everyday pharmacy care across Kenya.
++              Compare real local stock and KES prices in one calm place.
++            </p>
++
++            <div className="mt-7">
++              <HeroSearchBar />
++            </div>
++
++            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
++              <div className="flex flex-wrap items-center gap-4">
++                <span className="inline-flex items-center gap-1.5 font-medium">
++                  <Check
++                    className="h-3.5 w-3.5 text-[var(--status-success)]"
++                    aria-hidden="true"
++                  />
++                  No account needed to browse
++                </span>
++                <span className="inline-flex items-center gap-1.5 font-medium">
++                  <ShieldCheck
++                    className="h-3.5 w-3.5 text-[var(--accent-warm)]"
++                    aria-hidden="true"
++                  />
++                  PPB-licensed pharmacies
++                </span>
++              </div>
++              <Link
++                href="/medicines"
++                className="inline-flex items-center gap-1 font-semibold text-[var(--brand-primary)] hover:underline underline-offset-4"
++              >
++                Browse all medicines
++                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
++              </Link>
+             </div>
+-            <button type="submit" aria-label="Search medicines">
+-              <ArrowRight size={21} aria-hidden />
+-            </button>
+-          </form>
+-          <div className={styles.searchFoot}>
+-            <span>
+-              <Check size={13} aria-hidden /> No account needed to explore
+-            </span>
+-            <Link href="/medicines">
+-              Browse medicines <ArrowUpRight size={13} aria-hidden />
+-            </Link>
+           </div>
+-        </div>
+-        <div className={styles.photo}>
+-          <Image
+-            src="/images/care/editorial-pharmacy.png"
+-            alt="Illustrative scene of a pharmacist helping a customer"
+-            fill
+-            priority
+-            sizes="(max-width: 760px) 100vw, 58vw"
+-          />
+-          <div className={styles.photoShade} />
+-          <div className={styles.floatingNote}>
+-            <span className={styles.roundIcon}>
+-              <HeartPulse size={23} aria-hidden />
+-            </span>
+-            <div>
+-              <span>CARE STARTS WITH A CONNECTION</span>
+-              <strong>
+-                A more human way
+-                <br />
+-                to find your care.
+-              </strong>
++
++          {/* Right studio editorial card */}
++          <div className="relative lg:col-span-5">
++            <div className="relative aspect-[4/4.3] overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] shadow-[var(--elev-3)]">
++              <Image
++                src="/images/care/editorial-pharmacy.png"
++                alt="Illustrative scene of a pharmacist helping a customer"
++                fill
++                priority
++                sizes="(max-width: 1024px) 100vw, 42vw"
++                className="object-cover"
++              />
++              <div
++                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07110e]/80 via-[#07110e]/15 to-transparent"
++                aria-hidden="true"
++              />
++
++              <div className="absolute inset-x-4 bottom-4 rounded-[var(--radius-lg)] border border-white/15 bg-[#07110e]/75 p-4 text-white backdrop-blur-md">
++                <div className="flex items-center gap-3">
++                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-300">
++                    <HeartPulse className="h-5 w-5" aria-hidden="true" />
++                  </span>
++                  <div className="min-w-0">
++                    <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
++                      Care starts with clarity
++                    </p>
++                    <p className="mt-0.5 text-sm font-medium leading-snug text-white">
++                      Verified stock, clear KES pricing, and real pharmacists.
++                    </p>
++                  </div>
++                </div>
++              </div>
++
++              <span className="absolute right-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium text-white/85 backdrop-blur-sm">
++                Illustrative imagery
++              </span>
+             </div>
+           </div>
+-          <span className={styles.credit}>Illustrative imagery</span>
+         </div>
+-      </div>
+ 
+-      <div className="mx-auto mt-10 max-w-2xl text-center md:mt-14">
+-        <p className="text-[9px] font-extrabold tracking-[.16em] text-[var(--brand)]">
+-          WHAT BRINGS YOU TODAY?
+-        </p>
+-        <h2
+-          className="mt-2 text-3xl leading-tight tracking-[-.035em] md:text-4xl"
+-          style={{ fontFamily: "var(--font-display), Georgia, serif" }}
+-        >
+-          Start with your need. <em className="font-normal text-[var(--brand)]">Not a pharmacy.</em>
+-        </h2>
+-        <p className="mx-auto mt-3 max-w-xl text-xs leading-6 text-[var(--muted)]">
+-          We’ll connect availability to the pharmacy that can actually help after we know what you need.
+-        </p>
+-      </div>
++        {/* Section intro for Care Pathways */}
++        <div className="mx-auto mt-14 max-w-2xl text-center md:mt-20">
++          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
++            What brings you today?
++          </p>
++          <h2
++            className="mt-2.5 text-3xl font-semibold leading-tight tracking-[-0.025em] text-[var(--text-primary)] sm:text-4xl"
++            style={{ fontFamily: "var(--font-display), Georgia, serif" }}
++          >
++            Start with your need.{" "}
++            <em className="font-normal italic text-[var(--brand-primary)]">
++              Not a pharmacy.
++            </em>
++          </h2>
++          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
++            Tell us what you need and we connect you directly to licensed
++            pharmacies that actually have it ready.
++          </p>
++        </div>
+ 
+-      <div className={styles.paths}>
+-        <Link className={glass.liquid} href="/prescription">
+-          <span className={styles.pathIcon}>
+-            <FileUp size={23} aria-hidden />
+-          </span>
+-          <div>
+-            <span className={styles.pathKicker}>HAVE A PRESCRIPTION?</span>
+-            <h2>Let’s find your medicines.</h2>
+-            <p>Upload a photo. Review the names. See what’s available.</p>
+-          </div>
+-          <span className={styles.pathCta}>
+-            Upload prescription
+-            <ArrowUpRight size={16} aria-hidden />
+-          </span>
+-        </Link>
+-        <Link className={glass.liquid} href="/refill">
+-          <span className={styles.pathIcon}>
+-            <RotateCw size={23} aria-hidden />
+-          </span>
+-          <div>
+-            <span className={styles.pathKicker}>KEEP YOUR CARE GOING</span>
+-            <h2>Time for a refill?</h2>
+-            <p>Start with the medicine you need. We’ll check availability.</p>
+-          </div>
+-          <span className={styles.pathCta}>
+-            Check refill availability
+-            <ArrowUpRight size={16} aria-hidden />
+-          </span>
+-        </Link>
+-        <Link className={glass.liquid} href="/services">
+-          <span className={styles.pathIcon}>
+-            <HeartPulse size={23} aria-hidden />
+-          </span>
+-          <div>
+-            <span className={styles.pathKicker}>MORE WAYS TO FEEL WELL</span>
+-            <h2>Book screenings & vaccinations.</h2>
+-            <p>Health checks, vaccines, and everyday pharmacy services near you.</p>
+-          </div>
+-          <span className={styles.pathCta}>
+-            Browse health services
+-            <ArrowUpRight size={16} aria-hidden />
++        {/* 4 Tactile Care Pathway Cards */}
++        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
++          {CARE_PATHWAYS.map((pathway) => {
++            const Icon = pathway.icon;
++            return (
++              <Link
++                key={pathway.href}
++                href={pathway.href}
++                className={`group flex flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] ${INTERACTIVE_CARD_CLASS}`}
++              >
++                <div>
++                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-soft)] text-[var(--brand-primary)] transition-colors group-hover:bg-[var(--brand-primary)] group-hover:text-[var(--brand-on-primary)]">
++                    <Icon className="h-5 w-5" aria-hidden="true" />
++                  </span>
++                  <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
++                    {pathway.kicker}
++                  </p>
++                  <h3 className="mt-1 text-base font-semibold tracking-tight text-[var(--text-primary)]">
++                    {pathway.title}
++                  </h3>
++                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
++                    {pathway.description}
++                  </p>
++                </div>
++
++                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--brand-primary)]">
++                  {pathway.cta}
++                  <ArrowUpRight
++                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
++                    aria-hidden="true"
++                  />
++                </span>
++              </Link>
++            );
++          })}
++        </div>
++
++        {/* Directory link bar */}
++        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]/70 px-4 py-3 text-center text-xs text-[var(--text-secondary)]">
++          <Pill
++            className="h-4 w-4 shrink-0 text-[var(--brand-primary)]"
++            aria-hidden="true"
++          />
++          <span>
++            Looking for a specific neighbourhood pharmacy?
+           </span>
+-        </Link>
+-      </div>
+-      <div className={`${styles.note} flex-wrap`}>
+-        <Pill size={16} aria-hidden />
+-        <span>
+-          Start with what you need. Availability connects your request to the
+-          pharmacy that can help.
+-        </span>
+-        <span aria-hidden>·</span>
+-        <Link href="/pharmacies" className="font-semibold text-[var(--brand)]">
+-          Looking for a specific pharmacy? Browse the directory
+-          <ArrowUpRight size={13} aria-hidden className="ml-0.5 inline-block align-[-1px]" />
+-        </Link>
++          <Link
++            href="/pharmacies"
++            className="inline-flex items-center gap-1 font-semibold text-[var(--brand-primary)] hover:underline underline-offset-4"
++          >
++            Browse the verified directory
++            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
++          </Link>
++        </div>
+       </div>
+     </section>
+   );
+diff --git a/app/components/landing/HeroSearchBar.tsx b/app/components/landing/HeroSearchBar.tsx
+new file mode 100644
+index 0000000..b55b7e2
+--- /dev/null
++++ b/app/components/landing/HeroSearchBar.tsx
+@@ -0,0 +1,97 @@
++"use client";
++
++import { useEffect, useRef } from "react";
++import Link from "next/link";
++import { ArrowRight, Camera, Search } from "lucide-react";
++
++/**
++ * Unified pill search bar for the homepage hero.
++ * Supports pressing `/` from anywhere on the page to jump straight to search
++ * and offers a 1-tap photo-scan shortcut to `/medicines?photo=1`.
++ */
++export default function HeroSearchBar() {
++  const inputRef = useRef<HTMLInputElement>(null);
++
++  useEffect(() => {
++    const onKeyDown = (event: KeyboardEvent) => {
++      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) {
++        return;
++      }
++      const target = event.target as HTMLElement | null;
++      const tag = target?.tagName;
++      if (
++        tag === "INPUT" ||
++        tag === "TEXTAREA" ||
++        tag === "SELECT" ||
++        target?.isContentEditable
++      ) {
++        return;
++      }
++      event.preventDefault();
++      inputRef.current?.focus();
++    };
++
++    window.addEventListener("keydown", onKeyDown);
++    return () => window.removeEventListener("keydown", onKeyDown);
++  }, []);
++
++  return (
++    <form
++      action="/medicines"
++      method="GET"
++      role="search"
++      aria-label="Search medicines and care"
++      className="group relative flex items-center gap-2 rounded-[var(--radius-xl)] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2 shadow-[var(--elev-2)] transition-[border-color,box-shadow] duration-200 focus-within:border-[var(--brand-primary)] focus-within:shadow-[var(--elev-3)]"
++    >
++      <span
++        className="ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)]"
++        aria-hidden="true"
++      >
++        <Search className="h-5 w-5" />
++      </span>
++
++      <div className="min-w-0 flex-1 py-0.5">
++        <label
++          htmlFor="care-medicine"
++          className="block text-xs font-semibold tracking-wide text-[var(--text-tertiary)]"
++        >
++          What can we help you find?
++        </label>
++        <input
++          ref={inputRef}
++          id="care-medicine"
++          name="q"
++          type="search"
++          autoComplete="off"
++          placeholder="Medicine name, brand, generic, or symptom"
++          className="afyvia-field-control w-full border-0 bg-transparent p-0 text-sm font-medium text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none sm:text-base"
++        />
++      </div>
++
++      <kbd
++        aria-hidden="true"
++        className="clinical-num hidden h-7 min-w-7 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-1.5 text-xs font-semibold text-[var(--text-tertiary)] lg:inline-flex"
++      >
++        /
++      </kbd>
++
++      <Link
++        href="/medicines?photo=1"
++        aria-label="Scan medicine photo"
++        title="Scan medicine photo"
++        className="afyvia-focus-ring afyvia-tactile inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
++      >
++        <Camera className="h-4 w-4" aria-hidden="true" />
++      </Link>
++
++      <button
++        type="submit"
++        aria-label="Search medicines"
++        className="afyvia-focus-ring afyvia-tactile inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-1)] hover:bg-[var(--brand-primary-hover)] cursor-pointer sm:px-5"
++      >
++        <span className="hidden sm:inline">Search</span>
++        <ArrowRight className="h-4 w-4" aria-hidden="true" />
++      </button>
++    </form>
++  );
++}
+diff --git a/app/page.tsx b/app/page.tsx
+index 4ca5f09..725e1ee 100755
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -1,74 +1,187 @@
+ import Image from "next/image";
+ import Link from "next/link";
+-import { ArrowRight } from "lucide-react";
++import {
++  ArrowRight,
++  Building2,
++  MapPin,
++  ShieldCheck,
++  Smartphone,
++} from "lucide-react";
+ import { platform } from "@/app/lib/data";
+ import CareFirstHero from "./components/landing/CareFirstHero";
++import { Badge, Card } from "./components/ui";
++
+ export const metadata = {
+   title: `${platform.name} — Kenya's Connected Pharmacy Network`,
+   description: platform.description,
+   alternates: { canonical: "/" },
+ };
++
++const HOW_IT_WORKS = [
++  {
++    step: "01",
++    title: "Start with your need",
++    text: "Search a medicine by brand or generic name, upload a prescription photo, or pick a clinical service.",
++  },
++  {
++    step: "02",
++    title: "Compare real local stock and KES prices",
++    text: "See which licensed pharmacies actually carry what you need, with transparent pricing before you travel.",
++  },
++  {
++    step: "03",
++    title: "Continue with confidence",
++    text: "Reserve for pickup, request doorstep delivery, or pay smoothly via M-Pesa with pharmacist guidance.",
++  },
++] as const;
++
++const TRUST_PILLARS = [
++  {
++    icon: ShieldCheck,
++    title: "PPB-Verified Pharmacies",
++    description:
++      "Every partner pharmacy on the network is licensed and reviewed for authentic clinical dispensing.",
++  },
++  {
++    icon: MapPin,
++    title: "Live Local Availability",
++    description:
++      "No more calling five shops to ask if your prescription is in stock. Check real shelves near you.",
++  },
++  {
++    icon: Smartphone,
++    title: "Built for Kenyan Care",
++    description:
++      "Clear KES pricing, seamless M-Pesa checkout, WhatsApp pharmacist handoffs, and refill reminders.",
++  },
++] as const;
++
+ export default function MarketplacePage() {
+   return (
+     <>
+       <CareFirstHero />
+-      <section className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-2 md:items-center md:gap-16 md:py-20">
+-        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
+-          <Image
+-            src="/images/care/medicine-still-life.png"
+-            alt="Illustrative medicine supplies in morning light"
+-            fill
+-            sizes="(max-width: 760px) 100vw, 45vw"
+-            className="object-cover"
+-          />
++
++      {/* 3-Step Clinical Editorial Flow */}
++      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
++        <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
++          <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] shadow-[var(--elev-2)]">
++            <Image
++              src="/images/care/medicine-still-life.png"
++              alt="Illustrative medicine supplies in morning light"
++              fill
++              sizes="(max-width: 768px) 100vw, 48vw"
++              className="object-cover"
++            />
++          </div>
++
++          <div>
++            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
++              Less searching. More living.
++            </p>
++            <h2
++              className="mt-3 text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--text-primary)] sm:text-4xl"
++              style={{ fontFamily: "var(--font-display), Georgia, serif" }}
++            >
++              Your next step,
++              <br />
++              <em className="font-normal italic text-[var(--brand-primary)]">
++                made a little simpler.
++              </em>
++            </h2>
++
++            <ol className="mt-8 space-y-6">
++              {HOW_IT_WORKS.map((item) => (
++                <li key={item.step} className="flex gap-4">
++                  <span className="clinical-num mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-xs font-semibold text-[var(--brand-primary)]">
++                    {item.step}
++                  </span>
++                  <div>
++                    <h3 className="text-sm font-semibold text-[var(--text-primary)]">
++                      {item.title}
++                    </h3>
++                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
++                      {item.text}
++                    </p>
++                  </div>
++                </li>
++              ))}
++            </ol>
++
++            <div className="mt-8 flex flex-wrap items-center gap-4">
++              <Link
++                href="/medicines"
++                className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--brand-primary)] px-5 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-1)] hover:bg-[var(--brand-primary-hover)]"
++              >
++                Browse medicines and prices
++                <ArrowRight className="h-4 w-4" aria-hidden="true" />
++              </Link>
++              <Link
++                href="/pharmacies"
++                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--brand-primary)]"
++              >
++                Explore pharmacies
++                <ArrowRight className="h-4 w-4" aria-hidden="true" />
++              </Link>
++            </div>
++          </div>
+         </div>
+-        <div>
+-          <p className="text-[10px] font-bold tracking-[.18em] text-[var(--brand)]">
+-            LESS SEARCHING. MORE LIVING.
+-          </p>
+-          <h2
+-            className="mt-5 text-4xl leading-[1.1] tracking-tight"
+-            style={{ fontFamily: "var(--font-display), serif" }}
+-          >
+-            Your next step,
+-            <br />
+-            <em className="text-[var(--brand)]">made a little simpler.</em>
+-          </h2>
+-          <div className="mt-8 space-y-6">
+-            {[
+-              [
+-                "01",
+-                "Start with your need",
+-                "Search a medicine, upload a prescription, or explore a service.",
+-              ],
+-              [
+-                "02",
+-                "See what’s available",
+-                "Review real listings, prices, and the details that matter.",
+-              ],
+-              [
+-                "03",
+-                "Continue with confidence",
+-                "Request your medicine or book a service. Explore the pharmacy’s profile whenever you need to.",
+-              ],
+-            ].map(([n, title, text]) => (
+-              <div key={n} className="flex gap-4">
+-                <span className="text-xs text-[var(--brand)] pt-1">{n}</span>
+-                <div>
+-                  <h3 className="text-sm font-semibold">{title}</h3>
+-                  <p className="mt-2 text-xs leading-6 text-[var(--muted)]">
+-                    {text}
++      </section>
++
++      {/* Network Proof & Pharmacy Partner Band */}
++      <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]/55 px-4 py-14 sm:px-6 md:py-20 lg:px-8">
++        <div className="mx-auto max-w-6xl">
++          <div className="grid gap-4 md:grid-cols-3">
++            {TRUST_PILLARS.map((pillar) => {
++              const Icon = pillar.icon;
++              return (
++                <Card key={pillar.title} className="flex flex-col gap-3">
++                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-soft)] text-[var(--brand-primary)]">
++                    <Icon className="h-5 w-5" aria-hidden="true" />
++                  </span>
++                  <h3 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
++                    {pillar.title}
++                  </h3>
++                  <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
++                    {pillar.description}
+                   </p>
+-                </div>
+-              </div>
+-            ))}
++                </Card>
++              );
++            })}
++          </div>
++
++          <div className="mt-8 flex flex-col items-start justify-between gap-6 rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)] sm:p-8 md:flex-row md:items-center">
++            <div className="max-w-xl">
++              <Badge tone="warm">For Pharmacy Owners</Badge>
++              <h2
++                className="mt-3 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl"
++                style={{ fontFamily: "var(--font-display), Georgia, serif" }}
++              >
++                Run a licensed pharmacy in Kenya?
++              </h2>
++              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
++                Launch your branded digital storefront, manage refills and
++                dispensing records, and connect directly with patients searching
++                near you.
++              </p>
++            </div>
++
++            <div className="flex flex-wrap items-center gap-3">
++              <Link
++                href="/onboard"
++                className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--brand-primary)] px-5 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-1)] hover:bg-[var(--brand-primary-hover)]"
++              >
++                <Building2 className="h-4 w-4" aria-hidden="true" />
++                Join Afyvia
++              </Link>
++              <Link
++                href="/for-pharmacies"
++                className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
++              >
++                Learn more
++                <ArrowRight className="h-4 w-4" aria-hidden="true" />
++              </Link>
++            </div>
+           </div>
+-          <Link
+-            href="/medicines"
+-            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[var(--brand)] underline-offset-4 hover:underline"
+-          >
+-            Browse medicines and prices <ArrowRight size={17} aria-hidden />
+-          </Link>
+         </div>
+       </section>
+     </>
+-- 
+2.39.5
+
