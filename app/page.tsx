@@ -201,7 +201,7 @@ export default function MarketplacePage() {
                   <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                     {pillar.description}
                   </p>
-                </Card>
+                </div>
               );
             })}
           </div>
