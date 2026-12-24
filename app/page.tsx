@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { platform } from "@/app/lib/data";
 import CareFirstHero from "./components/landing/CareFirstHero";
+import { Badge } from "./components/ui";
 import styles from "./components/landing/LandingEditorial.module.css";
 
 export const metadata = {
