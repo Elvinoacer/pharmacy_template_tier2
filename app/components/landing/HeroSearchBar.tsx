@@ -2,12 +2,29 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, Camera, Search } from "lucide-react";
+import {
+  ArrowRight,
+  Camera,
+  FileUp,
+  HeartPulse,
+  Search,
+  Sparkles,
+  Stethoscope,
+} from "lucide-react";
+import styles from "./LandingEditorial.module.css";
+
+const QUICK_INTENTS = [
+  { label: "Paracetamol", href: "/medicines?q=Paracetamol", icon: Sparkles },
+  { label: "Blood pressure", href: "/medicines?q=Blood%20pressure", icon: HeartPulse },
+  { label: "Upload Rx", href: "/prescription", icon: FileUp },
+  { label: "Check symptoms", href: "/how-do-you-feel", icon: Stethoscope },
+] as const;
 
 /**
- * Unified pill search bar for the homepage hero.
- * Supports pressing `/` from anywhere on the page to jump straight to search
- * and offers a 1-tap photo-scan shortcut to `/medicines?photo=1`.
+ * Unified editorial search capsule for the homepage hero.
+ * Supports pressing `/` from anywhere on the page to jump straight to search,
+ * offers a 1-tap photo-scan shortcut to `/medicines?photo=1`, and surfaces
+ * quick-intent shortcuts right underneath to cut first-visit friction.
  */
 export default function HeroSearchBar() {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -36,62 +53,88 @@ export default function HeroSearchBar() {
   }, []);
 
   return (
-    <form
-      action="/medicines"
-      method="GET"
-      role="search"
-      aria-label="Search medicines and care"
-      className="group relative flex items-center gap-2 rounded-[var(--radius-xl)] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2 shadow-[var(--elev-2)] transition-[border-color,box-shadow] duration-200 focus-within:border-[var(--brand-primary)] focus-within:shadow-[var(--elev-3)]"
-    >
-      <span
-        className="ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)]"
-        aria-hidden="true"
+    <div className="space-y-3">
+      <form
+        action="/medicines"
+        method="GET"
+        role="search"
+        aria-label="Search medicines and care"
+        className={`${styles.searchShell} group relative flex items-center gap-2 rounded-[var(--radius-xl)] p-2`}
       >
-        <Search className="h-5 w-5" />
-      </span>
-
-      <div className="min-w-0 flex-1 py-0.5">
-        <label
-          htmlFor="care-medicine"
-          className="block text-xs font-semibold tracking-wide text-[var(--text-tertiary)]"
+        <span
+          className="ml-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)] transition-colors duration-200 group-focus-within:bg-[var(--brand-primary)] group-focus-within:text-[var(--brand-on-primary)]"
+          aria-hidden="true"
         >
-          What can we help you find?
-        </label>
-        <input
-          ref={inputRef}
-          id="care-medicine"
-          name="q"
-          type="search"
-          autoComplete="off"
-          placeholder="Medicine name, brand, generic, or symptom"
-          className="afyvia-field-control w-full border-0 bg-transparent p-0 text-sm font-medium text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none sm:text-base"
-        />
+          <Search className="h-5 w-5" />
+        </span>
+
+        <div className="min-w-0 flex-1 py-0.5">
+          <label
+            htmlFor="care-medicine"
+            className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-tertiary)]"
+          >
+            Find medicines or care
+          </label>
+          <input
+            ref={inputRef}
+            id="care-medicine"
+            name="q"
+            type="search"
+            autoComplete="off"
+            placeholder="Medicine name, brand, generic, or symptom"
+            className="afyvia-field-control mt-0.5 w-full border-0 bg-transparent p-0 text-sm font-medium text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none sm:text-base"
+          />
+        </div>
+
+        <kbd
+          aria-hidden="true"
+          title="Press / to search"
+          className="clinical-num hidden h-7 min-w-7 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-1.5 text-xs font-semibold text-[var(--text-tertiary)] lg:inline-flex"
+        >
+          /
+        </kbd>
+
+        <Link
+          href="/medicines?photo=1"
+          aria-label="Scan medicine photo"
+          title="Scan medicine photo"
+          className="afyvia-focus-ring afyvia-tactile inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)]"
+        >
+          <Camera className="h-4 w-4" aria-hidden="true" />
+        </Link>
+
+        <button
+          type="submit"
+          aria-label="Search medicines"
+          className="afyvia-focus-ring afyvia-tactile inline-flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-1)] hover:bg-[var(--brand-primary-hover)] sm:px-5"
+        >
+          <span className="hidden sm:inline">Search</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </form>
+
+      {/* One-tap quick intents */}
+      <div
+        className="flex flex-wrap items-center gap-2"
+        aria-label="Quick care shortcuts"
+      >
+        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-tertiary)]">
+          Quick start:
+        </span>
+        {QUICK_INTENTS.map((item) => {
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="afyvia-focus-ring afyvia-tactile inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] shadow-[var(--elev-1)] backdrop-blur-sm hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)]"
+            >
+              <Icon className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" />
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
       </div>
-
-      <kbd
-        aria-hidden="true"
-        className="clinical-num hidden h-7 min-w-7 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-1.5 text-xs font-semibold text-[var(--text-tertiary)] lg:inline-flex"
-      >
-        /
-      </kbd>
-
-      <Link
-        href="/medicines?photo=1"
-        aria-label="Scan medicine photo"
-        title="Scan medicine photo"
-        className="afyvia-focus-ring afyvia-tactile inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-      >
-        <Camera className="h-4 w-4" aria-hidden="true" />
-      </Link>
-
-      <button
-        type="submit"
-        aria-label="Search medicines"
-        className="afyvia-focus-ring afyvia-tactile inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-1)] hover:bg-[var(--brand-primary-hover)] cursor-pointer sm:px-5"
-      >
-        <span className="hidden sm:inline">Search</span>
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-      </button>
-    </form>
+    </div>
   );
 }
