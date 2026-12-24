@@ -153,7 +153,7 @@ export default function CareFirstHero() {
               {/* Top floating verification pills */}
               <div className="absolute inset-x-3.5 top-3.5 flex items-center justify-between gap-2">
                 <span
-                  className={`${styles.floatChip} inline-flex items-center gap-1.5 rounded-full border border-emerald-300/25 bg-[#061510]/70 px-3 py-1 text-[11px] font-semibold text-emerald-200 backdrop-blur-md"}
+                  className={`${styles.floatChip} inline-flex items-center gap-1.5 rounded-full border border-emerald-300/25 bg-[#061510]/70 px-3 py-1 text-[11px] font-semibold text-emerald-200 backdrop-blur-md`}
                 >
                   <span
                     className={`${styles.liveDot} h-1.5 w-1.5 rounded-full bg-emerald-300`}
