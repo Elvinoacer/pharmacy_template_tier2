@@ -115,13 +115,13 @@
 .lineInner {
   display: block;
   transform: translate3d(0, 115%, 0);
-  animation: lineRise 820ms var(--ease-editorial) both;
+  animation: lineRise 260ms var(--ease-editorial) both;
 }
 
 @keyframes landingReveal {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
@@ -130,23 +130,23 @@
 }
 
 .reveal {
-  animation: landingReveal 640ms var(--ease-editorial) both;
+  animation: landingReveal 260ms var(--ease-editorial) both;
 }
 
 .delay1 {
-  animation-delay: 90ms;
+  animation-delay: 0ms;
 }
 
 .delay2 {
-  animation-delay: 180ms;
+  animation-delay: 40ms;
 }
 
 .delay3 {
-  animation-delay: 270ms;
+  animation-delay: 80ms;
 }
 
 .delay4 {
-  animation-delay: 360ms;
+  animation-delay: 120ms;
 }
 
 /* Italic display emphasis with a gold underline that sweeps in */
@@ -173,7 +173,7 @@
   );
   z-index: -1;
   transform-origin: left center;
-  animation: sweepIn 900ms var(--ease-editorial) 480ms both;
+  animation: sweepIn 340ms var(--ease-editorial) 100ms both;
 }
 
 @keyframes sweepIn {

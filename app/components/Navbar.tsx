@@ -194,8 +194,16 @@ export default function Navbar({
         setMenuOpen(false);
       }
     };
+    const onCloseNav = () => {
+      setActiveDropdown(null);
+      setMenuOpen(false);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("afyvia:close-nav", onCloseNav);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("afyvia:close-nav", onCloseNav);
+    };
   }, []);
 
   useEffect(() => {
@@ -257,18 +265,18 @@ export default function Navbar({
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-4 text-[11px] font-medium tracking-wide sm:gap-6">
             <a href={brand.phoneHref} className="flex shrink-0 items-center gap-1.5 whitespace-nowrap transition hover:text-[var(--brand-deep)]">
-              <Phone className="h-3 w-3 shrink-0 text-[var(--brand)]" />
+              <Phone className="h-3 w-3 shrink-0 text-[var(--brand)]" aria-hidden="true" />
               <span>{brand.phone}</span>
             </a>
             <a
               href={`mailto:${brand.email}`}
               className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap transition hover:text-[var(--brand-deep)] md:flex"
             >
-              <Mail className="h-3 w-3 shrink-0 text-[var(--brand)]" />
+              <Mail className="h-3 w-3 shrink-0 text-[var(--brand)]" aria-hidden="true" />
               <span>{brand.email}</span>
             </a>
             <div className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap text-[var(--muted)] lg:flex">
-              <MapPin className="h-3 w-3 shrink-0 text-[var(--brand)]" />
+              <MapPin className="h-3 w-3 shrink-0 text-[var(--brand)]" aria-hidden="true" />
               <span>{shortAddress}</span>
             </div>
           </div>
@@ -280,7 +288,13 @@ export default function Navbar({
         </div>
       </div>
 
-      <div className={`transition-all duration-300 ${scrolled ? "py-1.5 sm:py-2" : "py-2 sm:py-3"}`}>
+      <div
+        className={`transition-all duration-300 ${
+          scrolled
+            ? "bg-gradient-to-b from-[var(--background)]/92 via-[var(--background)]/65 to-transparent py-1.5 sm:py-2"
+            : "py-2 sm:py-3"
+        }`}
+      >
         <div className="mx-auto max-w-7xl px-2.5 sm:px-6 lg:px-8">
           <div
             data-care-header-surface
@@ -305,7 +319,7 @@ export default function Navbar({
                   {brandLabel}
                 </span>
                 <span
-                  className={`mt-1 block max-w-[9.5rem] truncate text-[8px] font-semibold uppercase tracking-[0.16em] sm:max-w-[13rem] sm:text-[10px] lg:max-w-none ${
+                  className={`mt-1 block max-w-[9.5rem] truncate text-[10px] font-semibold uppercase tracking-[0.16em] sm:max-w-[13rem] sm:text-[11px] lg:max-w-none ${
                     onDarkHero ? "text-teal-100/80" : "text-[var(--brand)]"
                   }`}
                   title={brandMeta}
@@ -325,7 +339,7 @@ export default function Navbar({
                       : "text-[var(--foreground)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-deep)]"
                   }`}
                 >
-                  <MapPin className="h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden />
+                  <MapPin className="h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
                   <span>Find a pharmacy</span>
                 </Link>
               ) : null}
@@ -358,7 +372,7 @@ export default function Navbar({
                       aria-controls={`desktop-nav-menu-${cat.key}`}
                     >
                       <span>{cat.label}</span>
-                      <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                     </button>
 
                     {isOpen ? (
@@ -372,10 +386,10 @@ export default function Navbar({
                         onMouseLeave={handleMouseLeave}
                       >
                         <div
-                          className={`rounded-2xl p-3 shadow-2xl backdrop-blur-2xl ${
+                          className={`rounded-2xl p-3 shadow-2xl backdrop-blur-xl ${
                             onDarkHero
-                              ? "border border-white/15 bg-black/85 text-white ring-1 ring-white/10"
-                              : "border border-[var(--line-2)] bg-[var(--card)] text-[var(--foreground)] ring-1 ring-black/5"
+                              ? "border border-white/15 bg-black/92 text-white ring-1 ring-white/10"
+                              : "border border-[var(--line-2)] bg-[color-mix(in_srgb,var(--card-elev)_96%,transparent)] text-[var(--foreground)] ring-1 ring-black/10 dark:ring-white/10"
                           }`}
                         >
                           <div className="space-y-1">
@@ -405,7 +419,7 @@ export default function Navbar({
                                         : "bg-[var(--brand-soft)] text-[var(--brand)]"
                                     }`}
                                   >
-                                    <SubIcon className="h-4 w-4 shrink-0" />
+                                    <SubIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
                                   </div>
                                   <div className="min-w-0 flex-1">
                                     <div className="flex items-center justify-between gap-2">
@@ -440,23 +454,25 @@ export default function Navbar({
               })}
             </nav>
 
-            <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+            <div className="ml-auto flex shrink-0 items-center gap-2">
               <Link
                 href={isPlatform ? "/medicines" : withBase("/search")}
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-xs font-semibold transition sm:h-11 sm:w-auto sm:gap-2 sm:rounded-full sm:px-3 ${
+                className={`${
+                  isLandingPage && !scrolled ? "hidden" : "hidden sm:flex"
+                } h-11 shrink-0 items-center justify-center gap-2 rounded-full border px-3 text-xs font-semibold transition ${
                   onDarkHero
                     ? "border-white/15 bg-white/10 text-white hover:bg-white/15"
                     : "border-[var(--line-2)] bg-[var(--glass-fill)] text-[var(--brand-deep)] hover:bg-[var(--card-elev)]"
                 }`}
                 aria-label={isPlatform ? "Find medicines" : "Search medications"}
               >
-                <Search className="h-4 w-4 shrink-0" />
-                <span className="hidden sm:inline">Search</span>
+                <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Search</span>
               </Link>
 
               <Link
                 href={portalCta.href}
-                className={`flex h-10 w-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-xs font-bold transition sm:h-11 sm:w-auto sm:px-3 ${
+                className={`flex h-11 w-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-xs font-bold transition sm:w-auto sm:px-3 ${
                   onDarkHero
                     ? "text-white hover:bg-white/10"
                     : portalCta.kind === "guest"
@@ -466,20 +482,20 @@ export default function Navbar({
                 title={portalCta.label}
                 aria-label={portalCta.label}
               >
-                <PortalIcon className="h-3.5 w-3.5 shrink-0" />
+                <PortalIcon className="h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">{portalCta.shortLabel}</span>
               </Link>
 
-              <div className="[&_.theme-toggle]:h-10 [&_.theme-toggle]:w-10 [&_.theme-toggle]:rounded-xl sm:[&_.theme-toggle]:h-11 sm:[&_.theme-toggle]:w-11 sm:[&_.theme-toggle]:rounded-full">
+              <div className="hidden sm:block [&_.theme-toggle]:h-11 [&_.theme-toggle]:w-11 [&_.theme-toggle]:rounded-full">
                 <ThemeToggle />
               </div>
 
               {isPlatform ? (
                 <Link
-                  href="/for-pharmacies"
+                  href="/onboard"
                   className="hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--brand-deep)] px-3 py-2 text-xs font-bold text-[var(--background)] shadow-md shadow-teal-900/20 transition-all hover:scale-[1.02] sm:inline-flex sm:px-4 sm:py-2.5"
                 >
-                  <Building2 className="h-3.5 w-3.5 shrink-0 text-current opacity-80" />
+                  <Building2 className="h-3.5 w-3.5 shrink-0 text-current opacity-80" aria-hidden="true" />
                   <span>Join as a pharmacy</span>
                 </Link>
               ) : (
@@ -487,14 +503,14 @@ export default function Navbar({
                   href={withBase("/refill")}
                   className="hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--brand-deep)] px-3 py-2 text-xs font-bold text-[var(--background)] shadow-md shadow-teal-900/20 transition-all hover:scale-[1.02] sm:inline-flex sm:px-4 sm:py-2.5"
                 >
-                  <Pill className="h-3.5 w-3.5 shrink-0 text-current opacity-80" />
+                  <Pill className="h-3.5 w-3.5 shrink-0 text-current opacity-80" aria-hidden="true" />
                   <span>Request Refill</span>
                 </Link>
               )}
 
               <button
                 type="button"
-                className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition lg:hidden ${
+                className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition lg:hidden ${
                   onDarkHero
                     ? "border-white/15 bg-white/10 text-white hover:bg-white/15"
                     : "border-[var(--line-2)] bg-[var(--glass-fill)] text-[var(--brand-deep)] hover:bg-[var(--card-elev)]"
@@ -504,7 +520,7 @@ export default function Navbar({
                 aria-expanded={menuOpen}
                 aria-controls="mobile-site-navigation"
               >
-                {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
               </button>
             </div>
           </div>
@@ -523,17 +539,17 @@ export default function Navbar({
           <nav
             id="mobile-site-navigation"
             aria-label="Mobile navigation"
-            className="absolute left-2 right-2 top-[calc(100%+0.25rem)] z-50 max-h-[calc(100dvh-4.75rem)] overflow-y-auto overscroll-contain rounded-[24px] border border-[var(--line-2)] bg-[var(--card)] p-3 pb-[calc(1rem+env(safe-area-inset-bottom))] text-[var(--foreground)] shadow-2xl sm:left-6 sm:right-6 sm:max-h-[calc(100dvh-8rem)] sm:p-5 lg:hidden"
+            className="absolute left-2 right-2 top-[calc(100%+0.25rem)] z-50 max-h-[calc(100dvh-4.75rem)] overflow-y-auto overscroll-contain rounded-[24px] border border-[var(--line-2)] bg-[var(--card-elev)] p-3 pb-[calc(1rem+env(safe-area-inset-bottom))] text-[var(--foreground)] shadow-2xl backdrop-blur-xl sm:left-6 sm:right-6 sm:max-h-[calc(100dvh-8rem)] sm:p-5 lg:hidden dark:bg-[#10231a]"
           >
-            <div className="mb-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:mb-5 sm:gap-2.5">
+            <div className="mb-3 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:mb-4 sm:gap-2.5">
               {isPlatform ? (
                 <>
                   <Link
-                    href="/#pharmacies"
+                    href="/pharmacies"
                     onClick={() => setMenuOpen(false)}
                     className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[var(--brand)] to-[var(--brand-deep)] px-3 py-3 text-xs font-bold text-[var(--background)] shadow-md"
                   >
-                    <MapPin className="h-4 w-4 shrink-0 text-current opacity-80" />
+                    <MapPin className="h-4 w-4 shrink-0 text-current opacity-80" aria-hidden="true" />
                     <span>Find a pharmacy</span>
                   </Link>
                   <Link
@@ -541,7 +557,7 @@ export default function Navbar({
                     onClick={() => setMenuOpen(false)}
                     className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[var(--line-2)] bg-[var(--brand-soft)] px-3 py-3 text-xs font-bold text-[var(--brand-deep)]"
                   >
-                    <Building2 className="h-4 w-4 shrink-0 text-[var(--brand)]" />
+                    <Building2 className="h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
                     <span>For pharmacies</span>
                   </Link>
                 </>
@@ -552,7 +568,7 @@ export default function Navbar({
                     onClick={() => setMenuOpen(false)}
                     className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[var(--brand)] to-[var(--brand-deep)] px-3 py-3 text-xs font-bold text-[var(--background)] shadow-md"
                   >
-                    <Pill className="h-4 w-4 shrink-0 text-current opacity-80" />
+                    <Pill className="h-4 w-4 shrink-0 text-current opacity-80" aria-hidden="true" />
                     <span>Request Refill</span>
                   </Link>
                   <Link
@@ -560,11 +576,26 @@ export default function Navbar({
                     onClick={() => setMenuOpen(false)}
                     className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[var(--line-2)] bg-[var(--brand-soft)] px-3 py-3 text-xs font-bold text-[var(--brand-deep)]"
                   >
-                    <ShoppingBag className="h-4 w-4 shrink-0 text-[var(--brand)]" />
+                    <ShoppingBag className="h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
                     <span>Order OTC</span>
                   </Link>
                 </>
               )}
+            </div>
+
+            <div className="mb-4 flex items-center gap-2 sm:hidden">
+              <Link
+                href={isPlatform ? "/medicines" : withBase("/search")}
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-11 flex-1 items-center gap-2.5 rounded-2xl border border-[var(--line-2)] bg-[var(--brand-tint)] px-3.5 py-2 text-xs font-semibold text-[var(--foreground)]"
+              >
+                <Search className="h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
+                <span>{isPlatform ? "Search medicines" : "Search medications"}</span>
+              </Link>
+              <div className="flex shrink-0 items-center gap-1.5 rounded-2xl border border-[var(--line-2)] bg-[var(--brand-tint)] px-2.5 py-1 [&_.theme-toggle]:h-9 [&_.theme-toggle]:w-9 [&_.theme-toggle]:rounded-xl">
+                <span className="text-[11px] font-semibold text-[var(--muted)]">Theme</span>
+                <ThemeToggle compact />
+              </div>
             </div>
 
             <div className="space-y-4 sm:space-y-5">
@@ -590,7 +621,7 @@ export default function Navbar({
                           }`}
                         >
                           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
-                            <SubIcon className="h-4 w-4" />
+                            <SubIcon className="h-4 w-4" aria-hidden="true" />
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex min-w-0 items-center gap-2">
@@ -603,7 +634,7 @@ export default function Navbar({
                             </div>
                             <p className="mt-0.5 line-clamp-1 text-[11px] font-normal leading-4 text-[var(--muted)]">{sub.desc}</p>
                           </div>
-                          <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted-2)]" />
+                          <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted-2)]" aria-hidden="true" />
                         </Link>
                       );
                     })}
@@ -622,11 +653,11 @@ export default function Navbar({
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
-                      <PortalIcon className="h-4 w-4" />
+                      <PortalIcon className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <span className="truncate">{portalCta.label}</span>
                   </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted-2)]" />
+                  <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted-2)]" aria-hidden="true" />
                 </Link>
 
                 {portalCta.kind === "guest" ? (
@@ -637,11 +668,11 @@ export default function Navbar({
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
-                        <User className="h-4 w-4" />
+                        <User className="h-4 w-4" aria-hidden="true" />
                       </div>
                       <span>Create account</span>
                     </div>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted-2)]" />
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted-2)]" aria-hidden="true" />
                   </Link>
                 ) : null}
               </section>
@@ -655,7 +686,7 @@ export default function Navbar({
                 href={brand.phoneHref}
                 className="mt-2.5 inline-flex items-center gap-2 rounded-full bg-[var(--brand)] px-5 py-2.5 text-xs font-bold text-[var(--background)] shadow-md"
               >
-                <Phone className="h-3.5 w-3.5 text-current opacity-80" />
+                <Phone className="h-3.5 w-3.5 text-current opacity-80" aria-hidden="true" />
                 <span className="truncate">Call {brand.phone}</span>
               </a>
             </div>

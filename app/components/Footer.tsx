@@ -118,21 +118,21 @@ export default function Footer({
     <footer
       className={`relative overflow-hidden border-t border-white/10 bg-[#060d0b] px-4 pt-10 text-slate-100 sm:px-6 sm:pt-14 lg:px-8 ${
         clearMobileActionBar
-          ? "pb-[calc(env(safe-area-inset-bottom)+7.5rem)] lg:pb-16"
-          : "pb-12 sm:pb-16"
+          ? "pb-[calc(env(safe-area-inset-bottom,0px)+7.5rem)] lg:pb-16"
+          : "pb-[calc(env(safe-area-inset-bottom,0px)+6rem)] sm:pb-16"
       }`}
     >
       <div className="mx-auto max-w-7xl">
         <div className="rounded-[var(--radius-xl)] border border-white/10 bg-[#0b1512] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5)] sm:p-10 lg:p-12">
           {/* Top Grid */}
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)_minmax(0,0.9fr)_minmax(0,1.3fr)_minmax(0,1.3fr)]">
             {/* Brand Column */}
-            <div className="min-w-0 sm:col-span-2 lg:col-span-4 xl:col-span-3">
+            <div className="min-w-0 sm:col-span-2 lg:col-span-4 xl:col-span-1">
               <Link
                 href={storefront ? `/p/${slug}` : "/"}
                 className="flex min-w-0 items-center gap-3"
               >
-                <span className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white p-1.5 shadow-sm">
+                <span className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 p-1.5 shadow-sm">
                   <BrandMark size={42} />
                 </span>
                 <span className="flex min-w-0 flex-col leading-tight">
@@ -153,7 +153,7 @@ export default function Footer({
               </p>
 
               <div className="mt-4 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-slate-200">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[#e6c35c]" />
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#e6c35c]" aria-hidden="true" />
                 <span>
                   Licensed by the{" "}
                   <strong className="text-[#e6c35c]">
@@ -172,7 +172,7 @@ export default function Footer({
                     aria-label="Facebook"
                     className="afyvia-focus-ring flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-teal-400/40 hover:text-white"
                   >
-                    <Facebook className="h-4 w-4" />
+                    <Facebook className="h-4 w-4" aria-hidden="true" />
                   </a>
                 )}
                 {platform.social.instagram && (
@@ -183,7 +183,7 @@ export default function Footer({
                     aria-label="Instagram"
                     className="afyvia-focus-ring flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-teal-400/40 hover:text-white"
                   >
-                    <Instagram className="h-4 w-4" />
+                    <Instagram className="h-4 w-4" aria-hidden="true" />
                   </a>
                 )}
                 {platform.social.linkedin && (
@@ -194,7 +194,7 @@ export default function Footer({
                     aria-label="LinkedIn"
                     className="afyvia-focus-ring flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-teal-400/40 hover:text-white"
                   >
-                    <Linkedin className="h-4 w-4" />
+                    <Linkedin className="h-4 w-4" aria-hidden="true" />
                   </a>
                 )}
                 <a
@@ -204,7 +204,7 @@ export default function Footer({
                   aria-label="WhatsApp"
                   className="afyvia-focus-ring flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-teal-400/40 hover:text-white"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
 
@@ -215,7 +215,7 @@ export default function Footer({
               >
                 <div className="flex min-w-0 items-center gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-300">
-                    <MapPin className="h-5 w-5" />
+                    <MapPin className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold leading-snug text-white">
@@ -226,29 +226,29 @@ export default function Footer({
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-teal-300 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-teal-300 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
             </div>
 
             {/* Explore Column */}
-            <div className="min-w-0 lg:col-span-2 xl:col-span-2">
+            <div className="min-w-0 lg:col-span-2 xl:col-span-1">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
                 Explore
               </p>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-4 space-y-1 sm:space-y-2.5">
                 {explore.map((item) => {
                   const Icon = item.icon;
                   return (
                     <li key={item.href}>
                       <Link
                         href={withBase(item.href)}
-                        className="group flex items-center justify-between py-1 text-xs text-slate-300 transition-colors hover:text-white"
+                        className="group flex items-center justify-between py-2 text-sm text-slate-300 transition-colors hover:text-white sm:py-1 sm:text-xs"
                       >
                         <span className="flex min-w-0 items-center gap-2">
-                          <Icon className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-teal-300" />
+                          <Icon className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-teal-300" aria-hidden="true" />
                           <span className="break-words">{item.label}</span>
                         </span>
-                        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+                        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden="true" />
                       </Link>
                     </li>
                   );
@@ -257,24 +257,24 @@ export default function Footer({
             </div>
 
             {/* Get Started Column */}
-            <div className="min-w-0 lg:col-span-2 xl:col-span-2">
+            <div className="min-w-0 lg:col-span-2 xl:col-span-1">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
                 Get Started
               </p>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-4 space-y-1 sm:space-y-2.5">
                 {actions.map((item) => {
                   const Icon = item.icon;
                   return (
                     <li key={item.href}>
                       <Link
                         href={withBase(item.href)}
-                        className="group flex items-center justify-between py-1 text-xs text-slate-300 transition-colors hover:text-white"
+                        className="group flex items-center justify-between py-2 text-sm text-slate-300 transition-colors hover:text-white sm:py-1 sm:text-xs"
                       >
                         <span className="flex min-w-0 items-center gap-2">
-                          <Icon className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-teal-300" />
+                          <Icon className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-teal-300" aria-hidden="true" />
                           <span className="break-words">{item.label}</span>
                         </span>
-                        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+                        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden="true" />
                       </Link>
                     </li>
                   );
@@ -283,13 +283,13 @@ export default function Footer({
             </div>
 
             {/* Network & Emergency Column */}
-            <div className="min-w-0 lg:col-span-2 xl:col-span-2">
+            <div className="min-w-0 lg:col-span-4 xl:col-span-1">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
                 Network
               </p>
               <ul className="mt-4 space-y-3 text-xs text-slate-300">
                 <li className="flex items-start gap-2.5">
-                  <Globe className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                  <Globe className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
                   <span className="min-w-0 break-words">{address}</span>
                 </li>
                 <li>
@@ -297,7 +297,7 @@ export default function Footer({
                     href={phoneHref}
                     className="clinical-num flex items-center gap-2.5 transition-colors hover:text-white"
                   >
-                    <Phone className="h-4 w-4 shrink-0 text-teal-300" />
+                    <Phone className="h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
                     <span className="min-w-0 break-words font-medium">
                       {phone}
                     </span>
@@ -308,14 +308,21 @@ export default function Footer({
                     href={`mailto:${email}`}
                     className="flex min-w-0 items-center gap-2.5 transition-colors hover:text-white"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-teal-300" />
-                    <span className="min-w-0 break-all font-medium">
-                      {email}
+                    <Mail className="h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
+                    <span className="min-w-0 break-words font-medium sm:whitespace-nowrap">
+                      {email.includes("@") ? (
+                        <>
+                          {email.split("@")[0]}@<wbr />
+                          {email.split("@").slice(1).join("@")}
+                        </>
+                      ) : (
+                        email
+                      )}
                     </span>
                   </a>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
                   <div>
                     <p>Mon - Sat: 8AM - 8PM</p>
                     <p className="mt-0.5 text-xs font-medium text-teal-300">
@@ -324,26 +331,37 @@ export default function Footer({
                   </div>
                 </li>
                 <li className="rounded-xl border border-rose-500/25 bg-rose-950/30 p-3">
-                  <a
-                    href="tel:999"
-                    className="flex items-start gap-2.5 text-rose-200 transition-colors hover:text-white"
-                  >
-                    <Headphones className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+                  <div className="flex items-start gap-2.5 text-rose-200">
+                    <Headphones className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
                     <span>
                       <span className="block text-xs font-semibold text-rose-200">
                         Medical emergency?
                       </span>
                       <span className="mt-0.5 block text-xs leading-snug text-slate-300">
-                        Call 999 or 112 immediately.
+                        Call{" "}
+                        <a
+                          href="tel:999"
+                          className="font-semibold text-white underline underline-offset-2 hover:text-rose-100"
+                        >
+                          999
+                        </a>{" "}
+                        or{" "}
+                        <a
+                          href="tel:112"
+                          className="font-semibold text-white underline underline-offset-2 hover:text-rose-100"
+                        >
+                          112
+                        </a>{" "}
+                        immediately.
                       </span>
                     </span>
-                  </a>
+                  </div>
                 </li>
               </ul>
             </div>
 
             {/* Newsletter Column */}
-            <div className="min-w-0 sm:col-span-2 lg:col-span-4 xl:col-span-3">
+            <div className="min-w-0 sm:col-span-2 lg:col-span-6 xl:col-span-1">
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
                   Stay in the loop
@@ -373,14 +391,18 @@ export default function Footer({
                       </p>
                     )}
                     <div className="relative">
+                      <label htmlFor="footer-newsletter-email" className="sr-only">
+                        Email address
+                      </label>
                       <input
+                        id="footer-newsletter-email"
                         type="email"
                         name="email"
                         required
                         placeholder="Enter your email"
-                        className="afyvia-field-control w-full rounded-xl border border-white/20 bg-black/40 px-3.5 py-2.5 pr-10 text-sm text-white placeholder:text-slate-400 outline-none transition-colors focus:border-teal-400"
+                        className="afyvia-field-control w-full rounded-xl border border-white/20 bg-black/40 px-3.5 py-2.5 pr-10 text-base text-white placeholder:text-slate-400 outline-none transition-colors focus:border-teal-400 sm:text-sm"
                       />
-                      <Mail className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                      <Mail className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
                     </div>
 
                     <button
@@ -389,13 +411,13 @@ export default function Footer({
                       className="afyvia-focus-ring afyvia-tactile flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#2dd4bf] px-5 text-sm font-semibold text-[#07110e] hover:bg-[#5eead4] disabled:cursor-not-allowed disabled:opacity-55 cursor-pointer"
                     >
                       <span>{newsPending ? "Subscribing..." : "Subscribe"}</span>
-                      <ArrowRight className="h-4 w-4" />
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </form>
                 )}
 
                 <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-400">
-                  <Lock className="h-3.5 w-3.5 text-slate-500" />
+                  <Lock className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
                   <span>We respect your privacy.</span>
                 </div>
               </div>
@@ -407,7 +429,7 @@ export default function Footer({
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-white/10">
               <div className="flex min-w-0 items-center gap-3 lg:px-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-300">
-                  <ShieldCheck className="h-5 w-5" />
+                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-white">
@@ -421,7 +443,7 @@ export default function Footer({
 
               <div className="flex min-w-0 items-center gap-3 lg:px-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-300">
-                  <Truck className="h-5 w-5" />
+                  <Truck className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-white">
@@ -435,7 +457,7 @@ export default function Footer({
 
               <div className="flex min-w-0 items-center gap-3 lg:px-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-300">
-                  <Headphones className="h-5 w-5" />
+                  <Headphones className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-white">
@@ -449,7 +471,7 @@ export default function Footer({
 
               <div className="flex min-w-0 items-center gap-3 lg:px-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-300">
-                  <Lock className="h-5 w-5" />
+                  <Lock className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-white">
@@ -471,7 +493,7 @@ export default function Footer({
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-slate-300 sm:justify-start">
-              <Heart className="h-3.5 w-3.5 fill-teal-400/30 text-teal-300" />
+              <Heart className="h-3.5 w-3.5 fill-teal-400/30 text-teal-300" aria-hidden="true" />
               <span>
                 Proudly serving communities across{" "}
                 <span className="font-semibold text-teal-300">Kenya</span>
@@ -479,11 +501,11 @@ export default function Footer({
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-400 sm:justify-end">
-              <Link href="/privacy" className="transition-colors hover:text-white">
+              <Link href="/privacy" className="py-2 transition-colors hover:text-white sm:py-0">
                 Privacy Policy
               </Link>
               <span aria-hidden="true">/</span>
-              <Link href="/terms" className="transition-colors hover:text-white">
+              <Link href="/terms" className="py-2 transition-colors hover:text-white sm:py-0">
                 Terms of Service
               </Link>
             </div>

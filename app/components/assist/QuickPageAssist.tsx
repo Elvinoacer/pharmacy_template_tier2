@@ -83,6 +83,7 @@ export default function QuickPageAssist() {
   }, []);
 
   const openPanel = useCallback((seed = "") => {
+    window.dispatchEvent(new CustomEvent("afyvia:close-nav"));
     setQuery(seed);
     setResult(null);
     setError(null);
@@ -284,7 +285,7 @@ export default function QuickPageAssist() {
                   <button
                     type="submit"
                     disabled={loading || query.trim().length < 2}
-                    className={`${styles.searchButton} min-h-12 w-full px-5 text-sm font-semibold text-[var(--background)] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--card)] sm:w-auto sm:min-w-24`}
+                    className={`${styles.searchButton} min-h-12 w-full px-5 text-sm font-semibold text-[var(--background)] disabled:cursor-not-allowed disabled:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--card)] sm:w-auto sm:min-w-24`}
                   >
                     {loading ? "Searching…" : "Search"}
                   </button>

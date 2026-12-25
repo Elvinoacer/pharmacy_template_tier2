@@ -1,4 +1,10 @@
 @import "tailwindcss";
+@source not "../docs";
+@source not "../prisma";
+@source not "../tests";
+@source not "../scripts";
+@source not "../afyvia-phase2.patch";
+@source not "../kenya_medication_library_200plus.csv";
 @import "./styles/tokens.css";
 @import "./styles/base.css";
 @import "./styles/aurora.css";

@@ -250,12 +250,12 @@ export default function MarketplacePage() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 lg:gap-16">
           <Reveal className="relative">
             <div className="md:sticky md:top-32">
-              <div className={`${styles.editorialFrame} aspect-[4/3.2]`}>
+              <div className={`${styles.editorialFrame} aspect-[4/3]`}>
                 <Image
-                  src="/images/care/medicine-still-life.png"
-                  alt="Illustrative medicine supplies in morning light"
+                  src="/images/care/medicine-still-life.webp"
+                  alt="Medicine supplies in morning light"
                   fill
-                  sizes="(max-width: 768px) 100vw, 48vw"
+                  sizes="(max-width: 768px) 92vw, 560px"
                   className="object-cover"
                 />
                 <div
@@ -338,7 +338,7 @@ export default function MarketplacePage() {
       </section>
 
       {/* Network proof & pharmacy partner band */}
-      <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]/55 px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+      <section className="border-t border-[var(--border-subtle)] bg-gradient-to-b from-[var(--bg-surface-subtle)]/65 via-[var(--bg-surface-subtle)]/45 to-transparent px-4 py-16 sm:px-6 md:py-24 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <Reveal className="max-w-xl">
             <p
@@ -354,7 +354,7 @@ export default function MarketplacePage() {
             </h2>
           </Reveal>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TRUST_PILLARS.map((pillar, i) => {
               const Icon = pillar.icon;
               const isWarm = pillar.accent === "warm";

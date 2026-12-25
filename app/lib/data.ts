@@ -15,7 +15,7 @@ export const platform = {
   description:
     "Afyvia connects you to licensed neighbourhood pharmacies across Kenya. One patient account for prescriptions, refills, vaccinations, and trusted pharmacist care close to home.",
   email: "support@gtss.software",
-  phone: "+254790670542",
+  phone: "+254 790 670 542",
   phoneHref: "tel:+254790670542",
   whatsapp: "+254790670542",
   whatsappHref: "https://wa.me/254790670542",
@@ -46,7 +46,7 @@ export const pharmacy = {
   description:
     "Afyvia Pharmacy has served families across the community for over 15 years with expert dispensing, personalised counselling, and convenient care services.",
   email: "support@gtss.software",
-  phone: "+254790670542",
+  phone: "+254 790 670 542",
   phoneHref: "tel:+254790670542",
   whatsapp: "+254790670542",
   whatsappHref: "https://wa.me/254790670542",

@@ -14,10 +14,10 @@ import {
 import styles from "./LandingEditorial.module.css";
 
 const QUICK_INTENTS = [
-  { label: "Paracetamol", href: "/medicines?q=Paracetamol", icon: Sparkles },
-  { label: "Blood pressure", href: "/medicines?q=Blood%20pressure", icon: HeartPulse },
   { label: "Upload Rx", href: "/prescription", icon: FileUp },
   { label: "Check symptoms", href: "/how-do-you-feel", icon: Stethoscope },
+  { label: "Paracetamol", href: "/medicines?q=Paracetamol", icon: Sparkles },
+  { label: "Blood pressure", href: "/medicines?q=Blood%20pressure", icon: HeartPulse },
 ] as const;
 
 /**
@@ -59,13 +59,13 @@ export default function HeroSearchBar() {
         method="GET"
         role="search"
         aria-label="Search medicines and care"
-        className={`${styles.searchShell} group relative flex items-center gap-2 rounded-[var(--radius-xl)] p-2`}
+        className={`${styles.searchShell} group relative flex items-center gap-2 rounded-[var(--radius-xl)] py-2 pl-3.5 pr-2 sm:p-2`}
       >
         <span
-          className="ml-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)] transition-colors duration-200 group-focus-within:bg-[var(--brand-primary)] group-focus-within:text-[var(--brand-on-primary)]"
+          className="ml-1.5 hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)] transition-colors duration-200 group-focus-within:bg-[var(--brand-primary)] group-focus-within:text-[var(--brand-on-primary)] sm:flex"
           aria-hidden="true"
         >
-          <Search className="h-5 w-5" />
+          <Search className="h-5 w-5" aria-hidden="true" />
         </span>
 
         <div className="min-w-0 flex-1 py-0.5">
@@ -81,8 +81,8 @@ export default function HeroSearchBar() {
             name="q"
             type="search"
             autoComplete="off"
-            placeholder="Medicine name, brand, generic, or symptom"
-            className="afyvia-field-control mt-0.5 w-full border-0 bg-transparent p-0 text-sm font-medium text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none sm:text-base"
+            placeholder="Search medicine or symptom..."
+            className="afyvia-field-control mt-0.5 w-full border-0 bg-transparent p-0 text-base font-medium text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
           />
         </div>
 

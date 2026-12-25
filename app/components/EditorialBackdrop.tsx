@@ -19,7 +19,8 @@ export default function EditorialBackdrop() {
           alt=""
           className="afyvia-global-image"
           decoding="async"
-          fetchPriority="high"
+          loading="lazy"
+          fetchPriority="low"
         />
       </picture>
       <div className="afyvia-global-veil" />

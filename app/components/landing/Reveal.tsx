@@ -28,7 +28,7 @@ export default function Reveal({
   children,
   className = "",
   delay = 0,
-  rise = 26,
+  rise = 14,
   as = "div",
 }: RevealProps) {
   const divRef = useRef<HTMLDivElement>(null);
@@ -64,9 +64,9 @@ export default function Reveal({
     opacity: shown ? 1 : 0,
     transform: shown ? "none" : `translate3d(0, ${rise}px, 0)`,
     transitionProperty: "opacity, transform",
-    transitionDuration: "680ms",
+    transitionDuration: "240ms",
     transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
-    transitionDelay: `${delay}ms`,
+    transitionDelay: `${Math.min(delay, 120)}ms`,
     willChange: shown ? "auto" : "opacity, transform",
   };
 

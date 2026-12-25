@@ -28,10 +28,15 @@
   transform: scale(0.975);
 }
 
-/* Prevent iOS/Android auto-zoom on form fields inside new UI primitives */
+/* Prevent iOS/Android auto-zoom on form fields across landing, footer, and UI primitives */
 @media (max-width: 767px) {
-  .afyvia-field-control {
-    font-size: 16px;
+  #care-medicine,
+  #site-footer input[type="email"],
+  input.afyvia-field-control,
+  textarea.afyvia-field-control,
+  select.afyvia-field-control {
+    font-size: 16px !important;
+    line-height: 1.4;
   }
 }
 

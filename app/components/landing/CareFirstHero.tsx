@@ -14,15 +14,15 @@ import styles from "./LandingEditorial.module.css";
 const LIVE_SIGNALS = [
   {
     icon: Check,
-    label: "Live shelf stock",
+    label: "Live stock",
   },
   {
     icon: Smartphone,
-    label: "Clear KES & M-Pesa",
+    label: "KES & M-Pesa",
   },
   {
     icon: ShieldCheck,
-    label: "Licensed pharmacists",
+    label: "PPB-licensed",
   },
 ] as const;
 
@@ -43,7 +43,7 @@ export default function CareFirstHero() {
       <div className="mx-auto max-w-6xl">
         {/* Editorial topline */}
         <div
-          className={`${styles.reveal} flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-5 text-xs text-[var(--text-secondary)]`}
+          className={`${styles.reveal} flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5 text-xs text-[var(--text-secondary)] sm:pb-5`}
         >
           <div className="inline-flex items-center gap-2 font-medium">
             <Badge tone="brand" dot pulse>
@@ -60,48 +60,35 @@ export default function CareFirstHero() {
         </div>
 
         {/* Asymmetric 12-column flagship editorial hero */}
-        <div className="grid items-center gap-10 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-14">
+        <div className="grid items-center gap-8 pt-5 sm:gap-10 sm:pt-10 md:pt-14 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <h1
-              className="text-[clamp(2.55rem,6.4vw,4.35rem)] font-semibold leading-[1.02] tracking-[-0.032em] text-[var(--text-primary)]"
+              className="text-[clamp(2.05rem,6vw,4.25rem)] font-semibold leading-[1.05] tracking-[-0.032em] text-[var(--text-primary)] sm:leading-[1.02]"
               style={{ fontFamily: "var(--font-display), Georgia, serif" }}
             >
               <span className="sr-only">Afyvia Pharmacy Network: </span>
               <span className={styles.lineMask}>
-                <span
-                  className={styles.lineInner}
-                  style={{ animationDelay: "90ms" }}
-                >
-                  Pharmacy care,
-                </span>
+                <span className={styles.lineInner}>Pharmacy care,</span>
               </span>
               <span className={styles.lineMask}>
-                <span
-                  className={styles.lineInner}
-                  style={{ animationDelay: "180ms" }}
-                >
-                  without the
-                </span>
+                <span className={styles.lineInner}>without the</span>
               </span>
               <span className={styles.lineMask}>
-                <span
-                  className={styles.lineInner}
-                  style={{ animationDelay: "270ms" }}
-                >
+                <span className={styles.lineInner}>
                   <em className={styles.displayItalic}>chase.</em>
                 </span>
               </span>
             </h1>
 
             <p
-              className={`${styles.reveal} ${styles.delay1} mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-[1.08rem]`}
+              className={`${styles.reveal} ${styles.delay1} mt-4 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:mt-6 sm:text-[1.08rem]`}
             >
               Afyvia quietly does the legwork — licensed pharmacies near you,
               live shelf stock, and clear KES prices — so you make one
               confident trip instead of five phone calls.
             </p>
 
-            <div className={`${styles.reveal} ${styles.delay2} mt-8`}>
+            <div className={`${styles.reveal} ${styles.delay2} mt-5 sm:mt-8`}>
               <HeroSearchBar />
             </div>
 
@@ -136,21 +123,21 @@ export default function CareFirstHero() {
 
           {/* Right studio editorial visual card */}
           <div className={`${styles.reveal} ${styles.delay2} relative lg:col-span-5`}>
-            <div className={`${styles.editorialFrame} aspect-[4/4.35]`}>
+            <div className={`${styles.editorialFrame} aspect-[16/10] sm:aspect-[4/3] lg:aspect-[5/4]`}>
               <Image
-                src="/images/care/editorial-pharmacy.png"
-                alt="Illustrative scene of a pharmacist helping a customer"
+                src="/images/care/editorial-pharmacy.webp"
+                alt="A pharmacist helping a patient review medication"
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 90vw, 480px"
+                className="object-cover object-[70%_center]"
               />
               <div
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06120e]/88 via-[#06120e]/22 to-transparent"
                 aria-hidden="true"
               />
 
-              {/* Top floating verification pills */}
+              {/* Top floating verification pill */}
               <div className="absolute inset-x-3.5 top-3.5 flex items-center justify-between gap-2">
                 <span
                   className={`${styles.floatChip} inline-flex items-center gap-1.5 rounded-full border border-emerald-300/25 bg-[#061510]/70 px-3 py-1 text-[11px] font-semibold text-emerald-200 backdrop-blur-md`}
@@ -161,18 +148,13 @@ export default function CareFirstHero() {
                   />
                   PPB-Verified Network
                 </span>
-                <span
-                  className={`${styles.floatChipSlow} rounded-full border border-white/15 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-white/80 backdrop-blur-sm`}
-                >
-                  Illustrative
-                </span>
               </div>
 
               {/* Bottom frosted-glass clinical assurance card */}
-              <div className="absolute inset-x-3.5 bottom-3.5 rounded-[var(--radius-lg)] border border-white/15 bg-[#071510]/80 p-4 text-white shadow-2xl backdrop-blur-xl">
+              <div className="absolute inset-x-3.5 bottom-3.5 rounded-[var(--radius-lg)] border border-white/15 bg-[#071510]/80 p-3.5 text-white shadow-2xl backdrop-blur-xl sm:p-4">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-emerald-300/25 bg-emerald-400/15 text-emerald-300">
-                    <HeartPulse className="h-5 w-5" aria-hidden="true" />
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-emerald-300/25 bg-emerald-400/15 text-emerald-300 sm:h-10 sm:w-10">
+                    <HeartPulse className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
@@ -184,19 +166,19 @@ export default function CareFirstHero() {
                   </div>
                 </div>
 
-                <div className="mt-3 grid grid-cols-3 gap-1.5 border-t border-white/10 pt-3">
+                <div className="mt-3 flex flex-wrap gap-1.5 border-t border-white/10 pt-3">
                   {LIVE_SIGNALS.map((signal) => {
                     const Icon = signal.icon;
                     return (
                       <div
                         key={signal.label}
-                        className="flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-white/[0.06] px-2 py-1.5 text-[11px] font-medium text-emerald-50/90"
+                        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-sm)] bg-white/[0.08] px-2.5 py-1.5 text-[11px] font-medium text-emerald-50/95"
                       >
                         <Icon
                           className="h-3.5 w-3.5 shrink-0 text-emerald-300"
                           aria-hidden="true"
                         />
-                        <span className="truncate">{signal.label}</span>
+                        <span>{signal.label}</span>
                       </div>
                     );
                   })}
