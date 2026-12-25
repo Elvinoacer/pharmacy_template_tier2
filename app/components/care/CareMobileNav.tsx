@@ -90,6 +90,7 @@ export default function CareMobileNav() {
   return (
     <nav
       className={styles.nav}
+      data-care-mobile-nav="true"
       data-visible={visible ? "true" : "false"}
       aria-label="Your care shortcuts"
       aria-hidden={!visible}

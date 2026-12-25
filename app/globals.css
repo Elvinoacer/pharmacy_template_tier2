@@ -319,7 +319,7 @@ body {
 }
 
 @media (max-width: 767px) {
-  .public-main {
+  body:has([data-care-mobile-nav="true"], [data-mobile-care-dock="true"]) .public-main {
     padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }

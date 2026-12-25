@@ -106,7 +106,16 @@
 @keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes dialogIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 639px) {
-  .robotLauncher { bottom: calc(5.5rem + env(safe-area-inset-bottom)); right: .75rem; min-height: 44px; padding: .3rem .75rem .3rem .3rem; gap: .4rem; }
+  .robotLauncher {
+    bottom: max(0.875rem, env(safe-area-inset-bottom));
+    right: max(0.75rem, env(safe-area-inset-right));
+    min-height: 44px;
+    padding: .28rem .75rem .28rem .28rem;
+    gap: .4rem;
+  }
+  :global(body:has([data-care-mobile-nav="true"], [data-mobile-care-dock="true"])) .robotLauncher {
+    bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
   :global(body:has(input:focus, textarea:focus)) .robotLauncher { visibility: hidden; }
   .launcherIcon { width: 30px; height: 30px; }
   .launcherLabel { font-size: 11px; }

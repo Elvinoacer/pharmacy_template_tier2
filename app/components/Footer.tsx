@@ -125,9 +125,9 @@ export default function Footer({
       <div className="mx-auto max-w-7xl">
         <div className="rounded-[var(--radius-xl)] border border-white/10 bg-[#0b1512] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5)] sm:p-10 lg:p-12">
           {/* Top Grid */}
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)_minmax(0,0.9fr)_minmax(0,1.3fr)_minmax(0,1.3fr)]">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-12 lg:gap-8 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)_minmax(0,0.9fr)_minmax(0,1.3fr)_minmax(0,1.3fr)]">
             {/* Brand Column */}
-            <div className="min-w-0 sm:col-span-2 lg:col-span-4 xl:col-span-1">
+            <div className="min-w-0 col-span-2 lg:col-span-4 xl:col-span-1">
               <Link
                 href={storefront ? `/p/${slug}` : "/"}
                 className="flex min-w-0 items-center gap-3"
@@ -231,24 +231,24 @@ export default function Footer({
             </div>
 
             {/* Explore Column */}
-            <div className="min-w-0 lg:col-span-2 xl:col-span-1">
+            <div className="min-w-0 col-span-1 lg:col-span-2 xl:col-span-1">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
                 Explore
               </p>
-              <ul className="mt-4 space-y-1 sm:space-y-2.5">
+              <ul className="mt-3 space-y-0.5 sm:mt-4 sm:space-y-2.5">
                 {explore.map((item) => {
                   const Icon = item.icon;
                   return (
                     <li key={item.href}>
                       <Link
                         href={withBase(item.href)}
-                        className="group flex items-center justify-between py-2 text-sm text-slate-300 transition-colors hover:text-white sm:py-1 sm:text-xs"
+                        className="group flex items-center justify-between py-2 text-[13px] text-slate-300 transition-colors hover:text-white sm:py-1 sm:text-xs"
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           <Icon className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-teal-300" aria-hidden="true" />
                           <span className="break-words">{item.label}</span>
                         </span>
-                        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden="true" />
+                        <ChevronRight className="hidden h-3.5 w-3.5 shrink-0 text-slate-500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100 sm:block" aria-hidden="true" />
                       </Link>
                     </li>
                   );
@@ -257,24 +257,24 @@ export default function Footer({
             </div>
 
             {/* Get Started Column */}
-            <div className="min-w-0 lg:col-span-2 xl:col-span-1">
+            <div className="min-w-0 col-span-1 lg:col-span-2 xl:col-span-1">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
                 Get Started
               </p>
-              <ul className="mt-4 space-y-1 sm:space-y-2.5">
+              <ul className="mt-3 space-y-0.5 sm:mt-4 sm:space-y-2.5">
                 {actions.map((item) => {
                   const Icon = item.icon;
                   return (
                     <li key={item.href}>
                       <Link
                         href={withBase(item.href)}
-                        className="group flex items-center justify-between py-2 text-sm text-slate-300 transition-colors hover:text-white sm:py-1 sm:text-xs"
+                        className="group flex items-center justify-between py-2 text-[13px] text-slate-300 transition-colors hover:text-white sm:py-1 sm:text-xs"
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           <Icon className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-teal-300" aria-hidden="true" />
                           <span className="break-words">{item.label}</span>
                         </span>
-                        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden="true" />
+                        <ChevronRight className="hidden h-3.5 w-3.5 shrink-0 text-slate-500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100 sm:block" aria-hidden="true" />
                       </Link>
                     </li>
                   );
@@ -283,7 +283,7 @@ export default function Footer({
             </div>
 
             {/* Network & Emergency Column */}
-            <div className="min-w-0 lg:col-span-4 xl:col-span-1">
+            <div className="min-w-0 col-span-2 sm:col-span-1 lg:col-span-4 xl:col-span-1">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
                 Network
               </p>
@@ -361,7 +361,7 @@ export default function Footer({
             </div>
 
             {/* Newsletter Column */}
-            <div className="min-w-0 sm:col-span-2 lg:col-span-6 xl:col-span-1">
+            <div className="min-w-0 col-span-2 sm:col-span-1 lg:col-span-6 xl:col-span-1">
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
                   Stay in the loop
@@ -486,7 +486,7 @@ export default function Footer({
           </div>
 
           {/* Bottom Bar */}
-          <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-center text-xs text-slate-400 sm:flex-row sm:text-left">
+          <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pb-2 pt-6 text-center text-xs text-slate-400 sm:flex-row sm:pb-0 sm:text-left">
             <p>
               &copy; {new Date().getFullYear()} Afyvia Pharmacy Network. All
               rights reserved.

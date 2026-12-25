@@ -136,7 +136,7 @@ export default function MarketplacePage() {
       <TrustMarquee />
 
       {/* Care pathways bento */}
-      <section className="px-4 pt-16 sm:px-6 md:pt-24 lg:px-8">
+      <section className="px-4 pt-12 sm:px-6 sm:pt-16 md:pt-24 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p
@@ -145,7 +145,7 @@ export default function MarketplacePage() {
               What brings you today?
             </p>
             <h2
-              className="mt-3 text-3xl font-semibold leading-tight tracking-[-0.025em] text-[var(--text-primary)] sm:text-4xl"
+              className="mt-3 text-[1.8rem] font-semibold leading-[1.12] tracking-[-0.025em] text-[var(--text-primary)] sm:text-4xl"
               style={{ fontFamily: "var(--font-display), Georgia, serif" }}
             >
               Start with your need.{" "}
@@ -153,13 +153,13 @@ export default function MarketplacePage() {
                 Not a pharmacy.
               </em>
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:mt-3">
               Tell us what you need and we connect you directly to licensed
               pharmacies that actually have it ready.
             </p>
           </Reveal>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid gap-3.5 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {CARE_PATHWAYS.map((pathway, i) => {
               const Icon = pathway.icon;
               return (
@@ -169,12 +169,12 @@ export default function MarketplacePage() {
                       href={pathway.href}
                       className={`${styles.pathwayCard} ${
                         pathway.featured ? styles.pathwayCardFeatured : ""
-                      } ${styles.spotlightSurface} afyvia-focus-ring group flex h-full flex-col justify-between p-5`}
+                      } ${styles.spotlightSurface} afyvia-focus-ring group flex h-full flex-col justify-between p-4 sm:p-5`}
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] transition-colors duration-200 ${
+                            className={`inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] transition-colors duration-200 sm:h-11 sm:w-11 ${
                               pathway.featured
                                 ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-[var(--elev-1)]"
                                 : "bg-[var(--brand-soft)] text-[var(--brand-primary)] group-hover:bg-[var(--brand-primary)] group-hover:text-[var(--brand-on-primary)]"
@@ -187,18 +187,18 @@ export default function MarketplacePage() {
                           </span>
                         </div>
 
-                        <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-tertiary)]">
+                        <p className="mt-3.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-tertiary)] sm:mt-4">
                           {pathway.kicker}
                         </p>
                         <h3 className="mt-1 text-base font-semibold tracking-tight text-[var(--text-primary)]">
                           {pathway.title}
                         </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:mt-2">
                           {pathway.description}
                         </p>
                       </div>
 
-                      <div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5">
+                      <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 sm:mt-5 sm:pt-3.5">
                         <span className="text-sm font-semibold text-[var(--brand-primary)]">
                           {pathway.cta}
                         </span>
@@ -214,8 +214,8 @@ export default function MarketplacePage() {
           </div>
 
           {/* Directory link strip */}
-          <Reveal delay={120} className="mt-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 px-5 py-3.5 text-xs text-[var(--text-secondary)] shadow-[var(--elev-1)] backdrop-blur-sm">
+          <Reveal delay={120} className="mt-5 sm:mt-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 p-4 text-xs text-[var(--text-secondary)] shadow-[var(--elev-1)] backdrop-blur-sm sm:px-5 sm:py-3.5">
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                   <Pill className="h-4 w-4" aria-hidden="true" />
@@ -224,17 +224,17 @@ export default function MarketplacePage() {
                   Looking for a specific neighbourhood pharmacy?
                 </span>
               </div>
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <Link
                   href="/locations"
-                  className="afyvia-focus-ring inline-flex items-center gap-1 font-medium text-[var(--text-secondary)] hover:text-[var(--brand-primary)]"
+                  className="afyvia-focus-ring inline-flex items-center gap-1 py-1.5 font-medium text-[var(--text-secondary)] hover:text-[var(--brand-primary)] sm:py-0"
                 >
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                   Browse by town
                 </Link>
                 <Link
                   href="/pharmacies"
-                  className="afyvia-focus-ring inline-flex items-center gap-1 font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline"
+                  className="afyvia-focus-ring inline-flex items-center gap-1 py-1.5 font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline sm:py-0"
                 >
                   Browse the verified directory
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -246,11 +246,11 @@ export default function MarketplacePage() {
       </section>
 
       {/* Three quiet steps */}
-      <section className="px-4 py-16 sm:px-6 md:py-24 lg:px-8">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 lg:gap-16">
+      <section className="px-4 py-12 sm:px-6 sm:py-16 md:py-24 lg:px-8">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-16">
           <Reveal className="relative">
             <div className="md:sticky md:top-32">
-              <div className={`${styles.editorialFrame} aspect-[4/3]`}>
+              <div className={`${styles.editorialFrame} aspect-[4/3] bg-[#e6ece7] dark:bg-[#14231d]`}>
                 <Image
                   src="/images/care/medicine-still-life.webp"
                   alt="Medicine supplies in morning light"
@@ -264,7 +264,7 @@ export default function MarketplacePage() {
                 />
 
                 {/* Compact fulfillment assurance strip */}
-                <div className="absolute inset-x-3.5 bottom-3.5 flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-white/15 bg-[#071510]/78 px-3.5 py-2.5 text-xs text-white backdrop-blur-md">
+                <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-white/15 bg-[#071510]/82 px-3 py-2 text-[11px] text-white backdrop-blur-md sm:inset-x-3.5 sm:bottom-3.5 sm:px-3.5 sm:py-2.5 sm:text-xs">
                   <span className="inline-flex items-center gap-1.5 font-medium">
                     <Truck
                       className="h-3.5 w-3.5 text-emerald-300"
@@ -288,7 +288,7 @@ export default function MarketplacePage() {
                 Less searching. More living.
               </p>
               <h2
-                className="mt-3 text-3xl font-semibold leading-[1.08] tracking-[-0.028em] text-[var(--text-primary)] sm:text-4xl"
+                className="mt-3 text-[1.8rem] font-semibold leading-[1.1] tracking-[-0.028em] text-[var(--text-primary)] sm:text-4xl"
                 style={{ fontFamily: "var(--font-display), Georgia, serif" }}
               >
                 Your next step,
@@ -297,9 +297,9 @@ export default function MarketplacePage() {
               </h2>
             </Reveal>
 
-            <ol className={`${styles.stepRail} mt-8 space-y-6`}>
+            <ol className={`${styles.stepRail} mt-6 space-y-5 sm:mt-8 sm:space-y-6`}>
               {HOW_IT_WORKS.map((item, i) => (
-                <Reveal as="li" key={item.step} delay={i * 110} className="relative flex gap-4">
+                <Reveal as="li" key={item.step} delay={i * 110} className="relative flex gap-3.5 sm:gap-4">
                   <span className="clinical-num relative z-10 mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-semibold text-[var(--brand-primary)] shadow-[var(--elev-1)]">
                     {item.step}
                   </span>
@@ -316,17 +316,17 @@ export default function MarketplacePage() {
             </ol>
 
             <Reveal delay={160}>
-              <div className="mt-9 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
                 <Link
                   href="/medicines"
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--brand-primary)] px-6 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-2)] hover:bg-[var(--brand-primary-hover)]"
+                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-6 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-2)] hover:bg-[var(--brand-primary-hover)] sm:w-auto"
                 >
                   Browse medicines and prices
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/pharmacies"
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
+                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] sm:w-auto"
                 >
                   Explore pharmacies
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -338,7 +338,7 @@ export default function MarketplacePage() {
       </section>
 
       {/* Network proof & pharmacy partner band */}
-      <section className="border-t border-[var(--border-subtle)] bg-gradient-to-b from-[var(--bg-surface-subtle)]/65 via-[var(--bg-surface-subtle)]/45 to-transparent px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+      <section className="border-t border-[var(--border-subtle)]/70 bg-[var(--bg-surface)]/45 px-4 py-12 sm:px-6 sm:py-16 md:py-24 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <Reveal className="max-w-xl">
             <p
@@ -347,23 +347,23 @@ export default function MarketplacePage() {
               Why patients trust Afyvia
             </p>
             <h2
-              className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-[var(--text-primary)] sm:text-3xl"
+              className="mt-3 text-[1.65rem] font-semibold leading-tight tracking-[-0.025em] text-[var(--text-primary)] sm:text-3xl"
               style={{ fontFamily: "var(--font-display), Georgia, serif" }}
             >
               Built around licensed care, never guesswork.
             </h2>
           </Reveal>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-3.5 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {TRUST_PILLARS.map((pillar, i) => {
               const Icon = pillar.icon;
               const isWarm = pillar.accent === "warm";
               return (
                 <Reveal key={pillar.title} delay={i * 100} className="h-full">
-                  <div className="flex h-full flex-col gap-3.5 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-[var(--elev-2)]">
+                  <div className="flex h-full flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-[var(--elev-2)] sm:gap-3.5 sm:p-6">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] ${
+                        className={`inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] sm:h-11 sm:w-11 ${
                           isWarm
                             ? "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]"
                             : "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
@@ -389,9 +389,9 @@ export default function MarketplacePage() {
           </div>
 
           {/* Pharmacy owner camouflage banner */}
-          <Reveal delay={120} className="mt-8">
+          <Reveal delay={120} className="mt-7 sm:mt-8">
             <div
-              className={`${styles.partnerBanner} relative flex flex-col items-start justify-between gap-8 p-6 sm:p-8 md:flex-row md:items-center`}
+              className={`${styles.partnerBanner} relative flex flex-col items-start justify-between gap-6 p-5 sm:gap-8 sm:p-8 md:flex-row md:items-center`}
             >
               <div className="max-w-xl">
                 <Badge tone="warm">For Pharmacy Owners</Badge>
@@ -422,17 +422,17 @@ export default function MarketplacePage() {
                 </ul>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
                 <Link
                   href="/onboard"
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] bg-[#2dd4bf] px-5 text-sm font-semibold text-[#07110e] shadow-[0_8px_24px_rgba(45,212,191,0.35)] transition-colors hover:bg-[#5eead4]"
+                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[#2dd4bf] px-5 text-sm font-semibold text-[#07110e] shadow-[0_8px_24px_rgba(45,212,191,0.35)] transition-colors hover:bg-[#5eead4] sm:w-auto"
                 >
                   <Building2 className="h-4 w-4" aria-hidden="true" />
                   Join Afyvia
                 </Link>
                 <Link
                   href="/for-pharmacies"
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-md)] border border-white/25 bg-white/[0.06] px-4 text-sm font-semibold text-[#f3faf7] backdrop-blur-sm transition-colors hover:bg-white/[0.12]"
+                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-white/25 bg-white/[0.06] px-4 text-sm font-semibold text-[#f3faf7] backdrop-blur-sm transition-colors hover:bg-white/[0.12] sm:w-auto"
                 >
                   Learn more
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -444,10 +444,10 @@ export default function MarketplacePage() {
       </section>
 
       {/* Closing call */}
-      <section className="px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+      <section className="px-4 py-10 sm:px-6 sm:py-16 md:py-24 lg:px-8">
         <Reveal className="mx-auto max-w-6xl">
           <div
-            className={`${styles.closingBand} relative overflow-hidden px-6 py-14 text-center sm:px-10 md:py-20`}
+            className={`${styles.closingBand} relative overflow-hidden px-5 py-11 text-center sm:px-10 md:py-20`}
           >
             <span
               className={styles.ghostWord}
@@ -474,17 +474,17 @@ export default function MarketplacePage() {
                 One calm search connects you to licensed pharmacies with real
                 stock and clear prices — reserve, collect, or have it delivered.
               </p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+              <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3.5">
                 <Link
                   href="/medicines"
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2dd4bf] px-6 text-sm font-semibold text-[#07110e] shadow-[0_8px_24px_rgba(45,212,191,0.35)] transition-colors hover:bg-[#5eead4]"
+                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#2dd4bf] px-6 text-sm font-semibold text-[#07110e] shadow-[0_8px_24px_rgba(45,212,191,0.35)] transition-colors hover:bg-[#5eead4] sm:w-auto"
                 >
                   Browse medicines & prices
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/pharmacies"
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.06] px-5 text-sm font-semibold text-[#f3faf7] backdrop-blur-sm transition-colors hover:bg-white/[0.12]"
+                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/[0.06] px-5 text-sm font-semibold text-[#f3faf7] backdrop-blur-sm transition-colors hover:bg-white/[0.12] sm:w-auto"
                 >
                   Find a pharmacy near you
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

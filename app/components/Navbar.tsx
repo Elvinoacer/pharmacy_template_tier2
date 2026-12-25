@@ -256,7 +256,7 @@ export default function Navbar({
       data-menu-open={menuOpen ? "true" : "false"}
     >
       <div
-        className={`hidden text-xs transition-all duration-300 sm:block ${
+        className={`relative z-50 hidden text-xs transition-all duration-300 sm:block ${
           onDarkHero
             ? "bg-transparent text-teal-50/80"
             : "border-b border-[var(--line-2)] bg-[color-mix(in_srgb,var(--background)_78%,var(--brand)_22%)] text-[var(--foreground)]"
@@ -289,7 +289,7 @@ export default function Navbar({
       </div>
 
       <div
-        className={`transition-all duration-300 ${
+        className={`relative z-50 transition-all duration-300 ${
           scrolled
             ? "bg-gradient-to-b from-[var(--background)]/92 via-[var(--background)]/65 to-transparent py-1.5 sm:py-2"
             : "py-2 sm:py-3"

@@ -81,7 +81,7 @@ export default function HeroSearchBar() {
             name="q"
             type="search"
             autoComplete="off"
-            placeholder="Search medicine or symptom..."
+            placeholder="Search medicines..."
             className="afyvia-field-control mt-0.5 w-full border-0 bg-transparent p-0 text-base font-medium text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
           />
         </div>
@@ -113,27 +113,26 @@ export default function HeroSearchBar() {
         </button>
       </form>
 
-      {/* One-tap quick intents */}
-      <div
-        className="flex flex-wrap items-center gap-2"
-        aria-label="Quick care shortcuts"
-      >
-        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-tertiary)]">
-          Quick start:
+      {/* One-tap quick intents: crisp 2x2 grid on mobile, inline row on sm+ */}
+      <div className="space-y-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2 sm:space-y-0" aria-label="Quick care shortcuts">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-tertiary)] sm:inline">
+          Quick start
         </span>
-        {QUICK_INTENTS.map((item) => {
-          const Icon = item.icon;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="afyvia-focus-ring afyvia-tactile inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] shadow-[var(--elev-1)] backdrop-blur-sm hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)]"
-            >
-              <Icon className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" />
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+          {QUICK_INTENTS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="afyvia-focus-ring afyvia-tactile inline-flex min-h-10 items-center justify-start gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 px-3 py-2 text-xs font-medium text-[var(--text-secondary)] shadow-[var(--elev-1)] backdrop-blur-sm hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)] sm:min-h-0 sm:justify-center sm:gap-1.5 sm:rounded-full sm:py-1.5"
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                <span className="truncate">{item.label}</span>
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
