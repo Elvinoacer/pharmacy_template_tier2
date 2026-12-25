@@ -116,18 +116,18 @@ export default function Footer({
 
   return (
     <footer
-      className={`relative overflow-hidden border-t border-white/10 bg-[#060d0b] px-4 pt-10 text-slate-100 sm:px-6 sm:pt-14 lg:px-8 ${
+      className={`relative overflow-hidden border-t border-white/10 bg-[#060d0b] px-3 pt-8 text-slate-100 sm:px-6 sm:pt-14 lg:px-8 ${
         clearMobileActionBar
           ? "pb-[calc(env(safe-area-inset-bottom,0px)+7.5rem)] lg:pb-16"
           : "pb-[calc(env(safe-area-inset-bottom,0px)+6rem)] sm:pb-16"
       }`}
     >
       <div className="mx-auto max-w-7xl">
-        <div className="rounded-[var(--radius-xl)] border border-white/10 bg-[#0b1512] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5)] sm:p-10 lg:p-12">
+        <div className="rounded-[var(--radius-xl)] border border-white/10 bg-[#0b1512] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.5)] min-[390px]:p-5 sm:p-8 lg:p-12">
           {/* Top Grid */}
-          <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-12 lg:gap-8 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)_minmax(0,0.9fr)_minmax(0,1.3fr)_minmax(0,1.3fr)]">
+          <div className="grid grid-cols-1 gap-y-7 min-[390px]:grid-cols-2 min-[390px]:gap-x-6 min-[390px]:gap-y-8 lg:grid-cols-12 lg:gap-8 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)_minmax(0,0.9fr)_minmax(0,1.3fr)_minmax(0,1.3fr)]">
             {/* Brand Column */}
-            <div className="min-w-0 col-span-2 lg:col-span-4 xl:col-span-1">
+            <div className="min-w-0 col-span-1 min-[390px]:col-span-2 lg:col-span-4 xl:col-span-1">
               <Link
                 href={storefront ? `/p/${slug}` : "/"}
                 className="flex min-w-0 items-center gap-3"
@@ -283,7 +283,7 @@ export default function Footer({
             </div>
 
             {/* Network & Emergency Column */}
-            <div className="min-w-0 col-span-2 sm:col-span-1 lg:col-span-4 xl:col-span-1">
+            <div className="min-w-0 col-span-1 min-[390px]:col-span-2 sm:col-span-1 lg:col-span-4 xl:col-span-1">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
                 Network
               </p>
@@ -361,7 +361,7 @@ export default function Footer({
             </div>
 
             {/* Newsletter Column */}
-            <div className="min-w-0 col-span-2 sm:col-span-1 lg:col-span-6 xl:col-span-1">
+            <div className="min-w-0 col-span-1 min-[390px]:col-span-2 sm:col-span-1 lg:col-span-6 xl:col-span-1">
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
                   Stay in the loop
@@ -425,8 +425,8 @@ export default function Footer({
           </div>
 
           {/* 4-Pillar Proof Strip */}
-          <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:mt-12 sm:p-5">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-white/10">
+          <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.025] p-4 min-[390px]:mt-10 sm:mt-12 sm:p-5">
+            <div className="grid grid-cols-1 gap-4 min-[390px]:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-white/10">
               <div className="flex min-w-0 items-center gap-3 lg:px-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-300">
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
@@ -486,7 +486,7 @@ export default function Footer({
           </div>
 
           {/* Bottom Bar */}
-          <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pb-2 pt-6 text-center text-xs text-slate-400 sm:flex-row sm:pb-0 sm:text-left">
+          <div className="mt-7 flex flex-col items-center justify-between gap-3 border-t border-white/10 pb-2 pt-5 text-center text-xs text-slate-400 sm:mt-8 sm:gap-4 sm:pt-6 sm:flex-row sm:pb-0 sm:text-left">
             <p>
               &copy; {new Date().getFullYear()} Afyvia Pharmacy Network. All
               rights reserved.
