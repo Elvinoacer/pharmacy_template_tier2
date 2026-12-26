@@ -80,8 +80,8 @@ export function Drawer({
           "relative z-10 flex h-[100dvh] w-full flex-col bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] shadow-[var(--elev-3)] outline-none",
           "pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]",
           side === "right"
-            ? "afyvia-drawer-enter-right border-l border-[var(--border-subtle)]"
-            : "afyvia-drawer-enter-left border-r border-[var(--border-subtle)]",
+            ? "afyvia-drawer-enter-right border-l border-[var(--border-subtle)] dark:border-[var(--border-strong)]"
+            : "afyvia-drawer-enter-left border-r border-[var(--border-subtle)] dark:border-[var(--border-strong)]",
           widthClass,
           className,
         )}
@@ -104,7 +104,7 @@ export function Drawer({
             type="button"
             onClick={onClose}
             aria-label="Close panel"
-            className="afyvia-focus-ring -mr-2 -mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)] [@media(hover:hover)]:hover:text-[var(--text-primary)] cursor-pointer"
+            className="afyvia-focus-ring afyvia-tactile -mr-2 -mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)] [@media(hover:hover)]:hover:text-[var(--text-primary)] cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

@@ -5,10 +5,10 @@ import { useState } from "react";
 import {
   AlertCircle,
   ArrowRight,
+  Compass,
   MapPin,
   PackageSearch,
   Search,
-  Sparkles,
   Truck,
   X,
 } from "lucide-react";
@@ -90,7 +90,7 @@ export default function DirectoryAssistant() {
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-primary)]">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden /> Directory assistant
+              <Compass className="h-3.5 w-3.5" aria-hidden /> Directory assistant
             </p>
             <h2 className="mt-1 text-lg font-bold tracking-[-0.02em] text-[var(--text-primary)] sm:text-xl">Ask Afyvia</h2>
           </div>
@@ -149,7 +149,7 @@ export default function DirectoryAssistant() {
           disabled={loading || query.trim().length < 2}
           className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--brand-primary)] px-4 text-sm font-bold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] disabled:cursor-not-allowed disabled:border disabled:border-[var(--border-subtle)] disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] md:min-h-11"
         >
-          <Sparkles className="h-4 w-4" aria-hidden />
+          <Search className="h-4 w-4" aria-hidden />
           {loading ? "Checking the network…" : "Ask Afyvia"}
         </button>
       </form>

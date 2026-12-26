@@ -5,15 +5,23 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEven
 import {
   AlertTriangle,
   ArrowLeft,
+  Baby,
+  Bandage,
+  Brain,
   CheckCircle2,
   Clock3,
+  Droplets,
+  Flower2,
   Loader2,
   MessageCircle,
+  MessageSquarePlus,
   Send,
   ShieldCheck,
-  Sparkles,
+  Smile,
   Stethoscope,
   Trash2,
+  Wind,
+  type LucideIcon,
 } from "lucide-react";
 import { useTenantHref, useTenantSlug } from "../TenantLink";
 
@@ -30,6 +38,18 @@ const FALLBACK_CATEGORIES = [
   { id: "women_baby", label: "Feminine & Baby Care", description: "Menstrual discomfort, thrush, colic or diaper rash." },
   { id: "other", label: "Something Else", description: "Describe what you are feeling in your own words." },
 ] as const;
+
+const SYMPTOM_ICON_MAP: Record<string, { Icon: LucideIcon; badgeClass: string }> = {
+  headache: { Icon: Brain, badgeClass: "bg-[var(--brand-soft)] text-[var(--brand-primary)]" },
+  cold_flu: { Icon: Wind, badgeClass: "bg-[var(--status-info-soft)] text-[var(--status-info)]" },
+  allergy: { Icon: Flower2, badgeClass: "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]" },
+  stomach: { Icon: Stethoscope, badgeClass: "bg-[var(--status-success-soft)] text-[var(--status-success)]" },
+  skin: { Icon: Droplets, badgeClass: "bg-[var(--status-info-soft)] text-[var(--status-info)]" },
+  first_aid: { Icon: Bandage, badgeClass: "bg-[var(--status-warning-soft)] text-[var(--status-warning)]" },
+  oral: { Icon: Smile, badgeClass: "bg-[var(--brand-soft)] text-[var(--brand-primary)]" },
+  women_baby: { Icon: Baby, badgeClass: "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]" },
+  other: { Icon: MessageSquarePlus, badgeClass: "bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]" },
+};
 
 type Category = { id: string; label: string; description: string; starter?: string };
 type Message = { id: string; role: string; content: string; createdAt: string };
@@ -331,17 +351,17 @@ export default function HowDoYouFeelStableClient({
   if (!session) {
     return (
       <div className="space-y-6 text-[var(--text-primary)]">
-        <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-soft)] px-3 py-1 text-xs font-semibold text-[var(--brand-primary)]">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> Guided self-care check-in
             </div>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              What are you feeling today?
+            <h2
+              className="mt-2.5 text-2xl font-medium tracking-tight text-[var(--text-primary)] sm:text-3xl"
+              style={{ fontFamily: "var(--font-display), serif" }}
+            >
+              Choose what fits best
             </h2>
-            <p className="mt-2 max-w-[68ch] text-sm leading-6 text-[var(--text-secondary)] sm:text-base">
-              Choose the closest match. The assistant will ask a few focused questions and can hand the conversation to a pharmacist whenever you want.
-            </p>
           </div>
           <Link
             href={contactHref}
@@ -351,40 +371,56 @@ export default function HowDoYouFeelStableClient({
           </Link>
         </div>
 
-        <div className="rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] p-4 text-sm text-[var(--text-primary)]">
-          <div className="flex gap-3">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--status-danger)]" aria-hidden="true" />
-            <div className="space-y-1">
-              <p>
-                <strong className="text-[var(--status-danger)]">For guidance only — not a medical diagnosis.</strong>{" "}
-                This check-in is for mild, everyday concerns. Severe breathing problems, chest pain, severe bleeding, seizures, or sudden confusion need urgent in-person care.
-              </p>
-              <p className="text-xs font-medium text-[var(--text-primary)]">
-                Medical emergency in Kenya? Call{" "}
-                <a href="tel:999" className="font-bold text-[var(--status-danger)] underline underline-offset-2">999</a> or{" "}
-                <a href="tel:112" className="font-bold text-[var(--status-danger)] underline underline-offset-2">112</a> · Poison Info:{" "}
-                <a href="tel:0800723253" className="font-bold text-[var(--status-danger)] underline underline-offset-2">0800 723 253</a>
-              </p>
-            </div>
+        <div className="flex flex-col gap-3 rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm text-[var(--text-primary)] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-2.5 sm:items-center">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-danger)] sm:mt-0" aria-hidden="true" />
+            <p className="leading-snug">
+              <strong className="text-[var(--status-danger)]">Not a diagnosis.</strong>{" "}
+              Seek urgent care for severe symptoms.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5 pl-6 sm:pl-0">
+            <a
+              href="tel:999"
+              className="clinical-num inline-flex min-h-8 items-center rounded-full border border-[var(--status-danger)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-xs font-bold text-[var(--status-danger)] transition hover:bg-[var(--status-danger-solid)] hover:text-white"
+            >
+              999
+            </a>
+            <a
+              href="tel:112"
+              className="clinical-num inline-flex min-h-8 items-center rounded-full border border-[var(--status-danger)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-xs font-bold text-[var(--status-danger)] transition hover:bg-[var(--status-danger-solid)] hover:text-white"
+            >
+              112
+            </a>
+            <a
+              href="tel:0800723253"
+              className="clinical-num inline-flex min-h-8 items-center rounded-full border border-[var(--status-danger)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-xs font-bold text-[var(--status-danger)] transition hover:bg-[var(--status-danger-solid)] hover:text-white"
+            >
+              0800 723 253
+            </a>
           </div>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((category) => (
-            <button
-              key={category.id}
-              type="button"
-              disabled={busy}
-              onClick={() => void startSession(category.id)}
-              className="group min-h-36 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-left shadow-[var(--elev-1)] transition hover:border-[var(--brand-primary)] hover:shadow-[var(--elev-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] disabled:cursor-wait disabled:opacity-70"
-            >
-              <div className="mb-3.5 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)] transition group-hover:bg-[var(--brand-primary)] group-hover:text-[var(--brand-on-primary)]">
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
-              </div>
-              <p className="font-semibold text-[var(--text-primary)]">{category.label}</p>
-              <p className="mt-1.5 text-sm leading-5 text-[var(--text-secondary)]">{category.description}</p>
-            </button>
-          ))}
+          {categories.map((category) => {
+            const meta = SYMPTOM_ICON_MAP[category.id] ?? SYMPTOM_ICON_MAP.other;
+            const SymptomIcon = meta.Icon;
+            return (
+              <button
+                key={category.id}
+                type="button"
+                disabled={busy}
+                onClick={() => void startSession(category.id)}
+                className="group min-h-36 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-left shadow-[var(--elev-1)] transition hover:-translate-y-0.5 hover:border-[var(--brand-primary)] hover:shadow-[var(--elev-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] disabled:cursor-wait disabled:opacity-70"
+              >
+                <div className={`mb-3.5 flex h-10 w-10 items-center justify-center rounded-xl transition group-hover:scale-105 ${meta.badgeClass}`}>
+                  <SymptomIcon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <p className="font-semibold text-[var(--text-primary)]">{category.label}</p>
+                <p className="mt-1.5 text-sm leading-5 text-[var(--text-secondary)]">{category.description}</p>
+              </button>
+            );
+          })}
         </div>
 
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 sm:p-5">

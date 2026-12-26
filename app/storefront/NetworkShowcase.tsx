@@ -48,11 +48,8 @@ export default function NetworkStorefrontShowcase({
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden px-4 pb-16 pt-32 sm:px-6 sm:pb-20 sm:pt-36">
         <div className="relative mx-auto max-w-6xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-semibold text-[var(--brand-primary)] shadow-sm ">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-semibold text-[var(--accent-warm)] shadow-[var(--elev-1)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-warm)]" aria-hidden />
             Kenya&apos;s Verified Pharmacy &amp; Care Network
           </div>
 
@@ -210,7 +207,7 @@ export default function NetworkStorefrontShowcase({
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {pharmacies.map((pharmacy) => {
-              const cover = pharmacy.coverImageUrl || "/images/care/editorial-pharmacy.png";
+              const cover = pharmacy.coverImageUrl || "/images/studio/partner-pharmacy.webp";
               const locationStr = [pharmacy.city, pharmacy.county, "Kenya"]
                 .filter(Boolean)
                 .join(", ");

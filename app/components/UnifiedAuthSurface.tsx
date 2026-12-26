@@ -69,18 +69,15 @@ function GoogleMark() {
 
 const LOGIN_BENEFITS = [
   {
-    title: "PPB-licensed pharmacies",
-    desc: "Every partner pharmacy is verified against Kenya’s Pharmacy and Poisons Board register before listing.",
+    title: "PPB-licensed Kenyan pharmacies",
     icon: ShieldCheck,
   },
   {
     title: "One account for every role",
-    desc: "Patients, caregivers, and pharmacy staff go straight to the workspace built for their tasks.",
     icon: Building2,
   },
   {
-    title: "Protected health privacy",
-    desc: "Prescriptions and messages stay encrypted in line with Kenya’s Data Protection Act, 2019.",
+    title: "Encrypted health privacy",
     icon: Lock,
   },
 ];
@@ -88,17 +85,14 @@ const LOGIN_BENEFITS = [
 const REGISTER_BENEFITS = [
   {
     title: "Compare real local stock",
-    desc: "Check KES prices, upload prescriptions, and arrange pickup or delivery across verified chemists.",
     icon: ShieldCheck,
   },
   {
-    title: "Refills & family care",
-    desc: "Save repeat medications, coordinate caregiver reminders, and message pharmacists directly.",
+    title: "Refills and family reminders",
     icon: User,
   },
   {
     title: "Private by default",
-    desc: "You control which licensed pharmacy receives your prescription and contact details.",
     icon: Lock,
   },
 ];
@@ -272,9 +266,18 @@ export default function UnifiedAuthSurface({
     <div className={styles.authRoot}>
       <main className={styles.mainContainer}>
         <div className={styles.contentGrid}>
-          {/* Desktop Left Panel: Calm solid deep-forest editorial trust panel (no duplicate submit button) */}
+          {/* Desktop Left Panel: Architectural Obsidian art panel with bespoke studio artwork */}
           <aside className={styles.storyColumn} aria-label={`${platform.name} trust and benefits`}>
-            <div>
+            <div className={styles.storyArtLayer} aria-hidden="true">
+              <img
+                src="/images/studio/auth-obsidian-art.webp"
+                alt=""
+                className={styles.storyArtImage}
+              />
+            </div>
+            <div className={styles.storyScrim} aria-hidden="true" />
+
+            <div className={styles.storyTopContent}>
               <Link href="/" className={styles.brandLink}>
                 <span className={styles.brandMark}>
                   <BrandCrossIcon size={20} />
@@ -284,7 +287,9 @@ export default function UnifiedAuthSurface({
                   <span className={styles.brandTagline}>Kenya Pharmacy Network</span>
                 </span>
               </Link>
+            </div>
 
+            <div className={styles.storyBottomContent}>
               <p className={styles.trustEyebrow}>
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 PPB-licensed network
@@ -292,15 +297,16 @@ export default function UnifiedAuthSurface({
 
               <div className={styles.storyHeroBlock}>
                 <h2 className={styles.storyTitle}>
-                  {mode === "login"
-                    ? "Reliable pharmacy care, ready when you return."
-                    : "Manage prescriptions and refills in one calm place."}
+                  {mode === "login" ? (
+                    <>
+                      Care, <em>ready</em> when you return.
+                    </>
+                  ) : (
+                    <>
+                      Prescriptions and refills, made <em>calm.</em>
+                    </>
+                  )}
                 </h2>
-                <p className={styles.storySubtitle}>
-                  {mode === "login"
-                    ? "Access prescriptions, refill status, pharmacist messages, or your licensed pharmacy workspace."
-                    : "Create a free patient or caregiver account to find real local stock and order from verified Kenyan chemists."}
-                </p>
               </div>
 
               <ul className={styles.featureList}>
@@ -309,12 +315,9 @@ export default function UnifiedAuthSurface({
                   return (
                     <li key={item.title} className={styles.featureRow}>
                       <span className={styles.featureIconWrap}>
-                        <Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                        <Icon className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                       </span>
-                      <div className="min-w-0">
-                        <h3 className={styles.featureTitle}>{item.title}</h3>
-                        <p className={styles.featureDesc}>{item.desc}</p>
-                      </div>
+                      <span className={styles.featureTitle}>{item.title}</span>
                     </li>
                   );
                 })}
@@ -323,7 +326,7 @@ export default function UnifiedAuthSurface({
 
             <footer className={styles.trustFooter}>
               <div className={styles.trustFooterRow}>
-                <Lock className="h-4 w-4 shrink-0 text-[#5eead4]" aria-hidden="true" />
+                <Lock className="h-3.5 w-3.5 shrink-0 text-[#96c6fc]" aria-hidden="true" />
                 <span>Encrypted under Kenya Data Protection Act, 2019</span>
               </div>
               <p>

@@ -9,7 +9,7 @@ import {
   Scan,
   ShieldCheck,
   Smartphone,
-  Sparkles,
+  Compass,
   X,
 } from "lucide-react";
 import styles from "./Cinematic3D.module.css";
@@ -266,15 +266,15 @@ export function Pharmacy3DStage({
               {/* Shelves with Glowing Medicine Bottles */}
               <div className={styles.interiorShelves}>
                 <div className={styles.shelfRow}>
-                  <span className={styles.shelfBottle} style={{ height: "16px", color: "#34d399", background: "#10b981" }} />
-                  <span className={styles.shelfBottle} style={{ height: "22px", color: "#67e8f9", background: "#06b6d4" }} />
-                  <span className={styles.shelfBottle} style={{ height: "14px", color: "#fbbf24", background: "#f59e0b" }} />
-                  <span className={styles.shelfBottle} style={{ height: "19px", color: "#34d399", background: "#059669" }} />
+                  <span className={styles.shelfBottle} style={{ height: "16px", color: "#96c6fc", background: "#1b3a63" }} />
+                  <span className={styles.shelfBottle} style={{ height: "22px", color: "#9fc9fd", background: "#1d4f91" }} />
+                  <span className={styles.shelfBottle} style={{ height: "14px", color: "#ebb387", background: "#a85230" }} />
+                  <span className={styles.shelfBottle} style={{ height: "19px", color: "#d3e1f2", background: "#1e3452" }} />
                 </div>
                 <div className={styles.shelfRow}>
-                  <span className={styles.shelfBottle} style={{ height: "20px", color: "#67e8f9", background: "#0891b2" }} />
-                  <span className={styles.shelfBottle} style={{ height: "15px", color: "#34d399", background: "#10b981" }} />
-                  <span className={styles.shelfBottle} style={{ height: "23px", color: "#fbbf24", background: "#d97706" }} />
+                  <span className={styles.shelfBottle} style={{ height: "20px", color: "#96c6fc", background: "#16263b" }} />
+                  <span className={styles.shelfBottle} style={{ height: "15px", color: "#ebb387", background: "#8f4224" }} />
+                  <span className={styles.shelfBottle} style={{ height: "23px", color: "#f4cba9", background: "#a85230" }} />
                 </div>
               </div>
 
@@ -370,15 +370,15 @@ export function Pharmacy3DStage({
       {/* Hologram Popup Details Overlay */}
       {activeOrbital && (
         <div
-          className="absolute inset-x-3 bottom-14 z-20 rounded-xl p-3 bg-slate-950/90 border border-emerald-500/40 shadow-2xl backdrop-blur-md animate-fadeIn"
+          className="absolute inset-x-3 bottom-14 z-20 rounded-xl p-3 bg-[#0b0f14]/92 border border-[#96c6fc]/35 shadow-2xl backdrop-blur-md animate-fadeIn"
           role="status"
         >
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2">
-              {activeOrbital === "capsule" && <Package className="h-4 w-4 text-emerald-400 shrink-0" />}
-              {activeOrbital === "mpesa" && <Smartphone className="h-4 w-4 text-emerald-400 shrink-0" />}
-              {activeOrbital === "ppb" && <ShieldCheck className="h-4 w-4 text-amber-400 shrink-0" />}
-              <strong className="text-xs font-bold text-white">
+              {activeOrbital === "capsule" && <Package className="h-4 w-4 text-[#96c6fc] shrink-0" />}
+              {activeOrbital === "mpesa" && <Smartphone className="h-4 w-4 text-[#96c6fc] shrink-0" />}
+              {activeOrbital === "ppb" && <ShieldCheck className="h-4 w-4 text-[#ebb387] shrink-0" />}
+              <strong className="text-xs font-bold text-[#f1f5f9]">
                 {activeOrbital === "capsule" && "1,400+ Kenyan Formulary Medicines"}
                 {activeOrbital === "mpesa" && (stkSimulating ? "⚡ M-PESA STK Push Triggered!" : "1-Tap M-PESA STK Integration")}
                 {activeOrbital === "ppb" && "PPB Regulatory Vault Protected"}
@@ -393,7 +393,7 @@ export function Pharmacy3DStage({
               <X size={14} />
             </button>
           </div>
-          <p className="mt-1 text-[11px] text-slate-300 leading-snug">
+          <p className="mt-1 text-[11px] text-[#c8d2de] leading-snug">
             {activeOrbital === "capsule" && "Pre-loaded Kenyan brands & generic molecules (Amoxicillin, Metformin, Inhalers) ready to dispense online immediately."}
             {activeOrbital === "mpesa" && (stkSimulating ? "Direct Safaricom STK prompt sent to patient. KES 950 confirmed directly into your Till/Paybill." : "Automated instant customer checkout directly to your verified pharmacy till.")}
             {activeOrbital === "ppb" && "Superintendent pharmacist credentials and premise licenses encrypted and verified against Pharmacy and Poisons Board standards."}
@@ -437,12 +437,12 @@ export function Pharmacy3DStage({
             onClick={() => handleResetCamera("midnight")}
             aria-pressed={camera === "midnight"}
           >
-            <Sparkles size={10} aria-hidden="true" />
-            <span>NEON</span>
+            <Compass size={10} aria-hidden="true" />
+            <span>DUSK</span>
           </button>
         </div>
 
-        <span className="text-[10px] font-semibold text-emerald-400/80 hidden sm:inline">
+        <span className="text-[10px] font-semibold text-[#96c6fc]/85 hidden sm:inline">
           Drag to rotate 3D view
         </span>
       </footer>

@@ -51,15 +51,15 @@ function StepUpDialog({ open, onClose }: { open: boolean; onClose: () => void })
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#06120e]/65 p-4" role="dialog" aria-modal="true" aria-labelledby="document-step-up-title">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--bg-overlay)] p-4" role="dialog" aria-modal="true" aria-labelledby="document-step-up-title">
       <div className="w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-[#111a17] shadow-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4">
           <div className="flex min-w-0 items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-teal-300/20 bg-teal-300/10 text-teal-200">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--brand-primary)]/25 bg-[var(--brand-soft)] text-[var(--text-secondary)]">
               <ShieldCheck className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-teal-200/65">Sensitive evidence</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--text-secondary)]">Sensitive evidence</p>
               <h2 id="document-step-up-title" className="mt-1 text-lg font-semibold text-white">Verify identity to continue</h2>
             </div>
           </div>
@@ -69,7 +69,7 @@ function StepUpDialog({ open, onClose }: { open: boolean; onClose: () => void })
         </div>
 
         <form action={action} className="space-y-4 px-5 py-5">
-          <p className="text-sm leading-6 text-teal-50/70">
+          <p className="text-sm leading-6 text-[var(--text-secondary)]">
             Enter a fresh code from your authenticator app or one of your recovery codes. After verification, this pharmacy review reloads automatically and the private documents appear here.
           </p>
           <label className="block text-sm font-semibold text-white">
@@ -82,7 +82,7 @@ function StepUpDialog({ open, onClose }: { open: boolean; onClose: () => void })
               maxLength={12}
               autoFocus
               placeholder="Enter code"
-              className="mt-2 min-h-12 w-full rounded-xl border border-white/15 bg-black/25 px-3.5 text-base text-white outline-none transition placeholder:text-white/30 focus:border-teal-300/50 focus:ring-2 focus:ring-teal-300/10"
+              className="mt-2 min-h-12 w-full rounded-xl border border-white/15 bg-black/25 px-3.5 text-base text-white outline-none transition placeholder:text-white/30 focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)]"
             />
           </label>
 
@@ -101,7 +101,7 @@ function StepUpDialog({ open, onClose }: { open: boolean; onClose: () => void })
             <button type="button" onClick={onClose} disabled={pending} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-4 text-sm font-semibold text-white/75 transition hover:bg-white/5 disabled:opacity-40">
               Cancel
             </button>
-            <button type="submit" disabled={pending || Boolean(state.success)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-teal-300 px-4 text-sm font-semibold text-teal-950 transition hover:bg-teal-200 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="submit" disabled={pending || Boolean(state.success)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--brand-soft)] px-4 text-sm font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft-strong)] disabled:cursor-not-allowed disabled:opacity-50">
               {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />}
               {pending ? "Verifying…" : "Verify and show documents"}
             </button>
@@ -202,11 +202,11 @@ function EvidenceCard({
   }, [endpoint]);
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-[#dce7e1] bg-white dark:border-white/10 dark:bg-white/[0.025]">
+    <article className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white dark:border-white/10 dark:bg-white/[0.025]">
       <div className="flex items-start justify-between gap-3 border-b border-[#e7eee9] px-4 py-3 dark:border-white/10">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-[#203029] dark:text-white">{title}</p>
-          <p className="mt-0.5 text-[11px] leading-4 text-[#718078] dark:text-teal-100/50">{description}</p>
+          <p className="mt-0.5 text-[11px] leading-4 text-[var(--text-tertiary)] dark:text-[var(--text-tertiary)]">{description}</p>
         </div>
         {state.status === "ready" ? (
           <span className={`shrink-0 rounded-full border px-2 py-1 text-[9px] font-bold uppercase tracking-wide ${state.source === "uploaded-draft" ? "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-amber-100" : "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-100"}`}>
@@ -216,7 +216,7 @@ function EvidenceCard({
       </div>
 
       {state.status === "loading" ? (
-        <div className="flex h-56 items-center justify-center gap-2 bg-[#f6f9f7] text-xs font-medium text-[#718078] dark:bg-black/15 dark:text-teal-100/50 sm:h-72">
+        <div className="flex h-56 items-center justify-center gap-2 bg-[#f6f9f7] text-xs font-medium text-[var(--text-tertiary)] dark:bg-black/15 dark:text-[var(--text-tertiary)] sm:h-72">
           <Loader2 className="h-4 w-4 animate-spin" /> Loading secure image…
         </div>
       ) : null}
@@ -231,12 +231,12 @@ function EvidenceCard({
             />
           </a>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e7eee9] px-4 py-3 dark:border-white/10">
-            <p className="text-[11px] leading-4 text-[#718078] dark:text-teal-100/50">
+            <p className="text-[11px] leading-4 text-[var(--text-tertiary)] dark:text-[var(--text-tertiary)]">
               {state.source === "uploaded-draft"
                 ? "This upload exists securely, but the owner has not yet committed it into the saved verification dossier."
                 : "Loaded from the pharmacy's saved verification dossier."}
             </p>
-            <a href={endpoint} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg text-xs font-semibold text-teal-700 hover:underline dark:text-teal-200">
+            <a href={endpoint} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg text-xs font-semibold text-[var(--brand-primary)] hover:underline dark:text-[var(--brand-primary)]">
               Open full image <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -245,9 +245,9 @@ function EvidenceCard({
 
       {state.status === "missing" ? (
         <div className="flex min-h-48 flex-col items-center justify-center px-5 py-8 text-center">
-          <FileImage className="h-6 w-6 text-[#a0aaa4] dark:text-teal-100/30" />
-          <p className="mt-2 text-sm font-semibold text-[#56665d] dark:text-teal-50/75">No uploaded image found</p>
-          <p className="mt-1 max-w-sm text-xs leading-5 text-[#839087] dark:text-teal-100/45">Neither a saved dossier image nor a recoverable onboarding upload is available for this document.</p>
+          <FileImage className="h-6 w-6 text-[#a0aaa4] dark:text-[var(--text-tertiary)]" />
+          <p className="mt-2 text-sm font-semibold text-[var(--text-secondary)] dark:text-[var(--text-tertiary)]/75">No uploaded image found</p>
+          <p className="mt-1 max-w-sm text-xs leading-5 text-[#839087] dark:text-[var(--text-tertiary)]">Neither a saved dossier image nor a recoverable onboarding upload is available for this document.</p>
         </div>
       ) : null}
 
@@ -287,15 +287,15 @@ export default function VerificationDocumentEvidence({ pharmacyId }: { pharmacyI
 
   return (
     <>
-      <section className="rounded-2xl border border-teal-200/80 bg-teal-50/35 p-3.5 dark:border-teal-300/15 dark:bg-teal-300/[0.035] sm:p-4">
+      <section className="rounded-2xl border border-[var(--brand-primary)]/25 bg-[var(--brand-soft)] p-3.5 dark:border-[var(--brand-primary)]/30 dark:bg-[var(--brand-soft)] sm:p-4">
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-teal-200 bg-white text-teal-700 dark:border-teal-300/20 dark:bg-white/5 dark:text-teal-200">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--brand-primary)]/25 bg-white text-[var(--brand-primary)] dark:border-[var(--brand-primary)]/30 dark:bg-white/5 dark:text-[var(--brand-primary)]">
             <ShieldCheck className="h-4 w-4" />
           </span>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-teal-700 dark:text-teal-200/70">Private onboarding evidence</p>
-            <h3 className="mt-1 text-base font-semibold text-[#17231d] dark:text-white">Review the actual uploaded images</h3>
-            <p className="mt-1 text-xs leading-5 text-[#65736b] dark:text-teal-100/55">These are the secure files uploaded by the pharmacy during onboarding. Compare them directly with the submitted licence, business and identity details before marking verification checks complete.</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--brand-primary)] dark:text-[var(--brand-primary)]">Private onboarding evidence</p>
+            <h3 className="mt-1 text-base font-semibold text-[var(--text-primary)] dark:text-white">Review the actual uploaded images</h3>
+            <p className="mt-1 text-xs leading-5 text-[var(--text-secondary)] dark:text-[var(--text-tertiary)]">These are the secure files uploaded by the pharmacy during onboarding. Compare them directly with the submitted licence, business and identity details before marking verification checks complete.</p>
           </div>
         </div>
         <div className="mt-4 grid gap-3 lg:grid-cols-2">

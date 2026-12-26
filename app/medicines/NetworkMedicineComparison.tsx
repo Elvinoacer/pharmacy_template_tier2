@@ -16,7 +16,7 @@ import {
   PackageSearch,
   PhoneCall,
   Radio,
-  Sparkles,
+  ShieldCheck,
   Store,
 } from "lucide-react";
 import CareRadar, { type RadarItem } from "@/app/components/radar/CareRadar";
@@ -177,7 +177,7 @@ export default function NetworkMedicineComparison({
             onClick={() => setFilterInStock((v) => !v)}
             className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold transition border ${
               filterInStock
-                ? "border-emerald-700 bg-emerald-700 text-white shadow-xs"
+                ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-xs"
                 : "border-[var(--border-subtle)] bg-[var(--card)] text-[var(--text-secondary)] hover:text-[var(--foreground)]"
             }`}
           >
@@ -288,34 +288,34 @@ export default function NetworkMedicineComparison({
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-bold text-base text-[var(--foreground)]">{item.pharmacy.name}</p>
                       {isNearest && (
-                        <span className="rounded-full bg-teal-500/15 border border-teal-700/60 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-teal-800 dark:border-teal-200/50 dark:text-teal-100">
+                        <span className="rounded-full bg-[var(--brand-soft)] border border-[var(--border-subtle)] px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">
                           Nearest
                         </span>
                       )}
                       {isLowestPrice && (
-                        <span className="rounded-full bg-cyan-500/15 border border-cyan-700/60 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-cyan-800 dark:border-cyan-200/50 dark:text-cyan-100">
+                        <span className="rounded-full bg-[var(--accent-warm-soft)] border border-[var(--border-subtle)] px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--accent-warm)]">
                           Best Price
                         </span>
                       )}
                     </div>
 
                     <p className="mt-1 flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
-                      <MapPin className="h-3.5 w-3.5 text-amber-700 dark:text-amber-200 shrink-0" />
+                      <MapPin className="h-3.5 w-3.5 text-[var(--accent-warm-icon)] shrink-0" />
                       <span>{location || "Kenya"}</span>
                       {item.calculatedDistance != null && (
-                        <span className="font-semibold text-teal-700 dark:text-teal-200">
+                        <span className="font-semibold text-[var(--brand-primary)]">
                           · {distanceLabel(item.calculatedDistance)}
                         </span>
                       )}
                     </p>
 
                     <div className="mt-2.5 flex items-baseline gap-3">
-                      <span className="text-base font-extrabold text-[var(--foreground)]">
+                      <span className="clinical-num text-base font-extrabold text-[var(--foreground)]">
                         KES {formatPrice(item.price)}
                       </span>
                       <span
                         className={`text-xs font-semibold ${
-                          available ? "text-emerald-800 dark:text-emerald-200" : "text-rose-700 dark:text-rose-200"
+                          available ? "text-[var(--status-success)]" : "text-[var(--status-danger)]"
                         }`}
                       >
                         {available ? `${item.availableStock} in stock` : "Currently unavailable"}
@@ -330,7 +330,7 @@ export default function NetworkMedicineComparison({
                         href={`https://www.google.com/maps/dir/?api=1&destination=${item.pharmacy.latitude},${item.pharmacy.longitude}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--brand)] hover:bg-[var(--brand-soft)] transition"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--brand-primary)] hover:bg-[var(--brand-soft)] transition"
                         title="Get directions"
                         aria-label="Get directions"
                       >
@@ -341,7 +341,7 @@ export default function NetworkMedicineComparison({
                     {phoneHref && (
                       <a
                         href={phoneHref}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--brand)] hover:bg-[var(--brand-soft)] transition"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--brand-primary)] hover:bg-[var(--brand-soft)] transition"
                         title="Call pharmacy"
                         aria-label="Call pharmacy"
                       >
@@ -354,7 +354,7 @@ export default function NetworkMedicineComparison({
                         href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--brand)] hover:bg-[var(--brand-soft)] transition"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--brand-primary)] hover:bg-[var(--brand-soft)] transition"
                         title="WhatsApp pharmacy"
                         aria-label="WhatsApp pharmacy"
                       >
@@ -364,7 +364,7 @@ export default function NetworkMedicineComparison({
 
                     <Link
                       href={`/pharmacies/${item.pharmacy.slug}`}
-                      className="inline-flex h-10 items-center gap-1 rounded-2xl border border-[var(--border-subtle)] px-3 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--card-elev)] transition"
+                      className="inline-flex h-11 items-center gap-1 rounded-2xl border border-[var(--border-subtle)] px-3 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--card-elev)] transition"
                     >
                       <Store className="h-3.5 w-3.5" />
                       <span>Pharmacy Profile</span>
@@ -372,7 +372,7 @@ export default function NetworkMedicineComparison({
 
                     <Link
                       href={item.href}
-                      className="inline-flex h-10 items-center gap-1.5 rounded-2xl bg-[var(--brand)] px-4 text-xs font-bold text-[var(--background)] shadow-sm transition hover:brightness-95"
+                      className="inline-flex h-11 items-center gap-1.5 rounded-2xl bg-[var(--brand-primary)] px-4 text-xs font-bold text-[var(--brand-on-primary)] shadow-sm transition hover:bg-[var(--brand-primary-hover)]"
                     >
                       {item.prescriptionRequired ? (
                         <>
@@ -381,7 +381,7 @@ export default function NetworkMedicineComparison({
                         </>
                       ) : (
                         <>
-                          <Sparkles className="h-3.5 w-3.5" />
+                          <ShieldCheck className="h-3.5 w-3.5" />
                           <span>Reserve with M-Pesa</span>
                         </>
                       )}
@@ -391,7 +391,7 @@ export default function NetworkMedicineComparison({
                 </div>
 
                 {item.overTheCounter && (
-                  <p className="text-xs font-semibold text-emerald-800 dark:text-emerald-200 flex items-center gap-1">
+                  <p className="text-xs font-semibold text-[var(--status-success)] flex items-center gap-1">
                     <CheckCircle2 className="h-3 w-3" /> Over-The-Counter · No prescription needed
                   </p>
                 )}

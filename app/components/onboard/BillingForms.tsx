@@ -36,7 +36,7 @@ export function PromoCardForm({ pharmacyId }: { pharmacyId: string }) {
   return (
     <form
       action={action}
-      className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-teal-50/40 dark:bg-teal-950/20 p-4"
+      className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--brand-soft)] p-4"
     >
       <input type="hidden" name="pharmacyId" value={pharmacyId} />
       <input type="hidden" name="intent" value="apply_promo" />
@@ -82,7 +82,7 @@ export function PromoCardForm({ pharmacyId }: { pharmacyId: string }) {
       ) : null}
 
       {state.success ? (
-        <div role="status" className="mt-2.5 flex items-center gap-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+        <div role="status" className="mt-2.5 flex items-center gap-2 text-xs font-semibold text-[var(--status-success)]">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{state.success}</span>
         </div>
@@ -132,7 +132,7 @@ export function WaiverRequestForm({
           Last request: <strong className="capitalize">{latestRequest.status}</strong>{latestRequest.decisionNote ? ` — ${latestRequest.decisionNote}` : ""}
         </p>
       ) : null}
-      <p role={state.error ? "alert" : "status"} className={`mt-2 text-xs font-medium ${state.error ? "text-rose-700 dark:text-rose-300" : "text-emerald-700 dark:text-emerald-300"}`}>
+      <p role={state.error ? "alert" : "status"} className={`mt-2 text-xs font-medium ${state.error ? "text-rose-700 dark:text-rose-300" : "text-[var(--status-success)]"}`}>
         {state.error || state.success}
       </p>
     </section>
@@ -257,7 +257,7 @@ export function PharmacyPaymentForm({
 
       <p
         role={state.error ? "alert" : "status"}
-        className={state.error ? "mt-2 text-sm text-rose-700 dark:text-rose-300" : "mt-2 text-sm text-emerald-700 dark:text-emerald-300"}
+        className={state.error ? "mt-2 text-sm text-rose-700 dark:text-rose-300" : "mt-2 text-sm text-[var(--status-success)]"}
       >
         {state.error || state.success}
       </p>
@@ -295,7 +295,7 @@ export function RecurringMpesaSetupForm({
       </button>
       <p
         role={state.error ? "alert" : "status"}
-        className={state.error ? "text-sm text-rose-700 dark:text-rose-300" : "text-sm text-emerald-700 dark:text-emerald-300"}
+        className={state.error ? "text-sm text-rose-700 dark:text-rose-300" : "text-sm text-[var(--status-success)]"}
       >
         {state.error || state.success}
       </p>
@@ -336,7 +336,7 @@ export function RetryOverdueForm({
       )}
       <p
         role={state.error ? "alert" : "status"}
-        className={state.error ? "text-sm text-rose-700 dark:text-rose-300" : "text-sm text-emerald-700 dark:text-emerald-300"}
+        className={state.error ? "text-sm text-rose-700 dark:text-rose-300" : "text-sm text-[var(--status-success)]"}
       >
         {state.error || state.success}
       </p>
@@ -364,10 +364,10 @@ function PromotionStepUpDialog({
       aria-modal="true"
       aria-labelledby="promotion-step-up-title"
     >
-      <div className="w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-[#111a17] shadow-2xl">
+      <div className="w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-[#11161e] shadow-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-emerald-200/65">Billing security</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#ebb387]">Billing security</p>
             <h2 id="promotion-step-up-title" className="mt-1 text-lg font-semibold text-white">
               Verify identity to manage promotions
             </h2>
@@ -383,7 +383,7 @@ function PromotionStepUpDialog({
           </button>
         </div>
         <form action={action} className="space-y-4 px-5 py-5">
-          <p className="text-sm leading-6 text-emerald-50/70">
+          <p className="text-sm leading-6 text-[#c8d2de]">
             Promotions can waive platform fees, so a fresh identity check is required before creating or stopping one.
           </p>
           <label className="block text-sm font-semibold text-white">
@@ -396,7 +396,7 @@ function PromotionStepUpDialog({
               maxLength={12}
               autoFocus
               placeholder="Enter code"
-              className="mt-2 min-h-12 w-full rounded-xl border border-white/15 bg-black/25 px-3.5 text-base text-white outline-none placeholder:text-white/30 focus:border-emerald-300/50 focus:ring-2 focus:ring-emerald-300/10"
+              className="mt-2 min-h-12 w-full rounded-xl border border-white/15 bg-black/25 px-3.5 text-base text-white outline-none placeholder:text-white/30 focus:border-[#96c6fc] focus:ring-2 focus:ring-[#96c6fc]/20"
             />
           </label>
           {state.error ? (
@@ -408,7 +408,7 @@ function PromotionStepUpDialog({
             <button type="button" onClick={onClose} disabled={pending} className="min-h-11 rounded-xl border border-white/15 px-4 text-sm font-semibold text-white/75">
               Cancel
             </button>
-            <button type="submit" disabled={pending} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-300 px-4 text-sm font-semibold text-emerald-950 disabled:opacity-50">
+            <button type="submit" disabled={pending} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#96c6fc] px-4 text-sm font-semibold text-[#0b1524] disabled:opacity-50">
               {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />}
               {pending ? "Verifying…" : "Verify identity"}
             </button>
@@ -440,9 +440,9 @@ export function PromotionForm({ promotionId }: { promotionId?: string }) {
           <input type="hidden" name="promotionId" value={promotionId} />
         ) : (
           <>
-            <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/10 p-3">
+            <div className="rounded-2xl border border-[var(--brand-soft-strong)] bg-[var(--brand-soft)] p-3">
               <div className="flex items-start gap-2">
-                <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300" aria-hidden />
+                <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-success)]" aria-hidden />
                 <div>
                   <p className="text-sm font-semibold text-[var(--foreground)]">Code is generated and activated atomically</p>
                   <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
@@ -498,8 +498,8 @@ export function PromotionForm({ promotionId }: { promotionId?: string }) {
         </button>
 
         {!promotionId && state.generatedCode && !state.error ? (
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3" role="status">
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-200">Active voucher code</p>
+          <div className="rounded-xl border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] bg-[var(--status-success-soft)] p-3" role="status">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--status-success)]">Active voucher code</p>
             <p className="mt-1 font-mono text-lg font-bold tracking-wider text-[var(--foreground)]">{state.generatedCode}</p>
             <p className="mt-1 text-xs text-[var(--muted)]">This code is saved and can be redeemed immediately during pharmacy onboarding.</p>
           </div>
@@ -512,7 +512,7 @@ export function PromotionForm({ promotionId }: { promotionId?: string }) {
         ) : (
           <p
             role={state.error ? "alert" : "status"}
-            className={state.error ? "text-sm text-rose-700 dark:text-rose-300" : "text-sm text-emerald-700 dark:text-emerald-300"}
+            className={state.error ? "text-sm text-rose-700 dark:text-rose-300" : "text-sm text-[var(--status-success)]"}
           >
             {state.error || state.success}
           </p>
@@ -553,7 +553,7 @@ export function WaiverDecisionForm({ requestId }: { requestId: string }) {
           <button ref={approveRef} onClick={() => { lastIntent.current = "approve"; }} className="btn-primary min-h-10" name="intent" value="approve" disabled={pending}>{pending ? "Saving…" : "Approve & apply"}</button>
           <button ref={rejectRef} onClick={() => { lastIntent.current = "reject"; }} className="btn-ghost min-h-10" name="intent" value="reject" disabled={pending}>Decline</button>
         </div>
-        {!authRequired ? <p role={state.error ? "alert" : "status"} className={`text-xs sm:col-span-4 ${state.error ? "text-rose-700 dark:text-rose-300" : "text-emerald-700 dark:text-emerald-300"}`}>{state.error || state.success}</p> : null}
+        {!authRequired ? <p role={state.error ? "alert" : "status"} className={`text-xs sm:col-span-4 ${state.error ? "text-rose-700 dark:text-rose-300" : "text-[var(--status-success)]"}`}>{state.error || state.success}</p> : null}
       </form>
       {stepUpOpen ? (
         <PromotionStepUpDialog
@@ -579,7 +579,7 @@ export function CancelServiceForm({ pharmacyId, recurring = false }: { pharmacyI
       </button>
       <p
         role={state.error ? "alert" : "status"}
-        className={state.error ? "text-sm text-rose-700 dark:text-rose-300" : "text-sm text-emerald-700 dark:text-emerald-300"}
+        className={state.error ? "text-sm text-rose-700 dark:text-rose-300" : "text-sm text-[var(--status-success)]"}
       >
         {state.error || state.success}
       </p>

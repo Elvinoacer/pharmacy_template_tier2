@@ -30,11 +30,11 @@ export default async function HowDoYouFeelPage(props: {
       <PageHero
         eyebrow="Care check-in"
         title="How do you feel?"
-        description="Answer a few guided questions about mild everyday symptoms. Get general next steps, check in over time, and connect with a pharmacist when you want human advice."
+        description="Guided questions for mild symptoms, with pharmacist handoff anytime."
         crumbs={[{ label: "How do you feel?" }]}
       />
 
-      <section className="px-4 pb-16 sm:px-6 sm:pb-24">
+      <section className="px-4 pb-16 pt-8 sm:px-6 sm:pb-24">
         <div className="mx-auto max-w-6xl">
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-6">
             <HowDoYouFeelStableClient

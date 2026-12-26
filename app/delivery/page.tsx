@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Phone, ShieldCheck, Store, Truck } from "lucide-react";
+import {
+  EditorialReveal,
+  ParallaxFrame,
+  ScrollProgressRail,
+} from "@/app/components/motion";
 import DeliveryForm from "../components/DeliveryForm";
 import PageHero from "../components/PageHero";
 import { platform } from "../lib/data";
@@ -19,10 +24,10 @@ const panelClass =
   "rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]";
 
 const DEFAULT_DELIVERY_STEPS = [
-  "Select your medicine or upload your prescription photo online.",
-  "Your licensed pharmacist verifies the prescription, confirms stock, and checks safety notes.",
-  "Your order is packed with tamper-evident seals and cold-chain handling when required.",
-  "A rider delivers to your home, workplace, or preferred address with handover confirmation.",
+  "Choose a medicine or upload your prescription photo.",
+  "A licensed pharmacist verifies stock and safety notes.",
+  "Orders leave sealed, with cold-chain handling when needed.",
+  "Rider delivers with recipient confirmation at handover.",
 ];
 
 export default async function DeliveryPage() {
@@ -49,7 +54,7 @@ export default async function DeliveryPage() {
           phone: platform.phone,
           phoneHref: `tel:${platform.phone}`,
           deliveryNotes:
-            "Reliable same-day and scheduled medication delivery from PPB-licensed neighbourhood pharmacies across Nairobi and major Kenyan towns.",
+            "Same-day and scheduled delivery from PPB-licensed Kenyan pharmacies.",
           deliveryFeeKes: 150,
           deliveryRadiusKm: 15,
         };
@@ -61,6 +66,7 @@ export default async function DeliveryPage() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <ScrollProgressRail />
       <PageHero
         eyebrow="Delivery"
         title={
@@ -70,7 +76,7 @@ export default async function DeliveryPage() {
         }
         description={
           pharmacy.deliveryNotes ||
-          "Reliable local delivery across Kenya. Send an enquiry to confirm coverage, delivery fee, and arrival timing."
+          "Same-day local delivery from licensed branches across Kenya."
         }
         crumbs={[{ label: "Delivery" }]}
       />
@@ -78,9 +84,9 @@ export default async function DeliveryPage() {
       <section className="px-4 pb-16 sm:px-6 sm:pb-20">
         <div className="mx-auto w-full max-w-6xl">
           {!isTenant && (
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-sm shadow-[var(--elev-1)]">
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-y border-[var(--border-subtle)] py-3.5 text-sm">
               <span className="text-[var(--text-secondary)]">
-                Want delivery from your closest neighbourhood pharmacy?
+                Looking for delivery from your closest neighbourhood branch?
               </span>
               <Link
                 href="/pharmacies"
@@ -92,59 +98,62 @@ export default async function DeliveryPage() {
             </div>
           )}
 
-          <div className="grid gap-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8">
-            <div className="min-w-0 space-y-5">
-              {/* Strictly framed photo with opaque caption plate below */}
-              <figure className={`${panelClass} overflow-hidden`}>
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-surface-subtle)]">
+          <div className="grid gap-8 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10">
+            <div className="min-w-0 space-y-6">
+              {/* Bespoke studio parcel photography */}
+              <figure>
+                <ParallaxFrame
+                  vignette
+                  range={10}
+                  aspectClassName="aspect-[4/3]"
+                  innerClassName="relative h-full w-full"
+                >
                   <Image
-                    src="https://pub-cc07856d657b4a7197710051042b3eda.r2.dev/images/services/delivery-services.webp"
-                    alt="Delivery rider preparing sealed pharmacy orders"
+                    src="/images/studio/story-mpesa-delivery.webp"
+                    alt="Sealed alabaster pharmacy care parcel with midnight-sapphire band and terracotta wax seal on sunlit travertine"
                     fill
-                    className="object-cover"
+                    className="scale-[1.06] object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     priority
                   />
-                </div>
-                <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs sm:px-5 sm:text-sm">
-                  <span className="inline-flex items-center gap-2 font-semibold text-[var(--text-primary)]">
+                </ParallaxFrame>
+                <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[var(--text-tertiary)]">
+                  <span className="inline-flex items-center gap-1.5 font-medium">
                     <Truck
-                      className="h-4 w-4 text-[var(--brand-primary)]"
+                      className="h-3.5 w-3.5 text-[var(--accent-warm-icon)]"
                       aria-hidden="true"
                     />
                     Tamper-evident pharmacy dispatch
                   </span>
-                  <span className="text-xs font-medium text-[var(--text-tertiary)]">
-                    ID check on prescription handovers
-                  </span>
+                  <span>ID check on prescription handovers</span>
                 </figcaption>
               </figure>
 
-              <div className={`${panelClass} p-5 sm:p-6`}>
+              <EditorialReveal className={`${panelClass} p-6 sm:p-7`}>
                 <h2
-                  className="text-lg font-semibold text-[var(--text-primary)] sm:text-xl"
+                  className="text-xl font-medium text-[var(--text-primary)]"
                   style={{ fontFamily: "var(--font-display), Georgia, serif" }}
                 >
                   How delivery works
                 </h2>
-                <ol className="mt-4 space-y-3">
+                <ol className="mt-5 divide-y divide-[var(--border-subtle)]">
                   {deliverySteps.map((step: string, index: number) => (
                     <li
                       key={step}
-                      className="flex min-w-0 items-start gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4"
+                      className="flex min-w-0 items-start gap-3.5 py-3.5 first:pt-0 last:pb-0"
                     >
-                      <span className="clinical-num flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] text-xs font-semibold text-[var(--brand-primary)]">
-                        {index + 1}
+                      <span className="clinical-num flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface-subtle)] text-xs font-semibold text-[var(--brand-primary)]">
+                        {String(index + 1).padStart(2, "0")}
                       </span>
-                      <p className="min-w-0 pt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      <p className="min-w-0 pt-0.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                         {step}
                       </p>
                     </li>
                   ))}
                 </ol>
-              </div>
+              </EditorialReveal>
 
-              <div className={`${panelClass} space-y-4 p-5 sm:p-6`}>
+              <EditorialReveal delay={60} className={`${panelClass} space-y-4 p-6`}>
                 <div className="flex items-start gap-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                     <Check className="h-4 w-4" aria-hidden="true" />
@@ -169,8 +178,7 @@ export default async function DeliveryPage() {
                         <strong className="font-semibold text-[var(--text-primary)]">
                           Delivery fee:
                         </strong>{" "}
-                        depends on your delivery zone. Contact the pharmacy for
-                        an exact quote.
+                        depends on your zone. Contact the branch for a quote.
                       </>
                     )}
                   </p>
@@ -184,36 +192,34 @@ export default async function DeliveryPage() {
                     <strong className="font-semibold text-[var(--text-primary)]">
                       Cold-chain &amp; handover:
                     </strong>{" "}
-                    Temperature-sensitive items travel in insulated packs.
-                    Prescription deliveries may require recipient verification at
-                    handover.
+                    Insulated packs for temperature-sensitive items.
                   </p>
                 </div>
 
                 <a
                   href={pharmacy.phoneHref}
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--brand-primary)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] sm:w-auto"
+                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--brand-primary)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] sm:w-auto"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   Call {pharmacy.phone}
                 </a>
-              </div>
+              </EditorialReveal>
             </div>
 
-            <div className={`${panelClass} h-fit min-w-0 p-5 sm:p-7 lg:sticky lg:top-28`}>
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+            <div className={`${panelClass} h-fit min-w-0 p-6 sm:p-7 lg:sticky lg:top-28`}>
+              <p className="text-xs font-semibold uppercase tracking-[0.09em] text-[var(--accent-warm)]">
                 {isTenant ? "Check your area" : "Choose branch"}
               </p>
               <h2
-                className="mt-2 text-xl font-semibold text-[var(--text-primary)] sm:text-2xl"
+                className="mt-2 text-xl font-medium text-[var(--text-primary)] sm:text-2xl"
                 style={{ fontFamily: "var(--font-display), Georgia, serif" }}
               >
                 {isTenant ? "Delivery enquiry" : "Select a pharmacy for delivery"}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {isTenant
-                  ? "Tell us where you are. The pharmacy will confirm coverage, delivery cost, and timing before dispatch."
-                  : "Prescription and OTC deliveries are dispatched directly by licensed community pharmacies. Select your local branch to check coverage."}
+                  ? "Share your location to confirm coverage, fee, and timing."
+                  : "Orders are dispatched directly by licensed neighbourhood branches."}
               </p>
               <div className="relative mt-6 min-w-0">
                 {isTenant && pharmacy.slug ? (
@@ -246,7 +252,7 @@ export default async function DeliveryPage() {
                         className="afyvia-focus-ring inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline"
                       >
                         <Store className="h-4 w-4" aria-hidden="true" />
-                        View all branches in directory
+                        View all branches
                       </Link>
                     </div>
                   </div>

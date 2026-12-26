@@ -539,7 +539,7 @@ function ResultCard({
           <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] sm:h-20 sm:w-20">
             <Image
               unoptimized
-              src={imageUrl || (imageKind === "medicine" ? "/images/care/medicine-still-life.png" : "/images/care/editorial-pharmacy.png")}
+              src={imageUrl || (imageKind === "medicine" ? "/images/studio/story-search-stock.webp" : "/images/studio/partner-pharmacy.webp")}
               alt={imageUrl ? title : ""}
               fill
               sizes="80px"

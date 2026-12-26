@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MessageCircle, Phone, Store } from "lucide-react";
+import { EditorialReveal, ScrollProgressRail } from "@/app/components/motion";
 import FaqAccordion from "../components/FaqAccordion";
 import PageHero from "../components/PageHero";
 import { platform } from "../lib/data";
@@ -27,6 +28,7 @@ export default async function FaqPage() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <ScrollProgressRail />
       <PageHero
         eyebrow="FAQ"
         title={
@@ -34,12 +36,12 @@ export default async function FaqPage() {
             ? `Questions & Answers — ${pharmacy.name}`
             : "Frequently Asked Questions"
         }
-        description="Search common questions about ordering medicines, prescription uploads, refills, M-Pesa checkout, and delivery."
+        description="Quick answers on prescriptions, refills, M-Pesa, and delivery."
         crumbs={[{ label: "FAQ" }]}
       />
 
       <section className="px-4 pb-16 sm:px-6 sm:pb-20">
-        <div className="mx-auto w-full max-w-3xl space-y-6">
+        <EditorialReveal className="mx-auto w-full max-w-3xl space-y-6">
           {!isTenant && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-sm shadow-[var(--elev-1)]">
               <span className="text-[var(--text-secondary)]">
@@ -93,7 +95,7 @@ export default async function FaqPage() {
               </div>
             </div>
           </div>
-        </div>
+        </EditorialReveal>
       </section>
     </div>
   );

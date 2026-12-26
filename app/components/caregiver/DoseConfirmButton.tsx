@@ -85,7 +85,7 @@ export function DoseConfirmButton({
 
   if (logged) {
     const colorMap: Record<DoseStatus, string> = {
-      taken: "bg-emerald-100 text-emerald-700",
+      taken: "bg-[var(--status-success-soft)] text-[var(--status-success)]",
       missed: "bg-rose-100 text-rose-700",
       skipped: "bg-amber-100 text-amber-700",
       late: "bg-orange-100 text-orange-700",
@@ -99,7 +99,7 @@ export function DoseConfirmButton({
 
   return (
     <div className="w-full min-w-0 space-y-2">
-      <div className="flex items-center gap-1.5 text-sm text-[#8a9a92]">
+      <div className="flex items-center gap-1.5 text-sm text-[var(--text-tertiary)]">
         <Calendar className="h-3.5 w-3.5 shrink-0" />
         <span>
           {formatDate(today)}
@@ -111,7 +111,7 @@ export function DoseConfirmButton({
           type="button"
           disabled={busy}
           onClick={() => log("taken")}
-          className="inline-flex min-h-11 w-full min-w-11 items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-3 text-sm font-bold text-white transition active:scale-[0.98] hover:bg-emerald-600 disabled:cursor-wait disabled:opacity-60"
+          className="inline-flex min-h-11 w-full min-w-11 items-center justify-center gap-1.5 rounded-xl bg-[var(--status-success)] px-3 text-sm font-bold text-[var(--brand-on-primary)] transition active:scale-[0.98] hover:bg-[var(--status-success)] disabled:cursor-wait disabled:opacity-60"
           title="Took this dose"
         >
           <Check className="h-4 w-4" /> {busy ? "…" : "Taken"}

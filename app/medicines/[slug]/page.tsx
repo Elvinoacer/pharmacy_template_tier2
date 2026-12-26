@@ -10,7 +10,6 @@ import {
   PackageSearch,
   ShieldAlert,
   ShieldCheck,
-  Sparkles,
   Pill,
   Thermometer,
   FileText,
@@ -407,18 +406,18 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
               </div>
 
               <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
-                <article className="rounded-3xl border border-emerald-700/60 dark:border-emerald-200/50 bg-[var(--bg-surface)]  p-5 shadow-sm">
+                <article className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)]">
                   <div className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-700 text-white"><CheckCircle2 className="h-5 w-5" /></span>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"><CheckCircle2 className="h-5 w-5" /></span>
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-[.14em] text-emerald-700 dark:text-emerald-300 sm:text-xs">Safe for home care</p>
+                      <p className="text-xs font-bold uppercase tracking-[.14em] text-[var(--brand-primary)]">Safe for home care</p>
                       <h3 className="mt-0.5 text-base font-bold text-[var(--text-primary)]">Mild, familiar symptoms</h3>
                     </div>
                   </div>
                   <ul className="mt-4 space-y-2.5">
                     {otcGuidance.selfCareAppropriate.map((item, index) => (
                       <li key={index} className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand-primary)]" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -551,15 +550,15 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]  shadow-[var(--elev-1)] sm:rounded-[2rem]">
               {/* Top Floating Badges */}
               <div className="absolute left-3 top-3 z-10 flex flex-wrap gap-2 sm:left-4 sm:top-4">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white ">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#0b0f14]/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#6ed1a4]" />
                   Verified Stock
                 </span>
               </div>
 
               <div className="absolute right-3 top-3 z-10 sm:right-4 sm:top-4">
-                <div className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold  ${inStock ? "border-[var(--status-success)] bg-[var(--status-success-soft)] text-[var(--status-success)]" : "border-[var(--status-danger)] bg-[var(--status-danger-soft)] text-[var(--status-danger)]"}`}>
-                  <span className={`h-2 w-2 rounded-full ${inStock ? "bg-emerald-400 " : "bg-rose-400"}`} />
+                <div className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${inStock ? "border-[var(--status-success)] bg-[var(--status-success-soft)] text-[var(--status-success)]" : "border-[var(--status-danger)] bg-[var(--status-danger-soft)] text-[var(--status-danger)]"}`}>
+                  <span className={`h-2 w-2 rounded-full ${inStock ? "bg-[var(--status-success)]" : "bg-[var(--status-danger)]"}`} />
                   {inStock ? `${availableStock} available` : "Out of stock"}
                 </div>
               </div>
@@ -619,8 +618,8 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
                 {categoryLabel}
               </Link>
               {med.overTheCounter && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-700/60 dark:border-emerald-200/50 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-200" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--status-success-soft)] px-3.5 py-1.5 text-xs font-bold text-[var(--status-success)]">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-success)]" />
                   No Prescription Needed (Over-The-Counter)
                 </span>
               )}
@@ -692,8 +691,8 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
                     href={`${base}/order?medicationId=${med.id}&slug=${encodeURIComponent(med.slug)}`}
                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--brand)] px-5 py-3 text-center text-sm font-bold text-white shadow-md transition hover:brightness-105"
                   >
-                    <Sparkles className="h-4 w-4" />
-                    Order Now with M-Pesa ⚡
+                    <ShieldCheck className="h-4 w-4" />
+                    Order Now with M-Pesa
                   </Link>
                 )}
 
@@ -718,8 +717,8 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
               )}
 
               {med.overTheCounter && (
-                <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
-                  <strong className="text-emerald-800 dark:text-emerald-300">Self-care note:</strong> OTC medicines are intended for short-term symptom relief. If symptoms worsen or do not resolve, consult a pharmacist or clinician.
+                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--brand-soft)] p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
+                  <strong className="text-[var(--brand-primary)]">Self-care note:</strong> OTC medicines are intended for short-term symptom relief. If symptoms worsen or do not resolve, consult a pharmacist or clinician.
                 </div>
               )}
             </div>
@@ -757,9 +756,9 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {med.medicationMaster.dosage && (
-              <article className="rounded-3xl border border-teal-500/30 bg-[var(--bg-surface)]  p-5 shadow-sm transition hover:shadow-md">
+              <article className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] transition hover:border-[var(--border-strong)]">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-500/10 text-[var(--brand-primary)]"><Pill className="h-4 w-4" /></span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]"><Pill className="h-4 w-4" /></span>
                   <p className="text-xs font-bold uppercase tracking-wide text-[var(--brand-primary)]">How to Take</p>
                 </div>
                 <p className="mt-3 text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">{med.medicationMaster.dosage}</p>
@@ -767,30 +766,30 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
             )}
 
             {med.medicationMaster.indications && (
-              <article className="rounded-3xl border border-emerald-700/60 dark:border-emerald-200/50 bg-[var(--bg-surface)]  p-5 shadow-sm transition hover:shadow-md">
+              <article className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] transition hover:border-[var(--border-strong)]">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-200"><CheckCircle2 className="h-4 w-4" /></span>
-                  <p className="text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">What It Treats</p>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--status-success-soft)] text-[var(--status-success)]"><CheckCircle2 className="h-4 w-4" /></span>
+                  <p className="text-xs font-bold uppercase tracking-wide text-[var(--status-success)]">What It Treats</p>
                 </div>
                 <div className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm"><Markdown>{med.medicationMaster.indications}</Markdown></div>
               </article>
             )}
 
             {med.medicationMaster.sideEffects && (
-              <article className="rounded-3xl border border-amber-500/30 bg-[var(--bg-surface)]  p-5 shadow-sm transition hover:shadow-md">
+              <article className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] transition hover:border-[var(--border-strong)]">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600"><AlertOctagon className="h-4 w-4" /></span>
-                  <p className="text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">Precautions</p>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--status-warning-soft)] text-[var(--status-warning)]"><AlertOctagon className="h-4 w-4" /></span>
+                  <p className="text-xs font-bold uppercase tracking-wide text-[var(--status-warning)]">Precautions</p>
                 </div>
                 <div className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm"><Markdown>{med.medicationMaster.sideEffects}</Markdown></div>
               </article>
             )}
 
             {med.medicationMaster.storage && (
-              <article className="rounded-3xl border border-cyan-500/30 bg-[var(--bg-surface)]  p-5 shadow-sm transition hover:shadow-md">
+              <article className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] transition hover:border-[var(--border-strong)]">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600"><Thermometer className="h-4 w-4" /></span>
-                  <p className="text-xs font-bold uppercase tracking-wide text-cyan-700 dark:text-cyan-300">Safe Storage</p>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--status-info-soft)] text-[var(--status-info)]"><Thermometer className="h-4 w-4" /></span>
+                  <p className="text-xs font-bold uppercase tracking-wide text-[var(--status-info)]">Safe Storage</p>
                 </div>
                 <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">{med.medicationMaster.storage}</p>
               </article>
@@ -798,9 +797,9 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
           </div>
 
           {med.medicationMaster.contraindications && (
-            <div className="mt-4 rounded-3xl border border-rose-700/60 dark:border-rose-200/50 bg-rose-500/10 p-5 shadow-sm">
-              <div className="flex items-center gap-2 text-rose-800 dark:text-rose-200">
-                <ShieldAlert className="h-5 w-5 text-rose-700 dark:text-rose-200" />
+            <div className="mt-4 rounded-3xl border border-[var(--border-subtle)] bg-[var(--status-danger-soft)] p-5 shadow-[var(--elev-1)]">
+              <div className="flex items-center gap-2 text-[var(--status-danger)]">
+                <ShieldAlert className="h-5 w-5 text-[var(--status-danger)]" />
                 <h4 className="font-bold text-sm">Contraindications — Do Not Take If:</h4>
               </div>
               <div className="mt-2 text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">
@@ -826,7 +825,7 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
         <div className="mx-auto max-w-6xl">
           <div className="mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="inline-flex rounded-full border border-emerald-700/60 dark:border-emerald-200/50 bg-emerald-500/10 px-3 py-1 text-xs font-bold uppercase tracking-[.14em] text-emerald-800 dark:text-emerald-300 sm:text-xs">
+              <span className="inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--accent-warm-soft)] px-3 py-1 text-xs font-bold uppercase tracking-[.14em] text-[var(--accent-warm)]">
                 Digital Clinical Leaflet
               </span>
               <h2 className="mt-2 text-xl font-semibold text-[var(--text-primary)] sm:text-2xl" style={{ fontFamily: "var(--font-display), serif" }}>

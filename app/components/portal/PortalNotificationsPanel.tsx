@@ -13,7 +13,7 @@ import {
   Megaphone,
   Pill,
   CalendarClock,
-  Sparkles,
+  Award,
   MessageSquare,
   HeartPulse,
   Trash2,
@@ -50,14 +50,14 @@ const typeIcon: Record<string, React.ComponentType<{ className?: string }>> = {
   message: MessageSquare,
   reminder: CalendarClock,
   campaign: Megaphone,
-  loyalty: Sparkles,
+  loyalty: Award,
   symptom_staff_reply: HeartPulse,
 };
 
 const STATUS_COLOR: Record<string, string> = {
   pending: "bg-amber-100 text-amber-800",
   sent: "bg-blue-100 text-blue-800",
-  delivered: "bg-emerald-100 text-emerald-800",
+  delivered: "bg-[var(--status-success-soft)] text-[var(--status-success)]",
   failed: "bg-rose-100 text-rose-700",
   opened: "bg-cyan-100 text-cyan-800",
   clicked: "bg-violet-100 text-violet-800",
@@ -183,9 +183,9 @@ export function PortalNotificationsPanel({
             return (
               <li
                 key={n.id}
-                className={`group flex min-w-0 cursor-pointer items-start gap-2.5 rounded-xl border px-3 py-3 transition hover:border-[#0d6e5a]/30 sm:gap-3 sm:px-3.5 ${
+                className={`group flex min-w-0 cursor-pointer items-start gap-2.5 rounded-xl border px-3 py-3 transition hover:border-[var(--brand-primary)]/30 sm:gap-3 sm:px-3.5 ${
                   isUnread
-                    ? "border-[#0d6e5a]/30 bg-[var(--brand-tint)]"
+                    ? "border-[var(--brand-primary)]/30 bg-[var(--brand-tint)]"
                     : "border-[var(--line)] bg-[var(--card-elev)]"
                 }`}
                 onClick={() => openModal(n)}
@@ -276,7 +276,7 @@ export function PortalNotificationsPanel({
             {selected.type === "symptom_staff_reply" && (
               <a
                 href="/portal/feel"
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0d6e5a] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#084c3f] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--brand-primary)] px-3.5 py-2 text-xs font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] sm:w-auto"
               >
                 <HeartPulse className="h-3.5 w-3.5" />
                 Open How do you feel
@@ -285,7 +285,7 @@ export function PortalNotificationsPanel({
             {selected.type === "refill" && (
               <a
                 href="/portal/refills"
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0d6e5a] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#084c3f] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--brand-primary)] px-3.5 py-2 text-xs font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] sm:w-auto"
               >
                 <Pill className="h-3.5 w-3.5" />
                 Track my refills
@@ -294,7 +294,7 @@ export function PortalNotificationsPanel({
             {selected.type === "reminder" && (
               <a
                 href="/portal/refills/new"
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0d6e5a] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#084c3f] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--brand-primary)] px-3.5 py-2 text-xs font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] sm:w-auto"
               >
                 <CalendarClock className="h-3.5 w-3.5" />
                 Request this refill
@@ -303,9 +303,9 @@ export function PortalNotificationsPanel({
             {selected.type === "loyalty" && (
               <a
                 href="/portal/loyalty"
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0d6e5a] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#084c3f] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--brand-primary)] px-3.5 py-2 text-xs font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] sm:w-auto"
               >
-                <Sparkles className="h-3.5 w-3.5" />
+                <Award className="h-3.5 w-3.5" />
                 View my rewards
               </a>
             )}

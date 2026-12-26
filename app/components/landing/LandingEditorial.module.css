@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Afyvia Flagship Landing — Clinical Daylight & Calm Slate
-   Scoped strictly to the landing page (`/`). Light & dark mode native.
-   Opaque high-contrast surfaces, hairline borders, purposeful <=260ms motion.
+   Afyvia Flagship Landing — Alabaster & Midnight Sapphire / Obsidian
+   Scoped strictly to `/`. Light & dark mode native via semantic tokens.
+   Architectural hairlines, subtle parallax plates, calm <=520ms motion.
    ========================================================================== */
 
 /* ------------------------------------------------------------------ */
@@ -16,11 +16,11 @@
 
 @media (min-width: 640px) {
   .heroSection {
-    padding-top: calc(var(--public-header-offset, 8rem) + 0.5rem);
+    padding-top: calc(var(--public-header-offset, 8rem) + 0.75rem);
   }
 }
 
-/* Section eyebrow with a subtle leading hairline rule */
+/* Section eyebrow with a crisp leading hairline rule */
 .eyebrowRule {
   display: inline-flex;
   align-items: center;
@@ -32,8 +32,22 @@
   width: 1.75rem;
   height: 1px;
   flex-shrink: 0;
-  background: var(--brand-primary);
-  opacity: 0.55;
+  background: var(--accent-warm);
+  opacity: 0.75;
+}
+
+/* Subtle hero frame settle (image only; headline stays opacity:1 frame 0) */
+@keyframes heroMediaSettle {
+  from {
+    transform: scale(1.035);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.heroMediaSettle {
+  animation: heroMediaSettle var(--dur-media, 700ms) var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)) both;
 }
 
 /* ------------------------------------------------------------------ */
@@ -45,8 +59,8 @@
   border: 1px solid var(--border-control);
   box-shadow: var(--elev-1);
   transition:
-    border-color var(--dur-fast, 160ms) var(--ease-out-ui),
-    box-shadow var(--dur-fast, 160ms) var(--ease-out-ui);
+    border-color var(--dur-fast, 180ms) var(--ease-out-ui),
+    box-shadow var(--dur-base, 260ms) var(--ease-out-ui);
 }
 
 .searchShell:focus-within {
@@ -55,7 +69,24 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Editorial image frames (strictly framed, opaque caption below)       */
+/* Quiet proof ribbon                                                   */
+/* ------------------------------------------------------------------ */
+
+.proofRibbon {
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 768px) {
+  .proofItem + .proofItem {
+    border-left: 1px solid var(--border-subtle);
+    padding-left: 1.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Editorial image frames & asymmetric bento cards                      */
 /* ------------------------------------------------------------------ */
 
 .editorialFrame {
@@ -68,29 +99,38 @@
 }
 
 .editorialFrame img {
-  transition: transform var(--dur-sheet, 280ms) var(--ease-out-ui);
+  transition: transform var(--dur-media, 700ms) var(--ease-editorial);
 }
 
 @media (hover: hover) {
   .editorialFrame:hover img {
-    transform: scale(1.02);
+    transform: scale(1.025);
   }
 }
-
-/* ------------------------------------------------------------------ */
-/* Pathway cards (solid clinical surfaces, hairline-first)              */
-/* ------------------------------------------------------------------ */
 
 .pathwayCard {
   position: relative;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   box-shadow: var(--elev-1);
+  overflow: hidden;
   transition:
-    border-color var(--dur-fast, 160ms) var(--ease-out-ui),
-    box-shadow var(--dur-fast, 160ms) var(--ease-out-ui),
-    transform var(--dur-fast, 160ms) var(--ease-out-ui);
+    border-color var(--dur-fast, 180ms) var(--ease-out-ui),
+    box-shadow var(--dur-fast, 180ms) var(--ease-out-ui),
+    transform var(--dur-fast, 180ms) var(--ease-out-ui);
+}
+
+.pathwayCardLinen {
+  background: var(--bg-surface-subtle);
+}
+
+.pathwayCardImg {
+  transition: transform var(--dur-media, 700ms) var(--ease-editorial);
+}
+
+.pathwayArrow {
+  transition: transform var(--dur-fast, 180ms) var(--ease-out-ui);
 }
 
 @media (hover: hover) {
@@ -99,73 +139,93 @@
     border-color: var(--border-strong);
     box-shadow: var(--elev-2);
   }
+
+  .pathwayCard:hover .pathwayCardImg {
+    transform: scale(1.03);
+  }
+
+  .pathwayCard:hover .pathwayArrow {
+    transform: translate(2px, -2px);
+  }
 }
 
-.pathwayCardFeatured {
+/* ------------------------------------------------------------------ */
+/* Interactive price preview panel transitions                          */
+/* ------------------------------------------------------------------ */
+
+@keyframes previewPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.previewPanel {
+  animation: previewPanelIn var(--dur-base, 260ms) var(--ease-editorial) both;
+}
+
+/* ------------------------------------------------------------------ */
+/* Story preview chips inside StickyStorySection                        */
+/* ------------------------------------------------------------------ */
+
+.storyChip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
-  border-color: var(--brand-primary);
-  box-shadow: 0 0 0 1px var(--brand-soft), var(--elev-1);
+  padding: 0.45rem 0.85rem;
+  box-shadow: var(--elev-1);
 }
 
 /* ------------------------------------------------------------------ */
-/* How-it-works sequential step rail                                    */
-/* ------------------------------------------------------------------ */
-
-.stepRail {
-  position: relative;
-}
-
-.stepRail::before {
-  content: "";
-  position: absolute;
-  left: 1.125rem;
-  top: 2.25rem;
-  bottom: 2.25rem;
-  width: 1px;
-  background: var(--border-subtle);
-}
-
-/* ------------------------------------------------------------------ */
-/* Closing high-authority dark forest band                              */
+/* Closing Midnight Vault band (Peak-End anchor — zero legacy greens)   */
 /* ------------------------------------------------------------------ */
 
 .closingBand {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-xl);
-  border: 1px solid rgba(241, 246, 244, 0.14);
-  background: var(--surface-dark-band, #0c2620);
-  box-shadow: var(--elev-2);
-  color: #f1f6f4;
+  border: 1px solid rgba(150, 198, 252, 0.16);
+  background: var(--surface-dark-band);
+  box-shadow: var(--elev-2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #f1f5f9;
+}
+
+.closingBandGlow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 60% 55% at 85% 15%,
+    rgba(150, 198, 252, 0.1),
+    transparent 70%
+  );
 }
 
 /* ------------------------------------------------------------------ */
-/* Subtle entrance (fast, non-blocking)                                 */
+/* Dark-mode subtle specular card borders                               */
 /* ------------------------------------------------------------------ */
 
-@keyframes landingFade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+:global([data-theme="dark"]) .pathwayCard,
+:global([data-theme="dark"]) .editorialFrame,
+:global([data-theme="dark"]) .searchShell,
+:global([data-theme="dark"]) .storyChip {
+  box-shadow: var(--elev-1), var(--specular-top, inset 0 1px 0 rgba(255, 255, 255, 0.04));
 }
 
-.reveal {
-  animation: landingFade var(--dur-fast, 160ms) var(--ease-out-ui) both;
+:global([data-theme="dark"]) .pathwayCardLinen {
+  background: var(--bg-panel);
 }
 
-.delay1 {
-  animation-delay: 0ms;
-}
-
-.delay2 {
-  animation-delay: 40ms;
-}
-
-.delay3 {
-  animation-delay: 80ms;
+:global([data-theme="dark"]) .closingBand {
+  border-color: rgba(150, 198, 252, 0.2);
 }
 
 /* ------------------------------------------------------------------ */
@@ -173,22 +233,28 @@
 /* ------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .delay1,
-  .delay2,
-  .delay3 {
+  .heroMediaSettle {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .previewPanel {
     animation-duration: 120ms !important;
-    animation-delay: 0ms !important;
+    transform: none !important;
   }
 
   .editorialFrame img,
   .pathwayCard,
+  .pathwayCardImg,
+  .pathwayArrow,
   .searchShell {
     transition-duration: 120ms !important;
   }
 
   .editorialFrame:hover img,
-  .pathwayCard:hover {
+  .pathwayCard:hover,
+  .pathwayCard:hover .pathwayCardImg,
+  .pathwayCard:hover .pathwayArrow {
     transform: none !important;
   }
 }

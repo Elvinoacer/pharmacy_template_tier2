@@ -234,9 +234,9 @@
   z-index: 120;
   overflow-y: auto;
   background:
-    radial-gradient(circle at 80% 0%, rgba(16, 185, 129, .14), transparent 22rem),
-    radial-gradient(circle at 0% 85%, rgba(16, 185, 129, .08), transparent 20rem),
-    var(--background);
+    radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--brand-primary) 10%, transparent), transparent 22rem),
+    radial-gradient(circle at 0% 85%, color-mix(in srgb, var(--accent-warm) 8%, transparent), transparent 20rem),
+    var(--bg-canvas);
   color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
@@ -418,9 +418,9 @@
 
 .mobileButton:disabled {
   cursor: wait;
-  opacity: 1;
-  background: #245d4f;
-  color: #fff;
+  opacity: 0.82;
+  background: var(--brand-primary);
+  color: var(--brand-on-primary);
   box-shadow: none;
 }
 

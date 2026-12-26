@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { ArrowRight, MapPin, Search, Sparkles } from "lucide-react";
+import { ArrowRight, Compass, MapPin, Search } from "lucide-react";
 import {
   POPULAR_INTENT_IDS,
   getAssistIntent,
@@ -229,8 +229,8 @@ export default function SmartSearchAssist({
       >
         {showPopular && (
           <div className="assist-enter">
-            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)]">
-              <Sparkles className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" />
+            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent-warm)]">
+              <Compass className="h-3.5 w-3.5 text-[var(--accent-warm)]" aria-hidden="true" />
               Quick actions
             </p>
             <div className="mt-3 grid gap-2">{popularCards}</div>

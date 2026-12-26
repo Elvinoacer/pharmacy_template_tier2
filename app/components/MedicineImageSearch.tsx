@@ -17,7 +17,7 @@ import {
   Loader2,
   MessageCircle,
   RefreshCw,
-  Sparkles,
+  Search,
   X,
 } from "lucide-react";
 import {
@@ -217,7 +217,7 @@ export default function MedicineImageSearch({
           </span>
           <span className="min-w-0 flex-1">
             <span className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]">
-              <Sparkles size={14} className="text-[var(--accent-warm)]" aria-hidden />
+              <Search size={14} className="text-[var(--accent-warm)]" aria-hidden />
               Snap a pack — we’ll check our shelves
             </span>
             <span className="mt-0.5 block text-xs text-[var(--text-secondary)]">
@@ -235,7 +235,7 @@ export default function MedicineImageSearch({
           <div className="flex items-start justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 py-3 sm:px-5">
             <div>
               <p className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]">
-                <Sparkles size={16} className="text-[var(--accent-warm)]" aria-hidden />
+                <Search size={16} className="text-[var(--accent-warm)]" aria-hidden />
                 Photo medicine search
               </p>
               <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
@@ -288,7 +288,7 @@ export default function MedicineImageSearch({
                     : "border-[var(--border-control)] bg-[var(--bg-surface-subtle)]"
                 }`}
               >
-                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[var(--brand-primary)] shadow-sm">
+                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--bg-surface)] text-[var(--brand-primary)] shadow-[var(--elev-1)]">
                   <ImagePlus size={28} aria-hidden />
                 </div>
                 <p className="text-sm font-semibold text-[var(--text-primary)]">
@@ -324,7 +324,7 @@ export default function MedicineImageSearch({
                     className="h-full w-full object-cover"
                   />
                   {busy && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0c1914]/70 p-3 text-center">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0b0f14]/75 p-3 text-center">
                       <Loader2 className="mb-2 h-7 w-7 animate-spin text-white" />
                       <p className="text-xs font-medium leading-snug text-white">
                         {stageLine}
@@ -354,7 +354,7 @@ export default function MedicineImageSearch({
                         disabled={busy}
                         className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-primary)] min-h-11 px-4 py-2 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] disabled:opacity-60"
                       >
-                        <Sparkles size={14} aria-hidden />
+                        <Search size={14} aria-hidden />
                         Analyse &amp; match stock
                       </button>
                     )}

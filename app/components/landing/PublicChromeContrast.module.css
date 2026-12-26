@@ -4,6 +4,6 @@
 
 .landingContrast :global(header a:focus-visible),
 .landingContrast :global(header button:focus-visible) {
-  outline: 2px solid var(--brand-primary);
+  outline: 2px solid var(--border-focus, var(--brand-primary));
   outline-offset: 2px;
 }

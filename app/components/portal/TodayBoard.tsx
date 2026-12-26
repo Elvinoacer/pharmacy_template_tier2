@@ -46,7 +46,7 @@ const STATUS_CHIP: Record<string, { label: string; icon: typeof Check; classes: 
   taken: {
     label: "Taken",
     icon: Check,
-    classes: "bg-emerald-100 text-emerald-800 border-emerald-300",
+    classes: "bg-[var(--status-success-soft)] text-[var(--status-success)] border-[var(--status-success)]/45",
   },
   late: {
     label: "Late",
@@ -147,23 +147,23 @@ export function TodayBoard({
 
   if (view.total === 0) {
     return (
-      <div className="mx-auto w-full max-w-7xl min-w-0 rounded-3xl border border-dashed border-[#0d6e5a]/30 bg-white/80 p-6 text-center sm:p-10">
-        <CalendarDays className="mx-auto h-10 w-10 text-[#0d6e5a]" aria-hidden />
-        <h2 className="mt-4 text-lg font-bold text-[#0c1a14]">Nothing scheduled today</h2>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#5a6b62] sm:text-base">
+      <div className="mx-auto w-full max-w-7xl min-w-0 rounded-3xl border border-dashed border-[var(--brand-primary)]/30 bg-white/80 p-6 text-center sm:p-10">
+        <CalendarDays className="mx-auto h-10 w-10 text-[var(--brand-primary)]" aria-hidden />
+        <h2 className="mt-4 text-lg font-bold text-[var(--text-primary)]">Nothing scheduled today</h2>
+        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
           Your daily board fills in once a pharmacy you use has an active medication plan
           for you. Check your prescriptions or open the calendar to see your schedule.
         </p>
         <div className="mx-auto mt-6 flex w-full max-w-sm flex-col justify-center gap-2 sm:flex-row">
           <Link
             href="/portal/prescriptions"
-            className="min-h-11 inline-flex items-center justify-center rounded-xl bg-[#0d6e5a] px-4 text-sm font-semibold text-white transition hover:bg-[#084c3f]"
+            className="min-h-11 inline-flex items-center justify-center rounded-xl bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)]"
           >
             View prescriptions
           </Link>
           <Link
             href="/portal/calendar"
-            className="min-h-11 inline-flex items-center justify-center rounded-xl border border-[#e3ebe6] bg-white px-4 text-sm font-semibold text-[#5a6b62] transition hover:bg-[#f2f7f4]"
+            className="min-h-11 inline-flex items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-white px-4 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--bg-surface-subtle)]"
           >
             Open calendar
           </Link>
@@ -181,8 +181,8 @@ export function TodayBoard({
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-[#0d6e5a]">{headline}</p>
-            <p className="mt-1 text-sm text-[#5a6b62]">
+            <p className="text-sm font-semibold text-[var(--brand-primary)]">{headline}</p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
               {view.taken} of {view.total} doses logged
               {streakDays >= 2 ? ` · ${streakDays}-day streak` : ""}
             </p>
@@ -203,17 +203,17 @@ export function TodayBoard({
           aria-label={`${view.taken} of ${view.total} doses logged`}
         >
           <div
-            className="h-full rounded-full bg-[#0d6e5a] transition-all duration-500"
+            className="h-full rounded-full bg-[var(--brand-primary)] transition-all duration-500"
             style={{ width: `${pct}%` }}
           />
         </div>
         {view.allClear && (
-          <p className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-emerald-700">
+          <p className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-[var(--status-success)]">
             <Check className="h-4 w-4" aria-hidden />
             That&apos;s every dose for today accounted for.
             <Link
               href="/portal/adherence"
-              className="ml-1 inline-flex items-center gap-1 font-bold text-[#0d6e5a] hover:underline"
+              className="ml-1 inline-flex items-center gap-1 font-bold text-[var(--brand-primary)] hover:underline"
             >
               See your patterns <TrendingUp className="h-3.5 w-3.5" aria-hidden />
             </Link>
@@ -248,7 +248,7 @@ export function TodayBoard({
                 key={bucket.key}
                 aria-label={`${bucket.key} doses`}
                 className={`card-premium p-4 sm:p-5 ${
-                  bucket.done ? "border-emerald-200" : ""
+                  bucket.done ? "border-[var(--status-success)]/30" : ""
                 }`}
               >
                 <div className="mb-4 flex items-center justify-between gap-3">
@@ -256,8 +256,8 @@ export function TodayBoard({
                     <span
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                         bucket.done
-                          ? "bg-emerald-100 text-emerald-700"
-                          : "bg-[#e6f4ef] text-[#0d6e5a]"
+                          ? "bg-[var(--status-success-soft)] text-[var(--status-success)]"
+                          : "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
                       }`}
                     >
                       {bucket.done ? (
@@ -267,16 +267,16 @@ export function TodayBoard({
                       )}
                     </span>
                     <div className="min-w-0">
-                      <h2 className="text-base font-bold capitalize text-[#0c1a14]">
+                      <h2 className="text-base font-bold capitalize text-[var(--text-primary)]">
                         {bucket.key}
                       </h2>
-                      <p className="text-xs text-[#5a6b62]">
+                      <p className="text-xs text-[var(--text-secondary)]">
                         {bucketLogged} of {bucket.doses.length} logged
                       </p>
                     </div>
                   </div>
                   {bucket.done && (
-                    <span className="shrink-0 text-xs font-bold text-emerald-700">
+                    <span className="shrink-0 text-xs font-bold text-[var(--status-success)]">
                       {bucketTaken === bucket.doses.length ? "All taken" : "Done"}
                     </span>
                   )}
@@ -285,30 +285,30 @@ export function TodayBoard({
                   {bucket.doses.map((dose) => (
                     <li
                       key={doseKey(dose)}
-                      className="rounded-2xl border border-[#e3ebe6] bg-white p-3.5 sm:p-4"
+                      className="rounded-2xl border border-[var(--border-subtle)] bg-white p-3.5 sm:p-4"
                     >
                       <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="inline-flex shrink-0 items-center rounded-lg bg-[#f2f7f4] px-2 py-1 text-xs font-bold tabular-nums text-[#0d6e5a]">
+                        <span className="inline-flex shrink-0 items-center rounded-lg bg-[var(--bg-surface-subtle)] px-2 py-1 text-xs font-bold tabular-nums text-[var(--brand-primary)]">
                           {dose.timeOfDay}
                         </span>
-                        <p className="min-w-0 truncate text-sm font-semibold text-[#0c1a14] sm:text-base">
+                        <p className="min-w-0 truncate text-sm font-semibold text-[var(--text-primary)] sm:text-base">
                           {dose.medicineName}
                         </p>
                         {dose.label && (
-                          <span className="shrink-0 rounded-full bg-[#e6f4ef] px-2 py-0.5 text-xs font-medium text-[#0d6e5a]">
+                          <span className="shrink-0 rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-xs font-medium text-[var(--brand-primary)]">
                             {dose.label}
                           </span>
                         )}
                       </div>
                       {dose.dosage && (
-                        <p className="mt-1.5 text-sm text-[#5a6b62]">{dose.dosage}</p>
+                        <p className="mt-1.5 text-sm text-[var(--text-secondary)]">{dose.dosage}</p>
                       )}
                       <div className="mt-3">
                         {LOGGED.has(dose.status) ? (
                           <div className="flex flex-wrap items-center gap-2">
                             <StatusChip status={dose.status} />
                             {dose.recordedBy === "caregiver" && (
-                              <span className="text-xs text-[#5a6b62]">
+                              <span className="text-xs text-[var(--text-secondary)]">
                                 logged by your caregiver
                               </span>
                             )}
@@ -322,7 +322,7 @@ export function TodayBoard({
                             onLogged={(status) => onLogged(dose, status)}
                           />
                         ) : (
-                          <p className="flex items-center gap-1.5 text-sm text-[#5a6b62]">
+                          <p className="flex items-center gap-1.5 text-sm text-[var(--text-secondary)]">
                             <Clock className="h-3.5 w-3.5" aria-hidden />
                             Scheduled for {dose.timeOfDay}
                           </p>
@@ -340,7 +340,7 @@ export function TodayBoard({
       <p className="flex justify-center">
         <Link
           href="/portal/adherence"
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#e3ebe6] bg-white px-4 text-sm font-semibold text-[#0d6e5a] transition hover:bg-[#f2f7f4]"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-white px-4 text-sm font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--bg-surface-subtle)]"
         >
           <TrendingUp className="h-4 w-4" aria-hidden />
           See your adherence patterns

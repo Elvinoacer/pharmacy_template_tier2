@@ -117,7 +117,7 @@ function AboutCopySection({
                   type="checkbox"
                   checked={about[k] !== false}
                   onChange={(e) => setDoc((prev) => ({ ...prev, about: { ...(prev.about || {}), [k]: e.target.checked } }))}
-                  className="h-4 w-4 accent-teal-600"
+                  className="h-4 w-4 accent-[var(--brand-primary)]"
                 />
               </label>
             ))}
@@ -358,10 +358,10 @@ function CloneOrResetBar({
     <div className="flex flex-wrap items-center gap-2">
       {!isOverridden && (
         <>
-          <span className="rounded-full bg-teal-900/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-teal-700">
+          <span className="rounded-full bg-[var(--brand-primary)]/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">
             Template default
           </span>
-          <button type="button" onClick={onClone} className="rounded-full bg-teal-600 px-3 py-1 text-xs font-semibold text-white hover:bg-teal-700">
+          <button type="button" onClick={onClone} className="rounded-full bg-[var(--brand-primary)] px-3 py-1 text-xs font-semibold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]">
             Customise this {singular}
           </button>
         </>
@@ -506,7 +506,7 @@ export default function StorefrontCustomizer({
             aria-pressed={tab === t}
             className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
               tab === t
-                ? "bg-teal-600 text-white shadow"
+                ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow"
                 : "border border-current admin-muted hover:admin-text"
             }`}
           >
@@ -654,7 +654,7 @@ export default function StorefrontCustomizer({
                     type="checkbox"
                     checked={sec(key)}
                     onChange={(e) => toggleSection(key, e.target.checked)}
-                    className="h-4 w-4 accent-teal-600"
+                    className="h-4 w-4 accent-[var(--brand-primary)]"
                   />
                 </label>
               ))}
@@ -975,7 +975,7 @@ export default function StorefrontCustomizer({
       {/* ══ TAB: Brand & CTA ══════════════════════════════════════════ */}
       {tab === "Brand & CTA" && (
         <div className="space-y-5">
-          <Section title="Accent colours" description="Tints buttons, gradients and glass highlights across every /p/* page. Blank keeps network teal.">
+          <Section title="Accent colours" description="Tints buttons, gradients and glass highlights across every /p/* page. Blank keeps network sapphire.">
             <div className="grid gap-4 sm:grid-cols-2">
               {(["brandPrimary", "brandAccent"] as const).map((k) => (
                 <label key={k} className="block">
@@ -983,7 +983,7 @@ export default function StorefrontCustomizer({
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
-                      value={(brand[k] as string) || (k === "brandPrimary" ? "#0d6e5a" : "#0f766e")}
+                      value={(brand[k] as string) || (k === "brandPrimary" ? "#1b3a63" : "#8f4224")}
                       onChange={(e) => setSection("theme", { [k]: e.target.value })}
                       className="h-9 w-14 cursor-pointer rounded-lg border border-current bg-transparent p-1"
                       aria-label={`${k} picker`}
@@ -991,7 +991,7 @@ export default function StorefrontCustomizer({
                     <input
                       type="text"
                       value={(brand[k] as string) ?? ""}
-                      placeholder={k === "brandPrimary" ? "#0d6e5a" : "#0f766e"}
+                      placeholder={k === "brandPrimary" ? "#1b3a63" : "#8f4224"}
                       onChange={(e) => setSection("theme", { [k]: e.target.value })}
                       className="input-admin flex-1"
                     />

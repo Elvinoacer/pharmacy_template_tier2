@@ -17,7 +17,6 @@ import {
   Navigation,
   PhoneCall,
   Radio,
-  Sparkles,
   Store,
 } from "lucide-react";
 import CareRadar, { type RadarItem } from "@/app/components/radar/CareRadar";
@@ -185,7 +184,7 @@ export default function NetworkServiceComparison({
             onClick={() => setFilterBookable((v) => !v)}
             className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold transition border ${
               filterBookable
-                ? "border-emerald-700 bg-emerald-700 text-white shadow-xs"
+                ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-xs"
                 : "border-[var(--service-ui-border)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -295,27 +294,27 @@ export default function NetworkServiceComparison({
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-bold text-base text-[var(--text-primary)]">{item.pharmacy.name}</p>
                       {item.bookable && (
-                        <span className="rounded-full bg-emerald-500/15 border border-emerald-700/60 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-emerald-800 dark:border-emerald-200/50 dark:text-emerald-200 flex items-center gap-1">
+                        <span className="rounded-full bg-[var(--status-success-soft)] border border-[var(--border-subtle)] px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--status-success)] flex items-center gap-1">
                           <CheckCircle2 className="h-3 w-3" /> Online Booking
                         </span>
                       )}
                       {isNearest && (
-                        <span className="rounded-full bg-teal-500/15 border border-teal-700/60 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-teal-800 dark:border-teal-200/50 dark:text-teal-100">
+                        <span className="rounded-full bg-[var(--brand-soft)] border border-[var(--border-subtle)] px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">
                           Nearest
                         </span>
                       )}
                       {isLowestPrice && (
-                        <span className="rounded-full bg-cyan-500/15 border border-cyan-700/60 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-cyan-800 dark:border-cyan-200/50 dark:text-cyan-100">
+                        <span className="rounded-full bg-[var(--accent-warm-soft)] border border-[var(--border-subtle)] px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--accent-warm)]">
                           Best Price
                         </span>
                       )}
                     </div>
 
                     <p className="mt-1 flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
-                      <MapPin className="h-3.5 w-3.5 text-amber-700 dark:text-amber-200 shrink-0" />
+                      <MapPin className="h-3.5 w-3.5 text-[var(--accent-warm-icon)] shrink-0" />
                       <span>{location || "Kenya"}</span>
                       {item.calculatedDistance != null && (
-                        <span className="font-semibold text-teal-700 dark:text-teal-200">
+                        <span className="font-semibold text-[var(--brand-primary)]">
                           · {distanceLabel(item.calculatedDistance)}
                         </span>
                       )}

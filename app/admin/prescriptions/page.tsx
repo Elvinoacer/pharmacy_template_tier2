@@ -213,7 +213,7 @@ export default async function AdminPrescriptionsPage({
         <div className="flex items-center gap-2">
           <Link
             href="/admin/prescriptions/new"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 px-4 py-2 text-sm font-bold text-white shadow-md shadow-emerald-900/20 transition hover:brightness-110 active:scale-[0.98]"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-[var(--brand-primary-hover)] px-4 py-2 text-sm font-bold text-white shadow-md shadow-emerald-900/20 transition hover:brightness-110 active:scale-[0.98]"
           >
             <Plus className="h-4 w-4" /> New Prescription Intake
           </Link>
@@ -645,7 +645,7 @@ export default async function AdminPrescriptionsPage({
 
                   <Link
                     href={`/admin/prescriptions/${p.id}`}
-                    className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-110 active:scale-[0.98]"
+                    className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-[var(--brand-primary-hover)] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-110 active:scale-[0.98]"
                   >
                     <ShieldCheck className="h-4 w-4" /> Review prescription
                   </Link>
@@ -821,7 +821,7 @@ export default async function AdminPrescriptionsPage({
                       <td className="text-right">
                         <Link
                           href={`/admin/prescriptions/${p.id}`}
-                          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 px-3 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-110 active:scale-95"
+                          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-[var(--brand-primary-hover)] px-3 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-110 active:scale-95"
                         >
                           <ShieldCheck className="h-3.5 w-3.5" /> Review
                         </Link>

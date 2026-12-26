@@ -485,7 +485,7 @@ export function MedicationsTable({
                         <span
                           className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${
                             item._count.pharmacyInventory > 0
-                              ? "bg-teal-500/10 text-teal-700 dark:text-teal-300"
+                              ? "bg-[var(--brand-soft)] text-[var(--brand-primary)] dark:text-[var(--brand-primary)]"
                               : "bg-slate-500/10 text-slate-500"
                           }`}
                         >

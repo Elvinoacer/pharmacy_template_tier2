@@ -29,7 +29,7 @@ export function CaregiverAcceptForm({
         </div>
       )}
       {state?.success && (
-        <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-700">
+        <div className="flex items-start gap-2 rounded-xl border border-[var(--status-success)]/30 bg-[var(--status-success-soft)] px-3 py-2.5 text-sm text-[var(--status-success)]">
           <Check className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{state.success}</span>
         </div>

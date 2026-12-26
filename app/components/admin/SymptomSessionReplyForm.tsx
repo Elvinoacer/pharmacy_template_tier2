@@ -88,7 +88,7 @@ export default function SymptomSessionReplyForm({
           checked={markResolved}
           onChange={(e) => setMarkResolved(e.target.checked)}
           disabled={alreadyResolved}
-          className="rounded border-teal-700/30"
+          className="rounded border-[var(--brand-primary)]/25"
         />
         Mark case resolved after sending
       </label>
@@ -112,7 +112,7 @@ export default function SymptomSessionReplyForm({
         <button
           type="submit"
           disabled={busy || !content.trim()}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-teal-600 to-teal-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary-hover)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
         >
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
           Send reply

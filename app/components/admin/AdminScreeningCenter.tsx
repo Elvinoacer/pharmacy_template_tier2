@@ -394,9 +394,9 @@ export function AdminScreeningCenter({
               setRefSummary("");
               setShowReferralModal(true);
             }}
-            className="inline-flex items-center gap-2 rounded-xl border border-teal-900/20 bg-teal-50/70 px-4 py-3 text-sm font-bold text-teal-950 hover:bg-teal-100 transition shadow-2xs"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--brand-primary)]/25 bg-[var(--brand-soft)] px-4 py-3 text-sm font-bold text-[var(--brand-primary)] hover:bg-[var(--brand-soft)] transition shadow-2xs"
           >
-            <Building2 className="h-4 w-4 text-teal-800" /> Issue Clinical Referral
+            <Building2 className="h-4 w-4 text-[var(--brand-primary)]" /> Issue Clinical Referral
           </button>
           <button
             onClick={handleExportCSV}
@@ -425,7 +425,7 @@ export function AdminScreeningCenter({
           onClick={() => setActiveTab("screenings")}
           className={`flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-xl transition ${
             activeTab === "screenings"
-              ? "bg-teal-900 text-white shadow-sm"
+              ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-sm"
               : "bg-[var(--admin-card)] text-gray-600 hover:bg-gray-100"
           }`}
         >
@@ -435,7 +435,7 @@ export function AdminScreeningCenter({
           onClick={() => setActiveTab("referrals")}
           className={`flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-xl transition ${
             activeTab === "referrals"
-              ? "bg-teal-900 text-white shadow-sm"
+              ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-sm"
               : "bg-[var(--admin-card)] text-gray-600 hover:bg-gray-100"
           }`}
         >
@@ -465,14 +465,14 @@ export function AdminScreeningCenter({
                 placeholder="Search patient name, phone, or type..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 pl-9 pr-3 py-2 text-sm focus:border-teal-700 focus:outline-none"
+                className="w-full rounded-xl border border-gray-200 pl-9 pr-3 py-2 text-sm focus:border-[var(--brand-primary)] focus:outline-none"
               />
             </div>
             <div className="flex items-center gap-2">
               <select
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
-                className="rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none"
+                className="rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-[var(--brand-primary)] focus:outline-none"
               >
                 <option value="all">All Screening Types</option>
                 <option value="blood_pressure">Blood Pressure</option>
@@ -485,7 +485,7 @@ export function AdminScreeningCenter({
               <select
                 value={referralFilter}
                 onChange={(e) => setReferralFilter(e.target.value)}
-                className="rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none"
+                className="rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-[var(--brand-primary)] focus:outline-none"
               >
                 <option value="all">All Referral Statuses</option>
                 <option value="yes">Referral Flagged</option>
@@ -523,7 +523,7 @@ export function AdminScreeningCenter({
                         <p className="text-sm text-gray-600">{s.patientPhone || (s.customer ? "Registered Customer" : "Walk-in")}</p>
                       </td>
                       <td className="px-4 py-3.5">
-                        <span className="rounded-full bg-teal-50 px-3 py-1 text-sm font-bold text-teal-800 capitalize">
+                        <span className="rounded-full bg-[var(--brand-soft)] px-3 py-1 text-sm font-bold text-[var(--brand-primary)] capitalize">
                           {s.screeningType.replace(/_/g, " ")}
                         </span>
                       </td>
@@ -573,8 +573,8 @@ export function AdminScreeningCenter({
                             <AlertCircle className="h-3 w-3" /> {s.referralUrgency || "Routine"}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-sm text-teal-800 font-medium">
-                            <CheckCircle2 className="h-3 w-3 text-teal-600" /> Normal
+                          <span className="inline-flex items-center gap-1 text-sm text-[var(--brand-primary)] font-medium">
+                            <CheckCircle2 className="h-3 w-3 text-[var(--brand-primary)]" /> Normal
                           </span>
                         )}
                       </td>
@@ -596,7 +596,7 @@ export function AdminScreeningCenter({
                         )}
                         <button
                           onClick={() => setSelectedScreening(s)}
-                          className="font-bold text-teal-900 hover:text-teal-700 bg-teal-50 px-3 py-1 rounded-lg text-sm"
+                          className="font-bold text-[var(--brand-primary)] hover:text-[var(--brand-primary-hover)] bg-[var(--brand-soft)] px-3 py-1 rounded-lg text-sm"
                         >
                           Details
                         </button>
@@ -622,14 +622,14 @@ export function AdminScreeningCenter({
                 placeholder="Search referral code, patient, or facility..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 pl-9 pr-3 py-2 text-sm focus:border-teal-700 focus:outline-none"
+                className="w-full rounded-xl border border-gray-200 pl-9 pr-3 py-2 text-sm focus:border-[var(--brand-primary)] focus:outline-none"
               />
             </div>
             <div>
               <select
                 value={urgencyFilter}
                 onChange={(e) => setUrgencyFilter(e.target.value)}
-                className="rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none"
+                className="rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-[var(--brand-primary)] focus:outline-none"
               >
                 <option value="all">All Urgency Levels</option>
                 <option value="routine">Routine</option>
@@ -649,11 +649,11 @@ export function AdminScreeningCenter({
               filteredReferrals.map((r) => (
                 <div
                   key={r.id}
-                  className="rounded-3xl border border-gray-100 bg-[var(--admin-card)] p-5 shadow-xs space-y-3 hover:border-teal-700/30 transition"
+                  className="rounded-3xl border border-gray-100 bg-[var(--admin-card)] p-5 shadow-xs space-y-3 hover:border-[var(--brand-primary)]/40 transition"
                 >
                   <div className="flex items-center justify-between border-b pb-2.5">
                     <div>
-                      <span className="font-mono font-bold text-sm text-teal-900 bg-teal-50 px-2 py-1 rounded-md">
+                      <span className="font-mono font-bold text-sm text-[var(--brand-primary)] bg-[var(--brand-soft)] px-2 py-1 rounded-md">
                         {r.referenceCode}
                       </span>
                       <span className="text-sm text-gray-600 ml-2">
@@ -665,7 +665,7 @@ export function AdminScreeningCenter({
                         ? "bg-red-100 text-red-800"
                         : r.urgency === "urgent"
                         ? "bg-orange-100 text-orange-800"
-                        : "bg-teal-100 text-teal-800"
+                        : "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
                     }`}>
                       {r.urgency}
                     </span>
@@ -679,7 +679,7 @@ export function AdminScreeningCenter({
 
                   <div className="text-sm">
                     <span className="text-gray-600 font-semibold">Referred To: </span>
-                    <span className="font-bold text-teal-950">
+                    <span className="font-bold text-[var(--brand-primary)]">
                       {r.facilityName} {r.specialistType ? `(${r.specialistType})` : ""}
                     </span>
                     <span className="text-gray-600 block capitalize">Type: {r.destinationType}</span>
@@ -696,7 +696,7 @@ export function AdminScreeningCenter({
                       <select
                         value={r.status}
                         onChange={(e) => handleUpdateReferralStatus(r.id, e.target.value)}
-                        className="rounded-lg border border-gray-200 bg-[var(--admin-card)] px-2 py-1 text-sm font-semibold text-teal-950"
+                        className="rounded-lg border border-gray-200 bg-[var(--admin-card)] px-2 py-1 text-sm font-semibold text-[var(--brand-primary)]"
                       >
                         <option value="issued">Issued</option>
                         <option value="shared">Shared with Patient</option>
@@ -706,7 +706,7 @@ export function AdminScreeningCenter({
                     </div>
                     <button
                       onClick={() => setSelectedReferral(r)}
-                      className="font-bold text-teal-900 hover:text-teal-700 bg-teal-50 px-3 py-1 rounded-xl text-sm flex items-center gap-2"
+                      className="font-bold text-[var(--brand-primary)] hover:text-[var(--brand-primary-hover)] bg-[var(--brand-soft)] px-3 py-1 rounded-xl text-sm flex items-center gap-2"
                     >
                       <FileText className="h-3.5 w-3.5" /> View Slip
                     </button>
@@ -787,7 +787,7 @@ export function AdminScreeningCenter({
           <div className="relative w-full max-w-3xl rounded-3xl bg-[var(--admin-card)] p-6 sm:p-8 shadow-2xl space-y-6 max-h-[92vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b pb-4">
               <div className="flex items-center gap-2">
-                <Activity className="h-5 w-5 text-teal-800" />
+                <Activity className="h-5 w-5 text-[var(--brand-primary)]" />
                 <h3 className="font-bold text-base text-[var(--admin-text)]">Record Health Screening</h3>
               </div>
               <button onClick={() => setShowRecordModal(false)} className="p-1.5 text-gray-400 hover:text-gray-700">
@@ -796,35 +796,35 @@ export function AdminScreeningCenter({
             </div>
 
             {/* Rapid Preset Fill Toolbar */}
-            <div className="flex flex-wrap items-center gap-2 bg-teal-50/60 p-3 rounded-2xl border border-teal-900/10 text-sm">
-              <span className="font-bold text-teal-950 flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-2 bg-[var(--brand-soft)] p-3 rounded-2xl border border-[var(--brand-primary)]/25 text-sm">
+              <span className="font-bold text-[var(--brand-primary)] flex items-center gap-1">
                 <Zap className="h-3.5 w-3.5 text-amber-500" /> Quick Autofill:
               </span>
               <button
                 type="button"
                 onClick={() => applyAdminPreset("bp")}
-                className="px-3 py-1 rounded-lg bg-[var(--admin-card)] font-semibold text-teal-900 border border-teal-100 hover:bg-teal-50"
+                className="px-3 py-1 rounded-lg bg-[var(--admin-card)] font-semibold text-[var(--brand-primary)] border border-[var(--brand-primary)]/25 hover:bg-[var(--brand-soft)]"
               >
                 Normal BP (120/80)
               </button>
               <button
                 type="button"
                 onClick={() => applyAdminPreset("glucose")}
-                className="px-3 py-1 rounded-lg bg-[var(--admin-card)] font-semibold text-teal-900 border border-teal-100 hover:bg-teal-50"
+                className="px-3 py-1 rounded-lg bg-[var(--admin-card)] font-semibold text-[var(--brand-primary)] border border-[var(--brand-primary)]/25 hover:bg-[var(--brand-soft)]"
               >
                 Fasting Glucose (5.4)
               </button>
               <button
                 type="button"
                 onClick={() => applyAdminPreset("wellness")}
-                className="px-3 py-1 rounded-lg bg-[var(--admin-card)] font-semibold text-teal-900 border border-teal-100 hover:bg-teal-50"
+                className="px-3 py-1 rounded-lg bg-[var(--admin-card)] font-semibold text-[var(--brand-primary)] border border-[var(--brand-primary)]/25 hover:bg-[var(--brand-soft)]"
               >
                 Full Wellness Panel
               </button>
               <button
                 type="button"
                 onClick={() => applyAdminPreset("malaria")}
-                className="px-3 py-1 rounded-lg bg-[var(--admin-card)] font-semibold text-teal-900 border border-teal-100 hover:bg-teal-50"
+                className="px-3 py-1 rounded-lg bg-[var(--admin-card)] font-semibold text-[var(--brand-primary)] border border-[var(--brand-primary)]/25 hover:bg-[var(--brand-soft)]"
               >
                 Malaria RDT (Neg)
               </button>
@@ -938,7 +938,7 @@ export function AdminScreeningCenter({
                       <Heart className="h-3.5 w-3.5 text-red-500" /> Blood Pressure
                     </span>
                     {recSys && recDia && (
-                      <span className="text-sm font-bold text-teal-800 uppercase">
+                      <span className="text-sm font-bold text-[var(--brand-primary)] uppercase">
                         {liveBp.category.replace(/_/g, " ")}
                       </span>
                     )}
@@ -984,10 +984,10 @@ export function AdminScreeningCenter({
                 <div className="rounded-2xl border border-gray-200 p-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-gray-800 flex items-center gap-1">
-                      <Activity className="h-3.5 w-3.5 text-teal-600" /> Blood Glucose
+                      <Activity className="h-3.5 w-3.5 text-[var(--brand-primary)]" /> Blood Glucose
                     </span>
                     {recGlu && (
-                      <span className="text-sm font-bold text-teal-800 uppercase">
+                      <span className="text-sm font-bold text-[var(--brand-primary)] uppercase">
                         {liveGlu.category.replace(/_/g, " ")}
                       </span>
                     )}
@@ -1037,7 +1037,7 @@ export function AdminScreeningCenter({
                       <Scale className="h-3.5 w-3.5 text-indigo-500" /> Weight &amp; Height (BMI)
                     </span>
                     {liveBmi.bmi && (
-                      <span className="text-sm font-bold text-teal-800">
+                      <span className="text-sm font-bold text-[var(--brand-primary)]">
                         BMI: {liveBmi.bmi} ({liveBmi.category})
                       </span>
                     )}
@@ -1238,7 +1238,7 @@ export function AdminScreeningCenter({
           <div className="relative w-full max-w-2xl rounded-3xl bg-[var(--admin-card)] p-6 sm:p-8 shadow-2xl space-y-6 max-h-[92vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b pb-4">
               <div className="flex items-center gap-2">
-                <Building2 className="h-5 w-5 text-teal-800" />
+                <Building2 className="h-5 w-5 text-[var(--brand-primary)]" />
                 <h3 className="font-bold text-base text-[var(--admin-text)]">Issue Pharmacist Clinical Referral</h3>
               </div>
               <button onClick={() => setShowReferralModal(false)} className="p-1.5 text-gray-400 hover:text-gray-700">
@@ -1329,7 +1329,7 @@ export function AdminScreeningCenter({
                       key={i}
                       type="button"
                       onClick={() => handleFacilitySelect(h.name)}
-                      className="px-2 py-1 text-sm rounded-lg bg-[var(--admin-card)] border border-gray-200 hover:bg-teal-50"
+                      className="px-2 py-1 text-sm rounded-lg bg-[var(--admin-card)] border border-gray-200 hover:bg-[var(--brand-soft)]"
                     >
                       {h.name.split(" ")[0]}
                     </button>
@@ -1337,7 +1337,7 @@ export function AdminScreeningCenter({
                   <button
                     type="button"
                     onClick={() => handleFacilitySelect("Pathologists Lancet Kenya (Cerba Lancet)")}
-                    className="px-2 py-1 text-sm rounded-lg bg-[var(--admin-card)] border border-gray-200 hover:bg-teal-50"
+                    className="px-2 py-1 text-sm rounded-lg bg-[var(--admin-card)] border border-gray-200 hover:bg-[var(--brand-soft)]"
                   >
                     Lancet Lab
                   </button>
@@ -1434,7 +1434,7 @@ export function AdminScreeningCenter({
           <div className="relative w-full max-w-2xl rounded-3xl bg-[var(--admin-card)] p-6 sm:p-8 shadow-2xl space-y-6 print:shadow-none print:p-0 max-h-[95vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b pb-4 print:hidden">
               <div className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-teal-800" />
+                <FileText className="h-5 w-5 text-[var(--brand-primary)]" />
                 <span className="font-bold text-sm text-[var(--admin-text)]">Official Pharmacist Referral Slip</span>
               </div>
               <div className="flex items-center gap-2">
@@ -1451,7 +1451,7 @@ export function AdminScreeningCenter({
                 </button>
                 <button
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-2 px-3 py-2 text-sm font-bold text-teal-900 bg-teal-50 rounded-xl hover:bg-teal-100"
+                  className="inline-flex items-center gap-2 px-3 py-2 text-sm font-bold text-[var(--brand-primary)] bg-[var(--brand-soft)] rounded-xl hover:bg-[var(--brand-soft)]"
                 >
                   <Printer className="h-3.5 w-3.5" /> Print
                 </button>
@@ -1464,13 +1464,13 @@ export function AdminScreeningCenter({
             <div className="border border-gray-300 rounded-2xl p-6 sm:p-8 space-y-5 bg-[var(--admin-card)] text-[var(--admin-text)] text-sm">
               <div className="flex items-center justify-between border-b pb-4">
                 <div>
-                  <h3 className="font-bold text-lg text-teal-950">{pharmacy.name}</h3>
+                  <h3 className="font-bold text-lg text-[var(--brand-primary)]">{pharmacy.name}</h3>
                   <p className="text-gray-500">{pharmacy.address.full}</p>
                   <p className="text-gray-500">Tel: {pharmacy.phone} | Reg: PPB/PREM/04928</p>
                 </div>
                 <div className="text-right">
                   <span className="text-sm font-bold uppercase tracking-wider text-gray-400 block">Referral Ref</span>
-                  <span className="font-mono font-bold text-sm text-teal-900 bg-teal-50 px-2 py-1 rounded-md inline-block">
+                  <span className="font-mono font-bold text-sm text-[var(--brand-primary)] bg-[var(--brand-soft)] px-2 py-1 rounded-md inline-block">
                     {selectedReferral.referenceCode}
                   </span>
                   <span className="text-sm text-gray-500 block mt-1">
@@ -1500,7 +1500,7 @@ export function AdminScreeningCenter({
 
               <div className="space-y-1">
                 <span className="font-bold text-gray-700">Referred Facility / Specialty:</span>
-                <p className="text-sm font-bold text-teal-950">
+                <p className="text-sm font-bold text-[var(--brand-primary)]">
                   {selectedReferral.facilityName} {selectedReferral.specialistType ? `(${selectedReferral.specialistType})` : ""}
                 </p>
                 {selectedReferral.facilityContact && (
@@ -1578,21 +1578,21 @@ export function AdminScreeningCenter({
                   <div className="rounded-xl border p-3">
                     <span className="font-semibold text-gray-500">Blood Pressure</span>
                     <p className="font-bold text-sm">{selectedScreening.systolicBp}/{selectedScreening.diastolicBp} mmHg</p>
-                    <p className="text-sm text-teal-800 capitalize">{selectedScreening.bpCategory?.replace(/_/g, " ")}</p>
+                    <p className="text-sm text-[var(--brand-primary)] capitalize">{selectedScreening.bpCategory?.replace(/_/g, " ")}</p>
                   </div>
                 )}
                 {selectedScreening.bloodGlucose != null && (
                   <div className="rounded-xl border p-3">
                     <span className="font-semibold text-gray-500">Blood Glucose</span>
                     <p className="font-bold text-sm">{selectedScreening.bloodGlucose} {selectedScreening.glucoseUnit || "mmol/L"}</p>
-                    <p className="text-sm text-teal-800 capitalize">{selectedScreening.fastingStatus} • {selectedScreening.glucoseCategory?.replace(/_/g, " ")}</p>
+                    <p className="text-sm text-[var(--brand-primary)] capitalize">{selectedScreening.fastingStatus} • {selectedScreening.glucoseCategory?.replace(/_/g, " ")}</p>
                   </div>
                 )}
                 {selectedScreening.bmi != null && (
                   <div className="rounded-xl border p-3">
                     <span className="font-semibold text-gray-500">BMI &amp; Weight</span>
                     <p className="font-bold text-sm">{selectedScreening.bmi} kg/m² ({selectedScreening.weightKg} kg)</p>
-                    <p className="text-sm text-teal-800 capitalize">{selectedScreening.bmiCategory?.replace(/_/g, " ")}</p>
+                    <p className="text-sm text-[var(--brand-primary)] capitalize">{selectedScreening.bmiCategory?.replace(/_/g, " ")}</p>
                   </div>
                 )}
                 {selectedScreening.temperatureC != null && (
@@ -1604,8 +1604,8 @@ export function AdminScreeningCenter({
               </div>
 
               {selectedScreening.notes && (
-                <div className="bg-teal-50/50 p-3 rounded-xl text-sm">
-                  <span className="font-bold text-teal-950">Pharmacist Notes:</span>
+                <div className="bg-[var(--brand-soft)] p-3 rounded-xl text-sm">
+                  <span className="font-bold text-[var(--brand-primary)]">Pharmacist Notes:</span>
                   <p className="text-gray-700 mt-0.5">{selectedScreening.notes}</p>
                 </div>
               )}

@@ -123,17 +123,10 @@ export default async function StorefrontPage() {
           }}
         />
 
-        <span aria-hidden className="drift-particle drift-particle-up" style={{ width: 6, height: 6, background: "rgba(45,212,191,0.3)", top: "60%", left: "15%", animationDelay: "0s" }} />
-        <span aria-hidden className="drift-particle drift-particle-up" style={{ width: 4, height: 4, background: "rgba(201,162,39,0.25)", top: "50%", left: "75%", animationDelay: "2s" }} />
-        <span aria-hidden className="drift-particle drift-particle-down" style={{ width: 5, height: 5, background: "rgba(13,110,90,0.2)", top: "30%", left: "55%", animationDelay: "4s" }} />
-
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div className="animate-fade-up">
-            <div className="hero-badge mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--brand-primary)] shadow-sm ">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
+            <div className="hero-badge mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--brand-primary)] shadow-[var(--elev-1)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-success)]" aria-hidden />
               {content.hero.kickerBadge ||
                 (todayHours
                   ? `Open today · ${todayHours.time}`
@@ -150,7 +143,7 @@ export default async function StorefrontPage() {
                   <span className="relative inline-block px-1">
                     <span className="gradient-text font-extrabold">{content.hero.highlight}</span>
                     <svg
-                      className="absolute -bottom-1 left-0 w-full text-emerald-500/35"
+                      className="absolute -bottom-1 left-0 w-full text-[var(--accent-warm)]/40"
                       height="8"
                       viewBox="0 0 100 8"
                       preserveAspectRatio="none"
@@ -173,7 +166,7 @@ export default async function StorefrontPage() {
             </p>
 
             <div className="hero-line-4 mt-8 flex flex-wrap items-center gap-3">
-              <Link href={`${base}/refill`} className="btn-primary button-sparkle-overlay">
+              <Link href={`${base}/refill`} className="btn-primary">
                 Request a refill
               </Link>
               <Link href={`${base}/contact`} className="btn-ghost">
@@ -190,7 +183,7 @@ export default async function StorefrontPage() {
                 <p className="text-[var(--text-secondary)]">{content.hero.secondaryLineLabel}</p>
               </div>
               <div>
-                <a href={resolved.phoneHref} className="font-semibold text-teal-800 hover:underline">
+                <a href={resolved.phoneHref} className="font-semibold text-[var(--brand-primary)] hover:underline">
                   {resolved.phone}
                 </a>
                 <p className="text-[var(--text-secondary)]">Call or WhatsApp</p>
@@ -199,9 +192,8 @@ export default async function StorefrontPage() {
           </div>
 
           <div className="hero-media relative mx-auto w-full max-w-lg lg:max-w-none">
-            <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-teal-400/20 via-transparent to-amber-300/20 blur-2xl animate-subtle-zoom" />
             <div className="relative grid grid-cols-12 gap-3 sm:gap-4">
-              <div className="col-span-7 row-span-2 overflow-hidden rounded-[1.5rem] shadow-2xl shadow-teal-900/20 ring-1 ring-inset ring-white/25">
+              <div className="afyvia-media-plate col-span-7 row-span-2 overflow-hidden rounded-[1.5rem] border border-[var(--border-subtle)] shadow-[var(--elev-3)]">
                 <div className="relative aspect-[3/4] sm:aspect-[4/5]">
                   <Image
                     src={heroCover}
@@ -211,7 +203,7 @@ export default async function StorefrontPage() {
                     className="object-cover"
                     sizes="(max-width: 768px) 60vw, 320px"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0c1914]/80 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f14]/82 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
                     <p className="text-xs font-medium uppercase tracking-wider text-white/90">
                       {place || "Kenya"}
@@ -264,7 +256,7 @@ export default async function StorefrontPage() {
                 {...(a.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="card-lift glass-tile group flex h-full items-center gap-3 rounded-2xl p-4 transition hover:bg-white/95"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-800 transition duration-300 group-hover:scale-110 group-hover:bg-teal-100 group-hover:shadow-md">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)] transition duration-300 group-hover:scale-105 group-hover:bg-[var(--brand-soft-strong)]">
                   <a.Icon className="h-5 w-5" aria-hidden />
                 </span>
                 <span className="min-w-0">
@@ -280,8 +272,8 @@ export default async function StorefrontPage() {
       {/* ── Trust band — tenant-honest facts, not network-wide marketing ── */}
       <section className="px-4 py-12 sm:px-6">
         <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-[var(--surface-dark-band)] px-6 py-12 text-white shadow-[var(--elev-2)] sm:px-12 tenant-trust-band">
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-teal-300/8 via-transparent to-transparent" aria-hidden />
-          <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/[0.04] via-transparent to-transparent" aria-hidden />
+          <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" aria-hidden />
           <div className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {trustFacts.map((s, i) => (
               <Reveal key={s.label} delay={i * 100}>
@@ -312,7 +304,7 @@ export default async function StorefrontPage() {
                   eyebrow="Our services"
                   title="Everything you need from a modern community pharmacy"
                 />
-                <Link href={`${base}/services`} className="group inline-flex items-center gap-1 text-sm font-semibold text-teal-800 hover:underline">
+                <Link href={`${base}/services`} className="group inline-flex items-center gap-1 text-sm font-semibold text-[var(--brand-primary)] hover:underline">
                   View all services
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden>
                     <path d="M5 12h14M12 6l6 6-6 6" />
@@ -325,7 +317,7 @@ export default async function StorefrontPage() {
                 <p className="text-sm font-semibold text-[var(--text-primary)]">Services are being updated</p>
                 <p className="mx-auto mt-2 max-w-md text-sm text-[var(--text-secondary)]">
                   {resolved.name} hasn&apos;t published its service catalogue yet. Call{" "}
-                  <a href={resolved.phoneHref} className="font-semibold text-teal-800 hover:underline">{resolved.phone}</a>{" "}
+                  <a href={resolved.phoneHref} className="font-semibold text-[var(--brand-primary)] hover:underline">{resolved.phone}</a>{" "}
                   and the team will gladly help.
                 </p>
               </div>
@@ -335,7 +327,7 @@ export default async function StorefrontPage() {
                   <Reveal key={s.slug} delay={i * 60}>
                     <Link
                       href={`${base}/services/${s.slug}`}
-                      className="card-lift glass-tile-strong group flex h-full flex-col overflow-hidden rounded-3xl transition-shadow duration-500 hover:shadow-[0_24px_60px_rgba(8,40,32,0.16)]"
+                      className="card-lift glass-tile-strong group flex h-full flex-col overflow-hidden rounded-3xl transition-shadow duration-500 hover:shadow-[var(--elev-3)]"
                     >
                       <div className="relative h-44 overflow-hidden bg-[var(--bg-surface-subtle)]">
                         {s.imageUrl ? (
@@ -347,7 +339,7 @@ export default async function StorefrontPage() {
                             sizes="(max-width: 768px) 100vw, 33vw"
                           />
                         ) : (
-                          <div className="flex h-full items-center justify-center text-teal-900/30" aria-hidden>
+                          <div className="flex h-full items-center justify-center text-[var(--text-tertiary)]/50" aria-hidden>
                             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 5.25v13.5M5.25 12h13.5" /></svg>
                           </div>
                         )}
@@ -361,7 +353,7 @@ export default async function StorefrontPage() {
                           {s.title}
                         </h3>
                         <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--text-secondary)]">{s.short}</p>
-                        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-800 transition-transform duration-300 group-hover:translate-x-1">
+                        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--brand-primary)] transition-transform duration-300 group-hover:translate-x-1">
                           Learn more
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
                             <path d="M5 12h14M12 6l6 6-6 6" />
@@ -406,7 +398,7 @@ export default async function StorefrontPage() {
                   <ul className="mt-6 space-y-3">
                     {whyBullets.map((item) => (
                       <li key={item} className="flex items-start gap-2.5 text-sm text-[var(--text-primary)]">
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-800">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
                             <path d="M5 12l5 5L20 7" />
                           </svg>
@@ -450,7 +442,7 @@ export default async function StorefrontPage() {
             ) : (
               <p className="mt-4 rounded-2xl bg-[var(--bg-surface-subtle)] px-4 py-3 text-sm text-[var(--text-secondary)] ">
                 Opening hours aren&apos;t published yet — call{" "}
-                <a href={resolved.phoneHref} className="font-semibold text-teal-800 hover:underline">
+                <a href={resolved.phoneHref} className="font-semibold text-[var(--brand-primary)] hover:underline">
                   {resolved.phone}
                 </a>{" "}
                 to confirm the best time to visit.
@@ -513,7 +505,7 @@ export default async function StorefrontPage() {
                   <ul className="mt-3 space-y-2">
                     {content.certifications.map((c) => (
                       <li key={c} className="flex items-start gap-2 text-sm text-[var(--text-primary)]">
-                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600/70" aria-hidden />
+                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand-primary)]" aria-hidden />
                         {c}
                       </li>
                     ))}
@@ -550,7 +542,7 @@ export default async function StorefrontPage() {
                   eyebrow={content.healthLibrary.eyebrow}
                   title={content.healthLibrary.title}
                 />
-                <Link href={`${base}/health`} className="group inline-flex items-center gap-1 text-sm font-semibold text-teal-800 hover:underline">
+                <Link href={`${base}/health`} className="group inline-flex items-center gap-1 text-sm font-semibold text-[var(--brand-primary)] hover:underline">
                   All articles
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden>
                     <path d="M5 12h14M12 6l6 6-6 6" />
@@ -563,7 +555,7 @@ export default async function StorefrontPage() {
                 <Reveal key={a.slug} delay={i * 70}>
                   <Link
                     href={`${base}/health/${a.slug}`}
-                    className="card-lift glass-tile-strong group block h-full overflow-hidden rounded-3xl transition-shadow duration-500 hover:shadow-[0_20px_50px_rgba(8,40,32,0.13)]"
+                    className="card-lift glass-tile-strong group block h-full overflow-hidden rounded-3xl transition-shadow duration-500 hover:shadow-[var(--elev-3)]"
                   >
                     <div className="relative h-44 overflow-hidden">
                       <Image

@@ -239,8 +239,8 @@ export default function VerificationDossierForm({
         <span
           className={`inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
             ownerEmailVerified
-              ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"
-              : "bg-amber-500/10 text-amber-900 dark:text-amber-100"
+              ? "bg-[var(--status-success-soft)] text-[var(--status-success)]"
+              : "bg-[var(--status-warning-soft)] text-[var(--status-warning)]"
           }`}
         >
           {ownerEmailVerified ? <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> : null}

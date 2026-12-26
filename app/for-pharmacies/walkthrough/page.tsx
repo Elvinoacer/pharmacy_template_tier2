@@ -9,6 +9,7 @@ import {
   Smartphone,
   Store,
 } from "lucide-react";
+import { EditorialReveal, ScrollProgressRail } from "@/app/components/motion";
 import PharmacyDemo from "@/app/components/onboard/PharmacyDemo";
 
 export const metadata = {
@@ -19,61 +20,63 @@ export const metadata = {
 
 const steps = [
   {
-    num: "1",
+    num: "01",
     title: "Name & Owner Account",
-    desc: "Name your pharmacy, create your owner login, and choose your web address (afyvia.gtss.software/p/your-name). Your storefront stays completely private until approved.",
-    duration: "1 minute",
+    desc: "Name your pharmacy, create your login, and pick your link. Your storefront stays private until approved.",
+    duration: "1 min",
     href: "/onboard",
-    cta: "Start pharmacy profile",
+    cta: "Start profile",
     icon: Store,
-    detail: "No paperwork required to begin — just your trading name and email.",
+    detail: "No paperwork required to start — just trading name and email.",
   },
   {
-    num: "2",
+    num: "02",
     title: "Verification Details",
-    desc: "Share the PPB, premises, pharmacist, and business details you already have. Missing licensing documents do not stop intake; an admin reviews the application and evidence before approval.",
-    duration: "2 minutes",
+    desc: "Share PPB, premises, and pharmacist details as available. Missing documents never block intake.",
+    duration: "2 min",
     href: "/onboard/verification",
-    cta: "Review verification details",
+    cta: "Review details",
     icon: ShieldCheck,
-    detail: "PPB and licensing evidence strengthens review when available. Final approval is always manual.",
+    detail: "Final approval is always reviewed manually by our team.",
   },
   {
-    num: "3",
+    num: "03",
     title: "GPS Pin & KES 100 Review",
-    desc: "Pin your shop location on the map so nearby patients can find you. Pay the one-time KES 100 verification fee through IntaSend, then submit your application for review. Connect your pharmacy’s M-Pesa separately to receive customer payments.",
-    duration: "1 minute",
+    desc: "Pin your shop location and pay the one-time KES 100 review fee via IntaSend. Connect your own M-Pesa separately.",
+    duration: "1 min",
     href: "/onboard/billing",
-    cta: "See fee details",
+    cta: "Fee details",
     icon: Smartphone,
-    detail: "Verification is paid once. Launch on Free; Premium is optional at KES 500/month.",
+    detail: "Paid once. Launch free; Premium is optional at KES 500/month.",
   },
   {
-    num: "4",
+    num: "04",
     title: "Stock & Opening Hours",
-    desc: "Pick your medicines from 1,400+ pre-loaded Kenyan brands with standard dosages, set your opening hours, and list your services.",
-    duration: "5 minutes",
+    desc: "Select from 1,400+ pre-loaded Kenyan medicines, set hours, and list everyday clinical services.",
+    duration: "5 min",
     href: "/admin/setup",
-    cta: "Preview setup workspace",
+    cta: "Preview setup",
     icon: FileCheck2,
-    detail: "Pre-loaded with popular medicines (Augmentin, Metformin, Amoxicillin).",
+    detail: "Includes popular brands with standard strengths and pack sizes.",
   },
   {
-    num: "5",
+    num: "05",
     title: "Go Live & Retain Patients",
-    desc: "Publish on the free plan with up to 5 public medicines, 2 services, and 10 Afyvia marketplace prescription referrals per month. Upgrade to Premium (KES 500/month) for unlimited marketplace referrals and expanded tools.",
+    desc: "Publish free with 5 public medicines, 2 services, and 10 monthly marketplace referrals. Upgrade anytime.",
     duration: "Instant after approval",
     href: "/onboard",
-    cta: "Launch your pharmacy",
+    cta: "Launch pharmacy",
     icon: Rocket,
-    detail: "Retaining a single regular refill typically covers several months of Premium.",
+    detail: "One retained chronic refill typically covers several months of Premium.",
   },
 ] as const;
 
 export default function Walkthrough() {
   return (
     <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] px-4 pb-16 pt-[calc(5rem+env(safe-area-inset-top))] text-[var(--text-primary)] sm:px-6 sm:pt-[calc(var(--public-header-offset,8rem)+0.75rem)] lg:px-8">
-      <div className="mx-auto max-w-4xl space-y-8 sm:space-y-10">
+      <ScrollProgressRail />
+
+      <div className="mx-auto max-w-4xl space-y-10 sm:space-y-12">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
           <Link
             href="/for-pharmacies"
@@ -83,110 +86,114 @@ export default function Walkthrough() {
             Back to overview
           </Link>
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
-            <ShieldCheck className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" />
-            Admin-reviewed onboarding flow
+            <ShieldCheck className="h-4 w-4 text-[var(--accent-warm-icon)]" aria-hidden="true" />
+            Admin-reviewed onboarding
           </span>
         </div>
 
         <header className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+          <p className="text-xs font-semibold uppercase tracking-[0.09em] text-[var(--accent-warm)]">
             Onboarding roadmap
           </p>
           <h1
-            className="mt-2 text-[clamp(1.85rem,4.4vw,3rem)] font-semibold leading-[1.1] tracking-[-0.026em] text-[var(--text-primary)]"
+            className="mt-2 text-[clamp(2rem,4.5vw,3.1rem)] font-medium leading-[1.08] tracking-[-0.028em] text-[var(--text-primary)]"
             style={{ fontFamily: "var(--font-display), Georgia, serif" }}
           >
-            From application to your first online patient.
+            From signup to your first{" "}
+            <em className="font-normal italic text-[var(--brand-primary)]">
+              online
+            </em>{" "}
+            patient.
           </h1>
           <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-            A clear 5-step path built for Kenyan community pharmacists. Explore
-            the interactive preview below, then configure your branch in under 10
-            minutes.
+            Five calm steps. Configure your branch in under 10 minutes.
           </p>
         </header>
 
         {/* Interactive preview */}
-        <section className="rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 shadow-[var(--elev-1)] sm:p-4">
+        <section className="rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 shadow-[var(--elev-1)] sm:p-5">
           <PharmacyDemo />
         </section>
 
         {/* Step-by-Step Stepper */}
-        <section aria-label="Onboarding steps" className="space-y-4">
+        <section aria-label="Onboarding steps" className="space-y-5">
           <div className="border-b border-[var(--border-subtle)] pb-3">
             <h2
-              className="text-xl font-semibold text-[var(--text-primary)] sm:text-2xl"
+              className="text-xl font-medium text-[var(--text-primary)] sm:text-2xl"
               style={{ fontFamily: "var(--font-display), Georgia, serif" }}
             >
-              Your 5-step journey to going live
+              Your 5-step journey
             </h2>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">
-              Estimated setup time: under 10 minutes. Draft progress saves as you go.
+              Draft progress saves automatically as you go.
             </p>
           </div>
 
-          <ol className="space-y-3.5">
-            {steps.map((step) => {
+          <ol className="space-y-4">
+            {steps.map((step, idx) => {
               const Icon = step.icon;
               return (
-                <li
-                  key={step.num}
-                  className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)]"
-                >
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div className="flex items-start gap-3">
-                      <span className="clinical-num inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--brand-soft)] text-sm font-semibold text-[var(--brand-primary)]">
-                        {step.num}
-                      </span>
-                      <div className="min-w-0">
-                        <h3 className="text-base font-semibold text-[var(--text-primary)]">
-                          {step.title}
-                        </h3>
-                        <span className="mt-0.5 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-tertiary)]">
-                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                          {step.duration}
+                <EditorialReveal as="li" key={step.num} delay={idx * 40}>
+                  <div className="rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-6">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="flex items-start gap-3.5">
+                        <span className="clinical-num inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--brand-soft)] text-xs font-semibold text-[var(--brand-primary)]">
+                          {step.num}
                         </span>
+                        <div className="min-w-0">
+                          <h3 className="text-base font-semibold text-[var(--text-primary)]">
+                            {step.title}
+                          </h3>
+                          <span className="mt-0.5 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-tertiary)]">
+                            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                            {step.duration}
+                          </span>
+                        </div>
                       </div>
+
+                      <Link
+                        href={step.href}
+                        className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-[var(--brand-primary)] px-4 text-xs font-semibold text-[var(--brand-on-primary)] transition-colors hover:bg-[var(--brand-primary-hover)] sm:w-auto"
+                      >
+                        {step.cta}
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
                     </div>
 
-                    <Link
-                      href={step.href}
-                      className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-[var(--brand-primary)] px-4 text-xs font-semibold text-[var(--brand-on-primary)] transition-colors hover:bg-[var(--brand-primary-hover)] sm:w-auto"
-                    >
-                      {step.cta}
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
+                    <p className="mt-3 max-w-[66ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {step.desc}
+                    </p>
 
-                  <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {step.desc}
-                  </p>
-
-                  <div className="mt-3 flex items-start gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3.5 py-2.5 text-xs font-medium leading-relaxed text-[var(--text-secondary)]">
-                    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
-                    <span>{step.detail}</span>
+                    <div className="mt-3.5 flex items-start gap-2 border-t border-[var(--border-subtle)] pt-3 text-xs font-medium text-[var(--text-tertiary)]">
+                      <Icon
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-warm-icon)]"
+                        aria-hidden="true"
+                      />
+                      <span>{step.detail}</span>
+                    </div>
                   </div>
-                </li>
+                </EditorialReveal>
               );
             })}
           </ol>
         </section>
 
-        {/* Closing band */}
-        <section className="rounded-[var(--radius-xl)] border border-white/15 bg-[var(--surface-dark-band)] p-6 text-[#f1f6f4] shadow-[var(--elev-2)] sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
+        {/* Closing Midnight Vault band */}
+        <section className="rounded-[var(--radius-xl)] border border-[#96c6fc]/20 bg-[var(--surface-dark-band)] p-7 text-[#f1f5f9] shadow-[var(--elev-2)] sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-9">
           <div className="max-w-lg">
             <h2
-              className="text-2xl font-semibold leading-tight tracking-[-0.02em]"
+              className="text-2xl font-medium leading-tight tracking-[-0.02em] text-[#f1f5f9]"
               style={{ fontFamily: "var(--font-display), Georgia, serif" }}
             >
               Ready to claim your storefront?
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#c4d9d1]">
-              Start with Step 1 now. You pay nothing monthly on the free launch tier.
+            <p className="mt-1.5 text-sm leading-relaxed text-[#c8d2de]">
+              Start with Step 1 now. Zero monthly fee on the launch tier.
             </p>
           </div>
           <Link
             href="/onboard"
-            className="afyvia-focus-ring afyvia-tactile mt-5 inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#34d3bf] px-6 text-sm font-semibold text-[#061a16] transition-colors hover:bg-[#5eead4] sm:mt-0 sm:w-auto"
+            className="afyvia-focus-ring afyvia-tactile mt-5 inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#96c6fc] px-6 text-sm font-semibold text-[#0b1524] transition-colors hover:bg-[#b8d9fd] sm:mt-0 sm:w-auto"
           >
             Create your pharmacy
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

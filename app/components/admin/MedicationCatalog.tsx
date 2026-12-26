@@ -119,7 +119,7 @@ function MedThumb({
           const image = event.currentTarget;
           if (image.dataset.fallbackApplied === "true") return;
           image.dataset.fallbackApplied = "true";
-          image.src = "/images/care/medicine-still-life.png";
+          image.src = "/images/studio/story-search-stock.webp";
           image.classList.remove("p-1");
           image.classList.add("object-cover");
         }}

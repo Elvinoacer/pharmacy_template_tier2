@@ -4,19 +4,55 @@
 
 .pageHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 6px;
+  gap: 14px 20px;
+  margin-bottom: 14px;
+}
+
+.pageHeadMain {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.pageHeadMediaWrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 auto;
+}
+
+.pageHeadThumb {
+  position: relative;
+  display: none;
+  width: 112px;
+  aspect-ratio: 4 / 3;
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  box-shadow: var(--elev-1);
+}
+
+@media (min-width: 640px) {
+  .pageHeadThumb {
+    display: block;
+  }
+}
+
+.pageHeadThumbImg {
+  object-fit: cover;
 }
 
 .kicker {
-  margin: 0 0 3px;
+  margin: 0 0 4px;
   font-size: 12px;
-  font-weight: 750;
-  letter-spacing: 0.16em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--brand);
+  color: var(--accent-warm);
 }
 
 .pageHead h1,
@@ -28,26 +64,26 @@
   font-family: var(--font-display), Georgia, serif;
   font-weight: 450;
   letter-spacing: -0.035em;
-  color: var(--foreground);
+  color: var(--text-primary);
 }
 
 .pageHead h1 {
   margin: 0;
   font-size: clamp(1.85rem, 5vw, 2.7rem);
-  line-height: 0.95;
+  line-height: 0.98;
 }
 
 .lede {
   margin: 6px 0 0;
-  max-width: 36rem;
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--muted);
+  max-width: 40rem;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
 }
 
 .pageAside {
   flex: none;
-  padding-bottom: 4px;
+  padding-bottom: 0;
 }
 
 .bar {
@@ -148,9 +184,10 @@
 }
 
 .chip[aria-pressed="true"] {
-  color: var(--background);
-  background: var(--foreground);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  color: var(--brand-on-primary);
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  box-shadow: var(--elev-1);
 }
 
 .searchSlot {
@@ -246,7 +283,7 @@
   inset: 0;
   z-index: 70;
   border: 0;
-  background: rgba(6, 18, 14, 0.48);
+  background: var(--bg-overlay);
 }
 
 .sheet {
@@ -423,9 +460,9 @@
   gap: 4px;
   padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(6, 18, 14, 0.65);
+  background: rgba(11, 15, 20, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #fef3c7;
+  color: #f4cba9;
   font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.04em;
@@ -795,8 +832,8 @@
   gap: 5px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(6, 18, 14, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(11, 15, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #fff;
   font-size: 12px;
   font-weight: 750;
@@ -810,9 +847,9 @@
   gap: 5px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(5, 150, 105, 0.82);
+  background: var(--brand-primary);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff;
+  color: var(--brand-on-primary);
   font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.04em;
@@ -862,7 +899,7 @@
 .windowShade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(4, 12, 10, 0.94) 0%, rgba(4, 12, 10, 0.68) 30%, rgba(4, 12, 10, 0.05) 62%, rgba(4, 12, 10, 0.2) 100%);
+  background: linear-gradient(to top, rgba(10, 15, 24, 0.94) 0%, rgba(10, 15, 24, 0.68) 30%, rgba(10, 15, 24, 0.05) 62%, rgba(10, 15, 24, 0.22) 100%);
 }
 
 .place[data-photo="false"] .placeShade {
@@ -971,9 +1008,9 @@
   gap: 5px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(6, 18, 14, 0.65);
+  background: rgba(11, 15, 20, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #fff7df;
+  color: #f4cba9;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -1177,6 +1214,19 @@
   border: 1px solid var(--border-control);
   background: var(--bg-surface);
   color: var(--text-primary);
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--ease-out-ui),
+    border-color 160ms var(--ease-out-ui),
+    color 160ms var(--ease-out-ui);
+}
+
+@media (hover: hover) {
+  .ghost:hover {
+    border-color: var(--brand-primary);
+    background: var(--brand-soft);
+    color: var(--brand-primary);
+  }
 }
 
 .back {

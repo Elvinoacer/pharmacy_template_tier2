@@ -24,19 +24,19 @@ export default async function PlatformCareersPage() {
     >
       {/* Stat overview */}
       <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-[#dce7e1] bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/[0.035]">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/[0.035]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#62736a] dark:text-teal-100/60">Total Positions</span>
-            <span className="rounded-xl bg-teal-50 p-2 text-teal-700 dark:bg-teal-400/10 dark:text-teal-300">
+            <span className="text-xs font-medium text-[#62736a] dark:text-[var(--text-tertiary)]/60">Total Positions</span>
+            <span className="rounded-xl bg-[var(--brand-soft)] p-2 text-[var(--brand-primary)] dark:bg-[var(--brand-soft)] dark:text-[var(--brand-primary)]">
               <BriefcaseBusiness className="h-4 w-4" />
             </span>
           </div>
           <p className="mt-2 text-2xl font-bold text-[#14221b] dark:text-white">{allJobs.length}</p>
         </div>
 
-        <div className="rounded-2xl border border-[#dce7e1] bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/[0.035]">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/[0.035]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#62736a] dark:text-teal-100/60">Active Listings</span>
+            <span className="text-xs font-medium text-[#62736a] dark:text-[var(--text-tertiary)]/60">Active Listings</span>
             <span className="rounded-xl bg-emerald-50 p-2 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300">
               <UserCheck className="h-4 w-4" />
             </span>
@@ -44,9 +44,9 @@ export default async function PlatformCareersPage() {
           <p className="mt-2 text-2xl font-bold text-emerald-600 dark:text-emerald-400">{activeJobs.length}</p>
         </div>
 
-        <div className="rounded-2xl border border-[#dce7e1] bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/[0.035]">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/[0.035]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#62736a] dark:text-teal-100/60">Applications</span>
+            <span className="text-xs font-medium text-[#62736a] dark:text-[var(--text-tertiary)]/60">Applications</span>
             <span className="rounded-xl bg-blue-50 p-2 text-blue-700 dark:bg-blue-400/10 dark:text-blue-300">
               <Users className="h-4 w-4" />
             </span>
@@ -54,10 +54,10 @@ export default async function PlatformCareersPage() {
           <p className="mt-2 text-2xl font-bold text-[#14221b] dark:text-white">{applications.length}</p>
         </div>
 
-        <div className="rounded-2xl border border-[#dce7e1] bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/[0.035]">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/[0.035]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#62736a] dark:text-teal-100/60">Latest Applicant</span>
-            <span className="rounded-xl bg-teal-50 p-2 text-teal-700 dark:bg-teal-400/10 dark:text-teal-300">
+            <span className="text-xs font-medium text-[#62736a] dark:text-[var(--text-tertiary)]/60">Latest Applicant</span>
+            <span className="rounded-xl bg-[var(--brand-soft)] p-2 text-[var(--brand-primary)] dark:bg-[var(--brand-soft)] dark:text-[var(--brand-primary)]">
               <FileText className="h-4 w-4" />
             </span>
           </div>

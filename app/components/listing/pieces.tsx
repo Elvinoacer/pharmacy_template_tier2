@@ -4,14 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import {
+  BadgeCheck,
   CalendarCheck2,
   CheckCircle2,
   HeartPulse,
-  Sparkles,
+  Pill,
   Store,
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
+import { EditorialReveal } from "@/app/components/motion";
 import {
   resolveMedicineImage,
   resolveServiceImage,
@@ -26,21 +28,38 @@ export function PageHead({
   title,
   lede,
   aside,
+  media,
 }: {
   kicker: string;
   title: string;
   lede?: string;
   aside?: ReactNode;
+  media?: { src: string; alt: string };
 }) {
   return (
-    <header className={styles.pageHead}>
-      <div>
+    <EditorialReveal as="header" immediate className={styles.pageHead}>
+      <div className={styles.pageHeadMain}>
         <p className={styles.kicker}>{kicker}</p>
         <h1>{title}</h1>
         {lede ? <p className={styles.lede}>{lede}</p> : null}
       </div>
-      {aside ? <div className={styles.pageAside}>{aside}</div> : null}
-    </header>
+      {aside || media ? (
+        <div className={styles.pageHeadMediaWrap}>
+          {aside ? <div className={styles.pageAside}>{aside}</div> : null}
+          {media ? (
+            <div className={`${styles.pageHeadThumb} afyvia-media-plate`} aria-hidden="true">
+              <Image
+                src={media.src}
+                alt={media.alt}
+                fill
+                sizes="112px"
+                className={styles.pageHeadThumbImg}
+              />
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </EditorialReveal>
   );
 }
 
@@ -104,7 +123,7 @@ export function ResilientImage({
   if (allFailed) {
     return (
       <span className="flex h-full w-full items-center justify-center bg-[var(--bg-surface-subtle)] p-2 text-center">
-        <Sparkles className="h-6 w-6 text-[var(--text-tertiary)]" aria-hidden />
+        <Pill className="h-6 w-6 text-[var(--text-tertiary)]" aria-hidden />
       </span>
     );
   }
@@ -210,15 +229,15 @@ export function MedicineFeature({
           />
           <div className={styles.featureImageShade} aria-hidden />
           <span className={styles.spotlightBadge}>
-            <Sparkles className="h-3 w-3" aria-hidden />
+            <BadgeCheck className="h-3 w-3" aria-hidden />
             Featured Care
           </span>
         </div>
         <span className={styles.featureBody}>
           <div className="flex items-center justify-between gap-2">
             <p className={styles.featureKicker}>{kicker}</p>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 dark:text-emerald-200">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-200" aria-hidden />
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--status-success)]">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-success)]" aria-hidden />
               In Stock
             </span>
           </div>
@@ -340,7 +359,7 @@ export function ServicePoster({
       <span className={styles.posterShade} aria-hidden />
       <div className={styles.posterTopBadges}>
         <span className={styles.posterBadge}>
-          <HeartPulse className="h-3 w-3 text-teal-300" aria-hidden />
+          <HeartPulse className="h-3 w-3 text-[#f4cba9]" aria-hidden />
           Clinical Care
         </span>
         {isBookable ? (

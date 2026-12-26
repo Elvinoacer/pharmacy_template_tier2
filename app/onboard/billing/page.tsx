@@ -26,7 +26,7 @@ import {
   RefreshCw,
   ShieldCheck,
   Smartphone,
-  Sparkles,
+  BadgeCheck,
   Tag,
 } from "lucide-react";
 import Link from "next/link";
@@ -196,7 +196,7 @@ export default async function PharmacyBillingPage(props: PageProps) {
       {/* ACTIVE PROMOTION BANNER */}
       {grant ? (
         <section className={`${styles.notice} ${styles.noticeOk} mt-3`}>
-          <Tag className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden />
+          <Tag className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-success)]" aria-hidden />
           <div>
             <h2>
               Promotional Waiver Applied: {grant.promotion?.name || "Active Benefit"}
@@ -280,7 +280,7 @@ export default async function PharmacyBillingPage(props: PageProps) {
 
         <section className={styles.section}>
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--brand)]">
-            <Sparkles className="h-4 w-4" />
+            <BadgeCheck className="h-4 w-4" />
             <span>Premium · KES 500 / month</span>
           </div>
           <h2 className="mt-1 text-sm font-semibold">Optional upgrade when you need more</h2>
@@ -388,7 +388,7 @@ export default async function PharmacyBillingPage(props: PageProps) {
                 </h2>
                 <strong>
                   KES {Number(inv.totalKes).toLocaleString("en-KE")} ·{" "}
-                  <span className={inv.status === "paid" ? "text-emerald-700 dark:text-emerald-300" : "text-amber-800 dark:text-amber-300"}>
+                  <span className={inv.status === "paid" ? "text-[var(--status-success)]" : "text-[var(--status-warning)]"}>
                     {inv.status}
                   </span>
                 </strong>

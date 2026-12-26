@@ -13,7 +13,7 @@
 
 /* ============================================================
    Afyvia Pharmacy — Design System
-   Premium teal + gold palette, fixed-layout shells, premium cards
+   Alabaster & Midnight Sapphire (Light) · Architectural Obsidian (Dark)
    ============================================================ */
 
 :root {
@@ -41,7 +41,7 @@
 
   /* Admin / Workspace shell token aliases — light default */
   --admin-bg: var(--bg-canvas);
-  --admin-panel: var(--bg-surface);
+  --admin-panel: var(--bg-panel);
   --admin-card: var(--bg-surface);
   --admin-card-2: var(--bg-surface-subtle);
   --admin-border: var(--border-subtle);
@@ -55,9 +55,9 @@
   --admin-accent-text: var(--brand-primary);
   --admin-gold: var(--accent-warm);
   --admin-gold-soft: var(--accent-warm-soft);
-  --admin-inset: rgba(12, 25, 20, 0.035);
-  --admin-inset-2: rgba(12, 25, 20, 0.06);
-  --admin-hover: rgba(10, 99, 80, 0.07);
+  --admin-inset: rgba(20, 24, 31, 0.035);
+  --admin-inset-2: rgba(20, 24, 31, 0.06);
+  --admin-hover: rgba(27, 58, 99, 0.07);
   --admin-shadow: var(--elev-1);
   --admin-shadow-md: var(--elev-2);
   --admin-input-bg: var(--bg-surface);
@@ -65,7 +65,7 @@
   --admin-nav-active-bar: var(--brand-primary);
   --admin-stat-bar: var(--brand-primary);
   --admin-btn-fg: var(--brand-on-primary);
-  --admin-scrollbar: rgba(10, 99, 80, 0.24);
+  --admin-scrollbar: rgba(27, 58, 99, 0.24);
   --admin-mesh-1: transparent;
   --admin-mesh-2: transparent;
   --admin-danger-soft: var(--status-danger-soft);
@@ -96,7 +96,7 @@
 }
 
 
-/* Unified dark mode aliases — Calm Slate (public, storefronts & workspaces) */
+/* Unified dark mode aliases — Architectural Obsidian (public, storefronts & workspaces) */
 html[data-theme="dark"],
 html[data-admin-theme="dark"],
 html.dark,
@@ -109,7 +109,7 @@ html[data-admin-theme="dark"] .afyvia-workspace-root,
 html.dark .afyvia-workspace-root,
 .afyvia-workspace-root[data-theme="dark"] {
   --admin-bg: var(--bg-canvas);
-  --admin-panel: var(--bg-surface);
+  --admin-panel: var(--bg-panel);
   --admin-card: var(--bg-surface);
   --admin-card-2: var(--bg-surface-subtle);
   --admin-border: var(--border-subtle);
@@ -123,9 +123,9 @@ html.dark .afyvia-workspace-root,
   --admin-accent-text: var(--brand-primary-hover);
   --admin-gold: var(--accent-warm);
   --admin-gold-soft: var(--accent-warm-soft);
-  --admin-inset: rgba(241, 246, 244, 0.04);
-  --admin-inset-2: rgba(241, 246, 244, 0.07);
-  --admin-hover: rgba(52, 211, 191, 0.1);
+  --admin-inset: rgba(241, 245, 249, 0.04);
+  --admin-inset-2: rgba(241, 245, 249, 0.07);
+  --admin-hover: rgba(150, 198, 252, 0.1);
   --admin-shadow: var(--elev-1);
   --admin-shadow-md: var(--elev-2);
   --admin-input-bg: var(--bg-surface);
@@ -133,7 +133,7 @@ html.dark .afyvia-workspace-root,
   --admin-nav-active-bar: var(--brand-primary);
   --admin-stat-bar: var(--brand-primary);
   --admin-btn-fg: var(--brand-on-primary);
-  --admin-scrollbar: rgba(154, 176, 167, 0.34);
+  --admin-scrollbar: rgba(170, 185, 203, 0.34);
   --admin-mesh-1: transparent;
   --admin-mesh-2: transparent;
   --admin-danger-soft: var(--status-danger-soft);
@@ -145,7 +145,7 @@ html.dark .afyvia-workspace-root,
   .shell-grid-admin:not([data-theme="light"]),
   html:not([data-theme="light"]):not([data-admin-theme="light"]) .afyvia-workspace-root:not([data-theme="light"]) {
     --admin-bg: var(--bg-canvas);
-    --admin-panel: var(--bg-surface);
+    --admin-panel: var(--bg-panel);
     --admin-card: var(--bg-surface);
     --admin-card-2: var(--bg-surface-subtle);
     --admin-border: var(--border-subtle);
@@ -159,9 +159,9 @@ html.dark .afyvia-workspace-root,
     --admin-accent-text: var(--brand-primary-hover);
     --admin-gold: var(--accent-warm);
     --admin-gold-soft: var(--accent-warm-soft);
-    --admin-inset: rgba(241, 246, 244, 0.04);
-    --admin-inset-2: rgba(241, 246, 244, 0.07);
-    --admin-hover: rgba(52, 211, 191, 0.1);
+    --admin-inset: rgba(241, 245, 249, 0.04);
+    --admin-inset-2: rgba(241, 245, 249, 0.07);
+    --admin-hover: rgba(150, 198, 252, 0.1);
     --admin-shadow: var(--elev-1);
     --admin-shadow-md: var(--elev-2);
     --admin-input-bg: var(--bg-surface);
@@ -169,7 +169,7 @@ html.dark .afyvia-workspace-root,
     --admin-nav-active-bar: var(--brand-primary);
     --admin-stat-bar: var(--brand-primary);
     --admin-btn-fg: var(--brand-on-primary);
-    --admin-scrollbar: rgba(154, 176, 167, 0.34);
+    --admin-scrollbar: rgba(170, 185, 203, 0.34);
     --admin-mesh-1: transparent;
     --admin-mesh-2: transparent;
     --admin-danger-soft: var(--status-danger-soft);
@@ -189,7 +189,7 @@ html[data-theme="light"] .afyvia-workspace-root,
 html[data-admin-theme="light"] .afyvia-workspace-root,
 .afyvia-workspace-root[data-theme="light"] {
   --admin-bg: var(--bg-canvas);
-  --admin-panel: var(--bg-surface);
+  --admin-panel: var(--bg-panel);
   --admin-card: var(--bg-surface);
   --admin-card-2: var(--bg-surface-subtle);
   --admin-border: var(--border-subtle);
@@ -203,9 +203,9 @@ html[data-admin-theme="light"] .afyvia-workspace-root,
   --admin-accent-text: var(--brand-primary);
   --admin-gold: var(--accent-warm);
   --admin-gold-soft: var(--accent-warm-soft);
-  --admin-inset: rgba(12, 25, 20, 0.035);
-  --admin-inset-2: rgba(12, 25, 20, 0.06);
-  --admin-hover: rgba(10, 99, 80, 0.07);
+  --admin-inset: rgba(20, 24, 31, 0.035);
+  --admin-inset-2: rgba(20, 24, 31, 0.06);
+  --admin-hover: rgba(27, 58, 99, 0.07);
   --admin-shadow: var(--elev-1);
   --admin-shadow-md: var(--elev-2);
   --admin-input-bg: var(--bg-surface);
@@ -213,7 +213,7 @@ html[data-admin-theme="light"] .afyvia-workspace-root,
   --admin-nav-active-bar: var(--brand-primary);
   --admin-stat-bar: var(--brand-primary);
   --admin-btn-fg: var(--brand-on-primary);
-  --admin-scrollbar: rgba(10, 99, 80, 0.24);
+  --admin-scrollbar: rgba(27, 58, 99, 0.24);
   --admin-mesh-1: transparent;
   --admin-mesh-2: transparent;
   --admin-danger-soft: var(--status-danger-soft);
@@ -331,7 +331,7 @@ body {
 }
 
 ::selection {
-  background: rgba(13, 110, 90, 0.18);
+  background: color-mix(in srgb, var(--brand-primary) 18%, transparent);
   color: var(--brand-deep);
 }
 
@@ -340,7 +340,7 @@ body {
    ============================================================ */
 .scroll-thin {
   scrollbar-width: thin;
-  scrollbar-color: rgba(13, 110, 90, 0.2) transparent;
+  scrollbar-color: color-mix(in srgb, var(--brand-primary) 24%, transparent) transparent;
 }
 .scroll-thin::-webkit-scrollbar {
   width: 6px;
@@ -350,11 +350,11 @@ body {
   background: transparent;
 }
 .scroll-thin::-webkit-scrollbar-thumb {
-  background: rgba(13, 110, 90, 0.2);
+  background: color-mix(in srgb, var(--brand-primary) 24%, transparent);
   border-radius: 999px;
 }
 .scroll-thin::-webkit-scrollbar-thumb:hover {
-  background: rgba(13, 110, 90, 0.35);
+  background: color-mix(in srgb, var(--brand-primary) 40%, transparent);
 }
 
 .scroll-thin-dark,
@@ -706,7 +706,7 @@ select.input-admin option, select.admin-text option {
   color: var(--accent-deep);
 }
 .badge-neutral {
-  background: #eef2f0;
+  background: var(--bg-surface-subtle);
   color: var(--muted);
 }
 
@@ -728,7 +728,7 @@ select.input-admin option, select.admin-text option {
   color: var(--muted);
   padding: 0.625rem 0.875rem;
   border-bottom: 1px solid var(--line-2);
-  background: #fafbfa;
+  background: var(--bg-surface-subtle);
   position: sticky;
   top: 0;
   z-index: 1;
@@ -804,8 +804,8 @@ select.input-admin option, select.admin-text option {
   color: var(--brand-deep);
 }
 .nav-link-portal.active {
-  background: linear-gradient(135deg, rgba(13, 110, 90, 0.08), rgba(45, 212, 191, 0.06));
-  color: var(--brand-deep);
+  background: var(--brand-soft);
+  color: var(--brand-primary);
   font-weight: 600;
 }
 .nav-link-portal.active::before {
@@ -977,7 +977,7 @@ select.input-admin option, select.admin-text option {
 /* Chat scrollbar */
 .chat-scroll::-webkit-scrollbar { width: 4px; }
 .chat-scroll::-webkit-scrollbar-thumb {
-  background: rgba(10, 99, 80, 0.25);
+  background: color-mix(in srgb, var(--brand-primary) 26%, transparent);
   border-radius: 4px;
 }
 
@@ -1221,7 +1221,7 @@ select:focus-visible {
 .sidebar-resize-handle:hover,
 .sidebar-resize-handle.resizing {
   opacity: 1;
-  background: linear-gradient(90deg, transparent, rgba(13, 110, 90, 0.15), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-primary) 18%, transparent), transparent);
 }
 
 .sidebar-nav-section {
@@ -1283,13 +1283,13 @@ select:focus-visible {
 /* Admin sidebar enhancements */
 .admin-sidebar-surface .sidebar-resize-handle:hover,
 .admin-sidebar-surface .sidebar-resize-handle.resizing {
-  background: linear-gradient(90deg, transparent, rgba(13, 110, 90, 0.2), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-primary) 22%, transparent), transparent);
 }
 
 /* Caregiver sidebar enhancements */
 .caregiver-sidebar-surface .sidebar-resize-handle:hover,
 .caregiver-sidebar-surface .sidebar-resize-handle.resizing {
-  background: linear-gradient(90deg, transparent, rgba(13, 110, 90, 0.15), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-primary) 18%, transparent), transparent);
 }
 
 /* Container helpers */
@@ -1532,7 +1532,7 @@ select:focus-visible {
 
 /* Skeleton loader */
 .skeleton {
-  background: linear-gradient(90deg, #e8ede9 0%, #f4f7f4 50%, #e8ede9 100%);
+  background: linear-gradient(90deg, var(--bg-surface-subtle) 0%, var(--bg-canvas) 50%, var(--bg-surface-subtle) 100%);
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
   border-radius: 8px;
@@ -1574,66 +1574,66 @@ select:focus-visible {
 .md-body .md-ol { list-style: decimal; padding-left: 1.25rem; margin: 0 0 0.75rem; }
 .md-body li { margin: 0.25rem 0; }
 .md-body .md-link {
-  color: #0d6e5a;
+  color: var(--brand-primary);
   text-decoration: underline;
   text-underline-offset: 2px;
   transition: color 0.15s ease;
 }
 .md-body .md-link:hover {
-  color: #084c3f;
+  color: var(--brand-primary-hover);
 }
 .md-body .chat-path-link {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
   font-weight: 600;
-  color: #0d6e5a;
-  background: rgba(13, 110, 90, 0.08);
+  color: var(--brand-primary);
+  background: var(--brand-soft);
   padding: 0.08rem 0.45rem;
   border-radius: 0.375rem;
   text-decoration: none;
-  border: 1px solid rgba(13, 110, 90, 0.15);
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 18%, transparent);
   font-size: 0.9em;
   transition: all 0.15s ease;
 }
 .md-body .chat-path-link:hover {
-  background: rgba(13, 110, 90, 0.16);
-  color: #084c3f;
-  border-color: rgba(13, 110, 90, 0.3);
+  background: var(--brand-soft-strong);
+  color: var(--brand-primary-hover);
+  border-color: color-mix(in srgb, var(--brand-primary) 32%, transparent);
 }
 .md-body .md-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  background: rgba(12, 26, 20, 0.06);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--bg-surface-subtle);
   padding: 0.12rem 0.38rem;
   border-radius: 0.25rem;
   font-size: 0.85em;
-  color: #084c3f;
+  color: var(--brand-primary-hover);
 }
 .md-body .md-pre {
   margin: 0.75rem 0;
   padding: 0.75rem 1rem;
-  background: #0c1a14;
-  color: #e6f4ef;
+  background: var(--surface-dark-band);
+  color: #f1f5f9;
   border-radius: 0.75rem;
   overflow-x: auto;
   font-size: 0.825rem;
   line-height: 1.5;
 }
 .md-body .md-code-block {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   background: transparent;
   padding: 0;
   color: inherit;
   font-size: inherit;
 }
 .md-body .md-quote {
-  border-left: 3px solid rgba(13, 110, 90, 0.4);
+  border-left: 3px solid color-mix(in srgb, var(--brand-primary) 42%, transparent);
   padding: 0.35rem 0 0.35rem 0.85rem;
   margin: 0 0 0.75rem;
   color: inherit;
   opacity: 0.88;
   font-style: italic;
-  background: rgba(13, 110, 90, 0.03);
+  background: color-mix(in srgb, var(--brand-primary) 4%, transparent);
   border-radius: 0 0.375rem 0.375rem 0;
 }
 .md-body .md-hr { border: 0; border-top: 1px solid currentColor; opacity: 0.15; margin: 1rem 0; }
@@ -1644,7 +1644,7 @@ select:focus-visible {
   overflow-x: auto;
   margin: 0.75rem 0;
   border-radius: 0.5rem;
-  border: 1px solid rgba(12, 26, 20, 0.1);
+  border: 1px solid var(--border-subtle);
 }
 .md-body .md-table {
   width: 100%;
@@ -1653,22 +1653,22 @@ select:focus-visible {
   text-align: left;
 }
 .md-body .md-th {
-  background: rgba(13, 110, 90, 0.08);
-  color: #084c3f;
+  background: var(--brand-soft);
+  color: var(--brand-primary);
   font-weight: 600;
   padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid rgba(12, 26, 20, 0.1);
+  border-bottom: 1px solid var(--border-subtle);
   white-space: nowrap;
 }
 .md-body .md-td {
   padding: 0.45rem 0.75rem;
-  border-bottom: 1px solid rgba(12, 26, 20, 0.06);
+  border-bottom: 1px solid var(--border-subtle);
 }
 .md-body .md-table tbody tr:last-child .md-td {
   border-bottom: none;
 }
 .md-body .md-table tbody tr:nth-child(even) {
-  background: rgba(12, 26, 20, 0.02);
+  background: var(--bg-surface-subtle);
 }
 
 /* Chatbot bubble markdown — compact */
@@ -1686,7 +1686,7 @@ select:focus-visible {
 .chat-md-body.md-body li { margin: 0.2rem 0; }
 .chat-md-body.md-body strong {
   font-weight: 650;
-  color: #084c3f;
+  color: var(--text-primary);
 }
 .chat-md-body.md-body .md-h {
   margin: 0.55rem 0 0.3rem;
@@ -1694,13 +1694,13 @@ select:focus-visible {
 }
 .chat-md-body.md-body .md-h:first-child { margin-top: 0; }
 .chat-md-body.md-body .md-link {
-  color: #0d6e5a;
+  color: var(--brand-primary);
   font-weight: 600;
 }
 .chat-md-body.md-body .md-code {
   font-size: 0.8em;
-  background: rgba(13, 110, 90, 0.08);
-  color: #084c3f;
+  background: var(--brand-soft);
+  color: var(--brand-primary);
 }
 .chat-md-body.md-body .md-pre {
   margin: 0.5rem 0;
@@ -2139,7 +2139,7 @@ textarea.input-admin, textarea.input-premium { padding-top: 0.75rem; }
 .travel-lab-hero-reel-tick--live {
   position: relative;
   overflow: hidden;
-  background: rgba(232, 197, 71, 0.35) !important;
+  background: color-mix(in srgb, var(--accent-warm) 35%, transparent) !important;
 }
 
 .travel-lab-hero-reel-tick--live::after {
@@ -2147,7 +2147,7 @@ textarea.input-admin, textarea.input-premium { padding-top: 0.75rem; }
   position: absolute;
   inset: 0;
   transform-origin: left center;
-  background: #e8c547;
+  background: var(--accent-warm);
   animation: travelLabHeroReelFill 5.2s linear forwards;
 }
 
@@ -2174,7 +2174,7 @@ textarea.input-admin, textarea.input-premium { padding-top: 0.75rem; }
 }
 
 .landing-hero {
-  background: #080c10;
+  background: var(--surface-footer);
 }
 .landing-hero-wash {
   position: absolute;
@@ -2184,7 +2184,7 @@ textarea.input-admin, textarea.input-premium { padding-top: 0.75rem; }
 
 .landing-card-glass {
   background: var(--surface-dark-band);
-  border: 1px solid rgba(241, 246, 244, 0.14);
+  border: 1px solid rgba(241, 245, 249, 0.14);
 }
 
 .landing-card-glass-light {
@@ -2231,22 +2231,22 @@ textarea.input-admin, textarea.input-premium { padding-top: 0.75rem; }
    contrast-safe derivatives. The semantic variables below switch with the
    Afyvia theme so tenant identity never depends on a light-only colour. */
 body[data-tenant-theme="true"] {
-  --tenant-brand-text: var(--tenant-brand-primary-text-light, #084c3f);
-  --tenant-brand-accent-text: var(--tenant-brand-accent-text-light, #785f0d);
-  --tenant-brand-focus: var(--tenant-brand-primary-focus-light, #0d6e5a);
+  --tenant-brand-text: var(--tenant-brand-primary-text-light, #132947);
+  --tenant-brand-accent-text: var(--tenant-brand-accent-text-light, #8f4224);
+  --tenant-brand-focus: var(--tenant-brand-primary-focus-light, #1b3a63);
 }
 
 html[data-theme="dark"] body[data-tenant-theme="true"] {
-  --tenant-brand-text: var(--tenant-brand-primary-text-dark, #9bead5);
-  --tenant-brand-accent-text: var(--tenant-brand-accent-text-dark, #f4d86d);
-  --tenant-brand-focus: var(--tenant-brand-primary-focus-dark, #6cdec0);
+  --tenant-brand-text: var(--tenant-brand-primary-text-dark, #96c6fc);
+  --tenant-brand-accent-text: var(--tenant-brand-accent-text-dark, #ebb387);
+  --tenant-brand-focus: var(--tenant-brand-primary-focus-dark, #b8d9fd);
 }
 
 [data-tenant-theme="true"] .btn-primary {
   background: linear-gradient(
     135deg,
-    var(--tenant-brand-button-bg, #0d6e5a) 0%,
-    var(--tenant-brand-button-bg-hover, #084c3f) 100%
+    var(--tenant-brand-button-bg, #1b3a63) 0%,
+    var(--tenant-brand-button-bg-hover, #132947) 100%
   );
   color: #ffffff;
 }
@@ -2263,9 +2263,9 @@ html[data-theme="dark"] body[data-tenant-theme="true"] {
 [data-tenant-theme="true"] .tenant-trust-band {
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--tenant-brand-button-bg, #084c3f) 88%, #041f19) 0%,
-    var(--tenant-brand-button-bg, #0d6e5a) 58%,
-    color-mix(in srgb, var(--tenant-brand-accent-surface, #0f766e) 78%, #041f19) 100%
+    color-mix(in srgb, var(--tenant-brand-button-bg, #132947) 88%, #080b10) 0%,
+    var(--tenant-brand-button-bg, #1b3a63) 58%,
+    color-mix(in srgb, var(--tenant-brand-accent-surface, #1d4f91) 78%, #080b10) 100%
   );
 }
 
@@ -2558,9 +2558,9 @@ html[data-theme="dark"] body[data-tenant-theme="true"] {
    ============================================================ */
 .hero-mesh-bg {
   background:
-    radial-gradient(ellipse 70% 60% at 20% 30%, rgba(45, 212, 191, 0.18) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(201, 162, 39, 0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 40% at 50% 80%, rgba(13, 110, 90, 0.1) 0%, transparent 60%);
+    radial-gradient(ellipse 70% 60% at 20% 30%, color-mix(in srgb, var(--brand-primary) 14%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, color-mix(in srgb, var(--accent-warm) 10%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 80%, color-mix(in srgb, var(--brand-primary) 8%, transparent) 0%, transparent 60%);
   background-size: 200% 200%;
   animation: hero-bg-drift 20s ease-in-out infinite;
 }
@@ -2595,7 +2595,7 @@ html[data-theme="dark"] body[data-tenant-theme="true"] {
 .btn-primary-sm {
   padding: 0.55rem 1.05rem;
   font-size: 0.85rem;
-  box-shadow: 0 6px 18px rgba(13, 110, 90, 0.25);
+  box-shadow: var(--elev-1);
 }
 .btn-ghost-sm {
   padding: 0.55rem 1rem;
@@ -2661,7 +2661,7 @@ body { background: var(--bg-canvas); color: var(--text-primary); }
   box-shadow: var(--elev-1);
 }
 .page-hero-glass { padding: clamp(1.25rem, 4vw, 3rem); border-radius: 1.25rem; }
-.admin-card { background: var(--bg-surface); border-color: var(--border-subtle); }
+.admin-card { background: var(--bg-surface); border-color: var(--border-subtle); box-shadow: var(--elev-1); }
 .shell-header { background: var(--bg-surface); border-color: var(--border-subtle); }
 .shell-main, .shell-header, .page-container { min-width: 0; }
 .shell-main { overscroll-behavior-y: contain; }
@@ -2719,18 +2719,18 @@ html[data-theme="dark"] [class~="bg-gray-50"] { background-color: var(--bg-canva
 html[data-theme="dark"] [class~="border-slate-200"] { border-color: var(--border-subtle); }
 html[data-theme="dark"] [class~="border-gray-200"] { border-color: var(--border-subtle); }
 .care-pathways { background: var(--bg-canvas); color: var(--text-primary); }
-.care-pathway { display: flex; flex-direction: column; min-width: 0; padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); background: var(--bg-surface); box-shadow: var(--elev-1); transition: border-color var(--dur-fast) var(--ease-out-ui), transform var(--dur-fast) var(--ease-out-ui); }
+.care-pathway { display: flex; flex-direction: column; min-width: 0; padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); background: var(--bg-surface); box-shadow: var(--elev-1); transition: border-color var(--dur-fast) var(--ease-out-ui), transform var(--dur-fast) var(--ease-out-ui), box-shadow var(--dur-fast) var(--ease-out-ui); }
 @media (hover: hover) {
-  .care-pathway:hover { border-color: var(--brand-primary); transform: translateY(-2px); }
+  .care-pathway:hover { border-color: var(--brand-primary); box-shadow: var(--elev-2); transform: translateY(-2px); }
 }
 .care-pathway-featured { border-color: var(--brand-primary); background: var(--bg-surface); }
 .care-pathway-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-md); color: var(--brand-primary); background: var(--brand-soft); }
 html[data-theme="light"] :is(#network, #demo) > [aria-hidden] { opacity: .16; }
-html[data-theme="dark"] :is([class~="text-teal-700"], [class~="text-teal-800"], [class~="text-emerald-700"]) { color: var(--brand-primary); }
+html[data-theme="dark"] :is([class~="text-teal-700"], [class~="text-teal-800"], [class~="text-emerald-700"], [class~="text-teal-600"], [class~="text-emerald-600"]) { color: var(--brand-primary); }
 .input-premium { background: var(--bg-surface); }
 .badge-neutral, .table-premium thead th { background: var(--bg-surface-subtle); }
 html[data-theme="dark"] [class~="text-[#2d3e35]"] { color: var(--text-primary); }
 html[data-theme="dark"] [class~="bg-[#e6f4ef]"] { background-color: var(--brand-soft); }
-html[data-theme="dark"] :is([class~="bg-teal-50"], [class~="bg-teal-50/60"], [class~="bg-emerald-50"]) { background-color: var(--brand-soft); }
+html[data-theme="dark"] :is([class~="bg-teal-50"], [class~="bg-teal-50/60"], [class~="bg-emerald-50"], [class~="bg-emerald-50/70"]) { background-color: var(--brand-soft); }
 html[data-theme="dark"] :is([class~="bg-[#fafcfb]"], [class~="bg-[#fafbfa]"], [class~="bg-[#f0f4f1]"]) { background-color: var(--bg-surface-subtle); }
-html[data-theme="dark"] :is([class~="border-teal-900/10"], [class~="border-teal-900/15"], [class~="border-teal-800/10"]) { border-color: var(--border-subtle); }
+html[data-theme="dark"] :is([class~="border-teal-900/10"], [class~="border-teal-900/15"], [class~="border-teal-800/10"], [class~="border-emerald-200"]) { border-color: var(--border-subtle); }

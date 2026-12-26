@@ -193,9 +193,9 @@ export function DoseActionHandler() {
     state.phase === "error"
       ? "border-rose-200 bg-rose-50 text-rose-900"
       : state.phase === "submitting"
-        ? "border-[#0d6e5a]/20 bg-white text-[#0c1a14]"
+        ? "border-[var(--brand-primary)]/20 bg-white text-[var(--text-primary)]"
         : state.action === "taken"
-          ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+          ? "border-[var(--status-success)]/30 bg-[var(--status-success-soft)] text-[var(--status-success)]"
           : state.action === "skip"
             ? "border-slate-200 bg-slate-50 text-slate-800"
             : "border-amber-200 bg-amber-50 text-amber-900";
@@ -208,7 +208,7 @@ export function DoseActionHandler() {
     >
       <div className={`flex items-start gap-3 rounded-2xl border p-4 shadow-xl ${tone}`}>
         <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/80 shadow-sm">
-          <Icon className={`h-5 w-5 ${state.phase === "submitting" ? "animate-spin text-[#0d6e5a]" : ""}`} />
+          <Icon className={`h-5 w-5 ${state.phase === "submitting" ? "animate-spin text-[var(--brand-primary)]" : ""}`} />
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-bold tracking-tight">

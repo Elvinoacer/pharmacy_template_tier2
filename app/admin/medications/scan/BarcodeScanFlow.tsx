@@ -241,7 +241,7 @@ export function BarcodeScanFlow() {
           <div className="relative mt-4 overflow-hidden rounded-2xl border border-white/10 bg-black shadow-inner">
             <video ref={videoRef} className="aspect-[4/3] max-h-[28rem] w-full object-cover sm:aspect-video" playsInline muted />
             <div className="pointer-events-none absolute inset-x-[12%] top-1/2 h-20 -translate-y-1/2 rounded-xl border-2 border-white/70 shadow-[0_0_0_999px_rgba(0,0,0,0.18)]" />
-            <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-[#06120e]/90 p-2.5 text-sm font-medium text-white">
+            <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-[var(--surface-dark-band)]/95 p-2.5 text-sm font-medium text-white">
               {scanning ? (
                 <>
                   <span className="typing-dot" /> Align one barcode inside the frame
@@ -358,7 +358,7 @@ export function BarcodeScanFlow() {
               <button
                 type="button"
                 onClick={addToPharmacy}
-                className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 px-5 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition-all hover:shadow-emerald-500/30 active:scale-[0.99] sm:w-auto"
+                className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-[var(--brand-primary-hover)] px-5 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition-all hover:shadow-emerald-500/30 active:scale-[0.99] sm:w-auto"
               >
                 <Plus className="h-4 w-4" /> Add to my pharmacy
               </button>

@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   AlertTriangle,
   AlertOctagon,
-  Sparkles,
   ArrowRight,
   ShieldAlert,
   Clock,
@@ -466,7 +465,7 @@ export default function SelfCareTriageClient() {
               <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)]">
                 <div className="flex items-start gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
-                    <Sparkles className="h-5 w-5" aria-hidden="true" />
+                    <Stethoscope className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-[var(--text-primary)]">Need custom symptom guidance?</h4>

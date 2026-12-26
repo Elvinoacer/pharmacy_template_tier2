@@ -111,14 +111,14 @@ export default async function AdminAdherencePage() {
           html[data-theme="dark"] .adherence-ux [class~="bg-emerald-50"],
           html[data-theme="dark"] .adherence-ux [class~="bg-emerald-100"] { background: var(--admin-inset) !important; }
           html[data-theme="dark"] .adherence-ux [class~="text-rose-800"],
-          html[data-theme="dark"] .adherence-ux [class~="text-rose-700"] { color: #fb7185 !important; }
+          html[data-theme="dark"] .adherence-ux [class~="text-rose-700"] { color: var(--status-danger) !important; }
           html[data-theme="dark"] .adherence-ux [class~="text-amber-800"],
-          html[data-theme="dark"] .adherence-ux [class~="text-amber-600"] { color: #fbbf24 !important; }
-          html[data-theme="dark"] .adherence-ux [class~="text-blue-800"] { color: #7dd3fc !important; }
+          html[data-theme="dark"] .adherence-ux [class~="text-amber-600"] { color: var(--status-warning) !important; }
+          html[data-theme="dark"] .adherence-ux [class~="text-blue-800"] { color: var(--status-info) !important; }
           html[data-theme="dark"] .adherence-ux [class~="text-slate-700"] { color: var(--admin-text-muted) !important; }
           html[data-theme="dark"] .adherence-ux [class~="text-emerald-800"],
-          html[data-theme="dark"] .adherence-ux [class~="text-emerald-700"],
-          html[data-theme="dark"] .adherence-ux [class~="text-teal-700"] { color: #5eead4 !important; }
+          html[data-theme="dark"] .adherence-ux [class~="text-emerald-700"] { color: var(--status-success) !important; }
+          html[data-theme="dark"] .adherence-ux [class~="text-[var(--brand-primary)]"] { color: var(--brand-primary) !important; }
           html[data-theme="dark"] .adherence-ux tbody { border-color: var(--admin-border) !important; }
           @media (min-width: 640px) {
             .adherence-ux .fixed.inset-0 {

@@ -20,7 +20,7 @@ import { TodayStrip } from "@/app/components/portal/TodayStrip";
 import {
   FileText,
   Pill,
-  Sparkles,
+  Award,
   CalendarClock,
   Plus,
   ArrowRight,
@@ -53,7 +53,7 @@ export default async function PortalDashboardPage() {
     <PortalShell
       user={user}
       title={`Hello, ${firstName}`}
-      subtitle="Your prescriptions, refills, messages, and rewards in one place."
+      subtitle="Prescriptions, refills, and care updates in one view."
       actions={
         <Link href="/portal/refills/new" className="btn-primary min-h-12 sm:min-h-11">
           <Plus className="h-4 w-4" aria-hidden /> Request refill
@@ -84,7 +84,7 @@ export default async function PortalDashboardPage() {
             </div>
             <Link
               href="/portal/refills"
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--status-success)] px-4 text-sm font-semibold text-white transition hover:opacity-95"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--status-success)] px-4 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:opacity-95"
             >
               View refills <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
@@ -172,7 +172,7 @@ export default async function PortalDashboardPage() {
               label="Loyalty points"
               value={data.loyalty?.points ?? 0}
               hint={data.loyalty ? `${data.loyalty.tier} tier` : "Earned on refills"}
-              icon={Sparkles}
+              icon={Award}
               accent="accent"
             />
           </Link>

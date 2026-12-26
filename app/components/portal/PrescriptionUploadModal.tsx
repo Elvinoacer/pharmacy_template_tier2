@@ -141,11 +141,11 @@ export function PrescriptionUploadModal() {
           >
             <div className="flex items-center justify-between border-b border-black/5 pb-3 dark:border-white/10">
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--status-success-soft)] text-[var(--status-success)]">
                   <UploadCloud className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 id={`${fieldPrefix}-title`} className="text-sm font-bold text-[#0c1a14] dark:text-white">
+                  <h3 id={`${fieldPrefix}-title`} className="text-sm font-bold text-[var(--text-primary)] dark:text-white">
                     {done ? "Prescription received" : "Upload New Prescription"}
                   </h3>
                   <p className="text-xs text-[#6b7c72] dark:text-[#8a9a90]">
@@ -181,7 +181,7 @@ export function PrescriptionUploadModal() {
             ) : (
               <form ref={formRef} onSubmit={handleSubmit} className="mt-4 space-y-4 text-xs">
                 <div>
-                  <label htmlFor={`${fieldPrefix}-medicine`} className="mb-1 block font-semibold text-[#0c1a14] dark:text-white">
+                  <label htmlFor={`${fieldPrefix}-medicine`} className="mb-1 block font-semibold text-[var(--text-primary)] dark:text-white">
                     Medication Name(s) / Description {attachmentUrls.trim() ? "" : "*"}
                   </label>
                   <input
@@ -200,7 +200,7 @@ export function PrescriptionUploadModal() {
                 </div>
 
                 <div>
-                  <label htmlFor={`${fieldPrefix}-prescriber`} className="mb-1 block font-semibold text-[#0c1a14] dark:text-white">
+                  <label htmlFor={`${fieldPrefix}-prescriber`} className="mb-1 block font-semibold text-[var(--text-primary)] dark:text-white">
                     Prescribing Doctor / Hospital (Optional)
                   </label>
                   <input
@@ -213,15 +213,15 @@ export function PrescriptionUploadModal() {
                 </div>
 
                 <div>
-                  <label className="mb-1 block font-semibold text-[#0c1a14] dark:text-white">
+                  <label className="mb-1 block font-semibold text-[var(--text-primary)] dark:text-white">
                     Prescription Photo / File (Optional)
                   </label>
                   {previewUrl ? (
-                    <div className="relative rounded-xl border border-emerald-500/30 bg-emerald-50/50 p-2.5 dark:bg-emerald-950/20">
+                    <div className="relative rounded-xl border border-[var(--status-success)]/35 bg-[var(--status-success-soft)] p-2.5">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <FileImage className="h-4 w-4 text-emerald-600" />
-                          <span className="text-xs font-semibold text-emerald-900 dark:text-emerald-200">Prescription file attached</span>
+                          <FileImage className="h-4 w-4 text-[var(--status-success)]" />
+                          <span className="text-xs font-semibold text-[var(--status-success)]">Prescription file attached</span>
                         </div>
                         <button
                           type="button"
@@ -237,7 +237,7 @@ export function PrescriptionUploadModal() {
                           <img
                             src={previewUrl}
                             alt="Prescription preview"
-                            className="max-h-36 rounded-lg object-contain border border-emerald-500/20 shadow-xs"
+                            className="max-h-36 rounded-lg object-contain border border-[var(--status-success)]/25 shadow-xs"
                           />
                         </div>
                       )}
@@ -245,7 +245,7 @@ export function PrescriptionUploadModal() {
                   ) : (
                     <div>
                       <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--line-2)] bg-[var(--card)] px-3 py-2 text-xs font-semibold text-[var(--foreground)] transition hover:bg-[var(--brand-soft)]">
-                        <Camera className="h-3.5 w-3.5 text-emerald-600" />
+                        <Camera className="h-3.5 w-3.5 text-[var(--status-success)]" />
                         <span>Take or choose photo</span>
                         <input
                           type="file"
@@ -263,7 +263,7 @@ export function PrescriptionUploadModal() {
                 </div>
 
                 <div>
-                  <label htmlFor={`${fieldPrefix}-attachments`} className="mb-1 block font-semibold text-[#0c1a14] dark:text-white">
+                  <label htmlFor={`${fieldPrefix}-attachments`} className="mb-1 block font-semibold text-[var(--text-primary)] dark:text-white">
                     Or Paste Document Link (Optional)
                   </label>
                   <textarea
@@ -278,7 +278,7 @@ export function PrescriptionUploadModal() {
                 </div>
 
                 <div>
-                  <label htmlFor={`${fieldPrefix}-notes`} className="mb-1 block font-semibold text-[#0c1a14] dark:text-white">
+                  <label htmlFor={`${fieldPrefix}-notes`} className="mb-1 block font-semibold text-[var(--text-primary)] dark:text-white">
                     Patient Notes / Special Instructions
                   </label>
                   <textarea

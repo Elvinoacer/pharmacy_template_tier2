@@ -1,6 +1,6 @@
 /* Care experience scope — aligned strictly to canonical tokens in app/styles/tokens.css.
    Legacy variable aliases point directly to canonical tokens so nested route CSS
-   modules render on solid Clinical Daylight & Calm Slate surfaces. */
+   modules render on Alabaster & Midnight Sapphire / Architectural Obsidian surfaces. */
 .experience {
   --background: var(--bg-canvas);
   --foreground: var(--text-primary);
@@ -20,28 +20,28 @@
   --glass-edge: var(--border-subtle);
   --glass-edge-soft: var(--border-subtle);
   --glass-glint: transparent;
-  --glass-shadow: rgba(12, 25, 20, 0.08);
+  --glass-shadow: rgba(20, 24, 31, 0.08);
   background-color: var(--bg-canvas);
   color: var(--text-primary);
 }
 
 :global(html[data-theme="dark"]) .experience {
   color-scheme: dark;
-  --glass-shadow: rgba(0, 0, 0, 0.36);
+  --glass-shadow: rgba(0, 0, 0, 0.42);
 }
 
 .enter {
-  animation: careEnter var(--dur-fast, 160ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation: careEnter var(--dur-fast, 180ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)) both;
   min-width: 0;
 }
 
 .experience :global(main button),
 .experience :global(main a) {
   transition:
-    background-color var(--dur-fast, 160ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
-    border-color var(--dur-fast, 160ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
-    color var(--dur-fast, 160ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
-    box-shadow var(--dur-fast, 160ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--dur-fast, 180ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color var(--dur-fast, 180ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
+    color var(--dur-fast, 180ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--dur-fast, 180ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
     transform var(--dur-instant, 100ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
@@ -52,7 +52,7 @@
 
 .experience :global(main button:focus-visible),
 .experience :global(main a:focus-visible) {
-  outline: 2px solid var(--brand-primary);
+  outline: 2px solid var(--border-focus, var(--brand-primary));
   outline-offset: 2px;
 }
 
@@ -78,7 +78,15 @@
 
 .experience :global([data-care-header-surface]) {
   background-color: var(--bg-surface);
+  border-color: color-mix(in srgb, var(--border-subtle) 75%, transparent);
+}
+
+.experience :global([data-care-header-surface][data-scrolled="true"]) {
+  background-color: color-mix(in srgb, var(--bg-surface) 94%, transparent);
   border-color: var(--border-subtle);
+  box-shadow: var(--elev-1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .experience :global(.theme-toggle) {

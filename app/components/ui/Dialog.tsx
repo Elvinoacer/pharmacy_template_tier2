@@ -74,7 +74,7 @@ export function Dialog({
         className={cn(
           "afyvia-dialog-enter relative z-10 flex max-h-[90dvh] w-full flex-col overflow-hidden",
           "rounded-t-[var(--radius-xl)] sm:rounded-[var(--radius-xl)]",
-          "border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] shadow-[var(--elev-3)] outline-none",
+          "border border-[var(--border-subtle)] dark:border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] shadow-[var(--elev-3)] outline-none",
           "pb-[env(safe-area-inset-bottom)] sm:pb-0",
           maxWidthClass,
           className,
@@ -98,7 +98,7 @@ export function Dialog({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="afyvia-focus-ring -mr-2 -mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)] [@media(hover:hover)]:hover:text-[var(--text-primary)] cursor-pointer"
+            className="afyvia-focus-ring afyvia-tactile -mr-2 -mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)] [@media(hover:hover)]:hover:text-[var(--text-primary)] cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

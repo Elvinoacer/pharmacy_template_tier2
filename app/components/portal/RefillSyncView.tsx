@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   Package,
   Truck,
-  Sparkles,
   ShieldCheck,
   ArrowRight,
   Info,
@@ -86,7 +85,7 @@ export function RefillSyncView({
       });
 
       if (!res.ok) throw new Error("Failed to save sync enrollment");
-      toast.success("✨ You're enrolled in Med Sync! All selected medications are now aligned.");
+      toast.success("You're enrolled in Med Sync. Selected medicines are now aligned.");
       setPlan((prev) => ({ ...prev, isEnrolled: true, enrollmentStatus: "active" }));
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to enroll in Med Sync");
@@ -107,15 +106,15 @@ export function RefillSyncView({
   return (
     <div className="min-w-0 space-y-8">
       {/* ── HERO BANNER ── */}
-      <div className="rounded-2xl border border-[#254f45] bg-[#0c2620] p-6 text-[#f1f6f4] sm:p-8">
+      <div className="rounded-2xl border border-[#273140] bg-[var(--surface-dark-band,#0d1624)] p-6 text-[#f1f5f9] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-8">
         <div className="max-w-3xl space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#254f45] bg-[#12322d] px-3 py-1 text-xs font-semibold text-[#5eead4]">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#425066] bg-[#16263b] px-3 py-1 text-xs font-semibold text-[#96c6fc]">
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden />
               Refill alignment
             </span>
             {plan.isEnrolled && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#112b1d] px-3 py-1 text-xs font-semibold text-[#86efac]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#122620] px-3 py-1 text-xs font-semibold text-[#6ed1a4]">
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
                 Active enrollment
               </span>
@@ -126,8 +125,8 @@ export function RefillSyncView({
             All your regular medicines. One monthly pickup.
           </h2>
 
-          <p className="max-w-2xl text-sm leading-relaxed text-[#c4d9d1] sm:text-base">
-            Stop making separate trips for each prescription. Align your recurring treatments to one convenient date each month.
+          <p className="max-w-2xl text-sm leading-relaxed text-[#c8d2de] sm:text-base">
+            Align recurring prescriptions to one monthly pickup or delivery date.
           </p>
         </div>
       </div>
@@ -139,7 +138,7 @@ export function RefillSyncView({
             <XCircle className="h-4 w-4 text-rose-600" />
             <span>Without Med Sync (Fragmented)</span>
           </div>
-          <ul className="space-y-2 text-sm text-[#5a6b62]">
+          <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
             <li className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
               <span>3 to 4 separate pharmacy trips or deliveries every month</span>
@@ -155,22 +154,22 @@ export function RefillSyncView({
           </ul>
         </div>
 
-        <div className="rounded-3xl border border-emerald-200 bg-emerald-50/40 p-5 shadow-2xs space-y-2">
-          <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+        <div className="rounded-3xl border border-[var(--status-success)]/30 bg-[var(--status-success-soft)] p-5 shadow-2xs space-y-2">
+          <div className="flex items-center gap-2 text-[var(--status-success)] font-bold text-sm">
+            <CheckCircle2 className="h-4 w-4 text-[var(--status-success)]" />
             <span>With Med Sync (Synchronized)</span>
           </div>
-          <ul className="space-y-2 text-sm text-[#5a6b62]">
+          <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
             <li className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-success)]" />
               <span>1 single scheduled monthly pickup or delivery on your chosen day</span>
             </li>
             <li className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-success)]" />
               <span>All medications pre-packaged and reviewed by pharmacist together</span>
             </li>
             <li className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-success)]" />
               <span>Proactive doctor refill renewals handled by pharmacy in advance</span>
             </li>
           </ul>
@@ -182,16 +181,16 @@ export function RefillSyncView({
         {/* LEFT 2 COLS: CONFIGURATION */}
         <div className="lg:col-span-2 space-y-6">
           {/* STEP 1: CHOOSE ANCHOR DAY */}
-          <div className="rounded-3xl border border-[#e3ebe6] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="rounded-3xl border border-[var(--border-subtle)] bg-white p-5 sm:p-6 shadow-xs space-y-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0d6e5a] text-sm font-extrabold text-white shadow-2xs">
+              <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[var(--brand-primary)] text-sm font-extrabold text-[var(--brand-on-primary)] shadow-2xs">
                 1
               </span>
               <div>
-                <h3 className="text-base font-bold text-[#0c1a14]">
+                <h3 className="text-base font-bold text-[var(--text-primary)]">
                   Select your Monthly Anchor Day
                 </h3>
-                <p className="text-sm text-[#5a6b62]">
+                <p className="text-sm text-[var(--text-secondary)]">
                   Choose which day of the month is most convenient for pickup or delivery.
                 </p>
               </div>
@@ -207,22 +206,22 @@ export function RefillSyncView({
                     disabled={loading}
                     className={`rounded-2xl p-3 text-center transition border ${
                       isSelected
-                        ? "border-[#0d6e5a] bg-teal-50 text-[#0d6e5a] font-extrabold ring-2 ring-[#0d6e5a]/25 shadow-2xs"
-                        : "border-[#e3ebe6] bg-white text-[#0c1a14] hover:border-[#ccd7d1] hover:bg-[#fafcfb]"
+                        ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--brand-primary)] font-extrabold ring-2 ring-[var(--brand-primary)]/25 shadow-2xs"
+                        : "border-[var(--border-subtle)] bg-white text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-subtle)]"
                     }`}
                   >
                     <span className="block text-lg font-bold">Day {day}</span>
-                    <span className="block text-sm text-[#5a6b62]">of month</span>
+                    <span className="block text-sm text-[var(--text-secondary)]">of month</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex items-center gap-2 rounded-2xl bg-[#fafcfb] p-4 text-sm text-[#5a6b62] border border-[#e3ebe6]">
-              <Calendar className="h-4 w-4 text-[#0d6e5a] shrink-0" />
+            <div className="flex items-center gap-2 rounded-2xl bg-[var(--bg-surface-subtle)] p-4 text-sm text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+              <Calendar className="h-4 w-4 text-[var(--brand-primary)] shrink-0" />
               <span>
                 Target first synchronized refill date:{" "}
-                <strong className="text-[#0c1a14]">
+                <strong className="text-[var(--text-primary)]">
                   {formatDate(new Date(plan.targetSyncDate))}
                 </strong>
               </span>
@@ -230,17 +229,17 @@ export function RefillSyncView({
           </div>
 
           {/* STEP 2: SELECT MEDICATIONS */}
-          <div className="rounded-3xl border border-[#e3ebe6] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="rounded-3xl border border-[var(--border-subtle)] bg-white p-5 sm:p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0d6e5a] text-sm font-extrabold text-white shadow-2xs">
+                <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[var(--brand-primary)] text-sm font-extrabold text-[var(--brand-on-primary)] shadow-2xs">
                   2
                 </span>
                 <div>
-                  <h3 className="text-base font-bold text-[#0c1a14]">
+                  <h3 className="text-base font-bold text-[var(--text-primary)]">
                     Select Maintenance Medications
                   </h3>
-                  <p className="text-sm text-[#5a6b62]">
+                  <p className="text-sm text-[var(--text-secondary)]">
                     Choose which ongoing prescriptions to bundle together.
                   </p>
                 </div>
@@ -248,7 +247,7 @@ export function RefillSyncView({
 
               <button
                 onClick={selectAllPrescriptions}
-                className="min-h-11 min-w-11 text-sm font-bold text-[#0d6e5a] hover:underline"
+                className="min-h-11 min-w-11 text-sm font-bold text-[var(--brand-primary)] hover:underline"
               >
                 Select All
               </button>
@@ -256,7 +255,7 @@ export function RefillSyncView({
 
             <div className="space-y-3">
               {plan.medications.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[#e3ebe6] p-8 text-center text-sm text-[#8a9a92]">
+                <div className="rounded-2xl border border-dashed border-[var(--border-subtle)] p-8 text-center text-sm text-[var(--text-tertiary)]">
                   No active prescriptions found. Contact your pharmacy to add ongoing medications.
                 </div>
               ) : (
@@ -269,8 +268,8 @@ export function RefillSyncView({
                       onClick={() => togglePrescription(med.prescriptionId)}
                       className={`cursor-pointer rounded-2xl border p-4 transition flex items-start justify-between gap-3 ${
                         isChecked
-                          ? "border-[#0d6e5a] bg-teal-50/35 shadow-2xs"
-                          : "border-[#e3ebe6] bg-white opacity-60 hover:opacity-100"
+                          ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] shadow-2xs"
+                          : "border-[var(--border-subtle)] bg-white opacity-60 hover:opacity-100"
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -278,24 +277,24 @@ export function RefillSyncView({
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => {}}
-                          className="mt-1 h-4 w-4 rounded text-[#0d6e5a] focus:ring-[#0d6e5a]"
+                          className="mt-1 h-4 w-4 rounded text-[var(--brand-primary)] focus:ring-[var(--brand-primary)]"
                         />
                         <div>
                           <div className="flex items-center gap-2">
-                            <h4 className="font-bold text-sm text-[#0c1a14]">{med.medicineName}</h4>
+                            <h4 className="font-bold text-sm text-[var(--text-primary)]">{med.medicineName}</h4>
                             {med.isSynced && (
-                              <span className="rounded-full bg-teal-100 px-2 py-0.5 text-sm font-bold text-[#0d6e5a]">
+                              <span className="rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-sm font-bold text-[var(--brand-primary)]">
                                 Synced
                               </span>
                             )}
                           </div>
                           {med.dosage && (
-                            <p className="text-sm text-[#5a6b62] mt-0.5">{med.dosage}</p>
+                            <p className="text-sm text-[var(--text-secondary)] mt-0.5">{med.dosage}</p>
                           )}
-                          <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-[#5a6b62]">
+                          <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-[var(--text-secondary)]">
                             <span>
                               Current Supply:{" "}
-                              <strong className="text-[#0c1a14]">
+                              <strong className="text-[var(--text-primary)]">
                                 {med.currentDaysRemaining > 0
                                   ? `${med.currentDaysRemaining} days remaining`
                                   : "Refill due now"}
@@ -311,10 +310,10 @@ export function RefillSyncView({
                       </div>
 
                       <div className="text-right">
-                        <span className="text-sm font-bold text-[#0c1a14]">
+                        <span className="text-sm font-bold text-[var(--text-primary)]">
                           ${med.syncedMonthlyCost.toFixed(2)}
                         </span>
-                        <span className="block text-sm text-[#8a9a92]">per month (30d)</span>
+                        <span className="block text-sm text-[var(--text-tertiary)]">per month (30d)</span>
                         {med.bridgeCost > 0 && (
                           <span className="block text-sm text-amber-700 font-semibold mt-1">
                             +${med.bridgeCost.toFixed(2)} bridge
@@ -329,16 +328,16 @@ export function RefillSyncView({
           </div>
 
           {/* STEP 3: PICKUP OR DELIVERY */}
-          <div className="rounded-3xl border border-[#e3ebe6] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="rounded-3xl border border-[var(--border-subtle)] bg-white p-5 sm:p-6 shadow-xs space-y-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[#0d6e5a] text-sm font-extrabold text-white shadow-2xs">
+              <span className="flex h-8 w-8 items-center justify-center rounded-2xl bg-[var(--brand-primary)] text-sm font-extrabold text-[var(--brand-on-primary)] shadow-2xs">
                 3
               </span>
               <div>
-                <h3 className="text-base font-bold text-[#0c1a14]">
+                <h3 className="text-base font-bold text-[var(--text-primary)]">
                   Fulfillment Preference
                 </h3>
-                <p className="text-sm text-[#5a6b62]">
+                <p className="text-sm text-[var(--text-secondary)]">
                   How would you like to receive your monthly synchronized order?
                 </p>
               </div>
@@ -350,14 +349,14 @@ export function RefillSyncView({
                 onClick={() => setPreferredPickup("pickup")}
                 className={`rounded-2xl p-4 text-left border transition flex items-start gap-3 ${
                   preferredPickup === "pickup"
-                    ? "border-[#0d6e5a] bg-teal-50/40 text-[#0c1a14] ring-2 ring-[#0d6e5a]/25 shadow-2xs"
-                    : "border-[#e3ebe6] bg-white text-[#5a6b62] hover:border-[#ccd7d1]"
+                    ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--text-primary)] ring-2 ring-[var(--brand-primary)]/25 shadow-2xs"
+                    : "border-[var(--border-subtle)] bg-white text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
                 }`}
               >
-                <Package className="h-5 w-5 text-[#0d6e5a] shrink-0 mt-0.5" />
+                <Package className="h-5 w-5 text-[var(--brand-primary)] shrink-0 mt-0.5" />
                 <div>
-                  <span className="block font-bold text-sm text-[#0c1a14]">Pharmacy Pickup</span>
-                  <span className="block text-sm text-[#5a6b62]">
+                  <span className="block font-bold text-sm text-[var(--text-primary)]">Pharmacy Pickup</span>
+                  <span className="block text-sm text-[var(--text-secondary)]">
                     Ready at main branch counter on day {selectedAnchorDay}
                   </span>
                 </div>
@@ -368,14 +367,14 @@ export function RefillSyncView({
                 onClick={() => setPreferredPickup("delivery")}
                 className={`rounded-2xl p-4 text-left border transition flex items-start gap-3 ${
                   preferredPickup === "delivery"
-                    ? "border-[#0d6e5a] bg-teal-50/40 text-[#0c1a14] ring-2 ring-[#0d6e5a]/25 shadow-2xs"
-                    : "border-[#e3ebe6] bg-white text-[#5a6b62] hover:border-[#ccd7d1]"
+                    ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--text-primary)] ring-2 ring-[var(--brand-primary)]/25 shadow-2xs"
+                    : "border-[var(--border-subtle)] bg-white text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
                 }`}
               >
-                <Truck className="h-5 w-5 text-[#0d6e5a] shrink-0 mt-0.5" />
+                <Truck className="h-5 w-5 text-[var(--brand-primary)] shrink-0 mt-0.5" />
                 <div>
-                  <span className="block font-bold text-sm text-[#0c1a14]">Free Monthly Delivery</span>
-                  <span className="block text-sm text-[#5a6b62]">
+                  <span className="block font-bold text-sm text-[var(--text-primary)]">Free Monthly Delivery</span>
+                  <span className="block text-sm text-[var(--text-secondary)]">
                     Dispatched automatically to your address on day {selectedAnchorDay}
                   </span>
                 </div>
@@ -386,50 +385,50 @@ export function RefillSyncView({
 
         {/* RIGHT COL: SUMMARY CARD & ENROLLMENT CTA */}
         <div>
-          <div className="sticky top-6 rounded-3xl border border-[#e3ebe6] bg-white p-6 shadow-xs space-y-6">
+          <div className="sticky top-6 rounded-3xl border border-[var(--border-subtle)] bg-white p-6 shadow-xs space-y-6">
             <div className="flex items-center justify-between border-b border-black/5 pb-3">
-              <h3 className="font-bold text-base text-[#0c1a14]">Synchronization Summary</h3>
-              <Sparkles className="h-4 w-4 text-[#0d6e5a]" />
+              <h3 className="font-bold text-base text-[var(--text-primary)]">Synchronization Summary</h3>
+              <ShieldCheck className="h-4 w-4 text-[var(--brand-primary)]" />
             </div>
 
-            <div className="space-y-4 text-sm text-[#5a6b62]">
+            <div className="space-y-4 text-sm text-[var(--text-secondary)]">
               <div className="flex items-center justify-between">
                 <span>Selected Medications</span>
-                <span className="font-bold text-[#0c1a14]">{selectedMedications.length}</span>
+                <span className="font-bold text-[var(--text-primary)]">{selectedMedications.length}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span>Monthly Anchor Day</span>
-                <span className="font-bold text-[#0d6e5a]">Day {selectedAnchorDay} of month</span>
+                <span className="font-bold text-[var(--brand-primary)]">Day {selectedAnchorDay} of month</span>
               </div>
               <div className="flex items-center justify-between">
                 <span>First Synced Refill Date</span>
-                <span className="font-bold text-[#0c1a14]">
+                <span className="font-bold text-[var(--text-primary)]">
                   {formatDate(new Date(plan.targetSyncDate))}
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span>Fulfillment Preference</span>
-                <span className="font-bold capitalize text-[#0c1a14]">{preferredPickup}</span>
+                <span className="font-bold capitalize text-[var(--text-primary)]">{preferredPickup}</span>
               </div>
 
               <div className="border-t border-black/5 pt-3 space-y-2">
                 <div className="flex items-center justify-between">
                   <span>One-time Bridge Short-Fill Cost</span>
-                  <span className="font-bold text-[#0c1a14]">${totalBridgeCost.toFixed(2)}</span>
+                  <span className="font-bold text-[var(--text-primary)]">${totalBridgeCost.toFixed(2)}</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="font-bold text-[#0c1a14]">Ongoing Monthly Total</span>
-                  <span className="font-bold text-[#0d6e5a]">${totalMonthlyCost.toFixed(2)}</span>
+                  <span className="font-bold text-[var(--text-primary)]">Ongoing Monthly Total</span>
+                  <span className="font-bold text-[var(--brand-primary)]">${totalMonthlyCost.toFixed(2)}</span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-teal-50/70 p-4 border border-teal-100 text-sm text-[#0d6e5a] space-y-2">
+            <div className="rounded-2xl bg-[var(--brand-soft)] p-4 border border-[var(--brand-primary)]/20 text-sm text-[var(--brand-primary)] space-y-2">
               <div className="flex items-center gap-2 font-bold">
                 <ShieldCheck className="h-4 w-4 shrink-0" />
                 <span>Pharmacy Clinical Guarantee</span>
               </div>
-              <p className="text-sm text-[#5a6b62] leading-normal">
+              <p className="text-sm text-[var(--text-secondary)] leading-normal">
                 Our clinical pharmacist monitors drug interactions, safety, and contacts your physician before refills expire so you never miss a treatment cycle.
               </p>
             </div>

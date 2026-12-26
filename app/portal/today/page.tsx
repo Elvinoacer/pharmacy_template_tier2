@@ -30,7 +30,7 @@ export default async function PortalTodayPage() {
       actions={
         <Link
           href="/portal/calendar"
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#e3ebe6] bg-white px-3 py-2 text-sm font-semibold text-[#5a6b62] hover:bg-[#f2f7f4] shadow-2xs transition"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-white px-3 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)] shadow-2xs transition"
         >
           <Calendar className="h-3.5 w-3.5" />
           <span>Calendar</span>

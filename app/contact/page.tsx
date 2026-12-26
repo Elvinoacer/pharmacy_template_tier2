@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone, Store } from "lucide-react";
+import { ScrollProgressRail } from "@/app/components/motion";
 import ContactForm from "../components/ContactForm";
 import PageHero from "../components/PageHero";
 import StorefrontUnavailable from "@/app/components/StorefrontUnavailable";
@@ -67,13 +68,14 @@ export default async function ContactPage() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <ScrollProgressRail />
       <PageHero
         eyebrow="Contact"
         title={isTenant ? `Contact ${pharmacy.name}` : "Get in touch with us"}
         description={
           isTenant
-            ? `Reach the ${pharmacy.name} pharmacy team by phone, WhatsApp, email, or send an enquiry below.`
-            : "Reach our support team or connect with any community pharmacy in the network. For medical emergencies in Kenya, call 999 or 112."
+            ? `Reach ${pharmacy.name} by phone, WhatsApp, email, or form below.`
+            : "Reach support or any licensed branch. Emergencies: 999 or 112."
         }
         crumbs={[{ label: "Contact" }]}
       />

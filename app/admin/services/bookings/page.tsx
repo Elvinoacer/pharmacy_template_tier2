@@ -8,7 +8,7 @@ import {
   ServiceBookingsPanel,
   type BookingRow,
 } from "@/app/components/admin/ServiceBookingsPanel";
-import { ArrowLeft, CalendarCheck, Banknote, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowLeft, CalendarCheck, Banknote, CheckCircle2, Activity } from "lucide-react";
 
 export const metadata = { title: "Service bookings" };
 
@@ -58,7 +58,7 @@ export default async function AdminServiceBookingsPage({
     <AdminShell
       user={user}
       title="Service bookings"
-      subtitle="Review requests, settle payment, and move appointments through the queue without losing context on mobile."
+      subtitle="Review requests, settle payments, and manage appointments."
       actions={
         <Link
           href="/admin/services"
@@ -84,8 +84,8 @@ export default async function AdminServiceBookingsPage({
         </section>
 
         <div className="flex items-start gap-3 rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-accent-soft)] px-4 py-3 text-sm leading-5 admin-muted sm:px-4">
-          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 admin-accent-text" />
-          <p><strong className="admin-text">Queue priority:</strong> clear awaiting-payment bookings first, then work confirmed appointments. On phones, customer context stays above full-width payment and status controls.</p>
+          <Activity className="mt-0.5 h-4 w-4 shrink-0 admin-accent-text" />
+          <p><strong className="admin-text">Queue priority:</strong> clear awaiting-payment bookings first, then confirmed appointments.</p>
         </div>
 
         <AdminPanel title="Bookings queue" description="Priced services stay awaiting payment until M-Pesa succeeds or staff records an approved counter payment." className="!p-3 sm:!p-5">

@@ -15,7 +15,7 @@ export function AdminCard({
 }) {
   const accentClass =
     accent === "accent"
-      ? "border border-[var(--status-warning)]/20 bg-[var(--status-warning-soft)] text-[var(--status-warning)]"
+      ? "border border-[var(--accent-warm)]/20 bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]"
       : accent === "info"
         ? "border border-[var(--status-info)]/20 bg-[var(--status-info-soft)] text-[var(--status-info)]"
         : accent === "danger"

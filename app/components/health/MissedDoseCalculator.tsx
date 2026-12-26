@@ -200,23 +200,23 @@ export default function MissedDoseCalculator() {
 
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]">
-      <div className="bg-[#0c2620] p-5 text-[#f1f6f4] sm:p-7">
+      <div className="bg-[var(--surface-dark-band)] p-5 text-[#f1f5f9] sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="inline-flex rounded-full border border-[#254f45] bg-[#12322d] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#5eead4]">
+            <span className="inline-flex rounded-full border border-[#273140] bg-[#16263b] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#96c6fc]">
               Clinical Safety Tool
             </span>
             <h3
-              className="mt-2 text-xl font-bold text-[#f1f6f4] sm:text-2xl"
+              className="mt-2 text-xl font-bold text-[#f1f5f9] sm:text-2xl"
               style={{ fontFamily: "var(--font-display), serif" }}
             >
               Missed-Dose Decision Assistant
             </h3>
-            <p className="mt-1 max-w-[68ch] text-sm text-[#c4d9d1]">
+            <p className="mt-1 max-w-[68ch] text-sm text-[#c8d2de]">
               Select your medication dosing frequency and time elapsed to calculate instant clinical guidance.
             </p>
           </div>
-          <div className="hidden items-center gap-2 rounded-xl border border-[#254f45] bg-[#12322d] px-4 py-2 text-xs font-semibold text-[#5eead4] sm:flex">
+          <div className="hidden items-center gap-2 rounded-xl border border-[#273140] bg-[#16263b] px-4 py-2 text-xs font-semibold text-[#96c6fc] sm:flex">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             Pharmacist Rules
           </div>

@@ -44,11 +44,16 @@ export default async function PharmaciesPage({ searchParams }: { searchParams: P
           <PageHead
             kicker="Near you"
             title="Pharmacies"
+            lede="PPB-licensed community pharmacies with live stock and delivery."
             aside={
               <Link className={listStyles.textLink} href="/locations">
                 By town
               </Link>
             }
+            media={{
+              src: "/images/studio/partner-pharmacy.webp",
+              alt: "Modern licensed pharmacy interior",
+            }}
           />
           <PharmacyDirectory
             pharmacies={pharmacies}

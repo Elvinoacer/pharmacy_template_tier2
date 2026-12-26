@@ -51,11 +51,16 @@ export default async function MedicinesPage({
           <PageHead
             kicker="Browse medicines"
             title="Medicines"
+            lede="Live stock and KES prices from licensed local pharmacies."
             aside={
-              <Link className={listStyles.textLink} href="/prescription">
+              <Link className={listStyles.ghost} href="/prescription">
                 Upload a prescription
               </Link>
             }
+            media={{
+              src: "/images/studio/story-search-stock.webp",
+              alt: "Organized pharmacy medicine vials and trays",
+            }}
           />
           <MedicinesDirectory
             initialItems={items}

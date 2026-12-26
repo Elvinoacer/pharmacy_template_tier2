@@ -58,24 +58,24 @@ export default function DeviceDosageViewer({
 
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]">
-      <div className="bg-[#0c2620] p-5 text-[#f1f6f4] sm:p-6">
+      <div className="bg-[var(--surface-dark-band)] p-5 text-[#f1f5f9] sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="inline-flex rounded-full border border-[#254f45] bg-[#12322d] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#5eead4]">
+            <span className="inline-flex rounded-full border border-[#273140] bg-[#16263b] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#96c6fc]">
               Technique Guides
             </span>
             <h3
-              className="mt-2 text-xl font-bold text-[#f1f6f4] sm:text-2xl"
+              className="mt-2 text-xl font-bold text-[#f1f5f9] sm:text-2xl"
               style={{ fontFamily: "var(--font-display), serif" }}
             >
               Dosage Forms &amp; Medical Devices
             </h3>
-            <p className="mt-1 max-w-[60ch] text-sm text-[#c4d9d1]">
+            <p className="mt-1 max-w-[60ch] text-sm text-[#c8d2de]">
               Up to 70% of medication errors happen due to technique mistakes. Follow step-by-step guidance:
             </p>
           </div>
 
-          <div className="grid w-full grid-cols-1 gap-1.5 rounded-xl border border-[#254f45] bg-[#12322d] p-1 sm:w-auto sm:grid-cols-2">
+          <div className="grid w-full grid-cols-1 gap-1.5 rounded-xl border border-[#273140] bg-[#16263b] p-1 sm:w-auto sm:grid-cols-2">
             <button
               type="button"
               aria-pressed={guideCategory === "dosage_forms"}
@@ -86,8 +86,8 @@ export default function DeviceDosageViewer({
               }}
               className={`min-h-11 rounded-lg px-4 text-xs font-semibold transition ${
                 guideCategory === "dosage_forms"
-                  ? "bg-[#34d3bf] text-[#061a16]"
-                  : "text-[#f1f6f4] hover:bg-[#1b463f]"
+                  ? "bg-[#96c6fc] text-[#0b1524]"
+                  : "text-[#f1f5f9] hover:bg-[#1e3452]"
               }`}
             >
               11 Dosage Forms
@@ -102,8 +102,8 @@ export default function DeviceDosageViewer({
               }}
               className={`min-h-11 rounded-lg px-4 text-xs font-semibold transition ${
                 guideCategory === "devices"
-                  ? "bg-[#34d3bf] text-[#061a16]"
-                  : "text-[#f1f6f4] hover:bg-[#1b463f]"
+                  ? "bg-[#96c6fc] text-[#0b1524]"
+                  : "text-[#f1f5f9] hover:bg-[#1e3452]"
               }`}
             >
               7 Medical Devices

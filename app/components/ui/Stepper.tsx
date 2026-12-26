@@ -40,11 +40,11 @@ export function Stepper({ steps, currentStep, className }: StepperProps) {
               <div className="flex min-w-0 items-center gap-2.5">
                 <span
                   className={cn(
-                    "clinical-num inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-colors",
+                    "clinical-num inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-[background-color,border-color,color,box-shadow] duration-200",
                     isComplete &&
-                      "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]",
+                      "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-[var(--elev-1)]",
                     isCurrent &&
-                      "border-2 border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--brand-primary)]",
+                      "border-2 border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--brand-primary)] shadow-[0_0_0_3px_var(--brand-soft)]",
                     !isComplete &&
                       !isCurrent &&
                       "border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-tertiary)]",
@@ -78,10 +78,10 @@ export function Stepper({ steps, currentStep, className }: StepperProps) {
                 <div
                   aria-hidden="true"
                   className={cn(
-                    "h-px flex-1 transition-colors",
+                    "h-px flex-1 transition-colors duration-200",
                     isComplete
                       ? "bg-[var(--brand-primary)]"
-                      : "bg-[var(--border-strong)]",
+                      : "bg-[var(--border-subtle)]",
                   )}
                 />
               )}

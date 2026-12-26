@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { X, Sparkles, Film, ShieldCheck } from "lucide-react";
+import { X, Compass, Film, ShieldCheck } from "lucide-react";
 import { Pharmacy3DStage } from "./Pharmacy3DStage";
 import { cinematicAudio } from "./CinematicAudio";
 import styles from "./Cinematic3D.module.css";
@@ -61,26 +61,26 @@ export function CinematicModal3D({
           <X size={18} />
         </button>
 
-        <header className="p-3 sm:p-4 border-b border-emerald-500/20 bg-slate-950/80 flex items-center justify-between">
+        <header className="p-3 sm:p-4 border-b border-[#96c6fc]/20 bg-[#0b0f14]/90 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-400">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#16263b] text-[#96c6fc] border border-[#96c6fc]/25">
               <Film size={15} />
             </span>
             <div>
-              <h2 className="text-xs sm:text-sm font-bold text-white tracking-wide">
+              <h2 className="text-xs sm:text-sm font-bold text-[#f1f5f9] tracking-wide">
                 Afyvia 3D Cinema Studio · {pharmacyName}
               </h2>
-              <p className="text-[10px] text-emerald-400/80 flex items-center gap-1">
+              <p className="text-[10px] text-[#96c6fc]/85 flex items-center gap-1">
                 <ShieldCheck size={11} /> Live Telemetry Projection · {city}
               </p>
             </div>
           </div>
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-bold text-emerald-300">
-            <Sparkles size={12} /> Real-Time 3D Immersion
+          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#16263b] border border-[#96c6fc]/30 text-[11px] font-bold text-[#d3e1f2]">
+            <Compass size={12} className="text-[#ebb387]" /> Real-Time 3D Studio
           </span>
         </header>
 
-        <div className="flex-1 min-h-0 relative bg-black/90">
+        <div className="flex-1 min-h-0 relative bg-[#080b10]">
           <Pharmacy3DStage
             initialName={pharmacyName}
             initialCity={city}
@@ -91,7 +91,7 @@ export function CinematicModal3D({
           />
         </div>
 
-        <footer className="p-2 sm:p-3 border-t border-emerald-500/20 bg-slate-950/90 text-center text-[11px] text-slate-400">
+        <footer className="p-2 sm:p-3 border-t border-[#96c6fc]/20 bg-[#0b0f14]/95 text-center text-[11px] text-[#c8d2de]">
           Touch and drag anywhere to orbit the 3D camera · Switch angles with bottom controls · Click floating 3D orbitals
         </footer>
       </div>

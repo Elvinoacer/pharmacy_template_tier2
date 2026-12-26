@@ -13,17 +13,38 @@ import {
 } from "react";
 import {
   AlertTriangle,
+  Baby,
+  Bandage,
+  Brain,
   Camera,
   CheckCircle2,
+  ClipboardList,
   Clock,
+  Droplets,
+  Flower2,
   ImagePlus,
   Loader2,
   MessageCircle,
+  MessageSquarePlus,
   Send,
-  Sparkles,
+  Smile,
   Stethoscope,
+  Wind,
   X,
+  type LucideIcon,
 } from "lucide-react";
+
+const SYMPTOM_ICON_MAP: Record<string, { Icon: LucideIcon; badgeClass: string }> = {
+  headache: { Icon: Brain, badgeClass: "bg-[var(--brand-soft)] text-[var(--brand-primary)]" },
+  cold_flu: { Icon: Wind, badgeClass: "bg-[var(--status-info-soft)] text-[var(--status-info)]" },
+  allergy: { Icon: Flower2, badgeClass: "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]" },
+  stomach: { Icon: Stethoscope, badgeClass: "bg-[var(--status-success-soft)] text-[var(--status-success)]" },
+  skin: { Icon: Droplets, badgeClass: "bg-[var(--status-info-soft)] text-[var(--status-info)]" },
+  first_aid: { Icon: Bandage, badgeClass: "bg-[var(--status-warning-soft)] text-[var(--status-warning)]" },
+  oral: { Icon: Smile, badgeClass: "bg-[var(--brand-soft)] text-[var(--brand-primary)]" },
+  women_baby: { Icon: Baby, badgeClass: "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]" },
+  other: { Icon: MessageSquarePlus, badgeClass: "bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]" },
+};
 
 const GUEST_KEY_STORAGE = "afyvia-feel-guest-key";
 const SESSION_IDS_STORAGE = "afyvia-feel-session-ids";
@@ -115,7 +136,7 @@ function renderMarkdownLite(text: string) {
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={i} className="font-semibold text-[#0c1a14]">
+        <strong key={i} className="font-semibold text-[var(--text-primary)]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -472,8 +493,8 @@ export default function HowDoYouFeelClient({
 
   if (booting) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center rounded-3xl border border-white/70 bg-white/90 p-10 shadow-sm">
-        <Loader2 className="h-6 w-6 animate-spin text-teal-700" />
+      <div className="flex min-h-[40vh] items-center justify-center rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-10 shadow-[var(--elev-1)]">
+        <Loader2 className="h-6 w-6 animate-spin text-[var(--brand-primary)]" />
       </div>
     );
   }
@@ -482,12 +503,12 @@ export default function HowDoYouFeelClient({
   if (!session) {
     return (
       <div className="space-y-8">
-        <div className="rounded-3xl border border-amber-200/80 bg-amber-50/90 p-4 text-sm text-amber-950 sm:p-5">
+        <div className="rounded-3xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] p-4 text-sm text-[var(--text-primary)] sm:p-5">
           <div className="flex gap-3">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--status-warning)]" />
             <div>
-              <p className="font-semibold">Not a medical diagnosis</p>
-              <p className="mt-1 text-amber-900/90">
+              <p className="font-semibold text-[var(--status-warning)]">Not a medical diagnosis</p>
+              <p className="mt-1 text-[var(--text-secondary)]">
                 This guided check-in helps with everyday mild symptoms and prepares a clear summary
                 for our pharmacists if you need human advice. For emergencies, call local emergency
                 services immediately.
@@ -498,12 +519,12 @@ export default function HowDoYouFeelClient({
 
         <div>
           <h2
-            className="text-xl font-semibold text-[#0c1a14] sm:text-2xl"
+            className="text-xl font-semibold text-[var(--text-primary)] sm:text-2xl"
             style={{ fontFamily: "var(--font-display), serif" }}
           >
             How do you feel?
           </h2>
-          <p className="mt-2 max-w-2xl text-sm text-[#5a6b62] sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)] sm:text-base">
             Pick what matches best. Our AI will ask structured questions — you can upload a photo
             (rash, label, etc.) and check in later if symptoms change. Guests are saved on this
             device; signed-in customers keep history in their account.
@@ -511,26 +532,30 @@ export default function HowDoYouFeelClient({
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              disabled={busy}
-              onClick={() => void startSession(c.id)}
-              className="group rounded-2xl border border-teal-900/10 bg-white/95 p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-teal-700/30 hover:shadow-md disabled:opacity-60"
-            >
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-teal-900 text-white shadow-sm">
-                <Sparkles className="h-4 w-4" />
-              </div>
-              <p className="font-semibold text-[#0c1a14] group-hover:text-teal-900">{c.label}</p>
-              <p className="mt-1 text-sm text-[#5a6b62]">{c.description}</p>
-            </button>
-          ))}
+          {categories.map((c) => {
+            const meta = SYMPTOM_ICON_MAP[c.id] ?? SYMPTOM_ICON_MAP.other;
+            const SymptomIcon = meta.Icon;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                disabled={busy}
+                onClick={() => void startSession(c.id)}
+                className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-left shadow-[var(--elev-1)] transition hover:-translate-y-0.5 hover:border-[var(--brand-primary)] hover:shadow-[var(--elev-2)] disabled:opacity-60"
+              >
+                <div className={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl transition group-hover:scale-105 ${meta.badgeClass}`}>
+                  <SymptomIcon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <p className="font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand-primary)]">{c.label}</p>
+                <p className="mt-1 text-sm text-[var(--text-secondary)]">{c.description}</p>
+              </button>
+            );
+          })}
         </div>
 
         {pastSessions.length > 0 && (
-          <div className="rounded-3xl border border-white/70 bg-white/90 p-5 shadow-sm sm:p-6">
-            <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-teal-800">
+          <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-6">
+            <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-[var(--brand-primary)]">
               <Clock className="h-4 w-4" />
               Recent check-ins
             </h3>
@@ -540,18 +565,18 @@ export default function HowDoYouFeelClient({
                   <button
                     type="button"
                     onClick={() => void openSession(s.id)}
-                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-teal-900/5 bg-[#f7faf8] px-4 py-3 text-left text-sm transition hover:border-teal-700/20 hover:bg-white"
+                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 py-3 text-left text-sm transition hover:border-[var(--brand-primary)] hover:bg-[var(--bg-surface)]"
                   >
                     <div className="min-w-0">
-                      <p className="truncate font-medium text-[#0c1a14]">
+                      <p className="truncate font-medium text-[var(--text-primary)]">
                         {s.provisionalLabel || s.chiefComplaint || s.category || "Check-in"}
                       </p>
-                      <p className="text-xs text-[#5a6b62]">
+                      <p className="text-xs text-[var(--text-secondary)]">
                         {STATUS_LABEL[s.status] || s.status}
                         {s.feelingTrend ? ` · last felt ${s.feelingTrend}` : ""}
                       </p>
                     </div>
-                    <span className="shrink-0 text-xs font-semibold text-teal-800">Open →</span>
+                    <span className="shrink-0 text-xs font-semibold text-[var(--brand-primary)]">Open →</span>
                   </button>
                 </li>
               ))}
@@ -560,7 +585,7 @@ export default function HowDoYouFeelClient({
         )}
 
         {error && (
-          <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+          <p className="rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm text-[var(--status-danger)]">
             {error}
           </p>
         )}
@@ -575,14 +600,14 @@ export default function HowDoYouFeelClient({
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_300px] lg:items-start">
       {/* Fixed viewport height so long threads scroll inside the chat, not the page */}
-      <div className="flex h-[min(70vh,calc(100dvh-11rem))] max-h-[760px] min-h-[420px] flex-col overflow-hidden rounded-3xl border border-white/70 bg-white/95 shadow-sm">
+      <div className="flex h-[min(70vh,calc(100dvh-11rem))] max-h-[760px] min-h-[420px] flex-col overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]">
         {/* Header */}
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-teal-900/5 px-4 py-3 sm:px-5">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-4 py-3 sm:px-5">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">
               How do you feel
             </p>
-            <p className="truncate text-sm font-semibold text-[#0c1a14]">
+            <p className="truncate text-sm font-semibold text-[var(--text-primary)]">
               {session.provisionalLabel || session.chiefComplaint || "Symptom check-in"}
             </p>
           </div>
@@ -590,10 +615,10 @@ export default function HowDoYouFeelClient({
             <span
               className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                 escalated
-                  ? "bg-amber-100 text-amber-900"
+                  ? "bg-[var(--status-warning-soft)] text-[var(--status-warning)]"
                   : session.status === "resolved"
-                    ? "bg-emerald-100 text-emerald-800"
-                    : "bg-teal-100 text-teal-900"
+                    ? "bg-[var(--status-success-soft)] text-[var(--status-success)]"
+                    : "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
               }`}
             >
               {STATUS_LABEL[session.status] || session.status}
@@ -604,7 +629,7 @@ export default function HowDoYouFeelClient({
                 setSession(null);
                 setError(null);
               }}
-              className="rounded-full border border-teal-900/10 px-3 py-1 text-[11px] font-semibold text-[#5a6b62] hover:bg-teal-50"
+              className="rounded-full border border-[var(--border-subtle)] px-3 py-1 text-[11px] font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)]"
             >
               New check-in
             </button>
@@ -612,8 +637,8 @@ export default function HowDoYouFeelClient({
         </div>
 
         {escalated && (
-          <div className="flex shrink-0 gap-2 border-b border-amber-200/80 bg-amber-50 px-4 py-2.5 text-sm text-amber-950 sm:px-5">
-            <Stethoscope className="mt-0.5 h-4 w-4 shrink-0" />
+          <div className="flex shrink-0 gap-2 border-b border-[var(--status-warning)] bg-[var(--status-warning-soft)] px-4 py-2.5 text-sm text-[var(--text-primary)] sm:px-5">
+            <Stethoscope className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-warning)]" />
             <p>
               A pharmacist has been alerted. AI clinical guidance is paused — you can still add
               details or photos for the team.
@@ -641,16 +666,16 @@ export default function HowDoYouFeelClient({
                 <div
                   className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed sm:max-w-[85%] ${
                     isUser
-                      ? "bg-gradient-to-br from-teal-700 to-teal-900 text-white"
+                      ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
                       : isStaff
-                        ? "border border-amber-200 bg-amber-50 text-amber-950"
+                        ? "border border-[var(--status-warning)] bg-[var(--status-warning-soft)] text-[var(--text-primary)]"
                         : isSystem
-                          ? "border border-dashed border-teal-900/15 bg-[#f4f7f5] text-[#5a6b62]"
-                          : "border border-teal-900/8 bg-[#f7faf8] text-[#0c1a14]"
+                          ? "border border-dashed border-[var(--border-control)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]"
+                          : "border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
                   }`}
                 >
                   {isStaff && (
-                    <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                    <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[var(--status-warning)]">
                       Pharmacist
                     </p>
                   )}
@@ -665,7 +690,7 @@ export default function HowDoYouFeelClient({
                           href={url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="block overflow-hidden rounded-lg border border-black/10"
+                          className="block overflow-hidden rounded-lg border border-[var(--border-subtle)]"
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
@@ -683,7 +708,7 @@ export default function HowDoYouFeelClient({
           })}
           {busy && (
             <div className="flex justify-start">
-              <div className="inline-flex items-center gap-2 rounded-2xl border border-teal-900/8 bg-[#f7faf8] px-3.5 py-2 text-sm text-[#5a6b62]">
+              <div className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3.5 py-2 text-sm text-[var(--text-secondary)]">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 Thinking…
               </div>
@@ -693,9 +718,9 @@ export default function HowDoYouFeelClient({
 
         {/* Check-in strip */}
         {showCheckIn && !escalated && (
-          <div className="shrink-0 border-t border-teal-900/5 bg-teal-50/80 px-4 py-3 sm:px-5">
-            <p className="text-sm font-semibold text-teal-950">How do you feel now?</p>
-            <p className="mt-0.5 text-xs text-teal-900/80">
+          <div className="shrink-0 border-t border-[var(--border-subtle)] bg-[var(--brand-soft)] px-4 py-3 sm:px-5">
+            <p className="text-sm font-semibold text-[var(--text-primary)]">How do you feel now?</p>
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
               A quick check-in helps us know if things improved — or if you need a pharmacist.
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -711,7 +736,7 @@ export default function HowDoYouFeelClient({
                   type="button"
                   disabled={busy}
                   onClick={() => void submitCheckIn(opt.id)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-teal-800/15 bg-white px-3 py-1.5 text-xs font-semibold text-teal-900 hover:bg-teal-100 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--brand-primary)] hover:bg-[var(--brand-soft-strong)] disabled:opacity-50"
                 >
                   <opt.icon className="h-3.5 w-3.5" />
                   {opt.label}
@@ -720,7 +745,7 @@ export default function HowDoYouFeelClient({
               <button
                 type="button"
                 onClick={() => setShowCheckIn(false)}
-                className="text-xs font-medium text-teal-800/70 hover:underline"
+                className="text-xs font-medium text-[var(--text-secondary)] hover:underline"
               >
                 Dismiss
               </button>
@@ -730,7 +755,7 @@ export default function HowDoYouFeelClient({
 
         {/* Composer */}
         {canChat && (
-          <form onSubmit={onSubmit} className="shrink-0 border-t border-teal-900/5 p-3 sm:p-4">
+          <form onSubmit={onSubmit} className="shrink-0 border-t border-[var(--border-subtle)] p-3 sm:p-4">
             {pendingImages.length > 0 && (
               <div className="mb-2 flex flex-wrap gap-2">
                 {pendingImages.map((url) => (
@@ -742,7 +767,7 @@ export default function HowDoYouFeelClient({
                       onClick={() =>
                         setPendingImages((prev) => prev.filter((u) => u !== url))
                       }
-                      className="absolute -right-1.5 -top-1.5 rounded-full bg-rose-600 p-0.5 text-white"
+                      className="absolute -right-1.5 -top-1.5 rounded-full bg-[var(--status-danger-solid)] p-0.5 text-white"
                       aria-label="Remove image"
                     >
                       <X className="h-3 w-3" />
@@ -752,7 +777,7 @@ export default function HowDoYouFeelClient({
               </div>
             )}
             {error && (
-              <p className="mb-2 rounded-lg bg-rose-50 px-3 py-2 text-xs text-rose-800">{error}</p>
+              <p className="mb-2 rounded-lg bg-[var(--status-danger-soft)] px-3 py-2 text-xs text-[var(--status-danger)]">{error}</p>
             )}
             <div className="flex items-end gap-2">
               <input
@@ -769,7 +794,7 @@ export default function HowDoYouFeelClient({
                 type="button"
                 disabled={uploading || busy || pendingImages.length >= 4}
                 onClick={() => fileRef.current?.click()}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-teal-900/10 bg-white text-teal-800 hover:bg-teal-50 disabled:opacity-40"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--brand-primary)] hover:bg-[var(--brand-soft)] disabled:opacity-40"
                 aria-label="Attach image"
                 title="Attach photo"
               >
@@ -790,12 +815,12 @@ export default function HowDoYouFeelClient({
                     ? "Add details for the pharmacist…"
                     : "Describe how you feel, or answer the question…"
                 }
-                className="max-h-32 min-h-[44px] flex-1 resize-none rounded-xl border border-teal-900/10 bg-[#f7faf8] px-3 py-2.5 text-sm text-[#0c1a14] outline-none ring-teal-700/30 placeholder:text-[#8a9a92] focus:ring-2"
+                className="max-h-32 min-h-[44px] flex-1 resize-none rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface-subtle)] px-3 py-2.5 text-base text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] md:text-sm"
               />
               <button
                 type="submit"
                 disabled={busy || (!input.trim() && pendingImages.length === 0)}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-teal-900 text-white shadow-sm disabled:opacity-40"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-sm transition hover:bg-[var(--brand-primary-hover)] disabled:opacity-40"
                 aria-label="Send"
               >
                 <Send className="h-4 w-4" />
@@ -808,7 +833,7 @@ export default function HowDoYouFeelClient({
                     type="button"
                     disabled={busy}
                     onClick={() => setShowCheckIn(true)}
-                    className="inline-flex items-center gap-1 rounded-full border border-teal-900/10 px-2.5 py-1 text-[11px] font-semibold text-teal-900 hover:bg-teal-50"
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] px-2.5 py-1 text-[11px] font-semibold text-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
                   >
                     <Camera className="h-3 w-3" />
                     How do I feel now?
@@ -817,15 +842,15 @@ export default function HowDoYouFeelClient({
                     type="button"
                     disabled={busy}
                     onClick={() => void escalate()}
-                    className="inline-flex items-center gap-1 rounded-full border border-amber-300/80 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-950 hover:bg-amber-100"
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--status-warning)] bg-[var(--status-warning-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--status-warning)] hover:opacity-90"
                   >
                     <Stethoscope className="h-3 w-3" />
                     Talk to a pharmacist
                   </button>
                 </>
               )}
-              <p className="text-[10px] text-[#8a9a92]">
-                Photos help with rashes & labels · Enter to send · Shift+Enter for new line
+              <p className="text-[10px] text-[var(--text-tertiary)]">
+                Photos help with rashes &amp; labels · Enter to send · Shift+Enter for new line
               </p>
             </div>
           </form>
@@ -834,39 +859,39 @@ export default function HowDoYouFeelClient({
 
       {/* Side panel */}
       <aside className="space-y-4">
-        <div className="rounded-3xl border border-white/70 bg-white/95 p-5 shadow-sm">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-teal-700">For you</h3>
-          <ul className="mt-3 space-y-2 text-sm text-[#5a6b62]">
+        <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)]">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">For you</h3>
+          <ul className="mt-3 space-y-2 text-sm text-[var(--text-secondary)]">
             <li className="flex gap-2">
-              <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+              <ClipboardList className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
               AI asks structured questions for mild everyday issues.
             </li>
             <li className="flex gap-2">
-              <ImagePlus className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+              <ImagePlus className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
               Upload photos until a ticket is created for the pharmacist.
             </li>
             <li className="flex gap-2">
-              <Stethoscope className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+              <Stethoscope className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
               Escalate anytime for human feedback — staff get a full summary.
             </li>
           </ul>
           {session.aiSummary && (
-            <div className="mt-4 rounded-xl bg-[#f4f7f5] p-3">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-teal-800">
+            <div className="mt-4 rounded-xl bg-[var(--bg-surface-subtle)] p-3">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand-primary)]">
                 Running summary
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#3d4f46]">{session.aiSummary}</p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">{session.aiSummary}</p>
             </div>
           )}
           {session.checkIns.length > 0 && (
             <div className="mt-4">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-teal-800">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand-primary)]">
                 Check-ins
               </p>
               <ul className="mt-2 space-y-1">
                 {session.checkIns.map((c) => (
-                  <li key={c.id} className="text-xs text-[#5a6b62]">
-                    <span className="font-semibold capitalize text-[#0c1a14]">{c.feeling}</span>
+                  <li key={c.id} className="text-xs text-[var(--text-secondary)]">
+                    <span className="font-semibold capitalize text-[var(--text-primary)]">{c.feeling}</span>
                     {" · "}
                     {new Date(c.createdAt).toLocaleString()}
                   </li>
@@ -876,24 +901,24 @@ export default function HowDoYouFeelClient({
           )}
         </div>
 
-        <div className="rounded-3xl border border-teal-900/10 bg-gradient-to-br from-teal-900 to-[#084c3f] p-5 text-white shadow-sm">
+        <div className="rounded-3xl border border-[#273140] bg-[var(--surface-dark-band)] p-5 text-[#f1f5f9] shadow-[var(--elev-1)]">
           <p className="text-sm font-semibold">Prefer a human first?</p>
-          <p className="mt-1 text-xs text-teal-100/90">
+          <p className="mt-1 text-xs text-[#c8d2de]">
             Call, WhatsApp, or visit — we are happy to help without the guided flow.
           </p>
           <Link
             href={contactHref}
-            className="mt-3 inline-flex rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold backdrop-blur hover:bg-white/25"
+            className="mt-3 inline-flex rounded-full bg-[#96c6fc] px-3.5 py-1.5 text-xs font-semibold text-[#0b1524] transition hover:bg-[#b8d9fd]"
           >
             Contact pharmacy →
           </Link>
         </div>
 
         {mode === "public" && (
-          <p className="px-1 text-xs text-[#8a9a92]">
+          <p className="px-1 text-xs text-[var(--text-tertiary)]">
             Guests: progress is stored in this browser and mirrored to our secure database for
             continuity.{" "}
-            <Link href="/login" className="font-semibold text-teal-800 hover:underline">
+            <Link href="/login" className="font-semibold text-[var(--brand-primary)] hover:underline">
               Sign in
             </Link>{" "}
             to keep history across devices.

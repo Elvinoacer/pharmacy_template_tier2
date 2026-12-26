@@ -69,11 +69,11 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <fieldset className="min-w-0 rounded-2xl border border-[#e3ebe6] bg-[#fafbfa] p-3.5 dark:border-white/10 dark:bg-white/[0.025] sm:p-4">
-      <legend className="max-w-full px-2 text-xs font-semibold uppercase tracking-wide text-[#5a6b62] dark:text-slate-400">
+    <fieldset className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3.5 dark:border-white/10 dark:bg-white/[0.025] sm:p-4">
+      <legend className="max-w-full px-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)] dark:text-slate-400">
         {title}
       </legend>
-      {description && <p className="mb-3 -mt-1 break-words px-2 text-xs leading-relaxed text-[#8a9a92] dark:text-slate-500">{description}</p>}
+      {description && <p className="mb-3 -mt-1 break-words px-2 text-xs leading-relaxed text-[var(--text-tertiary)] dark:text-slate-500">{description}</p>}
       <div className="min-w-0 space-y-4">{children}</div>
     </fieldset>
   );
@@ -108,7 +108,7 @@ export default function ProfileForm({
         </div>
       )}
       {state?.success && (
-        <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+        <div className="flex items-start gap-2 rounded-xl border border-[var(--status-success)]/30 bg-[var(--status-success-soft)] px-3 py-2.5 text-sm text-[var(--status-success)]">
           <Check className="mt-0.5 h-4 w-4 shrink-0" />
           <span className="min-w-0 break-words">{state.success}</span>
         </div>

@@ -25,7 +25,7 @@ function ApprovalStepUpDialog({ onClose, onVerified }: { onClose: () => void; on
   }, [state.success, onVerified]);
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[#06120e]/75 p-4" role="dialog" aria-modal="true" aria-labelledby="approval-step-up-title">
+    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[var(--bg-overlay)] p-4" role="dialog" aria-modal="true" aria-labelledby="approval-step-up-title">
       <div className="w-full max-w-md overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] shadow-[var(--elev-3)]">
         <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] px-5 py-4">
           <div className="flex min-w-0 items-start gap-3">
@@ -43,15 +43,15 @@ function ApprovalStepUpDialog({ onClose, onVerified }: { onClose: () => void; on
         </div>
 
         <form action={action} className="space-y-4 px-5 py-5">
-          <p className="text-sm leading-6 text-emerald-50/70">Approval verifies this pharmacy and unlocks its guided setup. It stays off the public network until the owner finishes setup and publishes it. Enter a fresh authenticator or recovery code; your review state stays here.</p>
-          <label className="block text-sm font-semibold text-white">
+          <p className="text-sm leading-6 text-[var(--text-secondary)]">Approval verifies this pharmacy and unlocks setup. Public listing stays off until setup finishes. Enter a fresh authenticator or recovery code.</p>
+          <label className="block text-sm font-semibold text-[var(--text-primary)]">
             Authenticator or recovery code
-            <input name="code" autoComplete="one-time-code" required pattern="[0-9a-fA-F ]{6,12}" maxLength={12} autoFocus placeholder="Enter code" className="mt-2 min-h-12 w-full rounded-xl border border-white/15 bg-black/25 px-3.5 text-base text-white outline-none transition placeholder:text-white/30 focus:border-emerald-300/50 focus:ring-2 focus:ring-emerald-300/10" />
+            <input name="code" autoComplete="one-time-code" required pattern="[0-9a-fA-F ]{6,12}" maxLength={12} autoFocus placeholder="Enter code" className="mt-2 min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-base text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)]" />
           </label>
-          {state.error ? <p role="alert" className="rounded-xl border border-rose-400/25 bg-rose-400/10 px-3 py-2.5 text-sm text-rose-100">{state.error}</p> : null}
+          {state.error ? <p role="alert" className="rounded-xl border border-[var(--status-danger)]/30 bg-[var(--status-danger-soft)] px-3 py-2.5 text-sm text-[var(--status-danger)]">{state.error}</p> : null}
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <button type="button" onClick={onClose} disabled={pending} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-4 text-sm font-semibold text-white/75 transition hover:bg-white/5 disabled:opacity-40">Cancel</button>
-            <button type="submit" disabled={pending} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-300 px-4 text-sm font-semibold text-emerald-950 transition hover:bg-emerald-200 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="button" onClick={onClose} disabled={pending} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border-control)] px-4 text-sm font-semibold text-[var(--text-secondary)] transition [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)] disabled:opacity-40">Cancel</button>
+            <button type="submit" disabled={pending} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-primary-hover)] disabled:cursor-not-allowed disabled:opacity-50">
               {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />}
               {pending ? "Verifying…" : "Verify and approve"}
             </button>
@@ -111,45 +111,45 @@ export default function ReviewDecisionForm({ pharmacyId, currentStatus }: { phar
       <form action={action} className="space-y-4">
         <input type="hidden" name="pharmacyId" value={pharmacyId} />
         <div className="flex items-center gap-2 text-xs">
-          <span className="font-semibold uppercase tracking-wide text-[#718078]">Current status</span>
-          <span className="rounded-full border px-2.5 py-1 font-semibold uppercase">{currentStatus.replace(/_/g, " ")}</span>
+          <span className="font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Current status</span>
+          <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2.5 py-1 font-semibold uppercase text-[var(--text-primary)]">{currentStatus.replace(/_/g, " ")}</span>
         </div>
 
-        <Link href={`/platform/pharmacies/${pharmacyId}/verification`} className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2.5 text-sm font-semibold text-teal-900 dark:border-teal-300/25 dark:bg-teal-300/10 dark:text-teal-50">
+        <Link href={`/platform/pharmacies/${pharmacyId}/verification`} className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[var(--brand-primary)]/25 bg-[var(--brand-soft)] px-3 py-2.5 text-sm font-semibold text-[var(--brand-primary)] transition [@media(hover:hover)]:hover:border-[var(--brand-primary)]/40">
           <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" /> Open regulatory verification dossier</span>
           <ExternalLink className="h-3.5 w-3.5" />
         </Link>
 
         {alreadyLive ? (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-100">
+          <div className="rounded-xl border border-[var(--status-success)]/30 bg-[var(--status-success-soft)] p-3 text-sm text-[var(--status-success)]">
             <p className="flex items-center gap-2 font-semibold"><CheckCircle2 className="h-4 w-4" /> Pharmacy is set up and public</p>
-            <p className="mt-1 text-xs opacity-80">The guided setup is complete and the public network can surface eligible medicines, services and the pharmacy storefront.</p>
+            <p className="mt-1 text-xs opacity-85">Setup is complete and eligible medicines, services, and the storefront are public.</p>
           </div>
         ) : approvalLoading ? (
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-teal-50/75">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3 text-sm text-[var(--text-secondary)]">
             <p className="flex items-center gap-2 font-semibold"><Loader2 className="h-4 w-4 animate-spin" /> Checking saved verification state…</p>
           </div>
         ) : approvalReady ? (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-100">
+          <div className="rounded-xl border border-[var(--status-success)]/30 bg-[var(--status-success-soft)] p-3 text-sm text-[var(--status-success)]">
             <p className="flex items-center gap-2 font-semibold"><CheckCircle2 className="h-4 w-4" /> Saved verification complete</p>
-            <p className="mt-1 text-xs opacity-80">Approval will provision the tenant, carry over verified location/contact data, create the monthly-service billing state, and send the owner into guided setup. Public listing waits for setup completion.</p>
+            <p className="mt-1 text-xs opacity-85">Approval provisions the tenant, verified contact data, and billing state. Public listing waits for setup completion.</p>
           </div>
         ) : (
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-amber-950 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-100">
+          <div className="rounded-xl border border-[var(--status-warning)]/30 bg-[var(--status-warning-soft)] p-3 text-[var(--status-warning)]">
             <p className="flex items-center gap-2 text-sm font-semibold"><LockKeyhole className="h-4 w-4" /> Approval is waiting for saved verification</p>
-            <p className="mt-1 text-xs opacity-80">Complete the verification checklist. It autosaves, and this panel checks the persisted server copy every few seconds.</p>
-            {readiness.missing.length ? <p className="mt-2 text-xs opacity-80">Still required: {readiness.missing.slice(0, 4).join("; ")}{readiness.missing.length > 4 ? `; +${readiness.missing.length - 4} more` : ""}.</p> : null}
+            <p className="mt-1 text-xs opacity-85">Complete the autosaved checklist; readiness refreshes automatically.</p>
+            {readiness.missing.length ? <p className="mt-2 text-xs opacity-85">Still required: {readiness.missing.slice(0, 4).join("; ")}{readiness.missing.length > 4 ? `; +${readiness.missing.length - 4} more` : ""}.</p> : null}
           </div>
         )}
 
-        <label className="block text-sm font-semibold">
+        <label className="block text-sm font-semibold text-[var(--text-primary)]">
           Review notes
-          <textarea name="notes" rows={4} disabled={pending || alreadyLive} className="mt-2 w-full rounded-xl border border-[#cfdcd4] bg-white px-3 py-2.5 text-sm text-[#17231d] outline-none disabled:opacity-60 dark:border-white/15 dark:bg-black/25 dark:text-white" placeholder="Record decisive evidence or resolved discrepancies." />
+          <textarea name="notes" rows={4} disabled={pending || alreadyLive} className="mt-2 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] disabled:opacity-60" placeholder="Record decisive evidence or resolved discrepancies." />
         </label>
 
-        {state.error && state.error !== "STEP_UP_REQUIRED" ? <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800 dark:border-rose-400/40 dark:bg-rose-500/15 dark:text-rose-100">{state.error}</p> : null}
-        {state.error === "STEP_UP_REQUIRED" ? <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-400/40 dark:bg-amber-500/10 dark:text-amber-100">Fresh identity verification is required for this approval. Complete the secure prompt; your approval will resume automatically.</p> : null}
-        {state.success ? <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-50">{state.success}</p> : null}
+        {state.error && state.error !== "STEP_UP_REQUIRED" ? <p role="alert" className="rounded-xl border border-[var(--status-danger)]/30 bg-[var(--status-danger-soft)] p-3 text-sm text-[var(--status-danger)]">{state.error}</p> : null}
+        {state.error === "STEP_UP_REQUIRED" ? <p role="status" className="rounded-xl border border-[var(--status-warning)]/30 bg-[var(--status-warning-soft)] p-3 text-sm text-[var(--status-warning)]">Fresh identity verification is required. Complete the prompt to resume approval automatically.</p> : null}
+        {state.success ? <p className="rounded-xl border border-[var(--status-success)]/30 bg-[var(--status-success-soft)] p-3 text-sm text-[var(--status-success)]">{state.success}</p> : null}
 
         <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           {buttons.map(([value, label, className]) => {

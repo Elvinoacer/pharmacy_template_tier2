@@ -19,7 +19,7 @@ export const metadata = { title: "How do you feel inbox" };
 
 const STATUS_STYLE: Record<string, string> = {
   active:
-    "bg-teal-500/12 text-teal-800 ring-1 ring-inset ring-teal-500/20 dark:bg-teal-400/10 dark:text-teal-300 dark:ring-teal-400/20",
+    "bg-[var(--brand-soft)] text-[var(--brand-primary)] ring-1 ring-inset ring-[var(--brand-primary)]/30 dark:bg-[var(--brand-soft)] dark:text-[var(--brand-primary)] dark:ring-[var(--brand-primary)]/30",
   monitoring:
     "bg-blue-500/12 text-blue-800 ring-1 ring-inset ring-blue-500/20 dark:bg-blue-400/10 dark:text-blue-300 dark:ring-blue-400/20",
   escalated:
@@ -117,7 +117,7 @@ export default async function AdminFeelInboxPage({
           <Link
             href="/admin/feel"
             className={`min-h-11 rounded-full px-4 py-2 text-sm font-semibold transition ${
-              !statusFilter ? "bg-teal-700 text-white shadow-sm dark:bg-teal-500 dark:text-slate-950" : "admin-chip"
+              !statusFilter ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-sm dark:bg-[var(--brand-primary)] dark:text-slate-950" : "admin-chip"
             }`}
           >
             All
@@ -128,7 +128,7 @@ export default async function AdminFeelInboxPage({
               href={`/admin/feel?status=${s}`}
               className={`min-h-11 rounded-full px-4 py-2 text-sm font-semibold capitalize transition ${
                 statusFilter === s
-                  ? "bg-teal-700 text-white shadow-sm dark:bg-teal-500 dark:text-slate-950"
+                  ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-sm dark:bg-[var(--brand-primary)] dark:text-slate-950"
                   : "admin-chip"
               }`}
             >

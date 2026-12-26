@@ -53,18 +53,18 @@ export default async function PlatformAuditPage({
       title="Audit log"
       description="Trace privileged actions across verification, tenant administration, impersonation and user management."
     >
-      <section className="mb-5 rounded-2xl border border-[#dce7e1] bg-white/75 p-3 shadow-sm shadow-black/[0.02] dark:border-teal-200/15 dark:bg-teal-950/25 dark:shadow-none sm:p-4">
+      <section className="mb-5 rounded-2xl border border-[var(--border-subtle)] bg-white/75 p-3 shadow-sm shadow-black/[0.02] dark:border-[var(--border-subtle)] dark:bg-[var(--brand-soft)] dark:shadow-none sm:p-4">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-semibold text-[#20332b] dark:text-white">Find an event</h2>
-            <p className="mt-0.5 text-xs text-[#74817b] dark:text-teal-100/60">
+            <p className="mt-0.5 text-xs text-[var(--text-tertiary)] dark:text-[var(--text-tertiary)]/60">
               {total.toLocaleString("en-KE")} matching audit {total === 1 ? "event" : "events"}
             </p>
           </div>
           {(q || actionFilter) && (
             <Link
               href="/platform/audit"
-              className="rounded-lg px-2.5 py-2 text-xs font-semibold text-teal-700 transition hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-teal-200 dark:hover:bg-teal-300/10 dark:focus-visible:ring-teal-300"
+              className="rounded-lg px-2.5 py-2 text-xs font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] dark:text-[var(--brand-primary)] dark:hover:bg-[var(--brand-soft)] dark:focus-visible:ring-[var(--brand-primary)]"
             >
               Clear
             </Link>
@@ -73,14 +73,14 @@ export default async function PlatformAuditPage({
 
         <form method="GET" className="grid gap-2 lg:grid-cols-[minmax(0,1.35fr)_minmax(13rem,.65fr)_auto]">
           <div className="relative min-w-0">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8b9792] dark:text-teal-100/40" aria-hidden />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8b9792] dark:text-[var(--text-tertiary)]" aria-hidden />
             <input
               type="search"
               name="q"
               defaultValue={q}
               placeholder="Search action, entity or actor email…"
               aria-label="Search audit log"
-              className="h-11 w-full rounded-xl border border-[#d7e2dc] bg-white pl-9 pr-3 text-sm text-[#1c2c26] outline-none transition placeholder:text-[#8b9792] focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 dark:border-white/15 dark:bg-black/20 dark:text-white dark:placeholder:text-teal-100/40 dark:focus:border-teal-300/45 dark:focus:ring-teal-300/10"
+              className="h-11 w-full rounded-xl border border-[#d7e2dc] bg-white pl-9 pr-3 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[#8b9792] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] dark:border-white/15 dark:bg-black/20 dark:text-white dark:placeholder:text-[var(--text-tertiary)] dark:focus:border-[var(--brand-primary)] dark:focus:ring-[var(--brand-soft)]"
             />
           </div>
           <input
@@ -89,11 +89,11 @@ export default async function PlatformAuditPage({
             defaultValue={actionFilter}
             placeholder="Action prefix, e.g. pharmacy."
             aria-label="Filter by action prefix"
-            className="h-11 min-w-0 rounded-xl border border-[#d7e2dc] bg-white px-3 text-sm text-[#1c2c26] outline-none transition placeholder:text-[#8b9792] focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 dark:border-white/15 dark:bg-black/20 dark:text-white dark:placeholder:text-teal-100/40 dark:focus:border-teal-300/45 dark:focus:ring-teal-300/10"
+            className="h-11 min-w-0 rounded-xl border border-[#d7e2dc] bg-white px-3 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[#8b9792] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] dark:border-white/15 dark:bg-black/20 dark:text-white dark:placeholder:text-[var(--text-tertiary)] dark:focus:border-[var(--brand-primary)] dark:focus:ring-[var(--brand-soft)]"
           />
           <button
             type="submit"
-            className="min-h-11 rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white transition active:scale-[0.98] hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-teal-200 dark:text-[#06110f] dark:hover:bg-teal-100 dark:focus-visible:ring-teal-200 dark:focus-visible:ring-offset-[#06110f]"
+            className="min-h-11 rounded-xl bg-[var(--brand-primary)] px-5 text-sm font-semibold text-[var(--brand-on-primary)] transition active:scale-[0.98] hover:bg-[var(--brand-primary-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-[var(--brand-primary)] dark:text-[var(--brand-on-primary)] dark:hover:bg-[var(--brand-primary-hover)] dark:focus-visible:ring-[var(--brand-primary)] dark:focus-visible:ring-offset-[var(--bg-canvas)]"
           >
             Apply filters
           </button>
@@ -113,7 +113,7 @@ export default async function PlatformAuditPage({
             <span key="actor" className="break-all text-xs">
               {entry.actor?.email || "system"}
             </span>,
-            <code key="action" className="break-all text-xs font-semibold text-teal-800 dark:text-teal-100">
+            <code key="action" className="break-all text-xs font-semibold text-[var(--brand-primary)] dark:text-[var(--text-tertiary)]">
               {entry.action}
             </code>,
             <span key="entity" className="inline-flex flex-wrap items-center gap-1.5 text-xs">
@@ -121,7 +121,7 @@ export default async function PlatformAuditPage({
               {entry.entityType === "pharmacy" && (
                 <Link
                   href={`/platform/pharmacies/${entry.entityId}`}
-                  className="font-semibold text-teal-700 underline-offset-4 hover:underline dark:text-teal-200"
+                  className="font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline dark:text-[var(--brand-primary)]"
                 >
                   View
                 </Link>
@@ -129,7 +129,7 @@ export default async function PlatformAuditPage({
             </span>,
             <code
               key="details"
-              className="block max-w-full break-all text-[11px] leading-5 text-[#697871] dark:text-teal-100/55 md:max-w-[22rem] md:truncate"
+              className="block max-w-full break-all text-[11px] leading-5 text-[#697871] dark:text-[var(--text-tertiary)] md:max-w-[22rem] md:truncate"
               title={details}
             >
               {details}

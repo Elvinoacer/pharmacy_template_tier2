@@ -1,8 +1,10 @@
 import { getPharmacyPaymentCapability } from "@/app/lib/platform/integrations";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/app/components/PageHero";
 import { GuestOrderForm } from "@/app/components/GuestOrderForm";
+import { EditorialReveal } from "@/app/components/motion";
 import { prisma } from "@/app/lib/db";
 import { platform } from "@/app/lib/data";
 import { formatPrice } from "@/app/lib/format";
@@ -105,11 +107,11 @@ export default async function GuestOrderPage({
       <PageHero
         eyebrow="OTC order"
         title="Reserve over-the-counter products"
-        description="No account required. Reserve stock for pickup or delivery. The pharmacy will confirm your order and payment options."
+        description="Reserve live stock for pickup or delivery — no account needed."
         crumbs={[{ label: "Order OTC" }]}
       />
 
-      <section className="px-4 pb-20 sm:px-6">
+      <section className="px-4 pb-20 pt-8 sm:px-6">
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_0.85fr]">
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-8">
             <div className="mb-6 flex items-start gap-3">
@@ -176,6 +178,26 @@ export default async function GuestOrderPage({
           </div>
 
           <aside className="space-y-5">
+            <EditorialReveal immediate offsetY={10}>
+              <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]">
+                <div className="afyvia-media-plate relative aspect-[4/3] w-full overflow-hidden">
+                  <Image
+                    src="/images/studio/story-mpesa-delivery.webp"
+                    alt="Sealed matte alabaster pharmacy care parcel and smartphone on sunlit travertine"
+                    fill
+                    priority
+                    sizes="(max-width: 1023px) 100vw, 38vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="flex items-center justify-between gap-2 px-4 py-3 text-xs font-medium text-[var(--text-secondary)]">
+                  <span className="inline-flex items-center gap-1.5 text-[var(--accent-warm)] font-semibold">
+                    <BadgeCheck className="h-4 w-4" aria-hidden="true" /> Direct dispatch
+                  </span>
+                  <span>M-Pesa or pay at collection</span>
+                </figcaption>
+              </figure>
+            </EditorialReveal>
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)]">
               <h3
                 className="flex items-center gap-2 text-lg font-semibold text-[var(--text-primary)]"

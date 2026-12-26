@@ -57,7 +57,7 @@ export default async function NetworkServiceView({ slug }: { slug: string }) {
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             <div className="absolute bottom-4 left-4 right-4 text-white">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-xs font-bold ">
-                <HeartPulse className="h-3.5 w-3.5 text-teal-200" />
+                <HeartPulse className="h-3.5 w-3.5 text-[#f4cba9]" />
                 Clinical Care
               </span>
             </div>
@@ -91,7 +91,7 @@ export default async function NetworkServiceView({ slug }: { slug: string }) {
 
               <div className="rounded-2xl border border-[var(--service-ui-border)] bg-[var(--bg-surface-subtle)] p-3">
                 <span className="text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">Online Booking</span>
-                <p className="mt-1 text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-200">{bookableCount}</p>
+                <p className="mt-1 text-base sm:text-lg font-bold text-[var(--brand-primary)]">{bookableCount}</p>
                 <p className="text-xs text-[var(--text-secondary)]">instant slots</p>
               </div>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Clock, X, Bell, Pill, Sparkles } from "lucide-react";
+import { Check, Clock, X, Bell, Pill } from "lucide-react";
 import { toast } from "@/app/components/Toaster";
 import { localTodayStr } from "@/app/lib/time";
 
@@ -70,24 +70,24 @@ export function DoseReminderBanner({
   if (!items || items.length === 0) return null;
 
   return (
-    <div className="mb-5 overflow-hidden rounded-2xl border border-amber-300/40 bg-gradient-to-br from-amber-50 via-white to-emerald-50/60 p-3 shadow-sm sm:mb-6 sm:p-4">
+    <div className="mb-5 overflow-hidden rounded-2xl border border-amber-300/40 bg-gradient-to-br from-amber-50 via-white to-[var(--bg-surface)]/60 p-3 shadow-sm sm:mb-6 sm:p-4">
       <div className="flex items-start gap-3">
-        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0d6e5a] to-[#084c3f] text-white shadow-md">
+        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-sm">
           <Bell className="h-5 w-5" />
           <span className="absolute -right-1 -top-1 flex h-3 w-3">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--status-success)] opacity-75" />
+            <span className="relative inline-flex h-3 w-3 rounded-full bg-[var(--status-success)]" />
           </span>
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-sm font-bold text-[#0c1a14] sm:text-base">Doses need confirmation</h3>
+            <h3 className="text-sm font-bold text-[var(--text-primary)] sm:text-base">Doses need confirmation</h3>
             <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">
-              <Sparkles className="h-3 w-3 text-amber-600" />
+              <Clock className="h-3 w-3 text-amber-600" />
               {items.length} pending
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-[#5a6b62]">
+          <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
             Confirm below — one tap updates your adherence score.
           </p>
         </div>
@@ -102,11 +102,11 @@ export function DoseReminderBanner({
               className="rounded-xl border border-white/80 bg-white/95 p-3 shadow-xs"
             >
               <div className="flex items-start gap-2">
-                <Pill className="mt-0.5 h-4 w-4 shrink-0 text-[#0d6e5a]" />
+                <Pill className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-[#0c1a14]">{item.medicineName}</p>
-                  <p className="mt-0.5 text-xs text-[#5a6b62]">
-                    <span className="font-mono font-semibold text-[#0d6e5a]">{item.timeOfDay}</span>
+                  <p className="truncate text-sm font-semibold text-[var(--text-primary)]">{item.medicineName}</p>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                    <span className="font-mono font-semibold text-[var(--brand-primary)]">{item.timeOfDay}</span>
                     {item.label ? ` · ${item.label}` : ""}
                     {item.dosage ? ` · ${item.dosage}` : ""}
                   </p>
@@ -119,7 +119,7 @@ export function DoseReminderBanner({
                   type="button"
                   disabled={busy}
                   onClick={() => handleLog(item, "taken")}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-3 text-base font-bold text-white shadow-xs transition active:scale-[0.98] hover:bg-emerald-700 disabled:cursor-wait disabled:opacity-60 sm:min-h-11 sm:py-2.5 sm:text-sm"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--status-success)] px-3 py-3 text-base font-bold text-[var(--brand-on-primary)] shadow-xs transition active:scale-[0.98] hover:opacity-90 disabled:cursor-wait disabled:opacity-60 sm:min-h-11 sm:py-2.5 sm:text-sm"
                 >
                   <Check className="h-5 w-5 sm:h-4 sm:w-4" />
                   {busy && busyStatus === "taken" ? "Submitting…" : "Taken"}

@@ -23,7 +23,6 @@ import {
   Clock,
   ExternalLink,
   BookOpen,
-  Sparkles,
   HelpCircle,
   FileText,
 } from "lucide-react";
@@ -126,16 +125,16 @@ export default async function PortalCounsellingPage() {
     >
       <div className="mx-auto w-full max-w-7xl min-w-0 space-y-8">
         {/* Top Info Banner */}
-        <div className="rounded-2xl border border-teal-200 bg-gradient-to-r from-teal-50 via-white to-emerald-50 p-4 shadow-xs sm:p-5">
+        <div className="rounded-2xl border border-[var(--brand-primary)]/25 bg-[var(--brand-soft)] p-4 shadow-xs sm:p-5">
           <div className="flex items-start gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white shadow-xs">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-xs">
               <ShieldCheck className="h-5 w-5" />
             </span>
             <div className="min-w-0 flex-1">
-              <h3 className="text-base font-bold text-teal-950">
+              <h3 className="text-base font-bold text-[var(--text-primary)]">
                 Your Digital Medication Counselling Leaflets
               </h3>
-              <p className="mt-1 text-base leading-relaxed text-teal-900">
+              <p className="mt-1 text-base leading-relaxed text-[var(--text-primary)]">
                 Below are the official 12-pillar clinical counselling guides for your current active prescriptions. Review dosage administration, food interactions, missed-dose instructions, and when to seek medical attention.
               </p>
             </div>
@@ -157,10 +156,10 @@ export default async function PortalCounsellingPage() {
               <div key={prescriptionId} className="min-w-0 space-y-3">
                 <div className="flex min-w-0 flex-col gap-2 px-1 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-sm font-bold text-white">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-primary)] text-sm font-bold text-[var(--brand-on-primary)]">
                       💊
                     </span>
-                    <h3 className="min-w-0 break-words text-base font-bold text-[#0c1a14]">{medicineName}</h3>
+                    <h3 className="min-w-0 break-words text-base font-bold text-[var(--text-primary)]">{medicineName}</h3>
                     {dosage && (
                       <span className="max-w-full break-words rounded-md bg-slate-100 px-2 py-0.5 text-sm font-semibold text-slate-700">
                         {dosage}
@@ -169,7 +168,7 @@ export default async function PortalCounsellingPage() {
                   </div>
                   <Link
                     href="/portal/prescriptions"
-                    className="min-h-11 min-w-11 inline-flex w-full shrink-0 items-center text-sm font-bold text-teal-800 hover:underline sm:w-fit"
+                    className="min-h-11 min-w-11 inline-flex w-full shrink-0 items-center text-sm font-bold text-[var(--brand-primary)] hover:underline sm:w-fit"
                   >
                     View Dose Tracker →
                   </Link>

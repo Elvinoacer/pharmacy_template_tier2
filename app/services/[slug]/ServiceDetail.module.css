@@ -144,7 +144,7 @@
 .primaryAction {
   background: var(--brand-primary);
   color: var(--brand-on-primary);
-  box-shadow: 0 10px 28px rgba(8, 76, 63, .2);
+  box-shadow: var(--elev-2);
 }
 
 .secondaryAction {
@@ -186,7 +186,7 @@
 .mediaShade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 48%, rgba(2, 12, 9, .42));
+  background: linear-gradient(180deg, transparent 48%, rgba(10, 15, 24, .46));
   pointer-events: none;
 }
 
@@ -200,7 +200,7 @@
   border: 1px solid rgba(255,255,255,.26);
   border-radius: 999px;
   padding: .42rem .7rem;
-  background: rgba(6, 18, 14, 0.86);
+  background: rgba(11, 15, 20, 0.84);
   color: #fff;
   font-size: .66rem;
   font-weight: 800;

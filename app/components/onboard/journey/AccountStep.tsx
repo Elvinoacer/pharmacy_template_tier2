@@ -167,7 +167,7 @@ export function AccountStep({ snapshot }: { snapshot: PharmacyOnboardingSnapshot
                   title="Signed in as verified owner"
                   copy={user.email}
                 />
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 shrink-0">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--brand-soft)] text-[var(--brand-primary)] border border-[var(--brand-soft-strong)] shrink-0">
                   <CheckCircle2 className="h-3.5 w-3.5" /> Authenticated
                 </span>
               </div>

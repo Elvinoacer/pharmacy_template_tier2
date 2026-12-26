@@ -313,7 +313,7 @@ export function PrescriptionReviewCockpit({
             <button
               type="button"
               onClick={() => setShowReviewModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 px-4 py-2 text-sm font-bold text-white shadow-md shadow-emerald-900/20 transition hover:brightness-110 active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-[var(--brand-primary-hover)] px-4 py-2 text-sm font-bold text-white shadow-md shadow-emerald-900/20 transition hover:brightness-110 active:scale-95"
             >
               <ShieldCheck className="h-4 w-4" /> Professional Review
             </button>
@@ -785,7 +785,7 @@ export function PrescriptionReviewCockpit({
             <button
               type="button"
               onClick={() => setShowClarifyModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-110 active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-[var(--brand-primary-hover)] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-110 active:scale-95"
             >
               <Plus className="h-4 w-4" /> Log Doctor Contact
             </button>
@@ -875,7 +875,7 @@ export function PrescriptionReviewCockpit({
 
       {/* ── Doctor Clarification Modal ── */}
       {showClarifyModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#06120e]/65 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-overlay)] p-4">
           <div className="w-full max-w-lg rounded-3xl border border-[var(--admin-border)] bg-[var(--admin-card)] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-[var(--admin-border)] pb-3">
               <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
@@ -977,7 +977,7 @@ export function PrescriptionReviewCockpit({
 
       {/* ── Professional Review Modal ── */}
       {showReviewModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#06120e]/65 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-overlay)] p-4">
           <div className="w-full max-w-lg rounded-3xl border border-[var(--admin-border)] bg-[var(--admin-card)] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-[var(--admin-border)] pb-3">
               <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">

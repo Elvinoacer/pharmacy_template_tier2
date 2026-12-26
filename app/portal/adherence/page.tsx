@@ -119,7 +119,7 @@ export default async function PortalAdherenceInsightsPage() {
       actions={
         <Link
           href="/portal/today"
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#e3ebe6] bg-white px-3 py-2 text-sm font-semibold text-[#5a6b62] hover:bg-[#f2f7f4] shadow-2xs transition"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-white px-3 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)] shadow-2xs transition"
         >
           <Sunrise className="h-3.5 w-3.5" />
           <span>Today&apos;s medicines</span>
@@ -129,24 +129,24 @@ export default async function PortalAdherenceInsightsPage() {
       <div className="mx-auto w-full max-w-7xl min-w-0 space-y-5">
         {!insights.enoughHistory ? (
           <div className="card-premium p-6 text-center sm:p-10">
-            <TrendingUp className="mx-auto h-10 w-10 text-[#0d6e5a]" aria-hidden />
-            <h2 className="mt-4 text-lg font-bold text-[#0c1a14]">
+            <TrendingUp className="mx-auto h-10 w-10 text-[var(--brand-primary)]" aria-hidden />
+            <h2 className="mt-4 text-lg font-bold text-[var(--text-primary)]">
               Not enough history yet
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#5a6b62] sm:text-base">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
               Patterns become meaningful once you&apos;ve logged a few days of doses —
               around {5} logs. Your board is ready whenever you are.
             </p>
             <div className="mx-auto mt-6 flex w-full max-w-sm flex-col justify-center gap-2 sm:flex-row">
               <Link
                 href="/portal/today"
-                className="min-h-11 inline-flex items-center justify-center rounded-xl bg-[#0d6e5a] px-4 text-sm font-semibold text-white transition hover:bg-[#084c3f]"
+                className="min-h-11 inline-flex items-center justify-center rounded-xl bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)]"
               >
                 Log today&apos;s doses
               </Link>
               <Link
                 href="/portal/calendar"
-                className="min-h-11 inline-flex items-center justify-center rounded-xl border border-[#e3ebe6] bg-white px-4 text-sm font-semibold text-[#5a6b62] transition hover:bg-[#f2f7f4]"
+                className="min-h-11 inline-flex items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-white px-4 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--bg-surface-subtle)]"
               >
                 Open calendar
               </Link>
@@ -181,10 +181,10 @@ export default async function PortalAdherenceInsightsPage() {
                   </div>
                 </div>
                 <div className="min-w-0 flex-1 text-center sm:text-left">
-                  <h2 className="text-base font-bold text-[#0c1a14] sm:text-lg">
+                  <h2 className="text-base font-bold text-[var(--text-primary)] sm:text-lg">
                     The last {insights.windowDays} days
                   </h2>
-                  <p className="mt-1 text-sm leading-relaxed text-[#5a6b62]">
+                  <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {insights.totalLogged} doses logged
                     {streakDays >= 2
                       ? ` · you're on a ${streakDays}-day streak of logged days`
@@ -192,7 +192,7 @@ export default async function PortalAdherenceInsightsPage() {
                     .
                   </p>
                   {insights.hardestTimeOfDay && (
-                    <p className="mt-3 rounded-xl border border-[#e3ebe6] bg-[#f2f7f4] px-3 py-2 text-sm leading-relaxed text-[#0c1a14]">
+                    <p className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-sm leading-relaxed text-[var(--text-primary)]">
                       <strong>{insights.hardestTimeOfDay.label} doses are your hardest</strong> —{" "}
                       {insights.hardestTimeOfDay.rate}% logged vs{" "}
                       {insights.hardestTimeOfDay.versusRate}% in the{" "}
@@ -201,7 +201,7 @@ export default async function PortalAdherenceInsightsPage() {
                     </p>
                   )}
                   {insights.hardestWeekday && (
-                    <p className="mt-2 text-sm text-[#5a6b62]">
+                    <p className="mt-2 text-sm text-[var(--text-secondary)]">
                       {insights.hardestWeekday.label} is when you most often slip (
                       {insights.hardestWeekday.rate}% logged).
                     </p>
@@ -220,10 +220,10 @@ export default async function PortalAdherenceInsightsPage() {
             {insights.meds.length > 0 && (
               <section aria-labelledby="per-med-heading">
                 <div className="mb-3 flex items-center justify-between gap-3">
-                  <h2 id="per-med-heading" className="text-base font-bold text-[#0c1a14]">
+                  <h2 id="per-med-heading" className="text-base font-bold text-[var(--text-primary)]">
                     By medicine
                   </h2>
-                  <p className="text-xs text-[#5a6b62] sm:text-sm">
+                  <p className="text-xs text-[var(--text-secondary)] sm:text-sm">
                     late doses still count as taken
                   </p>
                 </div>
@@ -238,19 +238,19 @@ export default async function PortalAdherenceInsightsPage() {
             {/* Weekday pattern */}
             <section aria-labelledby="weekday-heading" className="card-premium p-4 sm:p-6">
               <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 id="weekday-heading" className="text-base font-bold text-[#0c1a14]">
+                <h2 id="weekday-heading" className="text-base font-bold text-[var(--text-primary)]">
                   By day of the week
                 </h2>
               </div>
               <WeekdayBars weekdays={insights.weekdays} />
-              <p className="mt-3 text-xs text-[#5a6b62] sm:text-sm">
+              <p className="mt-3 text-xs text-[var(--text-secondary)] sm:text-sm">
                 Dashed bars mean no logged doses on that weekday yet.
               </p>
             </section>
 
             {/* Time-of-day pattern */}
             <section aria-labelledby="tod-heading" className="card-premium p-4 sm:p-6">
-              <h2 id="tod-heading" className="mb-4 text-base font-bold text-[#0c1a14]">
+              <h2 id="tod-heading" className="mb-4 text-base font-bold text-[var(--text-primary)]">
                 By time of day
               </h2>
               <TimeOfDayStats stats={insights.timeOfDay} />
@@ -259,18 +259,18 @@ export default async function PortalAdherenceInsightsPage() {
             {/* Pharmacist summary */}
             <section
               aria-labelledby="pharmacist-heading"
-              className="rounded-3xl border-2 border-dashed border-[#0d6e5a]/40 bg-[#f7fbf9] p-5 sm:p-6"
+              className="rounded-3xl border-2 border-dashed border-[var(--brand-primary)]/40 bg-[var(--bg-surface-subtle)] p-5 sm:p-6"
             >
               <div className="flex items-center justify-between gap-3">
-                <h2 id="pharmacist-heading" className="text-base font-bold text-[#0c1a14]">
+                <h2 id="pharmacist-heading" className="text-base font-bold text-[var(--text-primary)]">
                   For your pharmacist
                 </h2>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0d6e5a]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-primary)]">
                   <Printer className="h-3.5 w-3.5" aria-hidden />
                   Show or print this at your next visit
                 </span>
               </div>
-              <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-[#0c1a14]">
+              <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-[var(--text-primary)]">
                 <li>
                   30-day adherence: <strong>{rate}%</strong> ({insights.totalLogged} doses
                   logged)
@@ -291,14 +291,14 @@ export default async function PortalAdherenceInsightsPage() {
               <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                 <Link
                   href="/portal/today"
-                  className="min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0d6e5a] px-4 text-sm font-semibold text-white transition hover:bg-[#084c3f]"
+                  className="min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)]"
                 >
                   <Sunrise className="h-4 w-4" aria-hidden />
                   Back to today&apos;s board
                 </Link>
                 <Link
                   href="/portal/calendar"
-                  className="min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#e3ebe6] bg-white px-4 text-sm font-semibold text-[#5a6b62] transition hover:bg-[#f2f7f4]"
+                  className="min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-white px-4 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--bg-surface-subtle)]"
                 >
                   <CalendarDays className="h-4 w-4" aria-hidden />
                   Full calendar history

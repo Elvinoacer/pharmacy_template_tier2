@@ -32,7 +32,7 @@
   --storefront-accent: var(--tenant-brand-primary-text-dark, var(--brand-primary));
   --storefront-accent-hover: var(--tenant-brand-primary-focus-dark, var(--brand-primary-hover));
   --storefront-accent-text: var(--tenant-brand-primary-text-dark, var(--brand-primary));
-  --storefront-on-accent: var(--brand-on-primary, #061a16);
+  --storefront-on-accent: var(--brand-on-primary, #0b1524);
   color-scheme: dark;
 }
 
@@ -344,8 +344,8 @@
   position: absolute;
   inset: auto 0 0 0;
   padding: 1rem 1rem 0.875rem;
-  background: linear-gradient(180deg, transparent 0%, rgba(6, 18, 14, 0.82) 100%);
-  color: #f1f6f4;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 15, 24, 0.84) 100%);
+  color: #f1f5f9;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -625,8 +625,9 @@
 
 .footerWrap {
   background: var(--surface-footer);
-  color: #c8d6d0;
+  color: #c8d2de;
   margin-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .footer {
@@ -637,7 +638,7 @@
   align-items: center;
   gap: 1rem 1.5rem;
   font-size: 0.8125rem;
-  color: #c8d6d0;
+  color: #c8d2de;
 }
 
 .footer > div {
@@ -647,7 +648,7 @@
 }
 
 .footer a {
-  color: #c8d6d0;
+  color: #c8d2de;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -655,7 +656,7 @@
 }
 
 .footer a:hover {
-  color: #5eead4;
+  color: #96c6fc;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

@@ -304,7 +304,7 @@ export default function AiChatbot() {
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <path
                   d="M12 3c-1.5 3.5-4 5.5-7.5 6.5C8 10.5 10.5 12.5 12 16c1.5-3.5 4-5.5 7.5-6.5C16 8.5 13.5 6.5 12 3Z"
-                  fill="#5eead4"
+                  fill="#96c6fc"
                 />
                 <path d="M12 16v5" stroke="#fcd34d" strokeWidth="2" strokeLinecap="round" />
               </svg>
@@ -474,7 +474,7 @@ export default function AiChatbot() {
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
               <path
                 d="M12 3c-1.5 3.5-4 5.5-7.5 6.5C8 10.5 10.5 12.5 12 16c1.5-3.5 4-5.5 7.5-6.5C16 8.5 13.5 6.5 12 3Z"
-                fill="#5eead4"
+                fill="#96c6fc"
               />
               <path d="M8 18h8M10 21h4" stroke="#fcd34d" strokeWidth="1.8" strokeLinecap="round" />
             </svg>

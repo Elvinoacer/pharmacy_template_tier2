@@ -302,7 +302,7 @@ export function RefillMissingPatientsTable({
 
       {/* Clinical Intervention Modal */}
       {interveneTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#06120e]/70 p-3 sm:p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[var(--bg-overlay)] p-3 sm:p-4">
           <div className="relative w-full max-w-lg rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-card)] p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
             <div className="flex items-start justify-between border-b border-[var(--admin-border)] pb-3">
               <div className="flex items-center gap-2.5">

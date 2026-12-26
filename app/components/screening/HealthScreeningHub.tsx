@@ -14,7 +14,7 @@ import {
   Stethoscope,
   Microscope,
   Ambulance,
-  Sparkles,
+  Gauge,
   Info,
   CalendarCheck,
   CheckCircle2,
@@ -183,7 +183,7 @@ export function HealthScreeningHub() {
       <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] pb-4" role="tablist" aria-label="Screening sections">
         {([
           ["services", `Screening Services (${AUTHORIZED_KENYAN_POCT_SERVICES.length})`, Activity],
-          ["calculator", "Interactive Vitals Screener", Sparkles],
+          ["calculator", "Interactive Vitals Screener", Gauge],
           ["principles", "Screening vs Diagnosis", Info],
           ["referrals", "Kenyan Referral Network", Building2],
         ] as const).map(([id, label, Icon]) => (
@@ -287,20 +287,20 @@ export function HealthScreeningHub() {
             ))}
           </div>
 
-          <div className="rounded-2xl border border-[#254f45] bg-[#0c2620] p-6 text-[#f1f6f4] sm:p-8">
+          <div className="rounded-2xl border border-[#273140] bg-[var(--surface-dark-band)] p-6 text-[#f1f5f9] sm:p-8">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-2xl space-y-2">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#254f45] bg-[#12322d] px-3 py-0.5 text-xs font-semibold text-[#5eead4]">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#273140] bg-[#16263b] px-3 py-0.5 text-xs font-semibold text-[#96c6fc]">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> Staff Qualifications &amp; Calibration
                 </div>
-                <h3 className="text-lg font-bold text-[#f1f6f4]">Standard Operating Procedures &amp; Equipment Maintenance</h3>
-                <p className="text-sm leading-relaxed text-[#c4d9d1]">
+                <h3 className="text-lg font-bold text-[#f1f5f9]">Standard Operating Procedures &amp; Equipment Maintenance</h3>
+                <p className="text-sm leading-relaxed text-[#c8d2de]">
                   All screening equipment at {brand.name} is routinely calibrated in compliance with KEBS and PPB Good Pharmacy Practice. Tests are performed exclusively by registered Pharmacists and certified Pharmaceutical Technologists.
                 </p>
               </div>
               <Link
                 href={screeningHref}
-                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#34d3bf] px-6 text-sm font-bold text-[#061a16] transition hover:bg-[#5eead4]"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#96c6fc] px-6 text-sm font-bold text-[#0b1524] transition hover:bg-[#b8d9fd]"
               >
                 <CalendarCheck className="h-4 w-4" aria-hidden="true" /> Book Screening Session
               </Link>

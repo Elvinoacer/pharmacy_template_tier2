@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Syringe } from "lucide-react";
+import { ShieldCheck, Syringe } from "lucide-react";
 import PageHero from "../components/PageHero";
 import CtaBanner from "../components/CtaBanner";
+import { EditorialReveal } from "../components/motion";
 import { VaccinationHub } from "../components/vaccination/VaccinationHub";
 import { platform } from "../lib/data";
 import {
@@ -57,7 +59,7 @@ export default async function VaccinationsPage() {
       <PageHero
         eyebrow="Vaccination & preventive services"
         title="Immunisation, made accessible"
-        description="Book adult, seasonal, and travel vaccines with a certified immuniser. Read vaccine information, complete screening and consent, and keep a digital lot-traced record — always within local regulatory rules."
+        description="Book adult, seasonal, and travel vaccines with digital lot-traced records."
         crumbs={[
           { label: "Services", href: "/services" },
           { label: "Vaccinations" },
@@ -80,8 +82,36 @@ export default async function VaccinationsPage() {
           </div>
         }
       />
-      <section className="px-4 pb-16 sm:px-6">
-        <div className="mx-auto max-w-6xl">
+      <section className="px-4 pb-16 pt-8 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-8">
+          <EditorialReveal immediate offsetY={10}>
+            <figure className="grid overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)] md:grid-cols-[1.15fr_1fr]">
+              <div className="afyvia-media-plate relative aspect-[4/3] w-full overflow-hidden md:aspect-auto md:min-h-[240px]">
+                <Image
+                  src="/images/studio/care-preventive.webp"
+                  alt="Calm preventive care still life with stethoscope, glass carafe, amber dropper, and porcelain cup"
+                  fill
+                  priority
+                  sizes="(max-width: 767px) 100vw, 48vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="flex flex-col justify-center gap-3 p-5 sm:p-8">
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent-warm)]">
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Certified immunisers
+                </p>
+                <h2
+                  className="text-xl font-medium leading-snug text-[var(--text-primary)] sm:text-2xl"
+                  style={{ fontFamily: "var(--font-display), serif" }}
+                >
+                  Screened, consented, and recorded digitally.
+                </h2>
+                <p className="max-w-[46ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+                  Every dose includes pre-vaccine screening, cold-chain lot tracking, and follow-up reminders.
+                </p>
+              </figcaption>
+            </figure>
+          </EditorialReveal>
           <VaccinationHub
             vaccines={vaccineCards}
             campaigns={campaigns.map((c) => ({

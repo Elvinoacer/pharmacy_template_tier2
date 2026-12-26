@@ -4,7 +4,8 @@
    AFYVIA COMMAND WORKSPACE
    Unified styles for Rail, Command Center, Contextual Surfaces,
    Progress Bar, and Mobile Dock.
-   Aligned with Clinical Daylight & Calm Slate.
+   Aligned with Alabaster & Midnight Sapphire (Light) and
+   Architectural Obsidian (Dark).
    ============================================================ */
 
 :root {
@@ -24,8 +25,8 @@
   min-height: 100dvh;
   width: 100%;
   max-width: 100%;
-  background: var(--admin-bg, #f4f6f5);
-  color: var(--admin-text, #0c1914);
+  background: var(--admin-bg, #faf8f4);
+  color: var(--admin-text, #14181f);
   overflow-x: clip;
   overflow-y: visible;
 }
@@ -48,48 +49,48 @@
   }
 }
 
-/* Light theme definition for workspace root (Clinical Daylight) */
+/* Light theme definition for workspace root (Alabaster & Midnight Sapphire) */
 html[data-theme="light"] .afyvia-workspace-root,
 html[data-admin-theme="light"] .afyvia-workspace-root,
 .afyvia-workspace-root[data-theme="light"] {
-  --admin-bg: #f4f6f5;
-  --admin-panel: #ffffff;
+  --admin-bg: #faf8f4;
+  --admin-panel: #f5f2eb;
   --admin-card: #ffffff;
-  --admin-card-2: #eaf0ed;
-  --admin-border: #d1dad6;
-  --admin-border-2: #9fb0a8;
-  --admin-border-control: #6b7d75;
-  --admin-text: #0c1914;
-  --admin-text-muted: #3c4f47;
-  --admin-text-soft: #51645c;
-  --admin-accent: #0a6350;
-  --admin-accent-2: #074d3e;
-  --admin-accent-soft: #e3f1ed;
-  --admin-accent-text: #084c3f;
-  --admin-gold: #7a5804;
-  --admin-gold-soft: #faf2dc;
-  --admin-inset: #eef3f0;
-  --admin-inset-2: #e3ebe7;
-  --admin-hover: #eaf0ed;
-  --admin-shadow: 0 1px 2px rgba(12, 25, 20, 0.05);
+  --admin-card-2: #f2ede4;
+  --admin-border: #e2dcd0;
+  --admin-border-2: #c4bbb0;
+  --admin-border-control: #767066;
+  --admin-text: #14181f;
+  --admin-text-muted: #404652;
+  --admin-text-soft: #545961;
+  --admin-accent: #1b3a63;
+  --admin-accent-2: #132947;
+  --admin-accent-soft: #e8eff7;
+  --admin-accent-text: #1b3a63;
+  --admin-gold: #8f4224;
+  --admin-gold-soft: #f7ebe4;
+  --admin-inset: #f2ede4;
+  --admin-inset-2: #e9e2d6;
+  --admin-hover: #efeae0;
+  --admin-shadow: 0 1px 2px rgba(20, 24, 31, 0.04), 0 4px 12px -4px rgba(20, 24, 31, 0.06);
   --admin-shadow-md:
-    0 4px 12px -2px rgba(12, 25, 20, 0.08), 0 1px 3px rgba(12, 25, 20, 0.04);
+    0 8px 24px -6px rgba(20, 24, 31, 0.1), 0 2px 6px -2px rgba(20, 24, 31, 0.04);
   --admin-input-bg: #ffffff;
-  --admin-nav-active-bg: #e3f1ed;
-  --admin-nav-active-bar: #0a6350;
-  --admin-stat-bar: #0a6350;
+  --admin-nav-active-bg: #e8eff7;
+  --admin-nav-active-bar: #1b3a63;
+  --admin-stat-bar: #1b3a63;
   --admin-btn-fg: #ffffff;
-  --admin-scrollbar: rgba(10, 99, 80, 0.28);
+  --admin-scrollbar: rgba(27, 58, 99, 0.24);
   --admin-mesh-1: transparent;
   --admin-mesh-2: transparent;
-  --admin-danger-soft: #fdeceb;
-  --admin-success-soft: #e6f5ee;
-  background: var(--admin-bg, #f4f6f5);
-  color: var(--admin-text, #0c1914);
+  --admin-danger-soft: #fbeaea;
+  --admin-success-soft: #e7f3ed;
+  background: var(--admin-bg, #faf8f4);
+  color: var(--admin-text, #14181f);
   color-scheme: light;
 }
 
-/* Dark theme definition for workspace root (Calm Slate) */
+/* Dark theme definition for workspace root (Architectural Obsidian) */
 html[data-theme="dark"] .afyvia-workspace-root,
 html[data-admin-theme="dark"] .afyvia-workspace-root,
 html.dark .afyvia-workspace-root,
@@ -98,33 +99,34 @@ html.dark .afyvia-workspace-root,
   --admin-panel: #11161e;
   --admin-card: #161d27;
   --admin-card-2: #1b2430;
-  --admin-border: rgba(148, 163, 184, 0.16);
-  --admin-border-2: rgba(148, 163, 184, 0.28);
-  --admin-border-control: #768b82;
+  --admin-border: #273140;
+  --admin-border-2: #425066;
+  --admin-border-control: #73839b;
   --admin-text: #f1f5f9;
-  --admin-text-muted: #b3c2bc;
-  --admin-text-soft: #9ab0a7;
-  --admin-accent: #34d3bf;
-  --admin-accent-2: #2dd4bf;
-  --admin-accent-soft: #12322d;
-  --admin-accent-text: #99f6e4;
-  --admin-gold: #ecc968;
-  --admin-gold-soft: #2b2412;
+  --admin-text-muted: #c8d2de;
+  --admin-text-soft: #aab9cb;
+  --admin-accent: #96c6fc;
+  --admin-accent-2: #b8d9fd;
+  --admin-accent-soft: #16263b;
+  --admin-accent-text: #96c6fc;
+  --admin-gold: #ebb387;
+  --admin-gold-soft: #2c2019;
   --admin-inset: #1b2430;
-  --admin-inset-2: #243040;
+  --admin-inset-2: #212c3b;
   --admin-hover: #1d2735;
-  --admin-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
-  --admin-shadow-md: 0 12px 36px rgba(0, 0, 0, 0.45);
+  --admin-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --admin-shadow-md:
+    0 12px 32px -8px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --admin-input-bg: #161d27;
-  --admin-nav-active-bg: #12322d;
-  --admin-nav-active-bar: #34d3bf;
-  --admin-stat-bar: #34d3bf;
-  --admin-btn-fg: #061a16;
-  --admin-scrollbar: rgba(148, 163, 184, 0.32);
+  --admin-nav-active-bg: #16263b;
+  --admin-nav-active-bar: #96c6fc;
+  --admin-stat-bar: #96c6fc;
+  --admin-btn-fg: #0b1524;
+  --admin-scrollbar: rgba(150, 198, 252, 0.28);
   --admin-mesh-1: transparent;
   --admin-mesh-2: transparent;
-  --admin-danger-soft: #341717;
-  --admin-success-soft: #112b1d;
+  --admin-danger-soft: #30191c;
+  --admin-success-soft: #122620;
   background: var(--admin-bg, #0b0f14);
   color: var(--admin-text, #f1f5f9);
   color-scheme: dark;
@@ -137,33 +139,34 @@ html.dark .afyvia-workspace-root,
     --admin-panel: #11161e;
     --admin-card: #161d27;
     --admin-card-2: #1b2430;
-    --admin-border: rgba(148, 163, 184, 0.16);
-    --admin-border-2: rgba(148, 163, 184, 0.28);
-    --admin-border-control: #768b82;
+    --admin-border: #273140;
+    --admin-border-2: #425066;
+    --admin-border-control: #73839b;
     --admin-text: #f1f5f9;
-    --admin-text-muted: #b3c2bc;
-    --admin-text-soft: #9ab0a7;
-    --admin-accent: #34d3bf;
-    --admin-accent-2: #2dd4bf;
-    --admin-accent-soft: #12322d;
-    --admin-accent-text: #99f6e4;
-    --admin-gold: #ecc968;
-    --admin-gold-soft: #2b2412;
+    --admin-text-muted: #c8d2de;
+    --admin-text-soft: #aab9cb;
+    --admin-accent: #96c6fc;
+    --admin-accent-2: #b8d9fd;
+    --admin-accent-soft: #16263b;
+    --admin-accent-text: #96c6fc;
+    --admin-gold: #ebb387;
+    --admin-gold-soft: #2c2019;
     --admin-inset: #1b2430;
-    --admin-inset-2: #243040;
+    --admin-inset-2: #212c3b;
     --admin-hover: #1d2735;
-    --admin-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
-    --admin-shadow-md: 0 12px 36px rgba(0, 0, 0, 0.45);
+    --admin-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --admin-shadow-md:
+      0 12px 32px -8px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     --admin-input-bg: #161d27;
-    --admin-nav-active-bg: #12322d;
-    --admin-nav-active-bar: #34d3bf;
-    --admin-stat-bar: #34d3bf;
-    --admin-btn-fg: #061a16;
-    --admin-scrollbar: rgba(148, 163, 184, 0.32);
+    --admin-nav-active-bg: #16263b;
+    --admin-nav-active-bar: #96c6fc;
+    --admin-stat-bar: #96c6fc;
+    --admin-btn-fg: #0b1524;
+    --admin-scrollbar: rgba(150, 198, 252, 0.28);
     --admin-mesh-1: transparent;
     --admin-mesh-2: transparent;
-    --admin-danger-soft: #341717;
-    --admin-success-soft: #112b1d;
+    --admin-danger-soft: #30191c;
+    --admin-success-soft: #122620;
     background: var(--admin-bg, #0b0f14);
     color: var(--admin-text, #f1f5f9);
     color-scheme: dark;
@@ -223,7 +226,7 @@ html.dark .afyvia-workspace-root,
   z-index: 30;
   flex-direction: column;
   align-items: center;
-  border-right: 1px solid var(--admin-border, #d1dad6);
+  border-right: 1px solid var(--admin-border, #e2dcd0);
   background: var(--admin-panel, #ffffff);
   user-select: none;
 }
@@ -240,7 +243,7 @@ html.dark .afyvia-workspace-root,
   justify-content: center;
   height: var(--afyvia-header-height);
   width: 100%;
-  border-bottom: 1px solid var(--admin-border, #d1dad6);
+  border-bottom: 1px solid var(--admin-border, #e2dcd0);
 }
 
 .afyvia-rail-mark {
@@ -249,10 +252,10 @@ html.dark .afyvia-workspace-root,
   width: 48px;
   height: 48px;
   padding: 4px;
-  border: 1px solid var(--admin-border, #d1dad6);
+  border: 1px solid var(--admin-border, #e2dcd0);
   border-radius: 14px;
   background: #ffffff;
-  box-shadow: 0 1px 2px rgba(12, 25, 20, 0.06);
+  box-shadow: 0 1px 2px rgba(20, 24, 31, 0.06);
   transition:
     transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -265,7 +268,7 @@ html.dark .afyvia-workspace-root,
 
 @media (hover: hover) {
   .afyvia-rail-mark:hover {
-    border-color: var(--admin-accent, #0a6350);
+    border-color: var(--admin-accent, #1b3a63);
   }
 }
 
@@ -288,7 +291,7 @@ html.dark .afyvia-workspace-root,
   width: 60px;
   min-height: 56px;
   border-radius: 12px;
-  color: var(--admin-text-soft, #51645c);
+  color: var(--admin-text-soft, #545961);
   background: transparent;
   border: 1px solid transparent;
   transition:
@@ -307,14 +310,14 @@ html.dark .afyvia-workspace-root,
 
 @media (hover: hover) {
   .afyvia-rail-btn:hover {
-    background: var(--admin-hover, #eaf0ed);
-    color: var(--admin-text, #0c1914);
+    background: var(--admin-hover, #efeae0);
+    color: var(--admin-text, #14181f);
   }
 }
 
 .afyvia-rail-btn.active {
-  background: var(--admin-accent-soft, #e3f1ed);
-  color: var(--admin-accent-text, #084c3f);
+  background: var(--admin-accent-soft, #e8eff7);
+  color: var(--admin-accent-text, #1b3a63);
   font-weight: 600;
 }
 
@@ -326,11 +329,11 @@ html.dark .afyvia-workspace-root,
   bottom: 12px;
   width: 3px;
   border-radius: 0 3px 3px 0;
-  background: var(--admin-accent, #0a6350);
+  background: var(--admin-accent, #1b3a63);
 }
 
 .afyvia-rail-btn.selected {
-  border-color: var(--admin-border-2, #9fb0a8);
+  border-color: var(--admin-border-2, #c4bbb0);
 }
 
 .afyvia-rail-icon-wrap {
@@ -379,7 +382,7 @@ html.dark .afyvia-workspace-root,
   gap: 8px;
   padding: 12px 6px 14px;
   width: 100%;
-  border-top: 1px solid var(--admin-border, #d1dad6);
+  border-top: 1px solid var(--admin-border, #e2dcd0);
 }
 
 .afyvia-rail-footer-btn {
@@ -388,7 +391,7 @@ html.dark .afyvia-workspace-root,
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  color: var(--admin-text-soft, #51645c);
+  color: var(--admin-text-soft, #545961);
   border: 1px solid transparent;
   transition:
     background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -402,8 +405,8 @@ html.dark .afyvia-workspace-root,
 
 @media (hover: hover) {
   .afyvia-rail-footer-btn:hover {
-    background: var(--admin-hover, #eaf0ed);
-    color: var(--admin-text, #0c1914);
+    background: var(--admin-hover, #efeae0);
+    color: var(--admin-text, #14181f);
   }
 }
 
@@ -418,8 +421,8 @@ html.dark .afyvia-workspace-root,
   z-index: 25;
   flex-direction: column;
   background: var(--admin-panel, #ffffff);
-  border-right: 1px solid var(--admin-border-2, #9fb0a8);
-  box-shadow: 12px 0 32px rgba(12, 25, 20, 0.12);
+  border-right: 1px solid var(--admin-border-2, #c4bbb0);
+  box-shadow: 12px 0 32px rgba(20, 24, 31, 0.12);
   animation: flyoutIn 160ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
@@ -457,7 +460,7 @@ html.dark .afyvia-workspace-root,
   gap: 8px;
   padding: 16px;
   min-height: var(--afyvia-header-height);
-  border-bottom: 1px solid var(--admin-border, #d1dad6);
+  border-bottom: 1px solid var(--admin-border, #e2dcd0);
 }
 
 .afyvia-flyout-eyebrow {
@@ -465,20 +468,20 @@ html.dark .afyvia-workspace-root,
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--admin-accent-text, #084c3f);
+  color: var(--admin-accent-text, #1b3a63);
 }
 
 .afyvia-flyout-title {
   font-size: 16px;
   font-weight: 700;
-  color: var(--admin-text, #0c1914);
+  color: var(--admin-text, #14181f);
   line-height: 1.3;
   margin-top: 2px;
 }
 
 .afyvia-flyout-desc {
   font-size: 12px;
-  color: var(--admin-text-muted, #3c4f47);
+  color: var(--admin-text-muted, #404652);
   margin-top: 3px;
   line-height: 1.45;
 }
@@ -490,7 +493,7 @@ html.dark .afyvia-workspace-root,
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  color: var(--admin-text-soft, #51645c);
+  color: var(--admin-text-soft, #545961);
   transition:
     background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
     color 160ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -506,14 +509,14 @@ html.dark .afyvia-workspace-root,
 @media (hover: hover) {
   .afyvia-flyout-pin-btn:hover,
   .afyvia-flyout-close-btn:hover {
-    background: var(--admin-hover, #eaf0ed);
-    color: var(--admin-text, #0c1914);
+    background: var(--admin-hover, #efeae0);
+    color: var(--admin-text, #14181f);
   }
 }
 
 .afyvia-flyout-pin-btn.active {
-  color: var(--admin-accent-text, #084c3f);
-  background: var(--admin-accent-soft, #e3f1ed);
+  color: var(--admin-accent-text, #1b3a63);
+  background: var(--admin-accent-soft, #e8eff7);
 }
 
 .afyvia-flyout-body {
@@ -530,7 +533,7 @@ html.dark .afyvia-workspace-root,
   gap: 10px;
   padding: 8px 34px 8px 10px;
   border-radius: 10px;
-  color: var(--admin-text-muted, #3c4f47);
+  color: var(--admin-text-muted, #404652);
   text-decoration: none;
   transition:
     background-color 120ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -545,14 +548,14 @@ html.dark .afyvia-workspace-root,
 
 @media (hover: hover) {
   .afyvia-flyout-link:hover {
-    background: var(--admin-hover, #eaf0ed);
-    color: var(--admin-text, #0c1914);
+    background: var(--admin-hover, #efeae0);
+    color: var(--admin-text, #14181f);
   }
 }
 
 .afyvia-flyout-link.active {
-  background: var(--admin-accent-soft, #e3f1ed);
-  color: var(--admin-accent-text, #084c3f);
+  background: var(--admin-accent-soft, #e8eff7);
+  color: var(--admin-accent-text, #1b3a63);
   font-weight: 600;
 }
 
@@ -563,8 +566,8 @@ html.dark .afyvia-workspace-root,
   height: 28px;
   border-radius: 8px;
   flex-shrink: 0;
-  background: var(--admin-inset, #eef3f0);
-  color: var(--admin-accent-text, #084c3f);
+  background: var(--admin-inset, #f2ede4);
+  color: var(--admin-accent-text, #1b3a63);
 }
 
 .afyvia-flyout-link.active .afyvia-flyout-item-icon {
@@ -579,14 +582,14 @@ html.dark .afyvia-workspace-root,
 
 .afyvia-flyout-item-sub {
   font-size: 12px;
-  color: var(--admin-text-soft, #51645c);
+  color: var(--admin-text-soft, #545961);
   line-height: 1.35;
 }
 
 .afyvia-flyout-chevron {
   opacity: 0;
   transition: opacity 120ms ease;
-  color: var(--admin-text-soft, #51645c);
+  color: var(--admin-text-soft, #545961);
 }
 
 @media (hover: hover) {
@@ -605,7 +608,7 @@ html.dark .afyvia-workspace-root,
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  color: var(--admin-text-soft, #51645c);
+  color: var(--admin-text-soft, #545961);
   opacity: 0;
   transition:
     opacity 120ms ease,
@@ -626,7 +629,7 @@ html.dark .afyvia-workspace-root,
 }
 
 .afyvia-flyout-pin-item-btn.is-pinned {
-  color: var(--admin-accent-text, #084c3f);
+  color: var(--admin-accent-text, #1b3a63);
 }
 
 /* ============================================================
@@ -643,16 +646,16 @@ html.dark .afyvia-workspace-root,
   max-width: 440px;
   padding: 0 14px;
   border-radius: 12px;
-  border: 1px solid var(--admin-border-control, #6b7d75);
+  border: 1px solid var(--admin-border-control, #767066);
   background: var(--admin-card, #ffffff);
-  color: var(--admin-text-muted, #3c4f47);
+  color: var(--admin-text-muted, #404652);
   font-size: 13.5px;
   cursor: pointer;
   transition:
     border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
     color 160ms cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 1px 2px rgba(12, 25, 20, 0.04);
+  box-shadow: 0 1px 2px rgba(20, 24, 31, 0.04);
 }
 
 .afyvia-command-bar-trigger:focus-visible {
@@ -662,9 +665,9 @@ html.dark .afyvia-workspace-root,
 
 @media (hover: hover) {
   .afyvia-command-bar-trigger:hover {
-    border-color: var(--admin-accent, #0a6350);
+    border-color: var(--admin-accent, #1b3a63);
     background: var(--admin-card, #ffffff);
-    color: var(--admin-text, #0c1914);
+    color: var(--admin-text, #14181f);
   }
 }
 
@@ -690,12 +693,12 @@ html.dark .afyvia-workspace-root,
   height: 22px;
   padding: 0 5px;
   border-radius: 6px;
-  border: 1px solid var(--admin-border-2, #9fb0a8);
-  background: var(--admin-inset, #eef3f0);
+  border: 1px solid var(--admin-border-2, #c4bbb0);
+  background: var(--admin-inset, #f2ede4);
   font-family: inherit;
   font-size: 11px;
   font-weight: 600;
-  color: var(--admin-text-soft, #51645c);
+  color: var(--admin-text-soft, #545961);
 }
 
 /* Command Center Dialog Modal */
@@ -707,11 +710,11 @@ html.dark .afyvia-workspace-root,
   width: min(640px, calc(100% - 24px));
   max-width: 100%;
   max-height: 84dvh;
-  border: 1px solid var(--admin-border-2, #9fb0a8);
+  border: 1px solid var(--admin-border-2, #c4bbb0);
   border-radius: 16px;
   background: var(--admin-panel, #ffffff);
-  color: var(--admin-text, #0c1914);
-  box-shadow: 0 20px 56px -12px rgba(12, 25, 20, 0.28);
+  color: var(--admin-text, #14181f);
+  box-shadow: 0 20px 56px -12px rgba(20, 24, 31, 0.24);
   overflow: hidden;
   z-index: 60;
 }
@@ -724,7 +727,7 @@ html.dark .afyvia-workspace-root,
 }
 
 .afyvia-command-dialog::backdrop {
-  background: rgba(11, 17, 16, 0.62);
+  background: rgba(11, 15, 20, 0.56);
 }
 
 .afyvia-command-card {
@@ -738,7 +741,7 @@ html.dark .afyvia-workspace-root,
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  border-bottom: 1px solid var(--admin-border, #d1dad6);
+  border-bottom: 1px solid var(--admin-border, #e2dcd0);
 }
 
 @media (min-width: 640px) {
@@ -755,13 +758,13 @@ html.dark .afyvia-workspace-root,
   background: transparent;
   font-size: 16px;
   font-weight: 500;
-  color: var(--admin-text, #0c1914);
+  color: var(--admin-text, #14181f);
   outline: none;
   min-height: 40px;
 }
 
 .afyvia-command-input::placeholder {
-  color: var(--admin-text-soft, #51645c);
+  color: var(--admin-text-soft, #545961);
   font-weight: 400;
 }
 
@@ -773,7 +776,7 @@ html.dark .afyvia-workspace-root,
   min-width: 44px;
   min-height: 44px;
   border-radius: 10px;
-  color: var(--admin-text-soft, #51645c);
+  color: var(--admin-text-soft, #545961);
   cursor: pointer;
   flex-shrink: 0;
   transition:
@@ -790,8 +793,8 @@ html.dark .afyvia-workspace-root,
 @media (hover: hover) {
   .afyvia-command-clear-btn:hover,
   .afyvia-command-close-btn:hover {
-    background: var(--admin-hover, #eaf0ed);
-    color: var(--admin-text, #0c1914);
+    background: var(--admin-hover, #efeae0);
+    color: var(--admin-text, #14181f);
   }
 }
 
@@ -830,17 +833,17 @@ html.dark .afyvia-workspace-root,
   padding: 10px 12px;
   border-radius: 12px;
   cursor: pointer;
-  color: var(--admin-text, #0c1914);
+  color: var(--admin-text, #14181f);
   transition: background-color 100ms ease;
 }
 
 .afyvia-command-item.selected {
-  background: var(--admin-hover, #eaf0ed);
+  background: var(--admin-hover, #efeae0);
 }
 
 @media (hover: hover) {
   .afyvia-command-item:hover {
-    background: var(--admin-hover, #eaf0ed);
+    background: var(--admin-hover, #efeae0);
   }
 }
 
@@ -850,13 +853,13 @@ html.dark .afyvia-workspace-root,
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: var(--admin-inset, #eef3f0);
-  color: var(--admin-accent-text, #084c3f);
+  background: var(--admin-inset, #f2ede4);
+  color: var(--admin-accent-text, #1b3a63);
   flex-shrink: 0;
 }
 
 .afyvia-command-item.selected .afyvia-command-item-icon {
-  background: var(--admin-accent, #0a6350);
+  background: var(--admin-accent, #1b3a63);
   color: var(--admin-btn-fg, #ffffff);
 }
 
@@ -874,7 +877,7 @@ html.dark .afyvia-workspace-root,
 
 .afyvia-command-item-desc {
   font-size: 12px;
-  color: var(--admin-text-muted, #3c4f47);
+  color: var(--admin-text-muted, #404652);
   line-height: 1.4;
   margin-top: 2px;
   display: -webkit-box;
@@ -899,8 +902,8 @@ html.dark .afyvia-workspace-root,
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  background: var(--admin-accent-soft, #e3f1ed);
-  color: var(--admin-accent-text, #084c3f);
+  background: var(--admin-accent-soft, #e8eff7);
+  color: var(--admin-accent-text, #1b3a63);
   flex-shrink: 0;
   white-space: nowrap;
 }
@@ -918,7 +921,7 @@ html.dark .afyvia-workspace-root,
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  color: var(--admin-text-soft, #51645c);
+  color: var(--admin-text-soft, #545961);
   opacity: 1;
   transition:
     opacity 120ms ease,
@@ -947,13 +950,13 @@ html.dark .afyvia-workspace-root,
 }
 
 .afyvia-command-pin-btn.pinned {
-  color: var(--admin-accent-text, #084c3f);
+  color: var(--admin-accent-text, #1b3a63);
 }
 
 .afyvia-command-enter-hint {
   display: none;
   place-items: center;
-  color: var(--admin-text-soft, #51645c);
+  color: var(--admin-text-soft, #545961);
 }
 
 @media (min-width: 640px) {
@@ -966,16 +969,16 @@ html.dark .afyvia-workspace-root,
   margin: 12px 12px 4px;
   padding: 14px 16px;
   border-radius: 12px;
-  background: var(--admin-card-2, #eaf0ed);
-  border: 1px solid var(--admin-border-2, #9fb0a8);
+  background: var(--admin-card-2, #efeae0);
+  border: 1px solid var(--admin-border-2, #c4bbb0);
 }
 
 .afyvia-assist-spinner {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  border: 2px solid var(--admin-border-2, #9fb0a8);
-  border-top-color: var(--admin-accent, #0a6350);
+  border: 2px solid var(--admin-border-2, #c4bbb0);
+  border-top-color: var(--admin-accent, #1b3a63);
   animation: afyviaNavSpin 650ms linear infinite;
   flex-shrink: 0;
 }
@@ -983,7 +986,7 @@ html.dark .afyvia-workspace-root,
 .afyvia-command-empty {
   padding: 28px 16px;
   text-align: center;
-  color: var(--admin-text, #0c1914);
+  color: var(--admin-text, #14181f);
 }
 
 .afyvia-command-footer {
@@ -992,8 +995,8 @@ html.dark .afyvia-workspace-root,
   justify-content: space-between;
   gap: 12px;
   padding: 10px 16px;
-  border-top: 1px solid var(--admin-border, #d1dad6);
-  background: var(--admin-inset, #eef3f0);
+  border-top: 1px solid var(--admin-border, #e2dcd0);
+  background: var(--admin-inset, #f2ede4);
 }
 
 /* ============================================================
@@ -1028,7 +1031,7 @@ html.dark .afyvia-workspace-root,
   height: 12px;
   margin-top: -6px;
   border-radius: 50%;
-  border: 2px solid var(--admin-accent, #0a6350);
+  border: 2px solid var(--admin-accent, #1b3a63);
   border-top-color: transparent;
   animation: afyviaNavSpin 600ms linear infinite;
 }
@@ -1042,7 +1045,7 @@ html.dark .afyvia-workspace-root,
 .afyvia-nav-progress-indicator {
   width: 100%;
   height: 100%;
-  background: var(--admin-accent, #0a6350);
+  background: var(--admin-accent, #1b3a63);
   animation: navProgressIndeterminate 1.2s infinite ease-in-out;
   transform-origin: 0% 50%;
 }
@@ -1073,9 +1076,9 @@ html.dark .afyvia-workspace-root,
   padding: 6px 10px;
   margin-bottom: 16px;
   border-radius: 12px;
-  border: 1px solid var(--admin-border, #d1dad6);
+  border: 1px solid var(--admin-border, #e2dcd0);
   background: var(--admin-panel, #ffffff);
-  box-shadow: 0 1px 2px rgba(12, 25, 20, 0.04);
+  box-shadow: 0 1px 2px rgba(20, 24, 31, 0.04);
 }
 
 @media (min-width: 640px) {
@@ -1093,9 +1096,9 @@ html.dark .afyvia-workspace-root,
   min-height: 44px;
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid var(--admin-border-2, #9fb0a8);
+  border: 1px solid var(--admin-border-2, #c4bbb0);
   background: var(--admin-card, #ffffff);
-  color: var(--admin-text, #0c1914);
+  color: var(--admin-text, #14181f);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -1115,21 +1118,21 @@ html.dark .afyvia-workspace-root,
 
 @media (hover: hover) {
   .afyvia-context-chip:hover {
-    background: var(--admin-hover, #eaf0ed);
-    border-color: var(--admin-accent, #0a6350);
-    color: var(--admin-accent-text, #084c3f);
+    background: var(--admin-hover, #efeae0);
+    border-color: var(--admin-accent, #1b3a63);
+    color: var(--admin-accent-text, #1b3a63);
   }
 }
 
 .afyvia-context-chip.primary {
-  background: var(--admin-accent-soft, #e3f1ed);
-  border-color: var(--admin-accent, #0a6350);
-  color: var(--admin-accent-text, #084c3f);
+  background: var(--admin-accent-soft, #e8eff7);
+  border-color: var(--admin-accent, #1b3a63);
+  color: var(--admin-accent-text, #1b3a63);
 }
 
 .afyvia-context-chip.subtle {
   background: transparent;
-  border-color: var(--admin-border, #d1dad6);
+  border-color: var(--admin-border, #e2dcd0);
 }
 
 .afyvia-context-dropdown {
@@ -1140,8 +1143,8 @@ html.dark .afyvia-workspace-root,
   padding: 6px;
   border-radius: 12px;
   background: var(--admin-panel, #ffffff);
-  border: 1px solid var(--admin-border-2, #9fb0a8);
-  box-shadow: 0 12px 32px -8px rgba(12, 25, 20, 0.22);
+  border: 1px solid var(--admin-border-2, #c4bbb0);
+  box-shadow: 0 12px 32px -8px rgba(20, 24, 31, 0.18);
   z-index: 40;
 }
 
@@ -1152,7 +1155,7 @@ html.dark .afyvia-workspace-root,
   min-height: 44px;
   padding: 8px 10px;
   border-radius: 8px;
-  color: var(--admin-text, #0c1914);
+  color: var(--admin-text, #14181f);
   text-decoration: none;
   transition: background-color 100ms ease;
 }
@@ -1164,7 +1167,7 @@ html.dark .afyvia-workspace-root,
 
 @media (hover: hover) {
   .afyvia-context-dropdown-item:hover {
-    background: var(--admin-hover, #eaf0ed);
+    background: var(--admin-hover, #efeae0);
   }
 }
 
@@ -1179,7 +1182,7 @@ html.dark .afyvia-workspace-root,
   right: 0;
   z-index: 45;
   background: var(--admin-panel, #ffffff);
-  border-top: 1px solid var(--admin-border-2, #9fb0a8);
+  border-top: 1px solid var(--admin-border-2, #c4bbb0);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -1200,7 +1203,7 @@ html.dark .afyvia-workspace-root,
   min-width: 0;
   min-height: 56px;
   padding: 6px 2px;
-  color: var(--admin-text-soft, #51645c);
+  color: var(--admin-text-soft, #545961);
   text-decoration: none;
   background: transparent;
   border: 0;
@@ -1218,13 +1221,13 @@ html.dark .afyvia-workspace-root,
 }
 
 .afyvia-dock-item.active {
-  color: var(--admin-accent-text, #084c3f);
+  color: var(--admin-accent-text, #1b3a63);
   font-weight: 700;
 }
 
 @media (hover: hover) {
   .afyvia-dock-item:hover {
-    color: var(--admin-accent-text, #084c3f);
+    color: var(--admin-accent-text, #1b3a63);
   }
 }
 
@@ -1275,9 +1278,9 @@ html.dark .afyvia-workspace-root,
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: var(--admin-accent, #0a6350);
+  background: var(--admin-accent, #1b3a63);
   color: var(--admin-btn-fg, #ffffff);
-  box-shadow: 0 4px 12px rgba(10, 99, 80, 0.28);
+  box-shadow: 0 4px 12px rgba(27, 58, 99, 0.24);
 }
 
 /* Mobile Slide-Up Sheet */
@@ -1290,17 +1293,17 @@ html.dark .afyvia-workspace-root,
   max-width: 100%;
   max-height: 85dvh;
   border: 0;
-  border-top: 1px solid var(--admin-border-2, #9fb0a8);
+  border-top: 1px solid var(--admin-border-2, #c4bbb0);
   border-radius: 20px 20px 0 0;
   background: var(--admin-panel, #ffffff);
-  color: var(--admin-text, #0c1914);
-  box-shadow: 0 -12px 40px rgba(12, 25, 20, 0.24);
+  color: var(--admin-text, #14181f);
+  box-shadow: 0 -12px 40px rgba(20, 24, 31, 0.22);
   z-index: 55;
   overflow: hidden;
 }
 
 .afyvia-mobile-sheet::backdrop {
-  background: rgba(11, 17, 16, 0.62);
+  background: rgba(11, 15, 20, 0.56);
 }
 
 .afyvia-mobile-sheet-content {
@@ -1315,7 +1318,7 @@ html.dark .afyvia-workspace-root,
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  border-bottom: 1px solid var(--admin-border, #d1dad6);
+  border-bottom: 1px solid var(--admin-border, #e2dcd0);
 }
 
 .afyvia-mobile-sheet-close {
@@ -1326,9 +1329,9 @@ html.dark .afyvia-workspace-root,
   min-width: 44px;
   min-height: 44px;
   border-radius: 12px;
-  color: var(--admin-text-muted, #3c4f47);
-  background: var(--admin-inset, #eef3f0);
-  border: 1px solid var(--admin-border, #d1dad6);
+  color: var(--admin-text-muted, #404652);
+  background: var(--admin-inset, #f2ede4);
+  border: 1px solid var(--admin-border, #e2dcd0);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -1353,7 +1356,7 @@ html.dark .afyvia-workspace-root,
   min-height: 48px;
   padding: 10px 12px;
   border-radius: 12px;
-  color: var(--admin-text, #0c1914);
+  color: var(--admin-text, #14181f);
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
@@ -1366,21 +1369,21 @@ html.dark .afyvia-workspace-root,
 }
 
 .afyvia-sheet-link.active {
-  background: var(--admin-accent-soft, #e3f1ed);
-  color: var(--admin-accent-text, #084c3f);
+  background: var(--admin-accent-soft, #e8eff7);
+  color: var(--admin-accent-text, #1b3a63);
   font-weight: 600;
 }
 
 @media (hover: hover) {
   .afyvia-sheet-link:hover {
-    background: var(--admin-hover, #eaf0ed);
-    color: var(--admin-accent-text, #084c3f);
+    background: var(--admin-hover, #efeae0);
+    color: var(--admin-accent-text, #1b3a63);
   }
 }
 
 .afyvia-mobile-sheet-footer {
   padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid var(--admin-border, #d1dad6);
+  border-top: 1px solid var(--admin-border, #e2dcd0);
   background: var(--admin-card, #ffffff);
 }
 
@@ -1390,7 +1393,8 @@ html.dark .afyvia-command-dialog,
 [data-theme="dark"] .afyvia-command-dialog {
   background: var(--admin-panel, #11161e);
   color: var(--admin-text, #f1f5f9);
-  border-color: var(--admin-border-2, rgba(148, 163, 184, 0.28));
+  border-color: var(--admin-border-2, #425066);
+  box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   color-scheme: dark;
 }
 
@@ -1400,7 +1404,8 @@ html.dark .afyvia-mobile-sheet,
 [data-theme="dark"] .afyvia-mobile-sheet {
   background: var(--admin-panel, #11161e);
   color: var(--admin-text, #f1f5f9);
-  border-color: var(--admin-border-2, rgba(148, 163, 184, 0.28));
+  border-color: var(--admin-border-2, #425066);
+  box-shadow: 0 -20px 48px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   color-scheme: dark;
 }
 
@@ -1409,7 +1414,7 @@ html[data-admin-theme="dark"] .afyvia-mobile-sheet-footer,
 html.dark .afyvia-mobile-sheet-footer,
 [data-theme="dark"] .afyvia-mobile-sheet-footer {
   background: var(--admin-card, #161d27);
-  border-color: var(--admin-border, rgba(148, 163, 184, 0.16));
+  border-color: var(--admin-border, #273140);
 }
 
 html[data-theme="dark"] .afyvia-command-footer,
@@ -1417,7 +1422,7 @@ html[data-admin-theme="dark"] .afyvia-command-footer,
 html.dark .afyvia-command-footer,
 [data-theme="dark"] .afyvia-command-footer {
   background: var(--admin-inset, #1b2430);
-  border-color: var(--admin-border, rgba(148, 163, 184, 0.16));
+  border-color: var(--admin-border, #273140);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1425,7 +1430,8 @@ html.dark .afyvia-command-footer,
     .afyvia-command-dialog {
     background: var(--admin-panel, #11161e);
     color: var(--admin-text, #f1f5f9);
-    border-color: var(--admin-border-2, rgba(148, 163, 184, 0.28));
+    border-color: var(--admin-border-2, #425066);
+    box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     color-scheme: dark;
   }
 
@@ -1433,20 +1439,21 @@ html.dark .afyvia-command-footer,
     .afyvia-mobile-sheet {
     background: var(--admin-panel, #11161e);
     color: var(--admin-text, #f1f5f9);
-    border-color: var(--admin-border-2, rgba(148, 163, 184, 0.28));
+    border-color: var(--admin-border-2, #425066);
+    box-shadow: 0 -20px 48px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     color-scheme: dark;
   }
 
   html:not([data-theme="light"]):not([data-admin-theme="light"])
     .afyvia-mobile-sheet-footer {
     background: var(--admin-card, #161d27);
-    border-color: var(--admin-border, rgba(148, 163, 184, 0.16));
+    border-color: var(--admin-border, #273140);
   }
 
   html:not([data-theme="light"]):not([data-admin-theme="light"])
     .afyvia-command-footer {
     background: var(--admin-inset, #1b2430);
-    border-color: var(--admin-border, rgba(148, 163, 184, 0.16));
+    border-color: var(--admin-border, #273140);
   }
 }
 

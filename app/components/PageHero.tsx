@@ -22,7 +22,7 @@ export default function PageHero({
   const homeHref = tenantHref(slug, "/");
 
   return (
-    <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 pb-8 pt-24 text-[var(--text-primary)] sm:px-6 sm:pb-12 sm:pt-32 lg:px-8">
+    <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 pb-10 pt-24 text-[var(--text-primary)] sm:px-6 sm:pb-14 sm:pt-32 lg:px-8">
       <div className="mx-auto max-w-6xl">
         {crumbs && crumbs.length > 0 ? (
           <nav aria-label="Breadcrumb" className="mb-4 sm:mb-5">
@@ -62,20 +62,21 @@ export default function PageHero({
         ) : null}
 
         {eyebrow ? (
-          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+          <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--accent-warm)]">
+            <span className="h-px w-5 bg-[var(--accent-warm)]/60" aria-hidden="true" />
             {eyebrow}
           </p>
         ) : null}
 
         <h1
-          className="mt-2 max-w-3xl text-balance text-[clamp(2rem,4.5vw,3rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-[var(--text-primary)]"
+          className="mt-2.5 max-w-3xl text-balance text-[clamp(2.1rem,4.6vw,3.35rem)] font-medium leading-[1.06] tracking-[-0.028em] text-[var(--text-primary)]"
           style={{ fontFamily: "var(--font-display), serif" }}
         >
           {title}
         </h1>
 
         {description ? (
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+          <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-[var(--text-secondary)]">
             {description}
           </p>
         ) : null}

@@ -219,7 +219,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--brand)]"
                   >
-                    <Navigation className="h-3 w-3 text-teal-700 dark:text-teal-200" /> Get directions ↗
+                    <Navigation className="h-3 w-3 text-[var(--brand-primary)]" /> Get directions ↗
                   </a>
                 )}
               </div>

@@ -25,21 +25,21 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_STYLES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] border border-transparent shadow-[var(--elev-1)] [@media(hover:hover)]:hover:bg-[var(--brand-primary-hover)]",
+    "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] border border-transparent shadow-[var(--elev-1)] [@media(hover:hover)]:hover:bg-[var(--brand-primary-hover)] [@media(hover:hover)]:hover:shadow-[var(--elev-2)]",
   secondary:
-    "bg-[var(--brand-soft)] text-[var(--brand-primary)] border border-transparent [@media(hover:hover)]:hover:bg-[var(--brand-soft-strong)]",
+    "bg-[var(--brand-soft)] text-[var(--brand-primary)] border border-[color-mix(in_srgb,var(--brand-primary)_14%,transparent)] [@media(hover:hover)]:hover:bg-[var(--brand-soft-strong)]",
   outline:
-    "bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-control)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)]",
+    "bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-control)] shadow-[var(--elev-0)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)] [@media(hover:hover)]:hover:border-[var(--border-strong)]",
   ghost:
     "bg-transparent text-[var(--text-secondary)] border border-transparent [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)] [@media(hover:hover)]:hover:text-[var(--text-primary)]",
   danger:
-    "bg-[var(--status-danger-solid)] text-white border border-transparent shadow-[var(--elev-1)] [@media(hover:hover)]:hover:opacity-90",
+    "bg-[var(--status-danger-solid)] text-white border border-transparent shadow-[var(--elev-1)] [@media(hover:hover)]:hover:opacity-92",
 };
 
 const SIZE_STYLES: Record<ButtonSize, string> = {
-  sm: "min-h-11 sm:min-h-9 px-3.5 text-xs gap-1.5 rounded-[var(--radius-sm)]",
-  md: "min-h-12 sm:min-h-10 px-4 text-sm gap-2 rounded-[var(--radius-md)]",
-  lg: "min-h-12 px-5 text-sm sm:text-base gap-2.5 rounded-[var(--radius-md)]",
+  sm: "min-h-11 sm:min-h-9 px-3.5 text-xs gap-1.5 rounded-[var(--radius-sm)] tracking-[-0.005em]",
+  md: "min-h-12 sm:min-h-10 px-4 text-sm gap-2 rounded-[var(--radius-md)] tracking-[-0.008em]",
+  lg: "min-h-12 px-6 text-sm sm:text-base gap-2.5 rounded-[var(--radius-md)] tracking-[-0.01em]",
 };
 
 export function Button({

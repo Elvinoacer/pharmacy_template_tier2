@@ -135,7 +135,7 @@ export function PatientContactModal({
         {/* Header */}
         <div className="flex items-start justify-between border-b border-[var(--admin-border)] pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-[var(--brand-primary-hover)] text-white shadow-sm">
               <MessageSquare className="h-5 w-5" />
             </div>
             <div>

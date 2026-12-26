@@ -133,7 +133,7 @@ export function OrderSettleActions({
           <button
             type="button"
             onClick={() => setStkOpen((v) => !v)}
-            className="block w-full text-xs font-semibold text-teal-700 hover:underline"
+            className="block w-full text-xs font-semibold text-[var(--brand-primary)] hover:underline"
           >
             {stkOpen ? "Hide payment panel" : "IntaSend payment (M-Pesa / Card)…"}
           </button>

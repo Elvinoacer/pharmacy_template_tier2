@@ -34,11 +34,16 @@ export default async function ServicesPage({
           <PageHead
             kicker="Appointments"
             title="Services"
+            lede="Screenings, vaccines, and pharmacist consultations nearby."
             aside={
               <Link className={listStyles.textLink} href="/medicines">
                 Medicines
               </Link>
             }
+            media={{
+              src: "/images/studio/care-preventive.webp",
+              alt: "Preventive care and wellness instruments",
+            }}
           />
           <ServicesDirectory services={services} initialQuery={q} initialBookable={bookable} initialLocation={origin} />
         </div>

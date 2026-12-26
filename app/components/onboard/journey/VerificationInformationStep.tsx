@@ -16,7 +16,6 @@ import {
   Loader2,
   Save,
   ShieldCheck,
-  Sparkles,
   UploadCloud,
   UserRound,
   Zap,
@@ -77,7 +76,7 @@ function SectionHeading({
 }) {
   return (
     <div className="flex items-start gap-3 mb-3 pt-2">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-500/10 text-teal-700 dark:text-teal-300">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
         {icon}
       </span>
       <div>
@@ -310,7 +309,7 @@ export function VerificationInformationStep({
       {/* Energetic Milestone Encouragement Banner */}
       <div className={polish.energeticBanner} role="status">
         <span className={polish.energeticIcon}>
-          <Sparkles className="h-4 w-4" aria-hidden />
+          <ShieldCheck className="h-4 w-4" aria-hidden />
         </span>
         <span className={polish.energeticText}>{subStepEncouragement}</span>
       </div>
@@ -350,12 +349,12 @@ export function VerificationInformationStep({
               ========================================================================= */}
           {subStep === 1 && (
             <div className={polish.subStepCard}>
-              <div className="mb-4 p-3.5 rounded-xl bg-teal-500/10 border border-teal-500/25">
-                <span className="flex items-center gap-1.5 text-xs font-bold text-teal-800 dark:text-teal-200">
-                  <ShieldCheck size={14} className="text-teal-600 dark:text-teal-400" />
+              <div className="mb-4 p-3.5 rounded-xl bg-[var(--brand-soft)] border border-[var(--brand-soft-strong)]">
+                <span className="flex items-center gap-1.5 text-xs font-bold text-[var(--brand-primary)]">
+                  <ShieldCheck size={14} className="text-[var(--brand-primary)]" />
                   Upload at least 1 document to qualify
                 </span>
-                <p className="mt-1 text-xs text-teal-900/80 dark:text-teal-300/80 leading-relaxed">
+                <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">
                   Provide either your <strong>PPB Premises / Practice Licence</strong> OR your <strong>Business Registration Certificate / CR12</strong>. Both are accepted! Numbers will be extracted by our intake reviewers if left blank.
                 </p>
               </div>
@@ -372,8 +371,8 @@ export function VerificationInformationStep({
                   </p>
 
                   {licenseDocumentUrl ? (
-                    <div className="flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-2.5">
-                      <div className="relative h-12 w-12 overflow-hidden rounded-lg border border-emerald-500/20 bg-black/5 shrink-0">
+                    <div className="flex items-center gap-2.5 rounded-xl border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] bg-[var(--status-success-soft)] p-2.5">
+                      <div className="relative h-12 w-12 overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--status-success)_28%,transparent)] bg-black/5 shrink-0">
                         <img
                           src={previewSrc(pharmacy.id, "license", licensePreviewVersion)}
                           alt="Licence preview"
@@ -381,10 +380,10 @@ export function VerificationInformationStep({
                         />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className="flex items-center gap-1 text-xs font-bold text-emerald-800 dark:text-emerald-200">
-                          <FileCheck2 size={13} className="text-emerald-600" /> Uploaded
+                        <span className="flex items-center gap-1 text-xs font-bold text-[var(--status-success)]">
+                          <FileCheck2 size={13} className="text-[var(--status-success)]" /> Uploaded
                         </span>
-                        <span className="text-[10px] text-emerald-900/70 dark:text-emerald-300/70 block truncate">
+                        <span className="text-[10px] text-[var(--text-secondary)] block truncate">
                           Secure private storage
                         </span>
                       </div>
@@ -436,8 +435,8 @@ export function VerificationInformationStep({
                   </p>
 
                   {businessDocumentUrl ? (
-                    <div className="flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-2.5">
-                      <div className="relative h-12 w-12 overflow-hidden rounded-lg border border-emerald-500/20 bg-black/5 shrink-0">
+                    <div className="flex items-center gap-2.5 rounded-xl border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] bg-[var(--status-success-soft)] p-2.5">
+                      <div className="relative h-12 w-12 overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--status-success)_28%,transparent)] bg-black/5 shrink-0">
                         <img
                           src={previewSrc(pharmacy.id, "business", businessPreviewVersion)}
                           alt="Business doc preview"
@@ -445,10 +444,10 @@ export function VerificationInformationStep({
                         />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className="flex items-center gap-1 text-xs font-bold text-emerald-800 dark:text-emerald-200">
-                          <FileCheck2 size={13} className="text-emerald-600" /> Uploaded
+                        <span className="flex items-center gap-1 text-xs font-bold text-[var(--status-success)]">
+                          <FileCheck2 size={13} className="text-[var(--status-success)]" /> Uploaded
                         </span>
-                        <span className="text-[10px] text-emerald-900/70 dark:text-emerald-300/70 block truncate">
+                        <span className="text-[10px] text-[var(--text-secondary)] block truncate">
                           Secure private storage
                         </span>
                       </div>
@@ -748,7 +747,7 @@ export function VerificationInformationStep({
                     <span className="text-[var(--muted)]">Premises Licence Doc:</span>
                     <span className="font-semibold">
                       {licenseDocumentUrl ? (
-                        <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                        <span className="text-[var(--status-success)] flex items-center gap-1">
                           <CheckCircle2 size={12} /> Document on file
                         </span>
                       ) : (
@@ -760,7 +759,7 @@ export function VerificationInformationStep({
                     <span className="text-[var(--muted)]">Business Registration Doc:</span>
                     <span className="font-semibold">
                       {businessDocumentUrl ? (
-                        <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                        <span className="text-[var(--status-success)] flex items-center gap-1">
                           <CheckCircle2 size={12} /> Document on file
                         </span>
                       ) : (
@@ -778,7 +777,7 @@ export function VerificationInformationStep({
               </div>
 
               {/* Mandatory Authority Declaration */}
-              <section className="rounded-2xl border border-teal-500/30 bg-teal-500/10 p-4">
+              <section className="rounded-2xl border border-[var(--brand-soft-strong)] bg-[var(--brand-soft)] p-4">
                 <label className="flex items-start gap-3 cursor-pointer">
                   <input
                     type="checkbox"
@@ -792,7 +791,7 @@ export function VerificationInformationStep({
                     className="mt-1 h-4 w-4 rounded border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] text-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)] focus:ring-offset-2"
                   />
                   <div className="text-xs leading-relaxed text-[var(--foreground)]">
-                    <strong className="block text-sm font-bold text-teal-950 dark:text-teal-100">
+                    <strong className="block text-sm font-bold text-[var(--brand-primary)]">
                       Applicant Authority Declaration (Required)
                     </strong>
                     I confirm that I am authorised to register and represent this pharmacy on the Afyvia Network, and that the information provided is accurate to the best of my knowledge.

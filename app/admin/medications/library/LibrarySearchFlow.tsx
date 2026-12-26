@@ -197,7 +197,7 @@ export function LibrarySearchFlow() {
                           const image = event.currentTarget;
                           if (image.dataset.fallbackApplied === "true") return;
                           image.dataset.fallbackApplied = "true";
-                          image.src = "/images/care/medicine-still-life.png";
+                          image.src = "/images/studio/story-search-stock.webp";
                           image.className = "h-full w-full object-cover";
                         }}
                       />

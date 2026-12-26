@@ -16,7 +16,7 @@ import {
   PackageSearch,
   Pill,
   ShieldAlert,
-  Sparkles,
+  Stethoscope,
   Zap,
 } from "lucide-react";
 
@@ -114,7 +114,7 @@ export default async function TopicalTreatmentsPage() {
                   </div>
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-[#0c1914]/80 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white  sm:bottom-4 sm:left-4 sm:text-xs">
+                <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-[#0b0f14]/82 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white sm:bottom-4 sm:left-4">
                   Skin-applied medicines
                 </span>
               </div>
@@ -209,8 +209,8 @@ export default async function TopicalTreatmentsPage() {
                     href="/how-do-you-feel"
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)]"
                   >
-                    <Sparkles className="h-4 w-4" />
-                    AI symptom check
+                    <Stethoscope className="h-4 w-4" />
+                    Symptom check
                   </Link>
                 </div>
               </div>
@@ -285,13 +285,13 @@ export default async function TopicalTreatmentsPage() {
             </div>
 
             <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
-              <article className="rounded-3xl border border-emerald-700/60 dark:border-emerald-200/50 bg-[var(--bg-surface)] p-4 shadow-sm sm:p-5">
+              <article className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-5">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-700 text-white">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)]">
                     <CheckCircle2 className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-200 sm:text-xs">
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-primary)]">
                       Usually suitable for self-care
                     </p>
                     <h3 className="mt-0.5 text-base font-bold text-[var(--text-primary)]">Mild, familiar problems</h3>
@@ -300,7 +300,7 @@ export default async function TopicalTreatmentsPage() {
                 <ul className="mt-4 space-y-2.5">
                   {otcGuidance.selfCareAppropriate.map((item, index) => (
                     <li key={index} className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand-primary)]" />
                       <span>{item}</span>
                     </li>
                   ))}

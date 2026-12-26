@@ -23,6 +23,7 @@ tsconfig.tsbuildinfo
 landing_page_designs/
 public/images/*
 !public/images/care/
+!public/images/studio/
 !public/images/afyvia_bg_mobile.jpg
 !public/images/afyvia_bg_pc.webp
 header_white_bg.png

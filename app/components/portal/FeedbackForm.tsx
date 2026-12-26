@@ -22,19 +22,19 @@ const TYPES = [
 const COLOR_MAP: Record<string, { active: string; idle: string }> = {
   amber: {
     active: "border-amber-400 bg-amber-50 text-amber-700",
-    idle: "border-[#e3ebe6] hover:border-amber-300 text-[#5a6b62]",
+    idle: "border-[var(--border-subtle)] hover:border-amber-300 text-[var(--text-secondary)]",
   },
   blue: {
     active: "border-blue-400 bg-blue-50 text-blue-700",
-    idle: "border-[#e3ebe6] hover:border-blue-300 text-[#5a6b62]",
+    idle: "border-[var(--border-subtle)] hover:border-blue-300 text-[var(--text-secondary)]",
   },
   rose: {
     active: "border-rose-400 bg-rose-50 text-rose-700",
-    idle: "border-[#e3ebe6] hover:border-rose-300 text-[#5a6b62]",
+    idle: "border-[var(--border-subtle)] hover:border-rose-300 text-[var(--text-secondary)]",
   },
   emerald: {
-    active: "border-emerald-400 bg-emerald-50 text-emerald-700",
-    idle: "border-[#e3ebe6] hover:border-emerald-300 text-[#5a6b62]",
+    active: "border-[var(--status-success)] bg-[var(--status-success-soft)] text-[var(--status-success)]",
+    idle: "border-[var(--border-subtle)] hover:border-[var(--status-success)]/50 text-[var(--text-secondary)]",
   },
 };
 
@@ -53,7 +53,7 @@ export default function FeedbackForm() {
         </div>
       )}
       {state?.success && (
-        <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-700">
+        <div className="flex items-start gap-2 rounded-xl border border-[var(--status-success)]/30 bg-[var(--status-success-soft)] px-3 py-2.5 text-sm text-[var(--status-success)]">
           <Check className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{state.success}</span>
         </div>
@@ -105,7 +105,7 @@ export default function FeedbackForm() {
               </button>
             );
           })}
-          <span className="ml-2 text-sm font-medium text-[#5a6b62]">
+          <span className="ml-2 text-sm font-medium text-[var(--text-secondary)]">
             {rating}/5
           </span>
         </div>
@@ -114,7 +114,7 @@ export default function FeedbackForm() {
 
       {/* Title */}
       <label className="block">
-        <span className="label-premium">Title <span className="text-[#8a9a92]">(optional)</span></span>
+        <span className="label-premium">Title <span className="text-[var(--text-tertiary)]">(optional)</span></span>
         <input
           name="title"
           placeholder="Briefly summarise your feedback"

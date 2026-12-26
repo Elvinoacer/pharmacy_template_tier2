@@ -294,7 +294,7 @@ export default function Navbar({
   const PortalIcon = CTA_ICON[portalCta.kind];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -416,18 +416,21 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Main navigation bar — solid opaque high-contrast clinical surface */}
+      {/* Main navigation bar — warm translucent porcelain on scroll */}
       <div
         data-care-header-surface
-        className={`border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-shadow duration-200 ${
-          scrolled ? "shadow-[var(--elev-2)]" : "shadow-none"
+        data-scrolled={scrolled ? "true" : "false"}
+        className={`border-b text-[var(--text-primary)] transition-[background-color,border-color,box-shadow] duration-200 ${
+          scrolled
+            ? "border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]"
+            : "border-[var(--border-subtle)]/75 bg-[var(--bg-surface)] shadow-none"
         }`}
       >
         <div className="mx-auto flex h-14 max-w-7xl min-w-0 items-center gap-2 px-3 sm:h-16 sm:gap-3 sm:px-6 lg:px-8">
           {/* Brand mark */}
           <Link
             href={isPlatform ? "/" : `/p/${slug}`}
-            className="flex min-h-[44px] min-w-0 shrink items-center gap-2.5 rounded-xl pr-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)] sm:gap-3 lg:shrink-0"
+            className="flex min-h-[44px] min-w-0 shrink items-center gap-2.5 rounded-xl pr-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-focus,var(--brand-primary))] sm:gap-3 lg:shrink-0"
             aria-label={`${brandLabel} home`}
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] p-1.5 sm:h-11 sm:w-11">
@@ -435,14 +438,14 @@ export default function Navbar({
             </span>
             <span className="flex min-w-0 flex-col leading-none">
               <span
-                className="truncate text-[17px] font-semibold tracking-tight text-[var(--text-primary)] sm:text-xl"
+                className="truncate text-[17px] font-medium tracking-[-0.02em] text-[var(--text-primary)] sm:text-xl"
                 style={{ fontFamily: "var(--font-display), serif" }}
                 title={brandLabel}
               >
                 {brandLabel}
               </span>
               <span
-                className="mt-1 truncate text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--brand-primary)]"
+                className="mt-1 truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-warm)] sm:text-[11px]"
                 title={brandMeta}
               >
                 {brandMeta}
@@ -452,15 +455,15 @@ export default function Navbar({
 
           {/* Desktop primary navigation — patient-first hierarchy */}
           <nav
-            className="ml-4 hidden min-w-0 flex-1 items-center gap-1 lg:flex xl:ml-6"
+            className="ml-4 hidden min-w-0 flex-1 items-center gap-0.5 lg:flex xl:ml-8"
             aria-label="Main navigation"
           >
             <Link
               href={withBase("/medicines")}
-              className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors ${
+              className={`inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-lg px-3 text-[13.5px] transition-colors ${
                 isActive("/medicines")
-                  ? "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
-                  : "text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--brand-primary)]"
+                  ? "bg-[var(--brand-soft)] font-semibold text-[var(--brand-primary)]"
+                  : "font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--brand-primary)]"
               }`}
             >
               Medicines
@@ -469,10 +472,10 @@ export default function Navbar({
             {isPlatform ? (
               <Link
                 href="/pharmacies"
-                className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors ${
+                className={`inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-lg px-3 text-[13.5px] transition-colors ${
                   isActive("/pharmacies")
-                    ? "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
-                    : "text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--brand-primary)]"
+                    ? "bg-[var(--brand-soft)] font-semibold text-[var(--brand-primary)]"
+                    : "font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--brand-primary)]"
                 }`}
               >
                 Pharmacies
@@ -493,10 +496,10 @@ export default function Navbar({
                   <button
                     type="button"
                     onClick={() => setActiveDropdown(isOpen ? null : menu.key)}
-                    className={`inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors ${
+                    className={`inline-flex min-h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-3 text-[13.5px] transition-colors ${
                       menuActive || isOpen
-                        ? "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
-                        : "text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--brand-primary)]"
+                        ? "bg-[var(--brand-soft)] font-semibold text-[var(--brand-primary)]"
+                        : "font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--brand-primary)]"
                     }`}
                     aria-expanded={isOpen}
                     aria-haspopup="menu"
@@ -504,7 +507,7 @@ export default function Navbar({
                   >
                     <span>{menu.label}</span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`}
+                      className={`h-3.5 w-3.5 shrink-0 opacity-75 transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`}
                       aria-hidden="true"
                     />
                   </button>
@@ -560,10 +563,10 @@ export default function Navbar({
             {isPlatform ? (
               <Link
                 href="/for-pharmacies"
-                className={`ml-1 inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors ${
+                className={`ml-1 inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-lg px-3 text-[13.5px] transition-colors ${
                   isActive("/for-pharmacies")
-                    ? "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
-                    : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
+                    ? "bg-[var(--brand-soft)] font-semibold text-[var(--brand-primary)]"
+                    : "font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 For pharmacies
@@ -571,10 +574,10 @@ export default function Navbar({
             ) : (
               <Link
                 href={withBase("/about")}
-                className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors ${
+                className={`inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-lg px-3 text-[13.5px] transition-colors ${
                   isActive("/about")
-                    ? "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
-                    : "text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--brand-primary)]"
+                    ? "bg-[var(--brand-soft)] font-semibold text-[var(--brand-primary)]"
+                    : "font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--brand-primary)]"
                 }`}
               >
                 About
@@ -634,7 +637,7 @@ export default function Navbar({
         <>
           <button
             type="button"
-            className="fixed inset-0 top-14 z-40 cursor-default bg-[var(--bg-overlay,rgba(8,13,12,0.5))] sm:top-16 lg:hidden"
+            className="fixed inset-0 top-14 z-40 cursor-default bg-[var(--bg-overlay,rgba(11,15,20,0.56))] sm:top-16 lg:hidden"
             onClick={() => setMenuOpen(false)}
             aria-label="Close navigation menu"
           />

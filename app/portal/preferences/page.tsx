@@ -30,12 +30,12 @@ export default async function PortalPreferencesPage() {
         <aside className="min-w-0 space-y-4 md:col-span-1">
           <Panel>
             <div className="flex min-w-0 items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e6f4ef] text-[#0d6e5a] dark:bg-teal-500/15 dark:text-teal-300">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                 <Settings className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <p className="break-words text-sm font-semibold text-[#0c1a14] dark:text-slate-100">Stay in control</p>
-                <p className="mt-1 break-words text-sm leading-relaxed text-[#5a6b62] dark:text-slate-400">
+                <p className="break-words text-sm font-semibold text-[var(--text-primary)] dark:text-slate-100">Stay in control</p>
+                <p className="mt-1 break-words text-sm leading-relaxed text-[var(--text-secondary)] dark:text-slate-400">
                   You can change these settings any time. We will never contact you on a channel you have turned off.
                 </p>
               </div>
@@ -97,10 +97,10 @@ function PreferenceSummary({
 }) {
   return (
     <div className="flex min-w-0 items-start gap-3">
-      <Icon className="mt-1 h-4 w-4 shrink-0 text-[#0d6e5a] dark:text-teal-300" />
+      <Icon className="mt-1 h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
       <div className="min-w-0">
-        <p className="break-words font-medium text-[#0c1a14] dark:text-slate-100">{title}</p>
-        <p className="break-words text-sm leading-relaxed text-[#5a6b62] dark:text-slate-400">{description}</p>
+        <p className="break-words font-medium text-[var(--text-primary)] dark:text-slate-100">{title}</p>
+        <p className="break-words text-sm leading-relaxed text-[var(--text-secondary)] dark:text-slate-400">{description}</p>
       </div>
     </div>
   );

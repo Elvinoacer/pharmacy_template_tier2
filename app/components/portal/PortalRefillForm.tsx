@@ -99,7 +99,7 @@ export default function PortalRefillForm({
         </div>
       )}
       {state?.success && (
-        <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-700">
+        <div className="flex items-start gap-2 rounded-xl border border-[var(--status-success)]/30 bg-[var(--status-success-soft)] px-3 py-2.5 text-sm text-[var(--status-success)]">
           <Check className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{state.success}</span>
         </div>
@@ -128,7 +128,7 @@ export default function PortalRefillForm({
             </option>
           ))}
         </select>
-        <p className="mt-1 text-xs text-[#5a6b62]">
+        <p className="mt-1 text-xs text-[var(--text-secondary)]">
           Only prescriptions with remaining refills can be selected. Medicine details are locked to the prescription on file.
         </p>
         {exhausted.length > 0 && (
@@ -143,22 +143,22 @@ export default function PortalRefillForm({
           <div>
             <label className="label-premium">Medicine</label>
             <div className="relative">
-              <Pill className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a9a92]" />
+              <Pill className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" />
               <input
                 readOnly
                 value={selected.medicineName}
-                className="input-premium pl-9 bg-[#f4f7f4] text-[#5a6b62]"
+                className="input-premium pl-9 bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]"
               />
             </div>
           </div>
           <div>
             <label className="label-premium">Rx reference</label>
             <div className="relative">
-              <FileText className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a9a92]" />
+              <FileText className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" />
               <input
                 readOnly
                 value={selected.rxReference || "—"}
-                className="input-premium pl-9 bg-[#f4f7f4] text-[#5a6b62]"
+                className="input-premium pl-9 bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]"
               />
             </div>
           </div>
@@ -173,14 +173,14 @@ export default function PortalRefillForm({
             onClick={() => setPickup("pickup")}
             className={`flex items-center gap-2.5 rounded-xl border-2 px-3 py-3 text-left transition ${
               pickup === "pickup"
-                ? "border-[#0d6e5a] bg-[#e6f4ef] text-[#084c3f]"
-                : "border-[#e3ebe6] hover:border-[#0d6e5a]/40"
+                ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--brand-primary)]"
+                : "border-[var(--border-subtle)] hover:border-[var(--brand-primary)]/40"
             }`}
           >
             <Store className="h-5 w-5 shrink-0" />
             <div>
               <p className="text-sm font-semibold">Store pickup</p>
-              <p className="text-xs text-[#5a6b62]">At any branch</p>
+              <p className="text-xs text-[var(--text-secondary)]">At any branch</p>
             </div>
           </button>
           <button
@@ -188,14 +188,14 @@ export default function PortalRefillForm({
             onClick={() => setPickup("delivery")}
             className={`flex items-center gap-2.5 rounded-xl border-2 px-3 py-3 text-left transition ${
               pickup === "delivery"
-                ? "border-[#0d6e5a] bg-[#e6f4ef] text-[#084c3f]"
-                : "border-[#e3ebe6] hover:border-[#0d6e5a]/40"
+                ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--brand-primary)]"
+                : "border-[var(--border-subtle)] hover:border-[var(--brand-primary)]/40"
             }`}
           >
             <Truck className="h-5 w-5 shrink-0" />
             <div>
               <p className="text-sm font-semibold">Home delivery</p>
-              <p className="text-xs text-[#5a6b62]">To your address</p>
+              <p className="text-xs text-[var(--text-secondary)]">To your address</p>
             </div>
           </button>
         </div>
@@ -206,7 +206,7 @@ export default function PortalRefillForm({
         <div>
           <label className="label-premium">Phone</label>
           <div className="relative">
-            <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a9a92]" />
+            <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" />
             <input
               name="phone"
               defaultValue={defaults.phone}
@@ -218,7 +218,7 @@ export default function PortalRefillForm({
         <div>
           <label className="label-premium">Preferred date</label>
           <div className="relative">
-            <Calendar className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a9a92]" />
+            <Calendar className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" />
             <input name="preferredDate" type="date" className="input-premium pl-9" />
           </div>
         </div>
@@ -227,7 +227,7 @@ export default function PortalRefillForm({
       <div>
         <label className="label-premium">Preferred time</label>
         <div className="relative">
-          <Clock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a9a92]" />
+          <Clock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" />
           <input
             name="preferredTime"
             placeholder="e.g. Morning, 9-12"
@@ -238,10 +238,10 @@ export default function PortalRefillForm({
 
       <div>
         <label className="label-premium">
-          Notes <span className="text-[#8a9a92]">(optional)</span>
+          Notes <span className="text-[var(--text-tertiary)]">(optional)</span>
         </label>
         <div className="relative">
-          <StickyNote className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#8a9a92]" />
+          <StickyNote className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[var(--text-tertiary)]" />
           <textarea
             name="notes"
             rows={3}

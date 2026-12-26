@@ -154,14 +154,14 @@ export function PlatformImportFlow() {
   return (
     <div className="space-y-6">
       {/* Informational Callout */}
-      <div className="rounded-2xl border border-teal-500/30 bg-teal-500/[0.07] p-4 sm:p-5">
+      <div className="rounded-2xl border border-[var(--brand-primary)]/25 bg-[var(--brand-soft)]/[0.07] p-4 sm:p-5">
         <div className="flex items-start gap-3">
-          <Pill className="h-5 w-5 shrink-0 text-teal-700 dark:text-teal-300 mt-0.5" />
+          <Pill className="h-5 w-5 shrink-0 text-[var(--brand-primary)] dark:text-[var(--brand-primary)] mt-0.5" />
           <div>
-            <h4 className="text-sm font-semibold text-teal-900 dark:text-teal-100">
+            <h4 className="text-sm font-semibold text-[var(--brand-primary)] dark:text-[var(--text-tertiary)]">
               Platform Shared Library Importer (Canonical Only)
             </h4>
-            <p className="mt-1 text-xs leading-5 text-teal-800/80 dark:text-teal-200/80">
+            <p className="mt-1 text-xs leading-5 text-[var(--brand-primary)] dark:text-[var(--brand-primary)]">
               This importer exclusively writes to <span className="font-semibold">MedicationMaster</span>, Lookups, Manufacturers, and Active Ingredients.
               It will <span className="font-bold underline">NEVER</span> create <span className="font-semibold">PharmacyInventory</span> records, assign prices, stock, or make medications public. Individual pharmacies must explicitly adopt medicines from the shared library.
             </p>
@@ -281,9 +281,9 @@ export function PlatformImportFlow() {
                 <span className="text-[10px] font-semibold uppercase text-blue-700 dark:text-blue-400">Exact Matches</span>
                 <p className="mt-1 text-xl font-bold text-blue-700 dark:text-blue-400">{preview.exactMatches}</p>
               </div>
-              <div className="rounded-xl border border-teal-500/20 bg-teal-500/5 p-3">
-                <span className="text-[10px] font-semibold uppercase text-teal-700 dark:text-teal-400">New Masters</span>
-                <p className="mt-1 text-xl font-bold text-teal-700 dark:text-teal-400">{preview.newMasters}</p>
+              <div className="rounded-xl border border-[var(--brand-primary)]/25 bg-[var(--brand-soft)] p-3">
+                <span className="text-[10px] font-semibold uppercase text-[var(--brand-primary)] dark:text-[var(--brand-primary)]">New Masters</span>
+                <p className="mt-1 text-xl font-bold text-[var(--brand-primary)] dark:text-[var(--brand-primary)]">{preview.newMasters}</p>
               </div>
               <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3">
                 <span className="text-[10px] font-semibold uppercase text-amber-700 dark:text-amber-400">Needs Review</span>
@@ -386,7 +386,7 @@ export function PlatformImportFlow() {
                           <td className="py-2 px-3">{row.data.dosageForm}</td>
                           <td className="py-2 px-3">
                             {row.action === "create" && (
-                              <span className="rounded bg-teal-500/10 px-2 py-0.5 text-[11px] font-semibold text-teal-700 dark:text-teal-300">
+                              <span className="rounded bg-[var(--brand-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--brand-primary)] dark:text-[var(--brand-primary)]">
                                 Create New Master
                               </span>
                             )}
@@ -477,9 +477,9 @@ export function PlatformImportFlow() {
               <span className="text-[10px] font-semibold uppercase text-[var(--admin-text-soft)]">Total Processed</span>
               <p className="mt-1 text-xl font-bold text-[var(--admin-text)]">{result.totalRows}</p>
             </div>
-            <div className="rounded-xl border border-teal-500/20 bg-teal-500/5 p-3">
-              <span className="text-[10px] font-semibold uppercase text-teal-700 dark:text-teal-400">Created Masters</span>
-              <p className="mt-1 text-xl font-bold text-teal-700 dark:text-teal-400">{result.createdCount}</p>
+            <div className="rounded-xl border border-[var(--brand-primary)]/25 bg-[var(--brand-soft)] p-3">
+              <span className="text-[10px] font-semibold uppercase text-[var(--brand-primary)] dark:text-[var(--brand-primary)]">Created Masters</span>
+              <p className="mt-1 text-xl font-bold text-[var(--brand-primary)] dark:text-[var(--brand-primary)]">{result.createdCount}</p>
             </div>
             <div className="rounded-xl border border-blue-500/20 bg-blue-500/5 p-3">
               <span className="text-[10px] font-semibold uppercase text-blue-700 dark:text-blue-400">Matched & Enriched</span>

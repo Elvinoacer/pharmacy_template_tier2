@@ -1,17 +1,17 @@
 .surface {
-  --platform-bg: var(--bg-canvas, #f4f6f5);
+  --platform-bg: var(--bg-canvas, #faf8f4);
   --platform-card: var(--bg-surface, #ffffff);
-  --platform-card-soft: var(--bg-surface-subtle, #eaf0ed);
-  --platform-border: var(--border-subtle, #d1dad6);
-  --platform-border-strong: var(--border-strong, #9fb0a8);
-  --platform-control: var(--border-control, #6b7d75);
-  --platform-text: var(--text-primary, #0c1914);
-  --platform-muted: var(--text-secondary, #3c4f47);
-  --platform-soft: var(--text-tertiary, #51645c);
-  --platform-accent: var(--brand-primary, #0a6350);
-  --platform-accent-deep: var(--brand-primary-hover, #074d3e);
-  --platform-accent-soft: var(--brand-soft, #e3f1ed);
-  --platform-shadow: var(--elev-1, 0 1px 2px rgba(12, 25, 20, 0.05));
+  --platform-card-soft: var(--bg-surface-subtle, #f2ede4);
+  --platform-border: var(--border-subtle, #e2dcd0);
+  --platform-border-strong: var(--border-strong, #c4bbb0);
+  --platform-control: var(--border-control, #767066);
+  --platform-text: var(--text-primary, #14181f);
+  --platform-muted: var(--text-secondary, #404652);
+  --platform-soft: var(--text-tertiary, #545961);
+  --platform-accent: var(--brand-primary, #1b3a63);
+  --platform-accent-deep: var(--brand-primary-hover, #132947);
+  --platform-accent-soft: var(--brand-soft, #e8eff7);
+  --platform-shadow: var(--elev-1, 0 1px 2px rgba(20, 24, 31, 0.04), 0 4px 12px -4px rgba(20, 24, 31, 0.06));
 
   position: relative;
   isolation: isolate;
@@ -27,19 +27,19 @@
 }
 
 :global(html[data-theme="dark"]) .surface {
-  --platform-bg: var(--bg-canvas, #0b1110);
-  --platform-card: var(--bg-surface, #121a18);
-  --platform-card-soft: var(--bg-surface-subtle, #182220);
-  --platform-border: var(--border-subtle, #25332e);
-  --platform-border-strong: var(--border-strong, #445750);
-  --platform-control: var(--border-control, #768b82);
-  --platform-text: var(--text-primary, #f1f6f4);
-  --platform-muted: var(--text-secondary, #b3c2bc);
-  --platform-soft: var(--text-tertiary, #9ab0a7);
-  --platform-accent: var(--brand-primary, #34d3bf);
-  --platform-accent-deep: var(--brand-primary-hover, #5eead4);
-  --platform-accent-soft: var(--brand-soft, #12322d);
-  --platform-shadow: var(--elev-1, 0 1px 2px rgba(0, 0, 0, 0.35));
+  --platform-bg: var(--bg-canvas, #0b0f14);
+  --platform-card: var(--bg-surface, #161d27);
+  --platform-card-soft: var(--bg-surface-subtle, #1b2430);
+  --platform-border: var(--border-subtle, #273140);
+  --platform-border-strong: var(--border-strong, #425066);
+  --platform-control: var(--border-control, #73839b);
+  --platform-text: var(--text-primary, #f1f5f9);
+  --platform-muted: var(--text-secondary, #c8d2de);
+  --platform-soft: var(--text-tertiary, #aab9cb);
+  --platform-accent: var(--brand-primary, #96c6fc);
+  --platform-accent-deep: var(--brand-primary-hover, #b8d9fd);
+  --platform-accent-soft: var(--brand-soft, #16263b);
+  --platform-shadow: var(--elev-1, 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04));
 
   background: var(--platform-bg);
   color-scheme: dark;
@@ -313,27 +313,27 @@
 }
 
 .badgeSuccess {
-  border-color: rgba(11, 110, 69, 0.22);
-  background: var(--status-success-soft, #e6f5ee);
-  color: var(--status-success, #0b6e45);
+  border-color: color-mix(in srgb, var(--status-success) 24%, transparent);
+  background: var(--status-success-soft);
+  color: var(--status-success);
 }
 
 .badgeWarning {
-  border-color: rgba(146, 77, 5, 0.24);
-  background: var(--status-warning-soft, #fdf2e2);
-  color: var(--status-warning, #924d05);
+  border-color: color-mix(in srgb, var(--status-warning) 24%, transparent);
+  background: var(--status-warning-soft);
+  color: var(--status-warning);
 }
 
 .badgeDanger {
-  border-color: rgba(180, 35, 24, 0.22);
-  background: var(--status-danger-soft, #fdeceb);
-  color: var(--status-danger, #b42318);
+  border-color: color-mix(in srgb, var(--status-danger) 24%, transparent);
+  background: var(--status-danger-soft);
+  color: var(--status-danger);
 }
 
 .badgeInfo {
-  border-color: rgba(29, 78, 216, 0.22);
-  background: var(--status-info-soft, #e8f0fe);
-  color: var(--status-info, #1d4ed8);
+  border-color: color-mix(in srgb, var(--status-info) 24%, transparent);
+  background: var(--status-info-soft);
+  color: var(--status-info);
 }
 
 .badgeNeutral {
@@ -343,24 +343,24 @@
 }
 
 :global(html[data-theme="dark"]) .badgeSuccess {
-  background: #112b1d;
-  border-color: rgba(74, 222, 128, 0.28);
-  color: #86efac;
+  background: var(--status-success-soft);
+  border-color: color-mix(in srgb, var(--status-success) 32%, transparent);
+  color: var(--status-success);
 }
 :global(html[data-theme="dark"]) .badgeWarning {
-  background: #2e220e;
-  border-color: rgba(251, 191, 36, 0.28);
-  color: #fde68a;
+  background: var(--status-warning-soft);
+  border-color: color-mix(in srgb, var(--status-warning) 32%, transparent);
+  color: var(--status-warning);
 }
 :global(html[data-theme="dark"]) .badgeDanger {
-  background: #341717;
-  border-color: rgba(252, 165, 165, 0.28);
-  color: #fecaca;
+  background: var(--status-danger-soft);
+  border-color: color-mix(in srgb, var(--status-danger) 32%, transparent);
+  color: var(--status-danger);
 }
 :global(html[data-theme="dark"]) .badgeInfo {
-  background: #14243d;
-  border-color: rgba(147, 197, 253, 0.28);
-  color: #bfdbfe;
+  background: var(--status-info-soft);
+  border-color: color-mix(in srgb, var(--status-info) 32%, transparent);
+  color: var(--status-info);
 }
 
 .muted {
@@ -445,37 +445,37 @@
 }
 
 .actionDanger {
-  border-color: rgba(180, 35, 24, 0.3);
-  background: var(--status-danger-soft, #fdeceb);
-  color: var(--status-danger, #b42318);
+  border-color: color-mix(in srgb, var(--status-danger) 30%, transparent);
+  background: var(--status-danger-soft);
+  color: var(--status-danger);
 }
 
 .actionSuccess {
-  border-color: rgba(11, 110, 69, 0.3);
-  background: var(--status-success-soft, #e6f5ee);
-  color: var(--status-success, #0b6e45);
+  border-color: color-mix(in srgb, var(--status-success) 30%, transparent);
+  background: var(--status-success-soft);
+  color: var(--status-success);
 }
 
 .actionWarning {
-  border-color: rgba(146, 77, 5, 0.3);
-  background: var(--status-warning-soft, #fdf2e2);
-  color: var(--status-warning, #924d05);
+  border-color: color-mix(in srgb, var(--status-warning) 30%, transparent);
+  background: var(--status-warning-soft);
+  color: var(--status-warning);
 }
 
 :global(html[data-theme="dark"]) .actionDanger {
-  background: #341717;
-  border-color: rgba(252, 165, 165, 0.3);
-  color: #fecaca;
+  background: var(--status-danger-soft);
+  border-color: color-mix(in srgb, var(--status-danger) 34%, transparent);
+  color: var(--status-danger);
 }
 :global(html[data-theme="dark"]) .actionSuccess {
-  background: #112b1d;
-  border-color: rgba(74, 222, 128, 0.3);
-  color: #86efac;
+  background: var(--status-success-soft);
+  border-color: color-mix(in srgb, var(--status-success) 34%, transparent);
+  color: var(--status-success);
 }
 :global(html[data-theme="dark"]) .actionWarning {
-  background: #2e220e;
-  border-color: rgba(251, 191, 36, 0.3);
-  color: #fde68a;
+  background: var(--status-warning-soft);
+  border-color: color-mix(in srgb, var(--status-warning) 34%, transparent);
+  color: var(--status-warning);
 }
 
 .userIdentity {
@@ -507,13 +507,13 @@
 }
 
 .verified {
-  color: var(--status-success, #0b6e45);
+  color: var(--status-success);
   font-size: 0.75rem;
   font-weight: 700;
 }
 
 :global(html[data-theme="dark"]) .verified {
-  color: var(--status-success, #4ade80);
+  color: var(--status-success);
 }
 
 .selfNote {

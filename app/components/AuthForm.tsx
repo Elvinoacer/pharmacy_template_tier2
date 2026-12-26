@@ -82,68 +82,83 @@ export default function AuthForm({
 
   return (
     <div className="mx-auto grid w-full max-w-[1040px] overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-2)] lg:grid-cols-[5fr_7fr]">
-      {/* Desktop Left Trust Panel — Solid Deep Forest #0c2620 */}
-      <aside className="hidden flex-col justify-between border-r border-[#20443b] bg-[var(--surface-dark-band)] p-9 text-[#f1f6f4] lg:flex">
-        <div>
+      {/* Desktop Left Art Panel — Architectural Obsidian + Bespoke Studio Art */}
+      <aside className="relative hidden min-h-[560px] flex-col justify-between overflow-hidden border-r border-[#273140] bg-[#0b0f14] p-9 text-[#f1f5f9] lg:flex">
+        <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+          <img
+            src="/images/studio/auth-obsidian-art.webp"
+            alt=""
+            className="h-full w-full object-cover object-center opacity-75"
+          />
+        </div>
+        <div
+          className="pointer-events-none absolute inset-0 z-[1]"
+          aria-hidden="true"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(11,15,20,0.9) 0%, rgba(11,15,20,0.38) 38%, rgba(11,15,20,0.45) 62%, rgba(11,15,20,0.95) 100%)",
+          }}
+        />
+
+        <div className="relative z-[2]">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5eead4]"
+            className="inline-flex min-h-11 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#96c6fc]"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#285d50] bg-[#133d33] text-[#5eead4]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#96c6fc]/30 bg-[#161d27]/85 text-[#96c6fc] backdrop-blur-sm">
               <BrandCrossIcon size={18} />
             </span>
             <span>
               <span
-                className="block text-lg font-semibold leading-none text-[#f1f6f4]"
+                className="block text-lg font-semibold leading-none text-[#f1f5f9]"
                 style={{ fontFamily: "var(--font-display), Georgia, serif" }}
               >
                 {platform.name}
               </span>
-              <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.08em] text-[#b7d2c8]">
+              <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#c8d2de]">
                 Kenya Pharmacy Network
               </span>
             </span>
           </Link>
+        </div>
 
-          <p className="mt-8 inline-flex items-center gap-1.5 rounded-full border border-[#2b6053] bg-[#10332b] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#ecc968]">
+        <div className="relative z-[2] mt-auto pt-32">
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#ebb387]">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             Account security
           </p>
 
           <h2
-            className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.025em] text-[#f1f6f4]"
+            className="mt-3 max-w-[14ch] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-[#f1f5f9]"
             style={{ fontFamily: "var(--font-display), Georgia, serif" }}
           >
-            Safe recovery for your health portal.
+            Safe recovery, <em className="italic text-[#96c6fc]">always</em> protected.
           </h2>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#c8dcd4]">
-            Your prescriptions, refill schedule, and pharmacy records stay protected while you regain access.
-          </p>
 
-          <ul className="mt-7 space-y-3">
+          <ul className="mt-6 border-t border-white/15">
             {highlights.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-3 rounded-[var(--radius-md)] border border-[#21463d] bg-[#0f3028] px-3.5 py-3 text-sm text-[#e4f0eb]"
+                className="flex items-center gap-3 border-b border-white/10 py-3 text-sm font-medium text-[#f1f5f9]"
               >
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#285f52] bg-[#164439] text-[#5eead4]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#96c6fc]/25 bg-[#16263b]/75 text-[#96c6fc]">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-        </div>
 
-        <footer className="mt-8 border-t border-[#20443b] pt-5 text-xs text-[#c8dcd4]">
-          <p className="flex items-center gap-2">
-            <Lock className="h-4 w-4 shrink-0 text-[#5eead4]" aria-hidden="true" />
-            <span>Need help? </span>
-            <a href={platform.phoneHref} className="font-semibold text-[#5eead4] hover:underline">
-              {platform.phone}
-            </a>
-          </p>
-        </footer>
+          <footer className="mt-5 text-xs text-[#c8d2de]">
+            <p className="flex items-center gap-2">
+              <Lock className="h-3.5 w-3.5 shrink-0 text-[#96c6fc]" aria-hidden="true" />
+              <span>Need help?</span>
+              <a href={platform.phoneHref} className="font-semibold text-[#96c6fc] hover:underline">
+                {platform.phone}
+              </a>
+            </p>
+          </footer>
+        </div>
       </aside>
 
       {/* Right Form Panel — Solid --bg-surface */}

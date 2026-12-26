@@ -32,17 +32,17 @@ export default async function PortalProfilePage() {
         <aside className="min-w-0 space-y-4 md:col-span-1">
           <Panel>
             <div className="flex min-w-0 flex-col items-center text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#0d6e5a] to-[#084c3f] text-xl font-bold text-white shadow-lg shadow-teal-900/20 sm:h-20 sm:w-20 sm:text-2xl">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--brand-primary)] text-xl font-bold text-[var(--brand-on-primary)] shadow-md sm:h-20 sm:w-20 sm:text-2xl">
                 {(profile.fullName || "?")
                   .split(/\s+/)
                   .slice(0, 2)
                   .map((s) => s[0]?.toUpperCase())
                   .join("")}
               </div>
-              <p className="mt-3 max-w-full break-words text-base font-semibold text-[#0c1a14] dark:text-slate-100 sm:text-lg">{profile.fullName}</p>
-              <p className="mt-1 max-w-full break-words text-sm text-[#5a6b62] dark:text-slate-400">{profile.preferredBranch || "No preferred branch set"}</p>
+              <p className="mt-3 max-w-full break-words text-base font-semibold text-[var(--text-primary)] dark:text-slate-100 sm:text-lg">{profile.fullName}</p>
+              <p className="mt-1 max-w-full break-words text-sm text-[var(--text-secondary)] dark:text-slate-400">{profile.preferredBranch || "No preferred branch set"}</p>
               {profile.preferredCommunication && (
-                <span className="mt-2 inline-flex max-w-full items-center gap-1 rounded-full bg-[#e6f4ef] px-3 py-1 text-sm font-semibold uppercase tracking-wide text-[#0d6e5a] dark:bg-teal-500/15 dark:text-teal-300">
+                <span className="mt-2 inline-flex max-w-full items-center gap-1 rounded-full bg-[var(--brand-soft)] px-3 py-1 text-sm font-semibold uppercase tracking-wide text-[var(--brand-primary)]">
                   <span className="break-words">Prefers {profile.preferredCommunication}</span>
                 </span>
               )}
@@ -52,12 +52,12 @@ export default async function PortalProfilePage() {
           <Panel title="Account">
             <ul className="min-w-0 space-y-3 text-sm">
               <li className="flex min-w-0 items-start gap-3">
-                <Mail className="mt-1 h-4 w-4 shrink-0 text-[#0d6e5a] dark:text-teal-300" />
+                <Mail className="mt-1 h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
                 <div className="min-w-0">
-                  <p className="text-sm text-[#5a6b62] dark:text-slate-400">Email</p>
-                  <p className="break-all font-medium text-[#0c1a14] dark:text-slate-100">{profile.user.email}</p>
+                  <p className="text-sm text-[var(--text-secondary)] dark:text-slate-400">Email</p>
+                  <p className="break-all font-medium text-[var(--text-primary)] dark:text-slate-100">{profile.user.email}</p>
                   {profile.user.emailVerified ? (
-                    <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+                    <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-[var(--status-success)]">
                       <ShieldCheck className="h-3 w-3" /> Verified
                     </span>
                   ) : (
@@ -69,19 +69,19 @@ export default async function PortalProfilePage() {
               </li>
               {profile.phone && (
                 <li className="flex min-w-0 items-start gap-3">
-                  <Phone className="mt-1 h-4 w-4 shrink-0 text-[#0d6e5a] dark:text-teal-300" />
+                  <Phone className="mt-1 h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
                   <div className="min-w-0">
-                    <p className="text-sm text-[#5a6b62] dark:text-slate-400">Phone</p>
-                    <p className="break-words font-medium text-[#0c1a14] dark:text-slate-100">{profile.phone}</p>
+                    <p className="text-sm text-[var(--text-secondary)] dark:text-slate-400">Phone</p>
+                    <p className="break-words font-medium text-[var(--text-primary)] dark:text-slate-100">{profile.phone}</p>
                   </div>
                 </li>
               )}
               {(profile.addressLine1 || profile.city) && (
                 <li className="flex min-w-0 items-start gap-3">
-                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#0d6e5a] dark:text-teal-300" />
+                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
                   <div className="min-w-0">
-                    <p className="text-sm text-[#5a6b62] dark:text-slate-400">Address</p>
-                    <p className="break-words font-medium leading-relaxed text-[#0c1a14] dark:text-slate-100">
+                    <p className="text-sm text-[var(--text-secondary)] dark:text-slate-400">Address</p>
+                    <p className="break-words font-medium leading-relaxed text-[var(--text-primary)] dark:text-slate-100">
                       {[profile.addressLine1, profile.city, profile.state, profile.zip]
                         .filter(Boolean)
                         .join(", ")}
@@ -93,10 +93,10 @@ export default async function PortalProfilePage() {
                 <li className="flex min-w-0 items-start gap-3">
                   <Heart className="mt-1 h-4 w-4 shrink-0 text-rose-500 dark:text-rose-300" />
                   <div className="min-w-0">
-                    <p className="text-sm text-[#5a6b62] dark:text-slate-400">Emergency contact</p>
-                    <p className="break-words font-medium text-[#0c1a14] dark:text-slate-100">{profile.emergencyContactName}</p>
+                    <p className="text-sm text-[var(--text-secondary)] dark:text-slate-400">Emergency contact</p>
+                    <p className="break-words font-medium text-[var(--text-primary)] dark:text-slate-100">{profile.emergencyContactName}</p>
                     {profile.emergencyContactPhone && (
-                      <p className="break-words text-sm text-[#5a6b62] dark:text-slate-400">{profile.emergencyContactPhone}</p>
+                      <p className="break-words text-sm text-[var(--text-secondary)] dark:text-slate-400">{profile.emergencyContactPhone}</p>
                     )}
                   </div>
                 </li>

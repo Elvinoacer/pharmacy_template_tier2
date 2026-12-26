@@ -238,7 +238,7 @@ export function RefillReviewCockpit({
           {/* Header */}
           <div className="flex items-start justify-between gap-3 border-b border-[var(--admin-border)] bg-[var(--admin-inset)] px-4 py-3 sm:items-center sm:px-5 sm:py-3.5">
             <div className="flex min-w-0 items-start gap-2.5 sm:items-center">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-sm">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-[var(--brand-primary-hover)] text-white shadow-sm">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
@@ -522,7 +522,7 @@ export function RefillReviewCockpit({
                 type="button"
                 onClick={handleApprove}
                 disabled={pending}
-                className="min-h-11 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 px-5 py-2 text-sm font-extrabold text-white shadow-md hover:brightness-110 transition disabled:opacity-50"
+                className="min-h-11 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-[var(--brand-primary-hover)] px-5 py-2 text-sm font-extrabold text-white shadow-md hover:brightness-110 transition disabled:opacity-50"
               >
                 {pending ? "Processing…" : <><CheckCircle2 className="h-4 w-4" /> Approve Refill &amp; Create Order</>}
               </button>

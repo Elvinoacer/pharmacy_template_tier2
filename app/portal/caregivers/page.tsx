@@ -43,16 +43,16 @@ export default async function PortalCaregiversPage() {
     >
       <div className="mb-4 grid min-w-0 gap-3 sm:grid-cols-3">
         <div className="card-premium min-w-0 p-4">
-          <p className="text-sm font-semibold uppercase tracking-wide text-[#5a6b62]">Total caregivers</p>
-          <p className="mt-1 text-2xl font-bold text-[#0c1a14]">{caregivers.length}</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-[var(--text-secondary)]">Total caregivers</p>
+          <p className="mt-1 text-2xl font-bold text-[var(--text-primary)]">{caregivers.length}</p>
         </div>
         <div className="card-premium min-w-0 p-4">
-          <p className="text-sm font-semibold uppercase tracking-wide text-[#5a6b62]">Active</p>
-          <p className="mt-1 text-2xl font-bold text-emerald-700">{active.length}</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-[var(--text-secondary)]">Active</p>
+          <p className="mt-1 text-2xl font-bold text-[var(--status-success)]">{active.length}</p>
         </div>
         <div className="card-premium min-w-0 p-4">
-          <p className="text-sm font-semibold uppercase tracking-wide text-[#5a6b62]">Can request refills</p>
-          <p className="mt-1 text-2xl font-bold text-[#0d6e5a]">
+          <p className="text-sm font-semibold uppercase tracking-wide text-[var(--text-secondary)]">Can request refills</p>
+          <p className="mt-1 text-2xl font-bold text-[var(--brand-primary)]">
             {active.filter((caregiver) => caregiver.canRequestRefills).length}
           </p>
         </div>

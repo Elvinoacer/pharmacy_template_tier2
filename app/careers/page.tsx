@@ -6,6 +6,7 @@ import {
   Clock3,
   MapPin,
 } from "lucide-react";
+import { ScrollProgressRail } from "@/app/components/motion";
 import CareerForm from "../components/CareerForm";
 import PageHero from "../components/PageHero";
 import { platform } from "../lib/data";
@@ -32,14 +33,15 @@ export default async function CareersPage() {
     : "Join our healthcare & technology team";
 
   const description = pharmacy
-    ? `Build the future of community pharmacy care with ${pharmacy.name}. Explore open clinical and support positions.`
-    : "Help us expand accessible, reliable pharmacy services across Kenya. Explore open roles or submit a general application.";
+    ? `Build community pharmacy care with ${pharmacy.name}.`
+    : "Help expand trusted pharmacy care across Kenya.";
 
   const contactEmail =
     pharmacy?.careersEmail || pharmacy?.email || platform.email;
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <ScrollProgressRail />
       <PageHero
         eyebrow="Careers"
         title={heading}

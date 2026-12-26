@@ -30,27 +30,27 @@
 
 /* Theme bridge for status utilities that were authored with light-mode text. */
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-emerald-700"] {
-  color: #86efac;
+  color: var(--status-success);
 }
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-blue-700"] {
-  color: #bfdbfe;
+  color: var(--status-info);
 }
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-amber-700"],
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-amber-800"],
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-amber-900"] {
-  color: #fde68a;
+  color: var(--status-warning);
 }
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-rose-600"],
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-rose-700"],
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-rose-800"] {
-  color: #fecaca;
+  color: var(--status-danger);
 }
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-slate-600"],
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-slate-700"] {
-  color: var(--text-secondary, #b3c2bc);
+  color: var(--text-secondary, #c8d2de);
 }
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class~="bg-white/80"] {
-  background: var(--bg-surface, #121a18);
+  background: var(--bg-surface, #161d27);
   border-color: var(--admin-border);
 }
 

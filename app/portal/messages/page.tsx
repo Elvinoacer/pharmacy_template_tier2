@@ -19,7 +19,7 @@ import {
   Megaphone,
   Pill,
   CalendarClock,
-  Sparkles,
+  Award,
   HeartPulse,
 } from "lucide-react";
 
@@ -41,7 +41,7 @@ const typeIcon: Record<string, React.ComponentType<{ className?: string }>> = {
   message: MessageSquare,
   reminder: CalendarClock,
   campaign: Megaphone,
-  loyalty: Sparkles,
+  loyalty: Award,
   symptom_staff_reply: HeartPulse,
 };
 
@@ -133,7 +133,7 @@ export default async function PortalMessagesPage({
                 return (
                   <div
                     key={c.id}
-                    className="min-w-0 rounded-xl border border-[var(--line)] bg-[var(--card)] p-3 transition hover:border-[#0d6e5a]/30 sm:p-4"
+                    className="min-w-0 rounded-xl border border-[var(--line)] bg-[var(--card)] p-3 transition hover:border-[var(--brand-primary)]/30 sm:p-4"
                   >
                     <div className="mb-3 flex min-w-0 flex-wrap items-center justify-between gap-2">
                       <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -147,7 +147,7 @@ export default async function PortalMessagesPage({
                       <span
                         className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold uppercase tracking-wide ${
                           c.status === "open"
-                            ? "bg-emerald-100 text-emerald-700"
+                            ? "bg-[var(--status-success-soft)] text-[var(--status-success)]"
                             : c.status === "pending"
                               ? "bg-amber-100 text-amber-700"
                               : c.status === "resolved"

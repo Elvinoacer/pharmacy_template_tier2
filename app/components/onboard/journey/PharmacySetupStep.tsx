@@ -53,7 +53,7 @@ export function PharmacySetupStep({ snapshot, initialStep }: Props) {
     <div className={`${styles.form} ${polish.wizardShell}`}>
       <div className={polish.topline}>
         <span className={polish.stepPill}>Step 8 · Storefront Setup</span>
-        <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 border border-emerald-500/20">
+        <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold bg-[var(--status-success-soft)] text-[var(--status-success)] border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)]">
           <ShieldCheck className="h-3.5 w-3.5" /> Pharmacy Verified
         </span>
       </div>
@@ -73,7 +73,7 @@ export function PharmacySetupStep({ snapshot, initialStep }: Props) {
             activeSubStep === "hours"
               ? "bg-[var(--brand-soft)] text-[var(--brand)] font-bold shadow-xs"
               : hoursOk
-                ? "text-emerald-700 dark:text-emerald-400 font-medium"
+                ? "text-[var(--status-success)] font-medium"
                 : "text-[var(--muted)] opacity-70"
           }`}
         >
@@ -86,7 +86,7 @@ export function PharmacySetupStep({ snapshot, initialStep }: Props) {
             activeSubStep === "medicines"
               ? "bg-[var(--brand-soft)] text-[var(--brand)] font-bold shadow-xs"
               : medicinesOk
-                ? "text-emerald-700 dark:text-emerald-400 font-medium"
+                ? "text-[var(--status-success)] font-medium"
                 : "text-[var(--muted)] opacity-70"
           }`}
         >
@@ -99,7 +99,7 @@ export function PharmacySetupStep({ snapshot, initialStep }: Props) {
             activeSubStep === "services"
               ? "bg-[var(--brand-soft)] text-[var(--brand)] font-bold shadow-xs"
               : servicesOk
-                ? "text-emerald-700 dark:text-emerald-400 font-medium"
+                ? "text-[var(--status-success)] font-medium"
                 : "text-[var(--muted)] opacity-70"
           }`}
         >
@@ -112,7 +112,7 @@ export function PharmacySetupStep({ snapshot, initialStep }: Props) {
             activeSubStep === "profile"
               ? "bg-[var(--brand-soft)] text-[var(--brand)] font-bold shadow-xs"
               : profileOk
-                ? "text-emerald-700 dark:text-emerald-400 font-medium"
+                ? "text-[var(--status-success)] font-medium"
                 : "text-[var(--muted)] opacity-70"
           }`}
         >
@@ -189,7 +189,7 @@ export function PharmacySetupStep({ snapshot, initialStep }: Props) {
               <span>Medicine Catalogue (Optional now)</span>
             </div>
             {setup && setup.counts.medicines > 0 ? (
-              <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+              <span className="text-xs font-bold text-[var(--status-success)]">
                 {setup.counts.medicines} medicine{setup.counts.medicines === 1 ? "" : "s"} added
               </span>
             ) : null}
@@ -200,8 +200,8 @@ export function PharmacySetupStep({ snapshot, initialStep }: Props) {
           </p>
 
           {setup && setup.counts.medicines > 0 ? (
-            <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4">
-              <p className="flex items-center gap-2 text-sm font-semibold text-emerald-800 dark:text-emerald-200">
+            <div className="rounded-2xl border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] bg-[var(--status-success-soft)] p-4">
+              <p className="flex items-center gap-2 text-sm font-semibold text-[var(--status-success)]">
                 <CheckCircle2 className="h-5 w-5" /> {setup.counts.medicines} medicine(s) ready on your public storefront
               </p>
               <div className="mt-3">
@@ -364,7 +364,7 @@ export function PharmacySetupStep({ snapshot, initialStep }: Props) {
               </section>
             </div>
 
-            <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-xs leading-relaxed text-emerald-900 dark:text-emerald-100">
+            <div className="rounded-2xl border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] bg-[var(--status-success-soft)] p-3 text-xs leading-relaxed text-[var(--text-primary)]">
               The free plan includes up to 2 active services. You can edit pricing, images, descriptions and booking settings later from <strong>Clinical → Services</strong>.
             </div>
 

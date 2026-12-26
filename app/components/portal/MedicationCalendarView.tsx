@@ -23,7 +23,7 @@ import {
   Sun,
   Sunset,
   Moon,
-  Sparkles,
+  HeartPulse,
   Flame,
   Filter,
   CheckCheck,
@@ -167,25 +167,25 @@ export function MedicationCalendarView({
   return (
     <div className="min-w-0 space-y-6">
       {/* ── TOP CONTROL BAR ── */}
-      <div className="flex flex-col gap-4 rounded-3xl border border-[#e3ebe6] bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-3xl border border-[var(--border-subtle)] bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
         <div className="grid w-full grid-cols-1 gap-3 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
           {/* Month Navigator */}
-          <div className="flex w-full items-center rounded-2xl border border-[#e3ebe6] bg-[#fafcfb] p-1 shadow-2xs sm:w-auto">
+          <div className="flex w-full items-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-1 shadow-2xs sm:w-auto">
             <button
               onClick={prevMonth}
               disabled={loading}
-              className="min-h-11 min-w-11 rounded-xl p-2 text-[#5a6b62] hover:bg-white hover:text-[#0c1a14] disabled:opacity-50 transition"
+              className="min-h-11 min-w-11 rounded-xl p-2 text-[var(--text-secondary)] hover:bg-white hover:text-[var(--text-primary)] disabled:opacity-50 transition"
               title="Previous Month"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="min-w-0 flex-1 px-3 text-center text-sm font-bold text-[#0c1a14] sm:flex-none">
+            <span className="min-w-0 flex-1 px-3 text-center text-sm font-bold text-[var(--text-primary)] sm:flex-none">
               {data.monthLabel}
             </span>
             <button
               onClick={nextMonth}
               disabled={loading}
-              className="min-h-11 min-w-11 rounded-xl p-2 text-[#5a6b62] hover:bg-white hover:text-[#0c1a14] disabled:opacity-50 transition"
+              className="min-h-11 min-w-11 rounded-xl p-2 text-[var(--text-secondary)] hover:bg-white hover:text-[var(--text-primary)] disabled:opacity-50 transition"
               title="Next Month"
             >
               <ChevronRight className="h-4 w-4" />
@@ -194,19 +194,19 @@ export function MedicationCalendarView({
 
           <button
             onClick={jumpToToday}
-            className="min-h-11 min-w-11 rounded-xl border border-[#e3ebe6] bg-white px-4 py-2 text-sm font-bold text-[#0d6e5a] hover:bg-teal-50 shadow-2xs transition"
+            className="min-h-11 min-w-11 rounded-xl border border-[var(--border-subtle)] bg-white px-4 py-2 text-sm font-bold text-[var(--brand-primary)] hover:bg-[var(--brand-soft)] shadow-2xs transition"
           >
             Today
           </button>
 
           {/* View Mode Switcher */}
-          <div className="flex items-center rounded-xl border border-[#e3ebe6] bg-[#fafcfb] p-1 shadow-2xs">
+          <div className="flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-1 shadow-2xs">
             <button
               onClick={() => setViewMode("month")}
               className={`hidden items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold transition sm:flex ${
                 viewMode === "month"
-                  ? "bg-[#0d6e5a] text-white shadow-2xs"
-                  : "text-[#5a6b62] hover:text-[#0c1a14]"
+                  ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-2xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
               <CalendarIcon className="h-3.5 w-3.5" />
@@ -216,8 +216,8 @@ export function MedicationCalendarView({
               onClick={() => setViewMode("week")}
               className={`hidden items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold transition sm:flex ${
                 viewMode === "week"
-                  ? "bg-[#0d6e5a] text-white shadow-2xs"
-                  : "text-[#5a6b62] hover:text-[#0c1a14]"
+                  ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-2xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
               <CalendarDays className="h-3.5 w-3.5" />
@@ -227,8 +227,8 @@ export function MedicationCalendarView({
               onClick={() => setViewMode("agenda")}
               className={`flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold transition ${
                 viewMode === "agenda"
-                  ? "bg-[#0d6e5a] text-white shadow-2xs"
-                  : "text-[#5a6b62] hover:text-[#0c1a14]"
+                  ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-2xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
               <ListTodo className="h-3.5 w-3.5" />
@@ -242,16 +242,16 @@ export function MedicationCalendarView({
           <a
             href="/api/portal/calendar?export=ics"
             download
-            className="min-h-11 min-w-11 inline-flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-2 text-sm font-bold text-[#0d6e5a] hover:bg-teal-100 shadow-2xs transition"
+            className="min-h-11 min-w-11 inline-flex items-center gap-2 rounded-xl border border-[var(--brand-primary)]/25 bg-[var(--brand-soft)] px-4 py-2 text-sm font-bold text-[var(--brand-primary)] hover:bg-[var(--brand-soft)] shadow-2xs transition"
             title="Download iCal (.ics) to sync alarms with Apple Calendar, Google Calendar or Outlook"
           >
-            <Download className="h-3.5 w-3.5 text-[#0d6e5a]" />
+            <Download className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
             <span>Sync to Phone (.ics)</span>
           </a>
 
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#e3ebe6] bg-white px-4 py-2 text-sm font-semibold text-[#5a6b62] hover:bg-[#f2f7f4] shadow-2xs transition"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-white px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)] shadow-2xs transition"
             title="Print a clean wallet/fridge card of your schedule"
           >
             <Printer className="h-3.5 w-3.5" />
@@ -262,14 +262,14 @@ export function MedicationCalendarView({
 
       {/* ── KPI METRICS RIBBON ── */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-        <div className="rounded-3xl border border-[#e3ebe6] bg-white p-4 sm:p-5 shadow-2xs flex items-center justify-between">
+        <div className="rounded-3xl border border-[var(--border-subtle)] bg-white p-4 sm:p-5 shadow-2xs flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-[#5a6b62]">Monthly Adherence</p>
+            <p className="text-sm font-medium text-[var(--text-secondary)]">Monthly Adherence</p>
             <div className="mt-1 flex items-baseline gap-2">
               <span
                 className={`text-2xl sm:text-3xl font-extrabold ${
                   data.overallMonthAdherence >= 85
-                    ? "text-emerald-700"
+                    ? "text-[var(--status-success)]"
                     : data.overallMonthAdherence >= 70
                     ? "text-amber-600"
                     : "text-rose-600"
@@ -277,43 +277,43 @@ export function MedicationCalendarView({
               >
                 {data.overallMonthAdherence}%
               </span>
-              <span className="text-sm text-[#8a9a92]">target 85%+</span>
+              <span className="text-sm text-[var(--text-tertiary)]">target 85%+</span>
             </div>
           </div>
           <div
             className={`flex h-11 w-11 items-center justify-center rounded-2xl ${
               data.overallMonthAdherence >= 85
-                ? "bg-emerald-50 text-emerald-700"
+                ? "bg-[var(--status-success-soft)] text-[var(--status-success)]"
                 : "bg-amber-50 text-amber-700"
             }`}
           >
-            <Sparkles className="h-5 w-5" />
+            <HeartPulse className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="rounded-3xl border border-[#e3ebe6] bg-white p-4 sm:p-5 shadow-2xs flex items-center justify-between">
+        <div className="rounded-3xl border border-[var(--border-subtle)] bg-white p-4 sm:p-5 shadow-2xs flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-[#5a6b62]">Doses Confirmed</p>
+            <p className="text-sm font-medium text-[var(--text-secondary)]">Doses Confirmed</p>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-2xl sm:text-3xl font-extrabold text-emerald-700">
+              <span className="text-2xl sm:text-3xl font-extrabold text-[var(--status-success)]">
                 {data.totalTakenMonth}
               </span>
-              <span className="text-sm text-[#8a9a92]">of {data.totalScheduledMonth}</span>
+              <span className="text-sm text-[var(--text-tertiary)]">of {data.totalScheduledMonth}</span>
             </div>
           </div>
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--status-success-soft)] text-[var(--status-success)]">
             <CheckCheck className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="rounded-3xl border border-[#e3ebe6] bg-white p-4 sm:p-5 shadow-2xs flex items-center justify-between">
+        <div className="rounded-3xl border border-[var(--border-subtle)] bg-white p-4 sm:p-5 shadow-2xs flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-[#5a6b62]">Missed Doses</p>
+            <p className="text-sm font-medium text-[var(--text-secondary)]">Missed Doses</p>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="text-2xl sm:text-3xl font-extrabold text-rose-600">
                 {data.totalMissedMonth}
               </span>
-              <span className="text-sm text-[#8a9a92]">past due</span>
+              <span className="text-sm text-[var(--text-tertiary)]">past due</span>
             </div>
           </div>
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-50 text-rose-700">
@@ -321,15 +321,15 @@ export function MedicationCalendarView({
           </div>
         </div>
 
-        <div className="rounded-3xl border border-teal-200 bg-gradient-to-br from-teal-50 to-emerald-50/40 p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
+        <div className="rounded-3xl border border-[var(--brand-primary)]/25 bg-gradient-to-br from-[var(--brand-soft)] to-[var(--bg-surface)] p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold text-[#0d6e5a]">Med Sync Status</span>
-            <RefreshCw className="h-4 w-4 text-[#0d6e5a]" />
+            <span className="text-sm font-bold text-[var(--brand-primary)]">Med Sync Status</span>
+            <RefreshCw className="h-4 w-4 text-[var(--brand-primary)]" />
           </div>
-          <p className="mt-1 text-sm text-[#5a6b62]">Align all chronic refills to 1 day</p>
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">Align all chronic refills to 1 day</p>
           <Link
             href="/portal/sync"
-            className="min-h-11 min-w-11 mt-2 inline-flex items-center gap-1 text-sm font-extrabold text-[#0d6e5a] hover:underline"
+            className="min-h-11 min-w-11 mt-2 inline-flex items-center gap-1 text-sm font-extrabold text-[var(--brand-primary)] hover:underline"
           >
             Manage Med Sync →
           </Link>
@@ -339,9 +339,9 @@ export function MedicationCalendarView({
       {/* ── MAIN CALENDAR DISPLAY & DETAIL PANEL ── */}
       <div className="grid gap-6 lg:grid-cols-3">
         {/* LEFT 2 COLS: VISUAL CALENDAR */}
-        <div className="lg:col-span-2 rounded-3xl border border-[#e3ebe6] bg-white p-4 sm:p-6 shadow-xs">
+        <div className="lg:col-span-2 rounded-3xl border border-[var(--border-subtle)] bg-white p-4 sm:p-6 shadow-xs">
           {/* Days of week header */}
-          <div className="mb-3 hidden grid-cols-7 text-center text-sm font-bold uppercase tracking-wider text-[#8a9a92] sm:grid">
+          <div className="mb-3 hidden grid-cols-7 text-center text-sm font-bold uppercase tracking-wider text-[var(--text-tertiary)] sm:grid">
             {weekDayNames.map((w) => (
               <div key={w} className="py-1">
                 {w}
@@ -355,7 +355,7 @@ export function MedicationCalendarView({
               {Array.from({ length: leadingBlanks }).map((_, idx) => (
                 <div
                   key={`blank-${idx}`}
-                  className="h-20 sm:h-24 rounded-2xl bg-[#fafcfb]/60 border border-dashed border-black/5"
+                  className="h-20 sm:h-24 rounded-2xl bg-[var(--bg-surface-subtle)]/60 border border-dashed border-black/5"
                 />
               ))}
 
@@ -369,20 +369,20 @@ export function MedicationCalendarView({
                     onClick={() => setSelectedDay(day)}
                     className={`h-20 sm:h-24 rounded-2xl p-2 sm:p-2 text-left flex flex-col justify-between transition relative border ${
                       isSelected
-                        ? "border-[#0d6e5a] bg-teal-50/50 ring-2 ring-[#0d6e5a]/25 shadow-xs"
+                        ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] ring-2 ring-[var(--brand-primary)]/25 shadow-xs"
                         : day.isToday
-                        ? "border-emerald-300 bg-emerald-50/20"
-                        : "border-[#f0f4f2] bg-white hover:border-[#ccd7d1] hover:bg-[#fafcfb]"
+                        ? "border-[var(--status-success)]/45 bg-[var(--status-success-soft)]"
+                        : "border-[#f0f4f2] bg-white hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-subtle)]"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <span
                         className={`inline-flex items-center justify-center text-sm font-bold ${
                           day.isToday
-                            ? "h-5 w-5 rounded-full bg-[#0d6e5a] text-white shadow-2xs"
+                            ? "h-5 w-5 rounded-full bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-2xs"
                             : isSelected
-                            ? "text-[#0d6e5a] font-extrabold"
-                            : "text-[#0c1a14]"
+                            ? "text-[var(--brand-primary)] font-extrabold"
+                            : "text-[var(--text-primary)]"
                         }`}
                       >
                         {day.dayOfMonth}
@@ -392,7 +392,7 @@ export function MedicationCalendarView({
                         <span
                           className={`h-1.5 w-1.5 rounded-full ${
                             day.adherencePercentage === 100
-                              ? "bg-emerald-500"
+                              ? "bg-[var(--status-success)]"
                               : day.adherencePercentage >= 50
                               ? "bg-amber-500"
                               : "bg-rose-500"
@@ -414,12 +414,12 @@ export function MedicationCalendarView({
                           key={idx}
                           className={`truncate rounded px-1 py-0.5 text-sm font-medium flex items-center gap-1 ${
                             dose.status === "taken" || dose.status === "late"
-                              ? "bg-emerald-100 text-emerald-900 font-semibold"
+                              ? "bg-[var(--status-success-soft)] text-[var(--status-success)] font-semibold"
                               : dose.status === "missed"
                               ? "bg-rose-100 text-rose-900 font-semibold"
                               : dose.status === "skipped"
                               ? "bg-slate-100 text-slate-700"
-                              : "bg-teal-50 text-[#0d6e5a]"
+                              : "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
                           }`}
                         >
                           <span className="font-mono text-sm font-bold">{dose.timeOfDay}</span>
@@ -428,7 +428,7 @@ export function MedicationCalendarView({
                       ))}
 
                       {day.doses.length > 2 && (
-                        <span className="block text-sm font-bold text-[#8a9a92] pl-1">
+                        <span className="block text-sm font-bold text-[var(--text-tertiary)] pl-1">
                           +{day.doses.length - 2} more
                         </span>
                       )}
@@ -450,22 +450,22 @@ export function MedicationCalendarView({
                     onClick={() => setSelectedDay(day)}
                     className={`h-48 rounded-2xl p-3 text-left flex flex-col justify-between transition border ${
                       isSelected
-                        ? "border-[#0d6e5a] bg-teal-50/50 ring-2 ring-[#0d6e5a]/25 shadow-xs"
+                        ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] ring-2 ring-[var(--brand-primary)]/25 shadow-xs"
                         : day.isToday
-                        ? "border-emerald-300 bg-emerald-50/20"
-                        : "border-[#f0f4f2] bg-white hover:border-[#ccd7d1]"
+                        ? "border-[var(--status-success)]/45 bg-[var(--status-success-soft)]"
+                        : "border-[#f0f4f2] bg-white hover:border-[var(--border-strong)]"
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="text-sm uppercase font-bold text-[#8a9a92]">
+                        <span className="text-sm uppercase font-bold text-[var(--text-tertiary)]">
                           {weekDayNames[day.dayOfWeek]}
                         </span>
                         <span
                           className={`inline-flex items-center justify-center text-sm font-bold ${
                             day.isToday
-                              ? "h-5 w-5 rounded-full bg-[#0d6e5a] text-white"
-                              : "text-[#0c1a14]"
+                              ? "h-5 w-5 rounded-full bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                              : "text-[var(--text-primary)]"
                           }`}
                         >
                           {day.dayOfMonth}
@@ -478,10 +478,10 @@ export function MedicationCalendarView({
                             key={idx}
                             className={`rounded p-1 text-sm ${
                               dose.status === "taken"
-                                ? "bg-emerald-100 text-emerald-900 font-bold"
+                                ? "bg-[var(--status-success-soft)] text-[var(--status-success)] font-bold"
                                 : dose.status === "missed"
                                 ? "bg-rose-100 text-rose-900 font-bold"
-                                : "bg-teal-50 text-[#0d6e5a]"
+                                : "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
                             }`}
                           >
                             <span className="font-mono text-sm font-bold block">
@@ -493,7 +493,7 @@ export function MedicationCalendarView({
                       </div>
                     </div>
 
-                    <span className="text-sm font-bold text-[#8a9a92]">
+                    <span className="text-sm font-bold text-[var(--text-tertiary)]">
                       {day.doses.length} dose{day.doses.length === 1 ? "" : "s"}
                     </span>
                   </button>
@@ -514,22 +514,22 @@ export function MedicationCalendarView({
                     onClick={() => setSelectedDay(day)}
                     className={`w-full cursor-pointer rounded-2xl border p-4 text-left transition ${
                       selectedDay?.dateStr === day.dateStr
-                        ? "border-[#0d6e5a] bg-teal-50/30"
-                        : "border-[#e3ebe6] bg-white hover:border-[#ccd7d1]"
+                        ? "border-[var(--brand-primary)] bg-[var(--brand-soft)]"
+                        : "border-[var(--border-subtle)] bg-white hover:border-[var(--border-strong)]"
                     }`}
                   >
                     <div className="flex items-center justify-between border-b border-black/5 pb-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-sm text-[#0c1a14]">
+                        <span className="font-bold text-sm text-[var(--text-primary)]">
                           {formatDate(new Date(day.dateStr + "T00:00:00Z"))}
                         </span>
                         {day.isToday && (
-                          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-sm font-bold text-emerald-800">
+                          <span className="rounded-full bg-[var(--status-success-soft)] px-2 py-0.5 text-sm font-bold text-[var(--status-success)]">
                             Today
                           </span>
                         )}
                       </div>
-                      <span className="text-sm text-[#5a6b62]">
+                      <span className="text-sm text-[var(--text-secondary)]">
                         {day.takenDoses}/{day.totalDoses} taken
                       </span>
                     </div>
@@ -540,14 +540,14 @@ export function MedicationCalendarView({
                           key={idx}
                           className={`rounded-xl p-2 text-sm flex items-center justify-between border ${
                             dose.status === "taken"
-                              ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+                              ? "bg-[var(--status-success-soft)] border-[var(--status-success)]/30 text-[var(--status-success)]"
                               : dose.status === "missed"
                               ? "bg-rose-50 border-rose-200 text-rose-900"
-                              : "bg-white border-[#e3ebe6] text-[#0c1a14]"
+                              : "bg-white border-[var(--border-subtle)] text-[var(--text-primary)]"
                           }`}
                         >
                           <div className="flex items-center gap-2">
-                            <span className="font-mono font-bold text-sm text-[#0d6e5a]">
+                            <span className="font-mono font-bold text-sm text-[var(--brand-primary)]">
                               {dose.timeOfDay}
                             </span>
                             <span className="font-bold">{dose.medicineName}</span>
@@ -564,9 +564,9 @@ export function MedicationCalendarView({
           )}
 
           {/* Color legend footer */}
-          <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-black/5 pt-4 text-sm text-[#5a6b62]">
+          <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-black/5 pt-4 text-sm text-[var(--text-secondary)]">
             <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-emerald-500" />
+              <span className="h-3 w-3 rounded-full bg-[var(--status-success)]" />
               <span>Taken</span>
             </div>
             <div className="flex items-center gap-2">
@@ -589,14 +589,14 @@ export function MedicationCalendarView({
         </div>
 
         {/* RIGHT COL: SELECTED DAY DOSAGE DETAIL & QUICK ACTION PANEL */}
-        <div className="rounded-3xl border border-[#e3ebe6] bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+        <div className="rounded-3xl border border-[var(--border-subtle)] bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between border-b border-black/5 pb-3">
               <div>
-                <span className="text-sm font-bold uppercase tracking-wider text-[#8a9a92]">
+                <span className="text-sm font-bold uppercase tracking-wider text-[var(--text-tertiary)]">
                   Daily Checklist
                 </span>
-                <h3 className="text-lg font-bold text-[#0c1a14]">
+                <h3 className="text-lg font-bold text-[var(--text-primary)]">
                   {selectedDay
                     ? formatDate(new Date(selectedDay.dateStr + "T00:00:00Z"))
                     : "Select a Date"}
@@ -604,7 +604,7 @@ export function MedicationCalendarView({
               </div>
 
               {selectedDay?.isToday && (
-                <span className="rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-800">
+                <span className="rounded-full bg-[var(--status-success-soft)] px-3 py-1 text-sm font-bold text-[var(--status-success)]">
                   Today
                 </span>
               )}
@@ -616,8 +616,8 @@ export function MedicationCalendarView({
                 onClick={() => setTimeFilter("all")}
                 className={`rounded-xl px-3 py-1 text-sm font-bold transition ${
                   timeFilter === "all"
-                    ? "bg-[#0d6e5a] text-white"
-                    : "bg-[#fafcfb] text-[#5a6b62] border border-[#e3ebe6]"
+                    ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                    : "bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] border border-[var(--border-subtle)]"
                 }`}
               >
                 All
@@ -626,8 +626,8 @@ export function MedicationCalendarView({
                 onClick={() => setTimeFilter("morning")}
                 className={`flex items-center gap-1 rounded-xl px-3 py-1 text-sm font-semibold transition ${
                   timeFilter === "morning"
-                    ? "bg-[#0d6e5a] text-white"
-                    : "bg-[#fafcfb] text-[#5a6b62] border border-[#e3ebe6]"
+                    ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                    : "bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] border border-[var(--border-subtle)]"
                 }`}
               >
                 <Sun className="h-3 w-3" /> Morning
@@ -636,8 +636,8 @@ export function MedicationCalendarView({
                 onClick={() => setTimeFilter("afternoon")}
                 className={`flex items-center gap-1 rounded-xl px-3 py-1 text-sm font-semibold transition ${
                   timeFilter === "afternoon"
-                    ? "bg-[#0d6e5a] text-white"
-                    : "bg-[#fafcfb] text-[#5a6b62] border border-[#e3ebe6]"
+                    ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                    : "bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] border border-[var(--border-subtle)]"
                 }`}
               >
                 <Sunset className="h-3 w-3" /> Afternoon
@@ -646,8 +646,8 @@ export function MedicationCalendarView({
                 onClick={() => setTimeFilter("evening")}
                 className={`flex items-center gap-1 rounded-xl px-3 py-1 text-sm font-semibold transition ${
                   timeFilter === "evening"
-                    ? "bg-[#0d6e5a] text-white"
-                    : "bg-[#fafcfb] text-[#5a6b62] border border-[#e3ebe6]"
+                    ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                    : "bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] border border-[var(--border-subtle)]"
                 }`}
               >
                 <Moon className="h-3 w-3" /> Evening
@@ -667,9 +667,9 @@ export function MedicationCalendarView({
                         <RefreshCw className="h-3.5 w-3.5" />
                         {refill.type === "refill_due" ? "Refill Due Date" : "Refill Pickup Ready"}
                       </span>
-                      <p className="mt-0.5 font-bold text-sm text-[#0c1a14]">{refill.medicineName}</p>
+                      <p className="mt-0.5 font-bold text-sm text-[var(--text-primary)]">{refill.medicineName}</p>
                       {refill.rxReference && (
-                        <p className="text-sm text-[#5a6b62]">Rx Ref: {refill.rxReference}</p>
+                        <p className="text-sm text-[var(--text-secondary)]">Rx Ref: {refill.rxReference}</p>
                       )}
                     </div>
                     <Link
@@ -686,17 +686,17 @@ export function MedicationCalendarView({
             {/* Daily Doses checklist */}
             <div className="mt-4 space-y-3">
               {filteredSelectedDoses.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[#e3ebe6] p-6 text-center text-sm text-[#8a9a92]">
+                <div className="rounded-2xl border border-dashed border-[var(--border-subtle)] p-6 text-center text-sm text-[var(--text-tertiary)]">
                   No medications scheduled for this time slot.
                 </div>
               ) : (
                 filteredSelectedDoses.map((dose, idx) => {
                   const statusBorder: Record<string, string> = {
-                    taken: "border-emerald-200 bg-emerald-50/40",
+                    taken: "border-[var(--status-success)]/30 bg-[var(--status-success-soft)]",
                     late: "border-amber-200 bg-amber-50/40",
                     missed: "border-rose-200 bg-rose-50/40",
                     skipped: "border-slate-200 bg-slate-50",
-                    pending: "border-[#e3ebe6] bg-white",
+                    pending: "border-[var(--border-subtle)] bg-white",
                     unknown: "border-amber-200 bg-amber-50/20",
                   };
 
@@ -704,33 +704,33 @@ export function MedicationCalendarView({
                     <div
                       key={idx}
                       className={`rounded-2xl border p-4 transition space-y-3 ${
-                        statusBorder[dose.status] || "border-[#e3ebe6] bg-white"
+                        statusBorder[dose.status] || "border-[var(--border-subtle)] bg-white"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="flex items-center gap-2 font-mono text-sm font-bold text-[#0d6e5a]">
+                          <div className="flex items-center gap-2 font-mono text-sm font-bold text-[var(--brand-primary)]">
                             <Clock className="h-3.5 w-3.5" />
                             <span>{dose.timeOfDay}</span>
                             {dose.label && <span>· {dose.label}</span>}
                           </div>
-                          <h4 className="mt-1 font-bold text-sm text-[#0c1a14]">{dose.medicineName}</h4>
+                          <h4 className="mt-1 font-bold text-sm text-[var(--text-primary)]">{dose.medicineName}</h4>
                           {dose.dosage && (
-                            <p className="text-sm text-[#5a6b62] mt-0.5">{dose.dosage}</p>
+                            <p className="text-sm text-[var(--text-secondary)] mt-0.5">{dose.dosage}</p>
                           )}
                         </div>
 
                         <span
                           className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-bold ${
                             dose.status === "taken"
-                              ? "bg-emerald-100 text-emerald-900"
+                              ? "bg-[var(--status-success-soft)] text-[var(--status-success)]"
                               : dose.status === "late"
                               ? "bg-amber-100 text-amber-900"
                               : dose.status === "missed"
                               ? "bg-rose-100 text-rose-900"
                               : dose.status === "skipped"
                               ? "bg-slate-100 text-slate-800"
-                              : "bg-teal-50 text-[#0d6e5a]"
+                              : "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
                           }`}
                         >
                           {dose.status === "taken" && <CheckCircle2 className="h-3.5 w-3.5" />}
@@ -742,7 +742,7 @@ export function MedicationCalendarView({
                       </div>
 
                       {dose.notes && (
-                        <p className="text-sm text-[#5a6b62] italic bg-black/5 rounded-xl px-3 py-2">
+                        <p className="text-sm text-[var(--text-secondary)] italic bg-black/5 rounded-xl px-3 py-2">
                           Note: {dose.notes}
                         </p>
                       )}
@@ -755,7 +755,7 @@ export function MedicationCalendarView({
                               handleLogDose(dose.prescriptionId, "taken", dose.timeOfDay)
                             }
                             disabled={loggingStatus !== null}
-                            className="rounded-xl bg-emerald-600 px-3 py-2 text-sm font-bold text-white hover:bg-emerald-700 transition"
+                            className="rounded-xl bg-[var(--status-success)] px-3 py-2 text-sm font-bold text-[var(--brand-on-primary)] hover:opacity-90 transition"
                           >
                             <Check className="h-3.5 w-3.5 inline mr-1" />
                             Taken
@@ -785,7 +785,7 @@ export function MedicationCalendarView({
                             setActiveDoseModal(dose);
                             setDoseNote(dose.notes || "");
                           }}
-                          className="rounded-xl border border-[#e3ebe6] px-3 py-2 text-sm font-semibold text-[#5a6b62] hover:bg-[#f2f7f4] transition"
+                          className="rounded-xl border border-[var(--border-subtle)] px-3 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)] transition"
                         >
                           <StickyNote className="h-3.5 w-3.5 inline mr-1" />
                           Note
@@ -799,8 +799,8 @@ export function MedicationCalendarView({
           </div>
 
           {/* Adherence Tip Footer */}
-          <div className="mt-6 rounded-2xl bg-teal-50/60 p-4 border border-teal-100 text-sm text-[#0d6e5a]">
-            <span className="font-bold text-[#0c1a14] block">💡 Missed Dose Safety Reminder</span>
+          <div className="mt-6 rounded-2xl bg-[var(--brand-soft)] p-4 border border-[var(--brand-primary)]/20 text-sm text-[var(--brand-primary)]">
+            <span className="font-bold text-[var(--text-primary)] block">💡 Missed Dose Safety Reminder</span>
             If you miss a dose, take it as soon as you remember. If it is almost time for your next scheduled dose, skip the missed dose and resume your normal schedule. Never take double doses.
           </div>
         </div>
@@ -860,7 +860,7 @@ export function MedicationCalendarView({
               </button>
             </div>
 
-            <p className="mt-1 text-sm text-[#5a6b62]">
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
               Dose slot: {selectedDay?.dateStr} at {activeDoseModal.timeOfDay}
             </p>
 
@@ -869,13 +869,13 @@ export function MedicationCalendarView({
               onChange={(e) => setDoseNote(e.target.value)}
               placeholder="e.g. Taken after lunch, mild dizziness noted..."
               rows={3}
-              className="mt-4 w-full rounded-2xl border border-[#e3ebe6] p-3 text-sm text-[#0c1a14] focus:border-[#0d6e5a] focus:outline-none"
+              className="mt-4 w-full rounded-2xl border border-[var(--border-subtle)] p-3 text-sm text-[var(--text-primary)] focus:border-[var(--brand-primary)] focus:outline-none"
             />
 
             <div className="mt-4 flex items-center justify-end gap-2">
               <button
                 onClick={() => setActiveDoseModal(null)}
-                className="rounded-xl px-3 py-2 text-sm font-semibold text-[#5a6b62] hover:bg-[#f2f7f4]"
+                className="rounded-xl px-3 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)]"
               >
                 Cancel
               </button>
@@ -890,7 +890,7 @@ export function MedicationCalendarView({
                   )
                 }
                 disabled={loggingStatus !== null}
-                className="rounded-xl bg-[#0d6e5a] px-4 py-2 text-sm font-bold text-white hover:bg-[#095243]"
+                className="rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-sm font-bold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]"
               >
                 Save & Update
               </button>

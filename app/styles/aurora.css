@@ -1,7 +1,7 @@
 /* ==========================================================================
    Afyvia GPU-Composited UI Motion Keyframes (Aurora mesh retired)
-   All transitions stay <=280ms with strong ease-out curves and animate only
-   transform, opacity, or background-position for 60fps Android performance.
+   All transitions stay lightweight with weighted ease-out curves and animate
+   only transform, opacity, or background-position for 60fps mobile performance.
    ========================================================================== */
 
 .surface-editorial {
@@ -17,6 +17,15 @@
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes afyvia-hero-settle {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1);
   }
 }
 
@@ -77,6 +86,10 @@
   animation: afyvia-fade-up var(--dur-base) var(--ease-out-ui) both;
 }
 
+.afyvia-hero-settle {
+  animation: afyvia-hero-settle var(--dur-media) var(--ease-editorial) both;
+}
+
 .afyvia-toast-enter {
   animation: afyvia-toast-in 220ms var(--ease-out-ui) both;
 }
@@ -106,6 +119,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .afyvia-animate-in,
+  .afyvia-hero-settle,
   .afyvia-toast-enter,
   .afyvia-dialog-enter,
   .afyvia-drawer-enter-right,
@@ -113,5 +127,6 @@
   .afyvia-shimmer {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transform: none !important;
   }
 }

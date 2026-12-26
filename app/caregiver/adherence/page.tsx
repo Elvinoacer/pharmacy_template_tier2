@@ -171,7 +171,7 @@ export default async function CaregiverAdherencePage() {
 
                   <Link
                     href={`/caregiver/patients/${link.customerId}`}
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl px-2 text-sm font-bold text-[#0d6e5a] hover:bg-[#f4f7f4] hover:underline sm:w-auto sm:justify-start"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl px-2 text-sm font-bold text-[var(--brand-primary)] hover:bg-[var(--bg-surface-subtle)] hover:underline sm:w-auto sm:justify-start"
                   >
                     Full Patient Profile →
                   </Link>
@@ -179,33 +179,33 @@ export default async function CaregiverAdherencePage() {
 
                 {/* Big Stat Row */}
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  <div className="rounded-2xl bg-gradient-to-br from-[#0d6e5a]/10 to-[#0d6e5a]/5 p-4">
-                    <p className="flex items-center gap-1 text-sm font-bold uppercase tracking-wider text-[#0d6e5a]">
+                  <div className="rounded-2xl bg-gradient-to-br from-[var(--brand-primary)]/10 to-[var(--brand-primary)]/5 p-4">
+                    <p className="flex items-center gap-1 text-sm font-bold uppercase tracking-wider text-[var(--brand-primary)]">
                       <Activity className="h-3.5 w-3.5" /> 14-Day Rate
                     </p>
                     <p className={`mt-2 text-3xl font-extrabold ${
-                      stats.adherenceRate >= 80 ? "text-emerald-700" : stats.adherenceRate >= 60 ? "text-amber-700" : "text-rose-700"
+                      stats.adherenceRate >= 80 ? "text-[var(--status-success)]" : stats.adherenceRate >= 60 ? "text-amber-700" : "text-rose-700"
                     }`}>
                       {stats.adherenceRate}%
                     </p>
                   </div>
 
-                  <div className="rounded-2xl bg-[#f4f7f4] p-4">
-                    <p className="flex items-center gap-1 text-sm font-bold uppercase tracking-wider text-[#8a9a92]">
-                      <Award className="h-3.5 w-3.5 text-[#0d6e5a]" /> Streak
+                  <div className="rounded-2xl bg-[var(--bg-surface-subtle)] p-4">
+                    <p className="flex items-center gap-1 text-sm font-bold uppercase tracking-wider text-[var(--text-tertiary)]">
+                      <Award className="h-3.5 w-3.5 text-[var(--brand-primary)]" /> Streak
                     </p>
-                    <p className="mt-2 text-3xl font-extrabold text-[#0d6e5a]">{stats.currentStreakDays}d</p>
+                    <p className="mt-2 text-3xl font-extrabold text-[var(--brand-primary)]">{stats.currentStreakDays}d</p>
                   </div>
 
-                  <div className="rounded-2xl bg-[#f4f7f4] p-4">
-                    <p className="flex items-center gap-1 text-sm font-bold uppercase tracking-wider text-[#8a9a92]">
+                  <div className="rounded-2xl bg-[var(--bg-surface-subtle)] p-4">
+                    <p className="flex items-center gap-1 text-sm font-bold uppercase tracking-wider text-[var(--text-tertiary)]">
                       <Calendar className="h-3.5 w-3.5" /> Doses Logged
                     </p>
-                    <p className="mt-2 text-3xl font-extrabold text-[#0c1a14]">{stats.totalLogged}</p>
+                    <p className="mt-2 text-3xl font-extrabold text-[var(--text-primary)]">{stats.totalLogged}</p>
                   </div>
 
-                  <div className="rounded-2xl bg-[#f4f7f4] p-4">
-                    <p className="flex items-center gap-1 text-sm font-bold uppercase tracking-wider text-[#8a9a92]">
+                  <div className="rounded-2xl bg-[var(--bg-surface-subtle)] p-4">
+                    <p className="flex items-center gap-1 text-sm font-bold uppercase tracking-wider text-[var(--text-tertiary)]">
                       <TrendingUp className="h-3.5 w-3.5 text-rose-600" /> Missed
                     </p>
                     <p className="mt-2 text-3xl font-extrabold text-rose-700">{stats.missedCount}</p>
@@ -214,13 +214,13 @@ export default async function CaregiverAdherencePage() {
 
                 {/* Last 7 Days Dot Matrix */}
                 <div className="mt-5">
-                  <p className="mb-2 text-sm font-bold uppercase tracking-wider text-[#5a6b62]">
+                  <p className="mb-2 text-sm font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                     7-Day Visual Adherence Calendar
                   </p>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-7">
                     {stats.last7Days.map((d) => {
                       const colors: Record<string, string> = {
-                        taken: "bg-emerald-500 text-white shadow-xs",
+                        taken: "bg-[var(--status-success)] text-[var(--brand-on-primary)] shadow-xs",
                         late: "bg-amber-500 text-white shadow-xs",
                         missed: "bg-rose-500 text-white shadow-xs",
                         skipped: "bg-slate-400 text-white",
@@ -256,21 +256,21 @@ export default async function CaregiverAdherencePage() {
 
                 {/* Per Medication Breakdown */}
                 <div className="mt-6">
-                  <p className="mb-3 text-sm font-bold uppercase tracking-wider text-[#5a6b62]">
+                  <p className="mb-3 text-sm font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                     Active Medications & Compliance Breakdown
                   </p>
                   {perRx.length === 0 ? (
-                    <p className="text-sm text-[#5a6b62]">No active prescriptions on file.</p>
+                    <p className="text-sm text-[var(--text-secondary)]">No active prescriptions on file.</p>
                   ) : (
                     <div className="grid gap-2 sm:grid-cols-2">
                       {perRx.map((rx) => (
                         <div
                           key={rx.prescriptionId}
-                          className="flex flex-col items-stretch gap-3 rounded-xl border border-[#e3ebe6] bg-[#f4f7f4] p-3 text-sm sm:flex-row sm:items-center sm:justify-between"
+                          className="flex flex-col items-stretch gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3 text-sm sm:flex-row sm:items-center sm:justify-between"
                         >
                           <div>
-                            <p className="font-bold text-[#0c1a14]">{rx.medicineName}</p>
-                            <p className="text-sm text-[#5a6b62]">{rx.dosage || "Standard Dose"}</p>
+                            <p className="font-bold text-[var(--text-primary)]">{rx.medicineName}</p>
+                            <p className="text-sm text-[var(--text-secondary)]">{rx.dosage || "Standard Dose"}</p>
                           </div>
 
                           <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
@@ -278,7 +278,7 @@ export default async function CaregiverAdherencePage() {
                               <span
                                 className={`rounded-full px-2.5 py-1 text-sm font-bold ${
                                   rx.adherenceRate >= 80
-                                    ? "bg-emerald-100 text-emerald-800"
+                                    ? "bg-[var(--status-success-soft)] text-[var(--status-success)]"
                                     : rx.adherenceRate >= 60
                                     ? "bg-amber-100 text-amber-800"
                                     : "bg-rose-100 text-rose-800"
@@ -304,19 +304,19 @@ export default async function CaregiverAdherencePage() {
 
                 {/* Recent Dose Activity Audit Trail */}
                 {recentLogs.length > 0 && (
-                  <div className="mt-6 pt-4 border-t border-[#e3ebe6]">
-                    <p className="mb-2 text-sm font-bold uppercase tracking-wider text-[#5a6b62]">
+                  <div className="mt-6 pt-4 border-t border-[var(--border-subtle)]">
+                    <p className="mb-2 text-sm font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                       Recent Dose Activity Audit Trail
                     </p>
                     <div className="space-y-1.5">
                       {recentLogs.map((log) => (
                         <div
                           key={log.id}
-                          className="flex flex-col items-stretch gap-2 rounded-xl border border-black/5 bg-[#fafbfa] px-3 py-3 text-sm sm:flex-row sm:items-center sm:justify-between"
+                          className="flex flex-col items-stretch gap-2 rounded-xl border border-black/5 bg-[var(--bg-surface-subtle)] px-3 py-3 text-sm sm:flex-row sm:items-center sm:justify-between"
                         >
                           <div>
-                            <span className="font-bold text-[#0c1a14]">{log.prescription.medicineName}</span>
-                            <span className="mt-1 block text-sm text-[#8a9a92] sm:ml-2 sm:mt-0 sm:inline">
+                            <span className="font-bold text-[var(--text-primary)]">{log.prescription.medicineName}</span>
+                            <span className="mt-1 block text-sm text-[var(--text-tertiary)] sm:ml-2 sm:mt-0 sm:inline">
                               {formatDate(log.scheduledDate)}{log.scheduledTime ? ` @ ${log.scheduledTime}` : ""}
                             </span>
                           </div>
@@ -324,7 +324,7 @@ export default async function CaregiverAdherencePage() {
                           <div className="flex flex-wrap items-center gap-2">
                             <span
                               className={`rounded-full px-2 py-0.5 text-sm font-bold capitalize ${
-                                log.status === "taken" ? "bg-emerald-100 text-emerald-800"
+                                log.status === "taken" ? "bg-[var(--status-success-soft)] text-[var(--status-success)]"
                                 : log.status === "late" ? "bg-amber-100 text-amber-800"
                                 : log.status === "missed" ? "bg-rose-100 text-rose-800"
                                 : "bg-slate-100 text-slate-700"
@@ -332,7 +332,7 @@ export default async function CaregiverAdherencePage() {
                             >
                               {log.status}
                             </span>
-                            <span className="text-sm text-[#8a9a92]">
+                            <span className="text-sm text-[var(--text-tertiary)]">
                               by {log.recordedBy}
                             </span>
                           </div>

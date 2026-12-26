@@ -106,10 +106,10 @@ export default function Footer({
 
   return (
     <footer
-      className={`relative border-t border-[#25332e] bg-[#0b1311] text-[#c8d6d0] ${
+      className={`relative border-t border-[#273140] bg-[var(--surface-footer,#0a0f18)] text-[#c8d2de] ${
         clearMobileActionBar
-          ? "pb-[calc(env(safe-area-inset-bottom,0px)+6.5rem)] lg:pb-12"
-          : "pb-[calc(env(safe-area-inset-bottom,0px)+2.5rem)] lg:pb-12"
+          ? "pb-[calc(env(safe-area-inset-bottom,0px)+6.5rem)] lg:pb-14"
+          : "pb-[calc(env(safe-area-inset-bottom,0px)+2.5rem)] lg:pb-14"
       }`}
     >
       {/* Calm high-contrast Emergency Guidance Strip (AAA contrast) */}
@@ -153,40 +153,40 @@ export default function Footer({
       </div>
 
       {/* Main Footer Content */}
-      <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-12 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+      <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-14 lg:px-8 lg:pt-16">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand Column */}
           <div className="min-w-0 sm:col-span-2 lg:col-span-4">
             <Link
               href={storefront ? `/p/${slug}` : "/"}
-              className="inline-flex min-w-0 items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5eead4]"
+              className="inline-flex min-w-0 items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc]"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#2f453d] bg-[#14231f] p-1.5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#273140] bg-[#11161e] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
                 <BrandMark size={36} />
               </span>
               <span className="flex min-w-0 flex-col leading-tight">
                 <span
-                  className="break-words text-2xl font-semibold tracking-tight text-[#f1f6f4]"
+                  className="break-words text-2xl font-medium tracking-[-0.02em] text-[#f1f5f9]"
                   style={{ fontFamily: "var(--font-display), serif" }}
                 >
                   {displayName}
                 </span>
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5eead4]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#ebb387]">
                   {displaySubtitle}
                 </span>
               </span>
             </Link>
 
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#c8d6d0]">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#c8d2de]">
               {tagline}
             </p>
 
             {/* Honest PPB Verification Explanation */}
-            <div className="mt-5 flex max-w-sm items-start gap-2.5 rounded-xl border border-[#4a3e1c] bg-[#1e1b10] p-3.5 text-xs leading-relaxed text-[#f5e7be]">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#ecc968]" aria-hidden="true" />
+            <div className="mt-6 flex max-w-sm items-start gap-2.5 rounded-xl border border-[#4a3222] bg-[#1c1410] p-3.5 text-xs leading-relaxed text-[#f2dfd0]">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#ebb387]" aria-hidden="true" />
               <p>
                 Partner pharmacies are checked against the{" "}
-                <strong className="font-semibold text-[#ecc968]">
+                <strong className="font-semibold text-[#ebb387]">
                   Pharmacy and Poisons Board (PPB)
                 </strong>{" "}
                 premise register before appearing on Afyvia.
@@ -194,14 +194,14 @@ export default function Footer({
             </div>
 
             {/* Social Links — >=44px touch targets */}
-            <div className="mt-5 flex flex-wrap items-center gap-2">
+            <div className="mt-6 flex flex-wrap items-center gap-2">
               {platform.social.facebook ? (
                 <a
                   href={platform.social.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
-                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#2c3f38] bg-[#121d1a] text-[#c8d6d0] transition-colors hover:border-[#5eead4] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5eead4]"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#273140] bg-[#11161e] text-[#c8d2de] transition-colors hover:border-[#96c6fc] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc]"
                 >
                   <Facebook className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -212,7 +212,7 @@ export default function Footer({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#2c3f38] bg-[#121d1a] text-[#c8d6d0] transition-colors hover:border-[#5eead4] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5eead4]"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#273140] bg-[#11161e] text-[#c8d2de] transition-colors hover:border-[#96c6fc] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc]"
                 >
                   <Instagram className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -223,7 +223,7 @@ export default function Footer({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#2c3f38] bg-[#121d1a] text-[#c8d6d0] transition-colors hover:border-[#5eead4] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5eead4]"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#273140] bg-[#11161e] text-[#c8d2de] transition-colors hover:border-[#96c6fc] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc]"
                 >
                   <Linkedin className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -233,7 +233,7 @@ export default function Footer({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#2c3f38] bg-[#121d1a] text-[#c8d6d0] transition-colors hover:border-[#5eead4] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5eead4]"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#273140] bg-[#11161e] text-[#c8d2de] transition-colors hover:border-[#96c6fc] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc]"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -242,15 +242,15 @@ export default function Footer({
 
           {/* Explore Column */}
           <div className="min-w-0 lg:col-span-2">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5eead4]">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#96c6fc]">
               Explore
             </h2>
-            <ul className="mt-3 space-y-0.5">
+            <ul className="mt-4 space-y-1">
               {explore.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={withBase(item.href)}
-                    className="inline-flex min-h-11 items-center py-1 text-sm text-[#c8d6d0] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5eead4] lg:min-h-9"
+                    className="inline-flex min-h-11 items-center py-1 text-sm text-[#c8d2de] transition-colors hover:text-[#96c6fc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc] lg:min-h-9"
                   >
                     {item.label}
                   </Link>
@@ -261,15 +261,15 @@ export default function Footer({
 
           {/* Get Started Column */}
           <div className="min-w-0 lg:col-span-2">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5eead4]">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#96c6fc]">
               Get Started
             </h2>
-            <ul className="mt-3 space-y-0.5">
+            <ul className="mt-4 space-y-1">
               {actions.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={withBase(item.href)}
-                    className="inline-flex min-h-11 items-center py-1 text-sm text-[#c8d6d0] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5eead4] lg:min-h-9"
+                    className="inline-flex min-h-11 items-center py-1 text-sm text-[#c8d2de] transition-colors hover:text-[#96c6fc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc] lg:min-h-9"
                   >
                     {item.label}
                   </Link>
@@ -280,18 +280,18 @@ export default function Footer({
 
           {/* Contact & Newsletter Column */}
           <div className="min-w-0 space-y-6 sm:col-span-2 lg:col-span-4">
-            <div className="rounded-2xl border border-[#25332e] bg-[#121d1a] p-5">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5eead4]">
+            <div className="rounded-2xl border border-[#273140] bg-[#11161e] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#96c6fc]">
                 Health updates
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#c8d6d0]">
+              <p className="mt-2 text-sm leading-relaxed text-[#c8d2de]">
                 Practical pharmacist-reviewed tips and network availability updates.
               </p>
 
               {newsState?.success ? (
-                <div className="mt-4 rounded-xl border border-[#23694e] bg-[#0e2d22] p-4 text-center">
-                  <p className="text-sm font-semibold text-[#86efac]">Subscribed</p>
-                  <p className="mt-1 text-xs text-[#c8d6d0]">
+                <div className="mt-4 rounded-xl border border-[#1f5c43] bg-[#122620] p-4 text-center">
+                  <p className="text-sm font-semibold text-[#6ed1a4]">Subscribed</p>
+                  <p className="mt-1 text-xs text-[#c8d2de]">
                     {newsState.message || "We will keep you updated."}
                   </p>
                 </div>
@@ -299,7 +299,7 @@ export default function Footer({
                 <form action={newsAction} className="mt-4 space-y-3">
                   {slug ? <input type="hidden" name="pharmacySlug" value={slug} /> : null}
                   {newsState?.error ? (
-                    <p className="text-xs font-medium text-[#fecaca]" role="alert">
+                    <p className="text-xs font-medium text-[#f9adad]" role="alert">
                       {newsState.error}
                     </p>
                   ) : null}
@@ -314,17 +314,17 @@ export default function Footer({
                       required
                       autoComplete="email"
                       placeholder="you@example.com"
-                      className="min-h-12 w-full rounded-xl border border-[#5d736a] bg-[#0b1311] px-4 pr-11 text-base text-[#f1f6f4] placeholder:text-[#9eb3aa] outline-none transition-colors focus:border-[#5eead4] focus:ring-2 focus:ring-[#34d3bf]/30"
+                      className="min-h-12 w-full rounded-xl border border-[#73839b] bg-[#0a0f18] px-4 pr-11 text-base text-[#f1f5f9] placeholder:text-[#aab9cb] outline-none transition-colors focus:border-[#96c6fc] focus:ring-2 focus:ring-[#96c6fc]/25"
                     />
                     <Mail
-                      className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9eb3aa]"
+                      className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#aab9cb]"
                       aria-hidden="true"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={newsPending}
-                    className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#34d3bf] px-5 text-sm font-semibold text-[#061a16] transition-colors hover:bg-[#5eead4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5eead4] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#96c6fc] px-5 text-sm font-semibold text-[#0b1524] transition-colors hover:bg-[#b8d9fd] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <span>{newsPending ? "Subscribing…" : "Subscribe"}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -332,35 +332,35 @@ export default function Footer({
                 </form>
               )}
 
-              <p className="mt-3 flex items-center gap-1.5 text-xs text-[#9eb3aa]">
+              <p className="mt-3 flex items-center gap-1.5 text-xs text-[#aab9cb]">
                 <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>Kenya Data Protection Act 2019 compliant.</span>
               </p>
             </div>
 
-            <div className="space-y-2.5 text-sm text-[#c8d6d0]">
+            <div className="space-y-2.5 text-sm text-[#c8d2de]">
               <p className="flex items-start gap-2.5">
-                <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[#5eead4]" aria-hidden="true" />
+                <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[#96c6fc]" aria-hidden="true" />
                 <span className="min-w-0 break-words">{address}</span>
               </p>
               <a
                 href={phoneHref}
-                className="clinical-num flex min-h-11 items-center gap-2.5 transition-colors hover:text-white lg:min-h-8"
+                className="clinical-num flex min-h-11 items-center gap-2.5 transition-colors hover:text-[#96c6fc] lg:min-h-8"
               >
-                <Phone className="h-4 w-4 shrink-0 text-[#5eead4]" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-[#96c6fc]" aria-hidden="true" />
                 <span className="break-words font-medium">{phone}</span>
               </a>
               <a
                 href={`mailto:${email}`}
-                className="flex min-h-11 items-center gap-2.5 transition-colors hover:text-white lg:min-h-8"
+                className="flex min-h-11 items-center gap-2.5 transition-colors hover:text-[#96c6fc] lg:min-h-8"
               >
-                <Mail className="h-4 w-4 shrink-0 text-[#5eead4]" aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-[#96c6fc]" aria-hidden="true" />
                 <span className="min-w-0 [overflow-wrap:anywhere] font-medium">
                   {email}
                 </span>
               </a>
-              <p className="flex items-center gap-2.5 text-[#9eb3aa]">
-                <Clock className="h-4 w-4 shrink-0 text-[#5eead4]" aria-hidden="true" />
+              <p className="flex items-center gap-2.5 text-[#aab9cb]">
+                <Clock className="h-4 w-4 shrink-0 text-[#96c6fc]" aria-hidden="true" />
                 <span>Mon–Sat: 8:00 AM – 8:00 PM EAT</span>
               </p>
             </div>
@@ -368,47 +368,47 @@ export default function Footer({
         </div>
 
         {/* 4-Pillar Trust Row */}
-        <div className="mt-10 grid grid-cols-1 gap-4 rounded-2xl border border-[#25332e] bg-[#121d1a] p-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#25332e]">
+        <div className="mt-12 grid grid-cols-1 gap-4 rounded-2xl border border-[#273140] bg-[#11161e] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#273140]">
           <div className="flex min-w-0 items-center gap-3 lg:pr-5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#16332c] text-[#5eead4]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2c2019] text-[#ebb387]">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-[#f1f6f4]">PPB-Verified</p>
-              <p className="text-xs text-[#9eb3aa]">Licensed partner pharmacies</p>
+              <p className="text-sm font-semibold text-[#f1f5f9]">PPB-Verified</p>
+              <p className="text-xs text-[#aab9cb]">Licensed partner pharmacies</p>
             </div>
           </div>
           <div className="flex min-w-0 items-center gap-3 lg:px-5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#16332c] text-[#5eead4]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#16263b] text-[#96c6fc]">
               <Truck className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-[#f1f6f4]">Pickup &amp; Delivery</p>
-              <p className="text-xs text-[#9eb3aa]">Clear KES &amp; M-Pesa options</p>
+              <p className="text-sm font-semibold text-[#f1f5f9]">Pickup &amp; Delivery</p>
+              <p className="text-xs text-[#aab9cb]">Clear KES &amp; M-Pesa options</p>
             </div>
           </div>
           <div className="flex min-w-0 items-center gap-3 lg:px-5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#16332c] text-[#5eead4]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#16263b] text-[#96c6fc]">
               <Headphones className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-[#f1f6f4]">Pharmacist Support</p>
-              <p className="text-xs text-[#9eb3aa]">Call or WhatsApp a dispensary</p>
+              <p className="text-sm font-semibold text-[#f1f5f9]">Pharmacist Support</p>
+              <p className="text-xs text-[#aab9cb]">Call or WhatsApp a dispensary</p>
             </div>
           </div>
           <div className="flex min-w-0 items-center gap-3 lg:pl-5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#16332c] text-[#5eead4]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#16263b] text-[#96c6fc]">
               <Lock className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-[#f1f6f4]">Private by Default</p>
-              <p className="text-xs text-[#9eb3aa]">Protected health records</p>
+              <p className="text-sm font-semibold text-[#f1f5f9]">Private by Default</p>
+              <p className="text-xs text-[#aab9cb]">Protected health records</p>
             </div>
           </div>
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[#25332e] pt-6 text-center text-xs text-[#9eb3aa] sm:flex-row sm:text-left">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[#273140] pt-6 text-center text-xs text-[#aab9cb] sm:flex-row sm:text-left">
           <p>
             &copy; {new Date().getFullYear()} Afyvia Pharmacy Network. All rights reserved.
           </p>
@@ -418,19 +418,19 @@ export default function Footer({
           >
             <Link
               href={withBase("/privacy")}
-              className="inline-flex min-h-11 items-center transition-colors hover:text-white sm:min-h-8"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-[#f1f5f9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc] sm:min-h-8"
             >
               Privacy Policy
             </Link>
             <Link
               href={withBase("/terms")}
-              className="inline-flex min-h-11 items-center transition-colors hover:text-white sm:min-h-8"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-[#f1f5f9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc] sm:min-h-8"
             >
               Terms of Service
             </Link>
             <Link
               href={withBase("/contact")}
-              className="inline-flex min-h-11 items-center transition-colors hover:text-white sm:min-h-8"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-[#f1f5f9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc] sm:min-h-8"
             >
               Contact
             </Link>

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { ShieldCheck } from "lucide-react";
 import PageHero from "../components/PageHero";
 import CtaBanner from "../components/CtaBanner";
+import { EditorialReveal } from "../components/motion";
 import { HealthScreeningHub } from "../components/screening/HealthScreeningHub";
 import { platform } from "../lib/data";
 
@@ -18,15 +21,43 @@ export default async function HealthScreeningsPage() {
       <PageHero
         eyebrow="Clinical Care & Prevention"
         title="Health Screenings & Point-of-Care Testing"
-        description="Fast, confidential vital checks and authorized point-of-care tests conducted by licensed pharmacists. Know your numbers, catch flags early, and connect with clinical referrals when needed."
+        description="Quick, confidential vital checks by licensed pharmacists with clear referral notes."
         crumbs={[
           { label: "Services", href: "/services" },
           { label: "Health Screenings" },
         ]}
       />
 
-      <section className="px-4 pb-16 sm:px-6">
-        <div className="mx-auto max-w-6xl">
+      <section className="px-4 pb-16 pt-8 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-8">
+          <EditorialReveal immediate offsetY={10}>
+            <figure className="grid overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)] md:grid-cols-[1.15fr_1fr]">
+              <div className="afyvia-media-plate relative aspect-[4/3] w-full overflow-hidden md:aspect-auto md:min-h-[240px]">
+                <Image
+                  src="/images/studio/care-preventive.webp"
+                  alt="Calm preventive care still life with stethoscope, glass carafe, amber dropper, and porcelain cup"
+                  fill
+                  priority
+                  sizes="(max-width: 767px) 100vw, 48vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="flex flex-col justify-center gap-3 p-5 sm:p-8">
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent-warm)]">
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" /> PPB-calibrated checks
+                </p>
+                <h2
+                  className="text-xl font-medium leading-snug text-[var(--text-primary)] sm:text-2xl"
+                  style={{ fontFamily: "var(--font-display), serif" }}
+                >
+                  Know your numbers in 10 minutes.
+                </h2>
+                <p className="max-w-[46ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+                  Blood pressure, glucose, BMI, and rapid point-of-care checks with structured clinic referrals when needed.
+                </p>
+              </figcaption>
+            </figure>
+          </EditorialReveal>
           <HealthScreeningHub />
         </div>
       </section>

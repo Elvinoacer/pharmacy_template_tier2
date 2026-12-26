@@ -9,7 +9,7 @@ import MfaEnrollForm from "@/app/platform/_components/MfaEnrollForm";
 export const metadata = { title: "Security" };
 export const dynamic = "force-dynamic";
 
-const sectionTitle = "mb-3 text-base font-semibold text-[#17231d] dark:text-white sm:text-lg";
+const sectionTitle = "mb-3 text-base font-semibold text-[var(--text-primary)] dark:text-white sm:text-lg";
 
 export default async function SecurityPage() {
   const me = await getSessionUser();
@@ -21,8 +21,8 @@ export default async function SecurityPage() {
         title={me.twoFactorEnabled ? "Verify your sign-in" : "Secure your admin account"}
         description="Complete this step to open platform administration."
       >
-        <div className="rounded-3xl border border-teal-200 bg-white p-4 shadow-sm dark:border-teal-200/20 dark:bg-white/[0.035] dark:shadow-none sm:p-5">
-          <p className="break-all text-sm font-medium text-teal-800 dark:text-teal-100">{me.email}</p>
+        <div className="rounded-3xl border border-[var(--brand-primary)]/25 bg-white p-4 shadow-sm dark:border-[var(--border-subtle)] dark:bg-white/[0.035] dark:shadow-none sm:p-5">
+          <p className="break-all text-sm font-medium text-[var(--brand-primary)] dark:text-[var(--text-tertiary)]">{me.email}</p>
           <MfaEnrollForm startAction={startMfaEnrollmentAction} enabled={me.twoFactorEnabled} />
         </div>
       </PlatformPage>
@@ -79,14 +79,14 @@ export default async function SecurityPage() {
       description="Manage two-step verification, signed-in devices, and support access. High-impact controls are kept prominent while audit detail stays easy to scan."
     >
       <div className="space-y-8">
-        <section className="rounded-3xl border border-teal-200 bg-gradient-to-br from-white to-teal-50/60 p-4 shadow-sm dark:border-white/10 dark:from-white/[0.05] dark:to-teal-400/[0.03] dark:shadow-none sm:p-5">
+        <section className="rounded-3xl border border-[var(--brand-primary)]/25 bg-gradient-to-br from-white to-[var(--brand-soft)] p-4 shadow-sm dark:border-white/10 dark:from-white/[0.05] dark:to-[var(--brand-soft)] dark:shadow-none sm:p-5">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-teal-700 dark:text-teal-200/70">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary)] dark:text-[var(--brand-primary)]">
                 Account protection
               </p>
-              <h2 className="mt-1 text-lg font-semibold text-[#17231d] dark:text-white">Two-step verification</h2>
-              <p className="mt-1 break-all text-sm text-[#68776e] dark:text-teal-100/65">
+              <h2 className="mt-1 text-lg font-semibold text-[var(--text-primary)] dark:text-white">Two-step verification</h2>
+              <p className="mt-1 break-all text-sm text-[var(--text-secondary)] dark:text-[var(--text-tertiary)]/65">
                 {me.email} — your authenticator protects this account.
               </p>
             </div>
@@ -101,9 +101,9 @@ export default async function SecurityPage() {
           {metrics.map(([label, value]) => (
             <div
               key={label}
-              className="rounded-2xl border border-[#dce7e1] bg-white p-3.5 shadow-sm dark:border-white/10 dark:bg-white/[0.035] dark:shadow-none sm:p-4"
+              className="rounded-2xl border border-[var(--border-subtle)] bg-white p-3.5 shadow-sm dark:border-white/10 dark:bg-white/[0.035] dark:shadow-none sm:p-4"
             >
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#718078] dark:text-teal-100/50">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-tertiary)] dark:text-[var(--text-tertiary)]">
                 {label}
               </p>
               <p className="mt-2 text-2xl font-semibold tracking-tight text-[#15231c] dark:text-white">{value}</p>
@@ -182,7 +182,7 @@ export default async function SecurityPage() {
 
         <section>
           <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="text-base font-semibold text-[#17231d] dark:text-white sm:text-lg">Support sessions</h2>
+            <h2 className="text-base font-semibold text-[var(--text-primary)] dark:text-white sm:text-lg">Support sessions</h2>
             {openSupport > 0 ? (
               <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-amber-900 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200">
                 {openSupport} open

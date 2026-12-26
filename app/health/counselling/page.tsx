@@ -13,7 +13,7 @@ import {
   Clock,
   Utensils,
   Thermometer,
-  Sparkles,
+  Droplets,
   AlertTriangle,
   CheckCircle2,
   ShieldCheck,
@@ -102,7 +102,7 @@ export default async function DigitalCounsellingHubPage() {
                 number={6}
                 title="Special Dosage Forms"
                 desc="Step-by-step techniques for inhalers, eye drops (punctal occlusion), ear drops, patches, and suppositories."
-                icon={<Sparkles className="h-4 w-4" aria-hidden="true" />}
+                icon={<Droplets className="h-4 w-4" aria-hidden="true" />}
               />
               <PillarSummaryCard
                 number={7}
@@ -285,31 +285,31 @@ export default async function DigitalCounsellingHubPage() {
           </section>
 
           {/* Section 5: Direct 1-on-1 Counselling Booking */}
-          <section className="rounded-2xl border border-[#254f45] bg-[#0c2620] p-6 text-[#f1f6f4] shadow-[var(--elev-2)] sm:p-8">
+          <section className="rounded-2xl border border-[#273140] bg-[var(--surface-dark-band)] p-6 text-[#f1f5f9] shadow-[var(--elev-2)] sm:p-8">
             <div className="mx-auto max-w-4xl text-center">
-              <span className="inline-flex rounded-full border border-[#254f45] bg-[#12322d] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#5eead4]">
+              <span className="inline-flex rounded-full border border-[#273140] bg-[#16263b] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#96c6fc]">
                 Personalized Care
               </span>
               <h2
-                className="mt-3 text-2xl font-bold text-[#f1f6f4] sm:text-3xl"
+                className="mt-3 text-2xl font-bold text-[#f1f5f9] sm:text-3xl"
                 style={{ fontFamily: "var(--font-display), serif" }}
               >
                 Schedule a 1-on-1 Medication Therapy Review
               </h2>
-              <p className="mx-auto mt-2 max-w-[68ch] text-sm text-[#c4d9d1]">
+              <p className="mx-auto mt-2 max-w-[68ch] text-sm text-[#c8d2de]">
                 Are you taking multiple chronic medicines, starting a new treatment, or experiencing unexplained side effects? Our licensed pharmacists provide confidential private counselling sessions in-store, by phone, or via video.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/services/medication-counselling"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#34d3bf] px-6 text-sm font-bold text-[#061a16] transition hover:bg-[#5eead4]"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#96c6fc] px-6 text-sm font-bold text-[#0b1524] transition hover:bg-[#b8d9fd]"
                 >
                   Book In-Person / Virtual Counselling →
                 </Link>
                 <Link
                   href={platform.phoneHref}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#445750] bg-transparent px-5 text-sm font-semibold text-[#f1f6f4] transition hover:bg-[#12322d]"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#425066] bg-transparent px-5 text-sm font-semibold text-[#f1f5f9] transition hover:bg-[#1e3452]"
                 >
                   <PhoneCall className="h-4 w-4" aria-hidden="true" />
                   Call network support ({platform.phone})

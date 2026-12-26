@@ -11,7 +11,7 @@ import {
   Plus,
   Search,
   Smartphone,
-  Sparkles,
+  Compass,
   Store,
   Truck,
 } from "lucide-react";
@@ -143,16 +143,16 @@ export default function PharmacyDemo() {
       <header className={styles.demoHead}>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-200 border border-emerald-400/30">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#16263b] px-2.5 py-0.5 text-[10px] font-bold text-[#96c6fc] border border-[#96c6fc]/30">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#96c6fc]" aria-hidden="true" />
               Live Workspace
             </span>
-            <h2 className="text-xs sm:text-sm font-semibold text-white truncate">
+            <h2 className="text-xs sm:text-sm font-semibold text-[#f1f5f9] truncate">
               A front door that works 24/7
             </h2>
           </div>
-          <span className="text-[11px] text-emerald-200/80 font-medium shrink-0 flex items-center gap-1">
-            <Sparkles size={11} className="text-emerald-300" aria-hidden /> Interactive
+          <span className="text-[11px] text-[#c8d2de] font-medium shrink-0 flex items-center gap-1">
+            <Compass size={12} className="text-[#ebb387]" aria-hidden="true" /> Interactive
           </span>
         </div>
       </header>
@@ -205,14 +205,14 @@ export default function PharmacyDemo() {
       {/* Live Workspace Toast */}
       {notification && (
         <aside
-          className="mx-3 mt-2 rounded-xl bg-emerald-950 px-3 py-1.5 text-xs text-emerald-200 shadow-md border border-emerald-800/60 flex items-center justify-between animate-fadeIn"
+          className="mx-3 mt-2 rounded-xl bg-[#11161e] px-3 py-1.5 text-xs text-[#f1f5f9] shadow-md border border-[#96c6fc]/30 flex items-center justify-between animate-fadeIn"
           role="status"
         >
           <div className="flex items-center gap-1.5">
-            <CheckCircle2 size={13} className="text-emerald-400 shrink-0" />
+            <CheckCircle2 size={13} className="text-[#96c6fc] shrink-0" />
             <span>{notification}</span>
           </div>
-          <span className="text-[9px] uppercase font-bold text-emerald-400/80">Real-time sync</span>
+          <span className="text-[9px] uppercase font-bold text-[#ebb387]">Real-time sync</span>
         </aside>
       )}
 
@@ -273,7 +273,7 @@ export default function PharmacyDemo() {
                     </div>
                     <p className="text-[10px] text-[var(--muted)]">
                       KES {item.price} ·{" "}
-                      <span className={item.stock > 0 ? "text-emerald-700 dark:text-emerald-300 font-semibold" : "text-rose-700 dark:text-rose-300 font-bold"}>
+                      <span className={item.stock > 0 ? "text-[var(--status-success)] font-semibold" : "text-[var(--status-danger)] font-bold"}>
                         {item.stock > 0 ? `${item.stock} in stock` : "Out of stock"}
                       </span>
                     </p>
@@ -364,10 +364,10 @@ export default function PharmacyDemo() {
                       <span
                         className={`rounded-full px-1.5 py-0.2 text-[8px] font-bold ${
                           req.type === "refill"
-                            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200"
+                            ? "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
                             : req.type === "urgent"
-                              ? "bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-200"
-                              : "bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-200"
+                              ? "bg-[var(--status-danger-soft)] text-[var(--status-danger)]"
+                              : "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]"
                         }`}
                       >
                         {req.type.toUpperCase()}
@@ -382,27 +382,27 @@ export default function PharmacyDemo() {
                     <div className="flex items-center gap-1 text-[10px]">
                       <span className="text-[var(--muted)]">Status:</span>
                       {req.status === "pending" && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/70 dark:text-amber-200">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--status-warning-soft)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--status-warning)]">
                           <Clock size={10} /> Needs STK Push
                         </span>
                       )}
                       {req.status === "stk_sent" && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-1.5 py-0.5 text-[10px] font-bold text-blue-800 dark:bg-blue-950/70 dark:text-blue-200">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--status-info-soft)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--status-info)]">
                           <Smartphone size={10} /> Prompt Sent
                         </span>
                       )}
                       {req.status === "paid" && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--status-success-soft)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--status-success)]">
                           <CheckCircle2 size={10} /> KES {req.amount} Paid
                         </span>
                       )}
                       {req.status === "ready" && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-purple-100 px-2 py-0.5 text-[10px] font-bold text-purple-800 dark:bg-purple-950/70 dark:text-purple-200">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--brand-primary)]">
                           <Package size={10} /> Ready
                         </span>
                       )}
                       {req.status === "dispatched" && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-teal-100 px-1.5 py-0.5 text-[10px] font-bold text-teal-800 dark:bg-teal-950/70 dark:text-teal-200">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--status-success-soft)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--status-success)]">
                           <Truck size={10} /> Dispatched ✓
                         </span>
                       )}

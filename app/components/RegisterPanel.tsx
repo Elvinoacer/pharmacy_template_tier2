@@ -89,50 +89,66 @@ export default function RegisterPanel({ action, next }: Props) {
   return (
     <main className="flex min-h-[100dvh] w-full items-center justify-center bg-[var(--bg-canvas)] px-3 py-4 text-[var(--text-primary)] sm:px-6 sm:py-8">
       <div className="mx-auto grid w-full max-w-[1080px] overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-2)] lg:grid-cols-[5fr_7fr]">
-        <aside className="hidden flex-col justify-between border-r border-[#20443b] bg-[var(--surface-dark-band)] p-9 text-[#f1f6f4] lg:flex">
-          <div>
+        <aside className="relative hidden min-h-[620px] flex-col justify-between overflow-hidden border-r border-[#273140] bg-[#0b0f14] p-9 text-[#f1f5f9] lg:flex">
+          <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+            <img
+              src="/images/studio/auth-obsidian-art.webp"
+              alt=""
+              className="h-full w-full object-cover object-center opacity-75"
+            />
+          </div>
+          <div
+            className="pointer-events-none absolute inset-0 z-[1]"
+            aria-hidden="true"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(11,15,20,0.9) 0%, rgba(11,15,20,0.38) 38%, rgba(11,15,20,0.45) 62%, rgba(11,15,20,0.95) 100%)",
+            }}
+          />
+
+          <div className="relative z-[2]">
             <Link href="/" className="inline-flex min-h-11 items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#285d50] bg-[#133d33] text-[#5eead4]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#96c6fc]/30 bg-[#161d27]/85 text-[#96c6fc] backdrop-blur-sm">
                 <BrandCrossMark size={18} />
               </span>
               <span>
                 <span
-                  className="block text-lg font-semibold leading-none text-[#f1f6f4]"
+                  className="block text-lg font-semibold leading-none text-[#f1f5f9]"
                   style={{ fontFamily: "var(--font-display), serif" }}
                 >
                   {platform.name}
                 </span>
-                <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.08em] text-[#b7d2c8]">
+                <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#c8d2de]">
                   Kenya Pharmacy Network
                 </span>
               </span>
             </Link>
+          </div>
 
+          <div className="relative z-[2] mt-auto pt-36">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#ebb387]">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              PPB-licensed network
+            </p>
             <h2
-              className="mt-8 text-3xl font-semibold leading-tight tracking-[-0.025em] text-[#f1f6f4]"
+              className="mt-3 max-w-[14ch] text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-[#f1f5f9]"
               style={{ fontFamily: "var(--font-display), serif" }}
             >
-              Manage prescriptions and refills in one calm place.
+              Prescriptions and refills, made <em className="italic text-[#96c6fc]">calm.</em>
             </h2>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#c8dcd4]">
-              Create a free account to compare local KES stock, upload prescriptions, and order from PPB-licensed pharmacies.
-            </p>
 
-            <ul className="mt-7 space-y-3">
+            <ul className="mt-6 border-t border-white/15">
               {[
                 {
-                  title: "PPB-licensed pharmacies",
-                  desc: "Verified against Kenya’s Pharmacy and Poisons Board register before listing.",
+                  title: "Compare real local stock",
                   icon: ShieldCheck,
                 },
                 {
-                  title: "Refills & family care",
-                  desc: "Coordinate prescriptions, reminders, and pharmacist messages securely.",
+                  title: "Refills and family reminders",
                   icon: User,
                 },
                 {
-                  title: "Protected privacy",
-                  desc: "Encrypted in line with Kenya’s Data Protection Act, 2019.",
+                  title: "Private by default",
                   icon: Lock,
                 },
               ].map((item) => {
@@ -140,24 +156,22 @@ export default function RegisterPanel({ action, next }: Props) {
                 return (
                   <li
                     key={item.title}
-                    className="flex items-start gap-3 rounded-[var(--radius-md)] border border-[#21463d] bg-[#0f3028] p-3.5"
+                    className="flex items-center gap-3 border-b border-white/10 py-3 text-sm font-medium text-[#f1f5f9]"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#285f52] bg-[#164439] text-[#5eead4]">
-                      <Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#96c6fc]/25 bg-[#16263b]/75 text-[#96c6fc]">
+                      <Icon className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                     </span>
-                    <div>
-                      <h3 className="text-sm font-semibold text-[#f1f6f4]">{item.title}</h3>
-                      <p className="mt-0.5 text-xs leading-relaxed text-[#c8dcd4]">{item.desc}</p>
-                    </div>
+                    <span>{item.title}</span>
                   </li>
                 );
               })}
             </ul>
-          </div>
 
-          <p className="mt-8 border-t border-[#20443b] pt-5 text-xs text-[#c8dcd4]">
-            Encrypted under Kenya Data Protection Act, 2019
-          </p>
+            <p className="mt-5 flex items-center gap-2 text-xs text-[#c8d2de]">
+              <Lock className="h-3.5 w-3.5 shrink-0 text-[#96c6fc]" aria-hidden="true" />
+              <span>Encrypted under Kenya Data Protection Act, 2019</span>
+            </p>
+          </div>
         </aside>
 
         <section className="bg-[var(--bg-surface)] p-5 sm:p-8 lg:p-10">

@@ -880,7 +880,7 @@ export function AdminPlanWelcomeBanner() {
   return (
     <section
       aria-label="Current pharmacy plan"
-      className="mb-5 overflow-hidden rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/[0.08] to-teal-500/[0.03] p-4 sm:p-5"
+      className="mb-5 overflow-hidden rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/[0.08] to-[var(--brand-primary-hover)]/[0.03] p-4 sm:p-5"
     >
       <div className="flex items-start gap-3">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-200">

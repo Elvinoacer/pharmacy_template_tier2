@@ -14,7 +14,7 @@ const VARIANT_STYLES: Record<CardVariant, string> = {
   subtle:
     "bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]",
   elevated:
-    "bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] shadow-[var(--elev-2)]",
+    "bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] shadow-[var(--elev-2)] dark:border-[var(--border-strong)]",
   interactive:
     "bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-[var(--elev-1)] afyvia-hover-card",
 };

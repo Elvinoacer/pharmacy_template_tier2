@@ -47,7 +47,7 @@ export function PortalOrderForm({
         </div>
       )}
       {state?.success && (
-        <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-700">
+        <div className="flex items-start gap-2 rounded-xl border border-[var(--status-success)]/30 bg-[var(--status-success-soft)] px-3 py-2.5 text-sm text-[var(--status-success)]">
           <Check className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{state.success}</span>
         </div>
@@ -74,7 +74,7 @@ export function PortalOrderForm({
         <div>
           <label className="label-premium">Quantity *</label>
           <div className="relative">
-            <Hash className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a9a92]" />
+            <Hash className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" />
             <input
               name="quantity"
               type="number"
@@ -90,7 +90,7 @@ export function PortalOrderForm({
         <div>
           <label className="label-premium">Coupon code</label>
           <div className="relative">
-            <Tag className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a9a92]" />
+            <Tag className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" />
             <input
               name="couponCode"
               value={coupon}
@@ -114,7 +114,7 @@ export function PortalOrderForm({
           <option value="self care">Self-care / minor symptom</option>
           <option value="other">Other</option>
         </select>
-        <p className="mt-1 text-xs text-[#5a6b62]">
+        <p className="mt-1 text-xs text-[var(--text-secondary)]">
           Our pharmacist reviews this before dispatch.
         </p>
       </div>
@@ -122,7 +122,7 @@ export function PortalOrderForm({
       <div>
         <label className="label-premium">{onlinePaymentsEnabled ? "M-Pesa phone (for STK push)" : "Phone for confirmation"}</label>
         <div className="relative">
-          <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a9a92]" />
+          <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" />
           <input
             name="phone"
             type="tel"
@@ -131,16 +131,16 @@ export function PortalOrderForm({
             className="input-premium pl-9"
           />
         </div>
-        <p className="mt-1 text-xs text-[#5a6b62]">
+        <p className="mt-1 text-xs text-[var(--text-secondary)]">
           {onlinePaymentsEnabled
             ? "After placing the order you can pay with M-Pesa from your orders list, or pay in store."
             : "This reserves the medicine. The pharmacy will contact you to confirm collection or delivery, and you pay when you collect."}
         </p>
       </div>
 
-      <div className="rounded-xl bg-[#f4f7f4] p-3 flex items-center justify-between">
-        <span className="text-sm text-[#5a6b62]">Estimated total</span>
-        <span className="text-lg font-bold text-[#0c1a14]">KES {total.toLocaleString()}</span>
+      <div className="rounded-xl bg-[var(--bg-surface-subtle)] p-3 flex items-center justify-between">
+        <span className="text-sm text-[var(--text-secondary)]">Estimated total</span>
+        <span className="text-lg font-bold text-[var(--text-primary)]">KES {total.toLocaleString()}</span>
       </div>
 
       <button type="submit" disabled={pending} className="btn-primary w-full disabled:opacity-60">

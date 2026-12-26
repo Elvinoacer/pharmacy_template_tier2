@@ -1,29 +1,35 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { EditorialReveal } from "@/app/components/motion";
 
 interface RevealProps {
   children: ReactNode;
   className?: string;
-  /** Retained for API compatibility; kept non-blocking for immediate legibility. */
   delay?: number;
   rise?: number;
   as?: "div" | "li";
 }
 
 /**
- * Calm landing wrapper. Renders immediately legible on frame 0 with no
- * scroll-gating opacity traps or heavy IntersectionObserver overhead on
- * mid-range Android devices.
+ * Calm editorial reveal wrapper backed by `@/app/components/motion`.
+ * Preserves legacy landing Reveal API with once-only IntersectionObserver motion.
  */
 export default function Reveal({
   children,
   className = "",
+  delay = 0,
+  rise = 12,
   as = "div",
 }: RevealProps) {
-  if (as === "li") {
-    return <li className={className}>{children}</li>;
-  }
-
-  return <div className={className}>{children}</div>;
+  return (
+    <EditorialReveal
+      as={as}
+      className={className}
+      delay={delay}
+      offsetY={rise}
+    >
+      {children}
+    </EditorialReveal>
+  );
 }

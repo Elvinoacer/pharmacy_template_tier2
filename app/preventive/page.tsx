@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { ShieldCheck } from "lucide-react";
 import PageHero from "../components/PageHero";
 import CtaBanner from "../components/CtaBanner";
+import { EditorialReveal } from "../components/motion";
 import { PreventiveHealthHub } from "../components/vaccination/PreventiveHealthHub";
 import { platform } from "../lib/data";
 import { listPublicHealthCampaigns } from "../lib/services/vaccination-service";
@@ -43,11 +46,39 @@ export default async function PreventivePage() {
       <PageHero
         eyebrow="Preventive services"
         title="Counselling, campaigns, and public-health education"
-        description="Pharmacies prevent illness as well as treat it. Book a counselling session, join a campaign, or read pharmacist-reviewed education — always within local professional scope."
+        description="Book pharmacist counselling, join community campaigns, or read practical guides."
         crumbs={[{ label: "Preventive health" }]}
       />
-      <section className="px-4 pb-16 sm:px-6">
-        <div className="mx-auto max-w-6xl">
+      <section className="px-4 pb-16 pt-8 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-8">
+          <EditorialReveal immediate offsetY={10}>
+            <figure className="grid overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)] md:grid-cols-[1.15fr_1fr]">
+              <div className="afyvia-media-plate relative aspect-[4/3] w-full overflow-hidden md:aspect-auto md:min-h-[240px]">
+                <Image
+                  src="/images/studio/care-preventive.webp"
+                  alt="Calm preventive care still life with stethoscope, glass carafe, amber dropper, and porcelain cup"
+                  fill
+                  priority
+                  sizes="(max-width: 767px) 100vw, 48vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="flex flex-col justify-center gap-3 p-5 sm:p-8">
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent-warm)]">
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Everyday prevention
+                </p>
+                <h2
+                  className="text-xl font-medium leading-snug text-[var(--text-primary)] sm:text-2xl"
+                  style={{ fontFamily: "var(--font-display), serif" }}
+                >
+                  Private guidance before illness starts.
+                </h2>
+                <p className="max-w-[46ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+                  Book 20–30 minute sessions for travel health, heart risk, malaria advice, and seasonal protection.
+                </p>
+              </figcaption>
+            </figure>
+          </EditorialReveal>
           <PreventiveHealthHub
             campaigns={campaigns.map((c) => ({
               slug: c.slug,

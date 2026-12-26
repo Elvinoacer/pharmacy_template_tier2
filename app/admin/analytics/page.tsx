@@ -16,7 +16,6 @@ import {
   UserCheck,
   Scale,
   ArrowRight,
-  Sparkles,
   ShieldCheck,
   Stethoscope,
 } from "lucide-react";
@@ -67,7 +66,7 @@ export default async function AnalyticsIndexPage() {
       <div className="mx-auto w-full max-w-[1280px] space-y-4 sm:space-y-6">
         <section aria-labelledby="priority-reports-heading">
           <div className="mb-3 flex items-center gap-2">
-            <Sparkles className="h-4 w-4 admin-accent-text" />
+            <BarChart3 className="h-4 w-4 admin-accent-text" />
             <h2 id="priority-reports-heading" className="text-sm font-semibold admin-text">Recommended first</h2>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

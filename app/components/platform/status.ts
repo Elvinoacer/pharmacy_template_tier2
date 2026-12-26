@@ -54,23 +54,23 @@ export function statusBadgeClass(status: PharmacyStatusKey): string {
     case "suspended":
       return "border-rose-300 bg-rose-100 text-rose-900 dark:border-rose-500/50 dark:bg-rose-500/20 dark:text-rose-50";
     case "draft":
-      return "border-slate-200 bg-slate-50 text-slate-700 dark:border-white/20 dark:bg-white/5 dark:text-teal-50/70";
+      return "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]";
     default:
-      return "border-slate-200 bg-slate-50 text-slate-700 dark:border-white/20 dark:bg-white/5 dark:text-teal-50/80";
+      return "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]";
   }
 }
 
 export function priorityBadgeClass(priority: Priority): string {
   switch (priority) {
     case "critical":
-      return "border-rose-300 bg-rose-100 text-rose-900 dark:border-rose-400/60 dark:bg-rose-500/25 dark:text-rose-50";
+      return "border-[var(--status-danger)]/35 bg-[var(--status-danger-soft)] text-[var(--status-danger)]";
     case "high":
-      return "border-amber-300 bg-amber-100 text-amber-900 dark:border-amber-400/50 dark:bg-amber-400/20 dark:text-amber-50";
+      return "border-[var(--status-warning)]/35 bg-[var(--status-warning-soft)] text-[var(--status-warning)]";
     case "normal":
-      return "border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-400/40 dark:bg-sky-400/10 dark:text-sky-100";
+      return "border-[var(--status-info)]/30 bg-[var(--status-info-soft)] text-[var(--status-info)]";
     case "low":
     default:
-      return "border-slate-200 bg-slate-50 text-slate-700 dark:border-white/15 dark:bg-white/5 dark:text-teal-50/70";
+      return "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]";
   }
 }
 

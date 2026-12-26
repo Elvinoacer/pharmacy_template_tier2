@@ -56,7 +56,7 @@ export default async function CaregiverRefillsPage() {
         canRequestFor.size > 0 && (
           <Link
             href="/caregiver/refills/new"
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#0d6e5a] px-4 py-2 text-sm font-semibold text-white hover:bg-[#084c3f]"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]"
           >
             <Plus className="h-3.5 w-3.5" /> New refill request
           </Link>
@@ -64,10 +64,10 @@ export default async function CaregiverRefillsPage() {
       }
     >
       {refills.length === 0 ? (
-        <div className="rounded-2xl border border-[#e3ebe6] bg-white p-5 text-center sm:p-8">
-          <Pill className="mx-auto h-10 w-10 text-[#8a9a92]" />
-          <p className="mt-3 font-semibold text-[#0c1a14]">No refill requests yet</p>
-          <p className="mt-1 text-sm text-[#5a6b62]">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-white p-5 text-center sm:p-8">
+          <Pill className="mx-auto h-10 w-10 text-[var(--text-tertiary)]" />
+          <p className="mt-3 font-semibold text-[var(--text-primary)]">No refill requests yet</p>
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             {canRequestFor.size > 0
               ? "Submit a refill on behalf of a patient to see it tracked here."
               : "Patients have not granted you refill request permission yet."}
@@ -97,7 +97,7 @@ export default async function CaregiverRefillsPage() {
 
           {/* Detailed list */}
           <section className="card-premium min-w-0 p-4 sm:p-5 lg:p-6">
-            <h2 className="mb-3 text-base font-semibold text-[#0c1a14] lg:text-lg">All requests</h2>
+            <h2 className="mb-3 text-base font-semibold text-[var(--text-primary)] lg:text-lg">All requests</h2>
 
             <div className="space-y-3 md:hidden">
               {refills.map((r) => {
@@ -185,19 +185,19 @@ function RefillColumn({
         <span className={`inline-block rounded-full px-2 py-0.5 text-sm font-semibold ${meta.color}`}>
           {meta.label}
         </span>
-        <span className="text-sm text-[#8a9a92]">{refills.length}</span>
+        <span className="text-sm text-[var(--text-tertiary)]">{refills.length}</span>
       </div>
       {refills.length === 0 ? (
-        <p className="text-sm text-[#8a9a92]">No requests in this stage.</p>
+        <p className="text-sm text-[var(--text-tertiary)]">No requests in this stage.</p>
       ) : (
         <ul className="space-y-2">
           {refills.map((r) => (
-            <li key={r.id} className="rounded-lg bg-[#f4f7f4] px-2.5 py-2 text-sm">
-              <p className="font-semibold text-[#0c1a14]">{r.medicineName}</p>
-              <p className="text-sm text-[#5a6b62]">
+            <li key={r.id} className="rounded-lg bg-[var(--bg-surface-subtle)] px-2.5 py-2 text-sm">
+              <p className="font-semibold text-[var(--text-primary)]">{r.medicineName}</p>
+              <p className="text-sm text-[var(--text-secondary)]">
                 {r.customer?.fullName ?? "—"}
               </p>
-              <p className="text-sm text-[#8a9a92]">{formatDate(r.createdAt)}</p>
+              <p className="text-sm text-[var(--text-tertiary)]">{formatDate(r.createdAt)}</p>
             </li>
           ))}
         </ul>

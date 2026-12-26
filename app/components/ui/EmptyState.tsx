@@ -23,20 +23,20 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-[var(--border-control)] bg-[var(--bg-surface)] text-center",
+        "flex flex-col items-center justify-center rounded-[var(--radius-xl)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] text-center shadow-[var(--specular-top)]",
         compact ? "px-4 py-8 sm:px-5" : "px-5 py-10 sm:px-6 sm:py-12",
         className,
       )}
     >
       {icon && (
         <div
-          className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)]"
+          className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--brand-primary)_16%,transparent)] bg-[var(--brand-soft)] text-[var(--brand-primary)]"
           aria-hidden="true"
         >
           {icon}
         </div>
       )}
-      <h3 className="text-base font-semibold text-[var(--text-primary)]">
+      <h3 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
         {title}
       </h3>
       {description && (

@@ -88,11 +88,11 @@ export function ServiceActivationStep({
 
       {/* Returning from checkout */}
       {isReturned && !subscription?.active ? (
-        <div className="mb-5 rounded-2xl border border-teal-500/30 bg-teal-50/50 dark:bg-teal-950/30 p-4">
+        <div className="mb-5 rounded-2xl border border-[var(--brand-soft-strong)] bg-[var(--brand-soft)] p-4">
           <div className="flex items-center gap-3">
             <Loader2 className="h-5 w-5 animate-spin text-[var(--brand)] shrink-0" />
             <div className="min-w-0 flex-1">
-              <strong className="block text-sm font-bold text-teal-950 dark:text-teal-100">
+              <strong className="block text-sm font-bold text-[var(--brand-primary)]">
                 Confirming service activation…
               </strong>
               <p className="text-xs text-[var(--muted)]">
@@ -105,7 +105,7 @@ export function ServiceActivationStep({
       ) : null}
 
       {/* Promo Code Input */}
-      <section className="mb-5 rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-teal-50/40 dark:bg-teal-950/20 p-4">
+      <section className="mb-5 rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--bg-surface-subtle)] p-4">
         <form action={action} className="space-y-2">
           <input type="hidden" name="pharmacyId" value={pharmacy.id} />
           <input type="hidden" name="intent" value="apply_promo" />
@@ -141,13 +141,13 @@ export function ServiceActivationStep({
         </form>
 
         {grant ? (
-          <div className="mt-3 flex items-start gap-2 rounded-xl bg-emerald-500/10 p-2.5 text-xs text-emerald-800 dark:text-emerald-200">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+          <div className="mt-3 flex items-start gap-2 rounded-xl bg-[var(--status-success-soft)] p-2.5 text-xs text-[var(--status-success)]">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--status-success)] mt-0.5" />
             <div>
               <div className="flex items-center gap-2">
                 <strong>Active benefit: {grant.promotionName || "Promotion"}</strong>
                 {grant.promotionCode && (
-                  <span className="font-mono bg-emerald-500/20 px-1.5 py-0.5 rounded text-[10px] font-bold">
+                  <span className="font-mono bg-[var(--status-success-soft)] px-1.5 py-0.5 rounded text-[10px] font-bold">
                     {grant.promotionCode}
                   </span>
                 )}
@@ -196,13 +196,13 @@ export function ServiceActivationStep({
               ) : null}
               <span className="text-xs text-[var(--muted)]">/ month</span>
               {hasPrepaidCredit ? (
-                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-semibold text-[var(--status-success)] bg-[var(--status-success-soft)] px-2 py-0.5 rounded-full">
                   {isPromoFree
                     ? `${recurringMonths} Month${recurringMonths === 1 ? "" : "s"} Free Voucher ✓`
                     : "Prepaid in bundle ✓"}
                 </span>
               ) : recurringDiscountKes > 0 ? (
-                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-semibold text-[var(--status-success)] bg-[var(--status-success-soft)] px-2 py-0.5 rounded-full">
                   KES {recurringDiscountKes} discount ({recurringMonths}mo)
                 </span>
               ) : (
@@ -210,22 +210,22 @@ export function ServiceActivationStep({
               )}
             </div>
           </div>
-          <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-200">
+          <span className="rounded-full bg-[var(--status-success-soft)] px-3 py-1 text-xs font-bold text-[var(--status-success)]">
             Cancel anytime
           </span>
         </div>
 
         <ul className="mt-4 space-y-2 text-xs text-[var(--foreground)]">
           <li className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="h-4 w-4 text-[var(--status-success)] shrink-0" />
             <span><strong>Verified Storefront:</strong> Mobile-optimised pharmacy profile (/p/{pharmacy.slug})</span>
           </li>
           <li className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="h-4 w-4 text-[var(--status-success)] shrink-0" />
             <span><strong>Refill Retention:</strong> Automatic WhatsApp refill reminders for chronic patients</span>
           </li>
           <li className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="h-4 w-4 text-[var(--status-success)] shrink-0" />
             <span><strong>Kenyan Catalogue:</strong> 1,400+ pre-loaded formulations with active ingredient search</span>
           </li>
         </ul>

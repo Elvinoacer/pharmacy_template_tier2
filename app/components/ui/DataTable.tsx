@@ -73,7 +73,7 @@ export function DataTable<T>({
                   key={col.key}
                   scope="col"
                   className={cn(
-                    "whitespace-nowrap px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]",
+                    "whitespace-nowrap px-4 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]",
                     ALIGN_CLASS[col.align ?? (col.numeric ? "right" : "left")],
                     colIndex === 0 &&
                       "afyvia-sticky-col bg-[var(--bg-surface-subtle)] z-20",
@@ -89,7 +89,7 @@ export function DataTable<T>({
             {rows.map((row, index) => (
               <tr
                 key={getRowKey(row, index)}
-                className="transition-colors [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)]/65"
+                className="transition-colors duration-150 [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)]/55"
               >
                 {columns.map((col, colIndex) => (
                   <td

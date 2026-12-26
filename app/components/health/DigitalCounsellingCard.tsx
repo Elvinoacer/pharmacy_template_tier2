@@ -8,12 +8,13 @@ import {
   MEDICAL_DEVICE_GUIDES,
 } from "@/app/lib/medication-counselling";
 import {
+  Activity,
+  Droplets,
   Pill,
   Clock,
   Calendar,
   Utensils,
   Thermometer,
-  Sparkles,
   AlertTriangle,
   CheckCircle2,
   ShieldCheck,
@@ -116,35 +117,35 @@ export default function DigitalCounsellingCard({
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--elev-1)] print:border-none print:shadow-none">
       {/* Header Band */}
-      <div className="bg-[#0c2620] p-5 text-[#f1f6f4] sm:p-8">
+      <div className="bg-[var(--surface-dark-band)] p-5 text-[#f1f5f9] sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#254f45] bg-[#12322d] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#5eead4]">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#273140] bg-[#16263b] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#96c6fc]">
+                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                 Clinical Leaflet
               </span>
-              <span className="rounded-full border border-[#254f45] bg-[#182220] px-3 py-0.5 text-xs font-semibold text-[#c4d9d1]">
+              <span className="rounded-full border border-[#273140] bg-[#111a28] px-3 py-0.5 text-xs font-semibold text-[#c8d2de]">
                 12-Pillar Standard
               </span>
-              <span className="rounded-full border border-[#254f45] bg-[#182220] px-3 py-0.5 text-xs font-semibold text-[#f1f6f4]">
+              <span className="rounded-full border border-[#273140] bg-[#111a28] px-3 py-0.5 text-xs font-semibold text-[#f1f5f9]">
                 {counselling.categoryName}
               </span>
             </div>
 
             <h2
-              className="mt-3 text-2xl font-bold tracking-tight text-[#f1f6f4] sm:text-3xl"
+              className="mt-3 text-2xl font-bold tracking-tight text-[#f1f5f9] sm:text-3xl"
               style={{ fontFamily: "var(--font-display), serif" }}
             >
               {counselling.brandNames[0]}
               {counselling.genericName && counselling.genericName !== counselling.brandNames[0] && (
-                <span className="ml-2.5 text-lg font-normal text-[#c4d9d1] sm:text-xl">
+                <span className="ml-2.5 text-lg font-normal text-[#c8d2de] sm:text-xl">
                   ({counselling.genericName})
                 </span>
               )}
             </h2>
 
-            <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[#c4d9d1]">
+            <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[#c8d2de]">
               {counselling.standardDosageSummary}
             </p>
           </div>
@@ -157,8 +158,8 @@ export default function DigitalCounsellingCard({
                 aria-pressed={isSpeaking}
                 className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-4 text-xs font-semibold transition ${
                   isSpeaking
-                    ? "border-[#ecc968] bg-[#ecc968] text-[#061a16]"
-                    : "border-[#445750] bg-[#12322d] text-[#f1f6f4] hover:bg-[#1b463f]"
+                    ? "border-[#ebb387] bg-[#ebb387] text-[#0b1524]"
+                    : "border-[#425066] bg-[#16263b] text-[#f1f5f9] hover:bg-[#1e3452]"
                 }`}
               >
                 {isSpeaking ? <VolumeX className="h-4 w-4" aria-hidden="true" /> : <Volume2 className="h-4 w-4" aria-hidden="true" />}
@@ -168,16 +169,16 @@ export default function DigitalCounsellingCard({
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#445750] bg-[#12322d] px-4 text-xs font-semibold text-[#f1f6f4] transition hover:bg-[#1b463f]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#425066] bg-[#16263b] px-4 text-xs font-semibold text-[#f1f5f9] transition hover:bg-[#1e3452]"
               >
-                {copiedShare ? <Check className="h-4 w-4 text-[#5eead4]" aria-hidden="true" /> : <Share2 className="h-4 w-4" aria-hidden="true" />}
+                {copiedShare ? <Check className="h-4 w-4 text-[#96c6fc]" aria-hidden="true" /> : <Share2 className="h-4 w-4" aria-hidden="true" />}
                 <span>{copiedShare ? "Link Copied" : "Share"}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handlePrint}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#34d3bf] px-4 text-xs font-bold text-[#061a16] transition hover:bg-[#5eead4]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#96c6fc] px-4 text-xs font-bold text-[#0b1524] transition hover:bg-[#b8d9fd]"
               >
                 <Printer className="h-4 w-4" aria-hidden="true" />
                 <span>Print Leaflet</span>
@@ -231,7 +232,7 @@ export default function DigitalCounsellingCard({
                   : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
               }`}
             >
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              <Activity className="h-4 w-4" aria-hidden="true" />
               {counselling.device?.deviceName}
             </button>
           )}
@@ -371,7 +372,7 @@ export default function DigitalCounsellingCard({
                 <p className="mt-2 text-sm text-[var(--text-secondary)]">{counselling.storage.homeLocationAdvice}</p>
               </PillarCard>
 
-              <PillarCard pillarNumber={6} title="Special Formulation Technique" icon={<Sparkles className="h-4 w-4" aria-hidden="true" />} tone="brand">
+              <PillarCard pillarNumber={6} title="Special Formulation Technique" icon={<Droplets className="h-4 w-4" aria-hidden="true" />} tone="brand">
                 {counselling.specialDosageForm ? (
                   <div>
                     <span className="rounded-md bg-[var(--brand-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--brand-primary)]">
@@ -436,7 +437,7 @@ export default function DigitalCounsellingCard({
                 )}
               </PillarCard>
 
-              <PillarCard pillarNumber={10} title="Device Protocol" icon={<Sparkles className="h-4 w-4" aria-hidden="true" />} tone="brand">
+              <PillarCard pillarNumber={10} title="Device Protocol" icon={<Activity className="h-4 w-4" aria-hidden="true" />} tone="brand">
                 {counselling.device ? (
                   <div>
                     <span className="rounded-md bg-[var(--brand-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--brand-primary)]">
@@ -588,7 +589,7 @@ export default function DigitalCounsellingCard({
         <div className="space-y-6 p-5 sm:p-8">
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--status-info-soft)] p-5">
             <div className="flex items-center gap-2 text-base font-bold text-[var(--text-primary)]">
-              <Sparkles className="h-5 w-5 text-[var(--status-info)]" aria-hidden="true" />
+              <Activity className="h-5 w-5 text-[var(--status-info)]" aria-hidden="true" />
               {deviceGuide.title}
             </div>
             <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-[var(--text-secondary)]">

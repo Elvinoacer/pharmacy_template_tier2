@@ -64,7 +64,7 @@ export type AdminFeelSession = {
 };
 
 const STATUS_STYLE: Record<string, string> = {
-  active: "bg-teal-500/15 text-teal-800",
+  active: "bg-[var(--brand-soft)] text-[var(--brand-primary)]",
   monitoring: "bg-blue-500/15 text-blue-800",
   escalated: "bg-amber-500/15 text-amber-900",
   resolved: "bg-emerald-500/15 text-emerald-800",
@@ -110,7 +110,7 @@ function roleLabel(role: string) {
 }
 
 function messageBubbleClass(role: string) {
-  if (role === "user") return "border-teal-500/20 bg-teal-500/5";
+  if (role === "user") return "border-[var(--brand-primary)]/25 bg-[var(--brand-soft)]";
   if (role === "staff") return "border-amber-500/25 bg-amber-500/10";
   if (role === "system") return "border-dashed admin-border bg-[var(--admin-inset)]";
   return "admin-border bg-[var(--admin-panel)]";
@@ -533,7 +533,7 @@ export default function AdminFeelSessionClient({
                   stickToBottomRef.current = true;
                   scrollToBottom(true);
                 }}
-                className="absolute bottom-3 left-1/2 z-10 min-h-11 -translate-x-1/2 rounded-full bg-teal-700 px-3 py-2 text-sm font-semibold text-white shadow-lg"
+                className="absolute bottom-3 left-1/2 z-10 min-h-11 -translate-x-1/2 rounded-full bg-[var(--brand-primary)] px-3 py-2 text-sm font-semibold text-[var(--brand-on-primary)] shadow-lg"
               >
                 {newCount} new message{newCount === 1 ? "" : "s"} ↓
               </button>
@@ -566,7 +566,7 @@ export default function AdminFeelSessionClient({
                     checked={markResolved}
                     onChange={(e) => setMarkResolved(e.target.checked)}
                     disabled={alreadyResolved}
-                    className="rounded border-teal-700/30"
+                    className="rounded border-[var(--brand-primary)]/25"
                   />
                   Mark case resolved after sending
                 </label>
@@ -593,7 +593,7 @@ export default function AdminFeelSessionClient({
                   <button
                     type="submit"
                     disabled={busy || !content.trim()}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gradient-to-br from-teal-600 to-teal-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary-hover)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
                   >
                     {busy ? (
                       <Loader2 className="h-4 w-4 animate-spin" />

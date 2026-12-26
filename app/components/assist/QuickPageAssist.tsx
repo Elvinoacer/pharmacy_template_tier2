@@ -244,12 +244,13 @@ export default function QuickPageAssist() {
                       <Bot className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+                      <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--accent-warm)]">
+                        <span className="h-px w-4 bg-[var(--accent-warm)]/60" aria-hidden="true" />
                         Afyvia help
                       </p>
                       <h2
                         id={titleId}
-                        className="mt-1 text-xl font-semibold leading-tight tracking-[-0.02em] text-[var(--text-primary)] sm:text-2xl"
+                        className="mt-1 text-xl font-medium leading-tight tracking-[-0.022em] text-[var(--text-primary)] sm:text-2xl"
                       >
                         Find what you need faster.
                       </h2>
@@ -337,7 +338,7 @@ export default function QuickPageAssist() {
 
                 {error && (
                   <div
-                    className="mt-4 rounded-xl border border-[var(--status-warning,#924d05)] bg-[var(--status-warning-soft,#fdf2e2)] px-3.5 py-3 text-sm text-[var(--text-primary)]"
+                    className="mt-4 rounded-xl border border-[var(--status-warning,#8a4b08)] bg-[var(--status-warning-soft,#faf0e0)] px-3.5 py-3 text-sm text-[var(--text-primary)]"
                     role="alert"
                   >
                     {error}

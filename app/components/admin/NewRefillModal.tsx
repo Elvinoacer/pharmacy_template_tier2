@@ -189,7 +189,7 @@ export function NewRefillModal({ onClose }: { onClose: () => void }) {
         {/* Header */}
         <div className="flex items-start justify-between border-b border-[var(--admin-border)] pb-3.5">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-[var(--brand-primary-hover)] text-white shadow-sm">
               <Pill className="h-5 w-5" />
             </div>
             <div>
@@ -464,7 +464,7 @@ export function NewRefillModal({ onClose }: { onClose: () => void }) {
             <button
               type="submit"
               disabled={pending}
-              className="min-h-11 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 px-5 py-2 text-sm font-bold text-white shadow-md hover:brightness-110 disabled:opacity-50"
+              className="min-h-11 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-[var(--brand-primary-hover)] px-5 py-2 text-sm font-bold text-white shadow-md hover:brightness-110 disabled:opacity-50"
             >
               {pending ? "Saving…" : <><Plus className="h-3.5 w-3.5" /> Save Inbound Refill Request</>}
             </button>

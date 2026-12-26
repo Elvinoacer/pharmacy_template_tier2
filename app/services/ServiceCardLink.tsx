@@ -9,7 +9,6 @@ import {
   Check,
   Clock3,
   MapPin,
-  Sparkles,
   Store,
 } from "lucide-react";
 import { resolveServiceImage } from "@/app/lib/media-fallbacks";

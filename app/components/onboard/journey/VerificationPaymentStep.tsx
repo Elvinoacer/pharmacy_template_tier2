@@ -227,15 +227,15 @@ export function VerificationPaymentStep({
           </form>
 
           {grant ? (
-            <div className="flex items-start gap-2 rounded-lg bg-emerald-500/10 p-2.5 text-xs text-emerald-800 dark:text-emerald-200">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+            <div className="flex items-start gap-2 rounded-lg bg-[var(--status-success-soft)] p-2.5 text-xs text-[var(--status-success)]">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-success)]" />
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <strong>
                     Active benefit: {grant.promotionName || "Promotion"}
                   </strong>
                   {grant.promotionCode ? (
-                    <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                    <span className="rounded bg-[var(--status-success-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold">
                       {grant.promotionCode}
                     </span>
                   ) : null}

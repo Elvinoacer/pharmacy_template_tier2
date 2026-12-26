@@ -21,17 +21,17 @@ const TONE_STYLES: Record<BadgeTone, string> = {
   neutral:
     "bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] border-[var(--border-subtle)]",
   brand:
-    "bg-[var(--brand-soft)] text-[var(--brand-primary)] border-transparent",
+    "bg-[var(--brand-soft)] text-[var(--brand-primary)] border-[color-mix(in_srgb,var(--brand-primary)_16%,transparent)]",
   success:
-    "bg-[var(--status-success-soft)] text-[var(--status-success)] border-transparent",
+    "bg-[var(--status-success-soft)] text-[var(--status-success)] border-[color-mix(in_srgb,var(--status-success)_18%,transparent)]",
   warning:
-    "bg-[var(--status-warning-soft)] text-[var(--status-warning)] border-transparent",
+    "bg-[var(--status-warning-soft)] text-[var(--status-warning)] border-[color-mix(in_srgb,var(--status-warning)_20%,transparent)]",
   danger:
-    "bg-[var(--status-danger-soft)] text-[var(--status-danger)] border-transparent",
+    "bg-[var(--status-danger-soft)] text-[var(--status-danger)] border-[color-mix(in_srgb,var(--status-danger)_20%,transparent)]",
   warm:
-    "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)] border-transparent",
+    "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)] border-[color-mix(in_srgb,var(--accent-warm)_18%,transparent)]",
   info:
-    "bg-[var(--status-info-soft)] text-[var(--status-info)] border-transparent",
+    "bg-[var(--status-info-soft)] text-[var(--status-info)] border-[color-mix(in_srgb,var(--status-info)_18%,transparent)]",
 };
 
 const DOT_STYLES: Record<BadgeTone, string> = {

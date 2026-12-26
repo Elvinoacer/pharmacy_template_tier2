@@ -62,7 +62,7 @@
 }
 
 :global(html[data-theme="dark"]) .launcherIcon {
-  background: rgba(6, 26, 22, 0.18);
+  background: rgba(11, 21, 36, 0.18);
   color: var(--brand-on-primary);
 }
 
@@ -74,7 +74,7 @@
 }
 
 .modalBackdrop {
-  background: var(--bg-overlay, rgba(8, 13, 12, 0.56));
+  background: var(--bg-overlay, rgba(11, 15, 20, 0.56));
   animation: backdropIn 160ms var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1));
 }
 

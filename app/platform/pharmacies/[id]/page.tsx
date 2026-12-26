@@ -46,13 +46,13 @@ import {
 export const dynamic = "force-dynamic";
 
 const inputCls =
-  "mt-1.5 min-h-11 w-full rounded-xl border border-[#cfdcd4] bg-white px-3 py-2.5 text-sm text-[#17231d] outline-none transition placeholder:text-[#8c9891] focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 dark:border-white/15 dark:bg-black/25 dark:text-white dark:placeholder:text-teal-100/35 dark:focus:border-teal-300/50 dark:focus:ring-teal-300/10";
+  "mt-1.5 min-h-11 w-full rounded-xl border border-[var(--border-subtle)] bg-white px-3 py-2.5 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] dark:border-white/15 dark:bg-black/25 dark:text-white dark:placeholder:text-[var(--text-tertiary)] dark:focus:border-[var(--brand-primary)] dark:focus:ring-[var(--brand-soft)]";
 
 const cardCls =
-  "rounded-3xl border border-[#dce7e1] bg-white shadow-[0_18px_55px_rgba(20,33,27,0.06)] dark:border-white/10 dark:bg-white/[0.035] dark:shadow-none";
+  "rounded-3xl border border-[var(--border-subtle)] bg-white shadow-[0_18px_55px_rgba(20,33,27,0.06)] dark:border-white/10 dark:bg-white/[0.035] dark:shadow-none";
 
 const eyebrowCls =
-  "text-[10px] font-bold uppercase tracking-[0.16em] text-[#718078] dark:text-teal-100/55";
+  "text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--text-tertiary)] dark:text-[var(--text-tertiary)]";
 
 function SectionHeading({
   icon,
@@ -67,16 +67,16 @@ function SectionHeading({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-300/20 dark:bg-teal-300/10 dark:text-teal-200">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--brand-primary)]/25 bg-[var(--brand-soft)] text-[var(--brand-primary)] dark:border-[var(--brand-primary)]/30 dark:bg-[var(--brand-soft)] dark:text-[var(--brand-primary)]">
         {icon}
       </span>
       <div className="min-w-0">
         <p className={eyebrowCls}>{eyebrow}</p>
-        <h2 className="mt-1 text-lg font-semibold tracking-tight text-[#17231d] dark:text-white">
+        <h2 className="mt-1 text-lg font-semibold tracking-tight text-[var(--text-primary)] dark:text-white">
           {title}
         </h2>
         {copy ? (
-          <p className="mt-1 max-w-3xl text-xs leading-5 text-[#6d7b73] dark:text-teal-100/55">
+          <p className="mt-1 max-w-3xl text-xs leading-5 text-[var(--text-secondary)] dark:text-[var(--text-tertiary)]">
             {copy}
           </p>
         ) : null}
@@ -106,8 +106,8 @@ function DataField({
       <dd
         className={`mt-1.5 break-words text-sm leading-5 ${
           present
-            ? "font-semibold text-[#26352d] dark:text-teal-50/95"
-            : "font-medium text-[#9aa59f] dark:text-teal-100/30"
+            ? "font-semibold text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/95"
+            : "font-medium text-[var(--text-tertiary)] dark:text-[var(--text-tertiary)]"
         } ${mono && present ? "font-mono text-[12px]" : ""}`}
       >
         {present ? String(value) : "Not provided"}
@@ -132,13 +132,13 @@ function Metric({
       ? "text-emerald-700 dark:text-emerald-200"
       : state === "warn"
         ? "text-amber-700 dark:text-amber-200"
-        : "text-[#17231d] dark:text-white";
+        : "text-[var(--text-primary)] dark:text-white";
 
   return (
     <div className="rounded-2xl border border-[#e1e9e4] bg-white/70 px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.025]">
       <p className={eyebrowCls}>{label}</p>
       <p className={`mt-1.5 text-xl font-semibold tabular-nums ${tone}`}>{value}</p>
-      <p className="mt-1 text-[11px] leading-4 text-[#7b8881] dark:text-teal-100/45">{detail}</p>
+      <p className="mt-1 text-[11px] leading-4 text-[var(--text-tertiary)] dark:text-[var(--text-tertiary)]">{detail}</p>
     </div>
   );
 }
@@ -211,7 +211,7 @@ export default async function PharmacyReviewPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/platform/applications"
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl px-1 text-xs font-semibold text-teal-700 transition hover:text-teal-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-teal-200/85 dark:hover:text-white"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl px-1 text-xs font-semibold text-[var(--brand-primary)] transition hover:text-[var(--brand-primary-hover)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] dark:text-[var(--brand-primary)] dark:hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Verification queue
@@ -219,7 +219,7 @@ export default async function PharmacyReviewPage({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={`/platform/pharmacies/${pharmacy.id}/verification`}
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-3 text-xs font-semibold text-teal-800 transition hover:bg-teal-100 dark:border-teal-300/25 dark:bg-teal-300/10 dark:text-teal-100 dark:hover:bg-teal-300/15"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[var(--brand-primary)]/25 bg-[var(--brand-soft)] px-3 text-xs font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)] dark:border-[var(--brand-primary)]/30 dark:bg-[var(--brand-soft)] dark:text-[var(--text-tertiary)] dark:hover:bg-[var(--brand-soft)]"
           >
             Focused evidence view <ShieldCheck className="h-3.5 w-3.5" />
           </Link>
@@ -227,14 +227,14 @@ export default async function PharmacyReviewPage({
             href={`/p/${pharmacy.slug}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#d7e1db] bg-white px-3 text-xs font-semibold text-[#405047] transition hover:border-teal-300 hover:text-teal-800 dark:border-white/15 dark:bg-white/5 dark:text-teal-50 dark:hover:bg-white/10"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-white px-3 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--brand-primary)]/40 hover:text-[var(--brand-primary-hover)] dark:border-white/15 dark:bg-white/5 dark:text-[var(--text-tertiary)] dark:hover:bg-white/10"
           >
             Storefront <ExternalLink className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
 
-      <header className="relative overflow-hidden rounded-[28px] border border-[#dce7e1] bg-white shadow-[0_24px_70px_rgba(18,45,35,0.07)] dark:border-white/10 dark:bg-[#101816] dark:shadow-none">
+      <header className="relative overflow-hidden rounded-[28px] border border-[var(--border-subtle)] bg-white shadow-[0_24px_70px_rgba(18,45,35,0.07)] dark:border-white/10 dark:bg-[var(--bg-surface)] dark:shadow-none">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(circle_at_top_left,rgba(20,184,166,0.13),transparent_58%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(45,212,191,0.10),transparent_58%)]" />
         <div className="relative p-5 sm:p-6 lg:p-7">
           <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
@@ -272,7 +272,7 @@ export default async function PharmacyReviewPage({
               >
                 {pharmacy.name}
               </h1>
-              <p className="mt-2 max-w-4xl break-words text-sm leading-6 text-[#68776e] dark:text-teal-100/60">
+              <p className="mt-2 max-w-4xl break-words text-sm leading-6 text-[var(--text-secondary)] dark:text-[var(--text-tertiary)]/60">
                 {pharmacy.legalName || "Legal name not supplied"}
                 <span className="mx-2 opacity-40">•</span>/p/{pharmacy.slug}
                 {age != null ? (
@@ -283,7 +283,7 @@ export default async function PharmacyReviewPage({
                 ) : null}
               </p>
               {pharmacy.tagline ? (
-                <p className="mt-3 max-w-3xl text-sm font-medium text-[#3f5148] dark:text-teal-50/85">
+                <p className="mt-3 max-w-3xl text-sm font-medium text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/85">
                   “{pharmacy.tagline}”
                 </p>
               ) : null}
@@ -434,17 +434,17 @@ export default async function PharmacyReviewPage({
                 {pharmacy.description ? (
                   <div className="rounded-2xl border border-[#e3ebe6] bg-[#f8faf9] p-4 dark:border-white/10 dark:bg-white/[0.025]">
                     <p className={eyebrowCls}>Business description</p>
-                    <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#405047] dark:text-teal-50/80">
+                    <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/80">
                       {pharmacy.description}
                     </p>
                   </div>
                 ) : null}
                 {profile?.licenseQrPayload ? (
                   <details className="rounded-2xl border border-[#e3ebe6] bg-[#f8faf9] p-4 dark:border-white/10 dark:bg-white/[0.025]">
-                    <summary className="cursor-pointer list-none text-sm font-semibold text-[#26352d] dark:text-teal-50/95">
-                      Licence QR payload <span className="ml-1 text-xs font-normal text-[#7d8982] dark:text-teal-100/45">— expand raw value</span>
+                    <summary className="cursor-pointer list-none text-sm font-semibold text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/95">
+                      Licence QR payload <span className="ml-1 text-xs font-normal text-[var(--text-tertiary)] dark:text-[var(--text-tertiary)]">— expand raw value</span>
                     </summary>
-                    <p className="mt-3 break-all rounded-xl bg-white px-3 py-2.5 font-mono text-[11px] leading-5 text-[#56665d] dark:bg-black/20 dark:text-teal-100/65">
+                    <p className="mt-3 break-all rounded-xl bg-white px-3 py-2.5 font-mono text-[11px] leading-5 text-[var(--text-secondary)] dark:bg-black/20 dark:text-[var(--text-tertiary)]/65">
                       {profile.licenseQrPayload}
                     </p>
                   </details>
@@ -513,7 +513,7 @@ export default async function PharmacyReviewPage({
 
             {mapEmbed ? (
               <div className="border-t border-[#e4ebe7] dark:border-white/10">
-                <div className="flex flex-wrap items-center justify-between gap-2 bg-[#f7faf8] px-4 py-2.5 text-xs text-[#65736b] dark:bg-white/[0.025] dark:text-teal-100/55 sm:px-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-surface-subtle)] px-4 py-2.5 text-xs text-[var(--text-secondary)] dark:bg-white/[0.025] dark:text-[var(--text-tertiary)] sm:px-6">
                   <span className="flex items-center gap-2">
                     <MapPin className="h-3.5 w-3.5" /> Submitted premises pin
                   </span>
@@ -521,7 +521,7 @@ export default async function PharmacyReviewPage({
                     href={`https://www.google.com/maps?q=${pharmacy.latitude},${pharmacy.longitude}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-teal-700 hover:underline dark:text-teal-200"
+                    className="font-semibold text-[var(--brand-primary)] hover:underline dark:text-[var(--brand-primary)]"
                   >
                     Open in Maps ↗
                   </a>
@@ -568,26 +568,26 @@ export default async function PharmacyReviewPage({
               {pharmacy.onboardingEvents.map((event, index) => (
                 <li key={event.id} className="relative grid grid-cols-[1.25rem_minmax(0,1fr)] gap-3 pb-5 last:pb-0">
                   <div className="relative flex justify-center">
-                    <span className="mt-1.5 h-2.5 w-2.5 rounded-full border-2 border-teal-600 bg-white dark:border-teal-300 dark:bg-[#101816]" />
+                    <span className="mt-1.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--brand-primary)]/25 bg-white dark:border-[var(--brand-primary)]/30 dark:bg-[var(--bg-surface)]" />
                     {index < pharmacy.onboardingEvents.length - 1 ? (
                       <span className="absolute bottom-[-0.15rem] top-4 w-px bg-[#dce7e1] dark:bg-white/10" />
                     ) : null}
                   </div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.13em] text-[#68776e] dark:text-teal-100/55">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.13em] text-[var(--text-secondary)] dark:text-[var(--text-tertiary)]">
                         {event.type.replace(/_/g, " ")}
                       </p>
-                      <span className="text-[10px] text-[#9aa59f] dark:text-teal-100/30">
+                      <span className="text-[10px] text-[var(--text-tertiary)] dark:text-[var(--text-tertiary)]">
                         {new Date(event.createdAt).toLocaleString("en-KE", { dateStyle: "medium", timeStyle: "short" })}
                       </span>
                     </div>
-                    <p className="mt-1 break-words text-sm leading-6 text-[#405047] dark:text-teal-50/80">{event.message}</p>
+                    <p className="mt-1 break-words text-sm leading-6 text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/80">{event.message}</p>
                   </div>
                 </li>
               ))}
               {pharmacy.onboardingEvents.length === 0 ? (
-                <li className="rounded-2xl border border-dashed border-[#dce7e1] px-4 py-7 text-center text-xs text-[#7c8981] dark:border-white/10 dark:text-teal-100/45">
+                <li className="rounded-2xl border border-dashed border-[var(--border-subtle)] px-4 py-7 text-center text-xs text-[var(--text-tertiary)] dark:border-white/10 dark:text-[var(--text-tertiary)]">
                   No onboarding events have been recorded yet.
                 </li>
               ) : null}
@@ -598,57 +598,57 @@ export default async function PharmacyReviewPage({
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 sm:p-6">
               <div>
                 <p className={eyebrowCls}>Post-review operations</p>
-                <h2 className="mt-1 text-lg font-semibold text-[#17231d] dark:text-white">Tenant record & marketplace controls</h2>
-                <p className="mt-1 text-xs leading-5 text-[#718078] dark:text-teal-100/55">Editing and lifecycle controls are intentionally secondary to the verification workflow.</p>
+                <h2 className="mt-1 text-lg font-semibold text-[var(--text-primary)] dark:text-white">Tenant record & marketplace controls</h2>
+                <p className="mt-1 text-xs leading-5 text-[var(--text-tertiary)] dark:text-[var(--text-tertiary)]">Editing and lifecycle controls are intentionally secondary to the verification workflow.</p>
               </div>
-              <span className="rounded-full border border-[#dce7e1] px-3 py-1.5 text-xs font-semibold text-[#56665d] transition group-open:bg-[#f3f7f4] dark:border-white/15 dark:text-teal-100/65 dark:group-open:bg-white/5">
+              <span className="rounded-full border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition group-open:bg-[var(--bg-surface-subtle)] dark:border-white/15 dark:text-[var(--text-tertiary)]/65 dark:group-open:bg-white/5">
                 Open controls
               </span>
             </summary>
             <div className="border-t border-[#e4ebe7] p-4 dark:border-white/10 sm:p-6">
               <form action={updatePharmacyAction}>
                 <p className={eyebrowCls}>Tenant record</p>
-                <h3 className="mt-1 text-base font-semibold text-[#17231d] dark:text-white">Edit public identity</h3>
+                <h3 className="mt-1 text-base font-semibold text-[var(--text-primary)] dark:text-white">Edit public identity</h3>
                 <input type="hidden" name="pharmacyId" value={pharmacy.id} />
                 <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  <label className="block text-sm font-medium text-[#304139] dark:text-teal-50/90">
+                  <label className="block text-sm font-medium text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/90">
                     Display name
                     <input name="name" defaultValue={pharmacy.name} required className={inputCls} />
                   </label>
-                  <label className="block text-sm font-medium text-[#304139] dark:text-teal-50/90">
+                  <label className="block text-sm font-medium text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/90">
                     Storefront slug
                     <input name="slug" defaultValue={pharmacy.slug} required pattern="[a-z0-9][a-z0-9-]{1,60}" className={inputCls} />
                   </label>
-                  <label className="block text-sm font-medium text-[#304139] dark:text-teal-50/90">
+                  <label className="block text-sm font-medium text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/90">
                     Legal name
                     <input name="legalName" defaultValue={pharmacy.legalName ?? ""} className={inputCls} />
                   </label>
-                  <label className="block text-sm font-medium text-[#304139] dark:text-teal-50/90">
+                  <label className="block text-sm font-medium text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/90">
                     PPB / premises licence
                     <input name="licenseNumber" defaultValue={pharmacy.licenseNumber ?? ""} className={inputCls} />
                   </label>
-                  <label className="block text-sm font-medium text-[#304139] dark:text-teal-50/90">
+                  <label className="block text-sm font-medium text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/90">
                     Phone
                     <input name="phone" type="tel" defaultValue={pharmacy.phone ?? ""} className={inputCls} />
                   </label>
-                  <label className="block text-sm font-medium text-[#304139] dark:text-teal-50/90">
+                  <label className="block text-sm font-medium text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/90">
                     WhatsApp
                     <input name="whatsapp" type="tel" defaultValue={pharmacy.whatsapp ?? ""} className={inputCls} />
                   </label>
-                  <label className="block text-sm font-medium text-[#304139] dark:text-teal-50/90 lg:col-span-2">
+                  <label className="block text-sm font-medium text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/90 lg:col-span-2">
                     Email
                     <input name="email" type="email" defaultValue={pharmacy.email ?? ""} className={inputCls} />
                   </label>
-                  <label className="block text-sm font-medium text-[#304139] dark:text-teal-50/90">
+                  <label className="block text-sm font-medium text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/90">
                     City
                     <input name="city" defaultValue={pharmacy.city ?? ""} className={inputCls} />
                   </label>
-                  <label className="block text-sm font-medium text-[#304139] dark:text-teal-50/90">
+                  <label className="block text-sm font-medium text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/90">
                     County
                     <input name="county" defaultValue={pharmacy.county ?? ""} className={inputCls} />
                   </label>
                 </div>
-                <button type="submit" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white transition hover:bg-teal-800 dark:bg-teal-300 dark:text-teal-950 dark:hover:bg-teal-200">
+                <button type="submit" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] dark:bg-[var(--brand-primary)] dark:text-[var(--brand-on-primary)] dark:hover:bg-[var(--brand-primary-hover)]">
                   Save tenant details
                 </button>
               </form>
@@ -658,18 +658,18 @@ export default async function PharmacyReviewPage({
               <div className="grid gap-3 lg:grid-cols-2">
                 <form action={setPharmacyLiveAction} className="rounded-2xl border border-[#e3ebe6] bg-[#f8faf9] p-4 dark:border-white/10 dark:bg-white/[0.025]">
                   <input type="hidden" name="pharmacyId" value={pharmacy.id} />
-                  <h3 className="text-sm font-semibold text-[#17231d] dark:text-white">Marketplace flags</h3>
-                  <div className="mt-3 space-y-1 text-sm text-[#304139] dark:text-teal-50/90">
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)] dark:text-white">Marketplace flags</h3>
+                  <div className="mt-3 space-y-1 text-sm text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/90">
                     <label className="flex min-h-10 cursor-pointer items-center gap-3">
-                      <input type="checkbox" name="listed" value="true" defaultChecked={pharmacy.listed} className="h-4 w-4 accent-teal-700" />
+                      <input type="checkbox" name="listed" value="true" defaultChecked={pharmacy.listed} className="h-4 w-4 accent-[var(--brand-primary)]" />
                       Listed on marketplace
                     </label>
                     <label className="flex min-h-10 cursor-pointer items-center gap-3">
-                      <input type="checkbox" name="featured" value="true" defaultChecked={pharmacy.featured} className="h-4 w-4 accent-teal-700" />
+                      <input type="checkbox" name="featured" value="true" defaultChecked={pharmacy.featured} className="h-4 w-4 accent-[var(--brand-primary)]" />
                       Featured
                     </label>
                   </div>
-                  <button type="submit" className="mt-3 inline-flex min-h-10 items-center justify-center rounded-xl border border-[#cfdcd4] bg-white px-3 text-xs font-semibold text-[#304139] transition hover:bg-teal-50 dark:border-white/20 dark:bg-white/5 dark:text-teal-50 dark:hover:bg-white/10">
+                  <button type="submit" className="mt-3 inline-flex min-h-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-white px-3 text-xs font-semibold text-[var(--text-primary)] transition hover:bg-[var(--brand-soft)] dark:border-white/20 dark:bg-white/5 dark:text-[var(--text-tertiary)] dark:hover:bg-white/10">
                     Save flags
                   </button>
                 </form>
@@ -703,10 +703,10 @@ export default async function PharmacyReviewPage({
         </main>
 
         <aside className="min-w-0 space-y-5">
-          <section className="rounded-3xl border border-teal-200 bg-gradient-to-b from-teal-50 to-white p-4 shadow-[0_18px_55px_rgba(20,120,105,0.08)] dark:border-teal-300/15 dark:from-teal-300/[0.08] dark:to-white/[0.025] dark:shadow-none sm:p-5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-teal-700 dark:text-teal-200/70">Decision desk</p>
-            <h2 className="mt-1 text-lg font-semibold text-[#17231d] dark:text-white">Verification decision</h2>
-            <p className="mt-1 text-xs leading-5 text-[#66756c] dark:text-teal-100/55">The server still enforces all mandatory checks even if an approval button is clicked early.</p>
+          <section className="rounded-3xl border border-[var(--brand-primary)]/25 bg-gradient-to-b from-[var(--brand-soft)] to-white p-4 shadow-[var(--elev-1)] dark:border-[var(--brand-primary)]/30 dark:from-[var(--brand-soft)] dark:to-white/[0.025] dark:shadow-none sm:p-5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--brand-primary)] dark:text-[var(--brand-primary)]">Decision desk</p>
+            <h2 className="mt-1 text-lg font-semibold text-[var(--text-primary)] dark:text-white">Verification decision</h2>
+            <p className="mt-1 text-xs leading-5 text-[var(--text-secondary)] dark:text-[var(--text-tertiary)]">The server still enforces all mandatory checks even if an approval button is clicked early.</p>
             <div className="mt-4">
               <ReviewDecisionForm pharmacyId={pharmacy.id} currentStatus={pharmacy.status} />
             </div>
@@ -716,9 +716,9 @@ export default async function PharmacyReviewPage({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className={eyebrowCls}>Evidence</p>
-                <h2 className="mt-1 text-base font-semibold text-[#17231d] dark:text-white">Submitted documents</h2>
+                <h2 className="mt-1 text-base font-semibold text-[var(--text-primary)] dark:text-white">Submitted documents</h2>
               </div>
-              <FileSearch className="h-4 w-4 text-teal-700 dark:text-teal-200" />
+              <FileSearch className="h-4 w-4 text-[var(--brand-primary)] dark:text-[var(--brand-primary)]" />
             </div>
             <div className="mt-4 space-y-2.5">
               {hasPrivateLicense ? (
@@ -742,9 +742,9 @@ export default async function PharmacyReviewPage({
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className={eyebrowCls}>Reviewer status</p>
-                <h2 className="mt-1 text-base font-semibold text-[#17231d] dark:text-white">Control coverage</h2>
+                <h2 className="mt-1 text-base font-semibold text-[var(--text-primary)] dark:text-white">Control coverage</h2>
               </div>
-              <span className="rounded-full bg-[#f2f7f4] px-2.5 py-1 text-xs font-semibold tabular-nums text-[#56665d] dark:bg-white/5 dark:text-teal-100/70">{reviewerChecksDone}/{reviewerChecksTotal}</span>
+              <span className="rounded-full bg-[var(--bg-surface-subtle)] px-2.5 py-1 text-xs font-semibold tabular-nums text-[var(--text-secondary)] dark:bg-white/5 dark:text-[var(--text-tertiary)]/70">{reviewerChecksDone}/{reviewerChecksTotal}</span>
             </div>
             <div className="mt-3 space-y-2">
               {REQUIRED_REVIEW_CHECKS.map(({ key, label }) => {
@@ -756,7 +756,7 @@ export default async function PharmacyReviewPage({
                     ) : (
                       <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-300" />
                     )}
-                    <span className={`text-xs leading-5 ${passed ? "text-[#405047] dark:text-teal-50/80" : "text-[#7b6540] dark:text-amber-100/80"}`}>{label}</span>
+                    <span className={`text-xs leading-5 ${passed ? "text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/80" : "text-[#7b6540] dark:text-amber-100/80"}`}>{label}</span>
                   </div>
                 );
               })}
@@ -768,30 +768,30 @@ export default async function PharmacyReviewPage({
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className={eyebrowCls}>Support access</p>
-                  <h2 className="mt-1 text-base font-semibold text-[#17231d] dark:text-white">Open tenant admin</h2>
+                  <h2 className="mt-1 text-base font-semibold text-[var(--text-primary)] dark:text-white">Open tenant admin</h2>
                 </div>
-                <span className="text-xs font-semibold text-teal-700 dark:text-teal-200">Configure</span>
+                <span className="text-xs font-semibold text-[var(--brand-primary)] dark:text-[var(--brand-primary)]">Configure</span>
               </div>
-              <p className="mt-1 text-xs leading-5 text-[#718078] dark:text-teal-100/55">Use only for auditable support work after recording the reason.</p>
+              <p className="mt-1 text-xs leading-5 text-[var(--text-tertiary)] dark:text-[var(--text-tertiary)]">Use only for auditable support work after recording the reason.</p>
             </summary>
             <form action={impersonatePharmacyAction} className="grid gap-3 border-t border-[#e4ebe7] p-4 dark:border-white/10 sm:p-5">
               <input type="hidden" name="pharmacyId" value={pharmacy.id} />
-              <label className="text-sm font-medium text-[#304139] dark:text-teal-50/90">
+              <label className="text-sm font-medium text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/90">
                 Support reason
                 <input name="reason" required placeholder="What are you helping with?" className={inputCls} />
               </label>
-              <label className="text-sm font-medium text-[#304139] dark:text-teal-50/90">
+              <label className="text-sm font-medium text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/90">
                 Ticket reference
                 <input name="ticketRef" placeholder="Ticket #" className={inputCls} />
               </label>
-              <label className="text-sm font-medium text-[#304139] dark:text-teal-50/90">
+              <label className="text-sm font-medium text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/90">
                 Access mode
                 <select name="mode" className={inputCls} defaultValue="read_only">
                   <option value="read_only">Read only</option>
                   <option value="act_as_tenant">Act as tenant</option>
                 </select>
               </label>
-              <button type="submit" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#26352d] px-4 text-sm font-semibold text-white transition hover:bg-[#17231d] dark:bg-white dark:text-[#071512] dark:hover:bg-teal-100">Open admin support session</button>
+              <button type="submit" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#26352d] px-4 text-sm font-semibold text-white transition hover:bg-[#17231d] dark:bg-white dark:text-[#071512] dark:hover:bg-[var(--brand-soft)]">Open admin support session</button>
             </form>
           </details>
 
@@ -799,38 +799,38 @@ export default async function PharmacyReviewPage({
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className={eyebrowCls}>People</p>
-                <h2 className="mt-1 text-base font-semibold text-[#17231d] dark:text-white">Tenant staff</h2>
+                <h2 className="mt-1 text-base font-semibold text-[var(--text-primary)] dark:text-white">Tenant staff</h2>
               </div>
-              <span className="rounded-full bg-[#f3f7f4] px-2.5 py-1 text-xs font-semibold tabular-nums text-[#56665d] dark:bg-white/5 dark:text-teal-100/65">{pharmacy.memberships.length}</span>
+              <span className="rounded-full bg-[var(--bg-surface-subtle)] px-2.5 py-1 text-xs font-semibold tabular-nums text-[var(--text-secondary)] dark:bg-white/5 dark:text-[var(--text-tertiary)]/65">{pharmacy.memberships.length}</span>
             </div>
             <ul className="mt-3 space-y-2">
               {pharmacy.memberships.map((membership) => (
                 <li key={membership.id} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[#e4ece7] bg-[#fbfdfb] px-3 py-2.5 dark:border-white/10 dark:bg-white/[0.025]">
-                  <span className="min-w-0 flex-1 truncate text-xs text-[#304139] dark:text-teal-50/90">{membership.user.email}</span>
-                  <span className="shrink-0 text-[9px] font-bold uppercase tracking-wide text-[#77857c] dark:text-teal-100/50">{membership.role}</span>
+                  <span className="min-w-0 flex-1 truncate text-xs text-[var(--text-primary)] dark:text-[var(--text-tertiary)]/90">{membership.user.email}</span>
+                  <span className="shrink-0 text-[9px] font-bold uppercase tracking-wide text-[#77857c] dark:text-[var(--text-tertiary)]">{membership.role}</span>
                 </li>
               ))}
               {pharmacy.memberships.length === 0 ? (
-                <li className="rounded-xl border border-dashed border-[#dce7e1] px-3 py-5 text-center text-xs text-[#7c8981] dark:border-white/10 dark:text-teal-100/45">No staff memberships.</li>
+                <li className="rounded-xl border border-dashed border-[var(--border-subtle)] px-3 py-5 text-center text-xs text-[var(--text-tertiary)] dark:border-white/10 dark:text-[var(--text-tertiary)]">No staff memberships.</li>
               ) : null}
             </ul>
             {pharmacy.owner ? (
-              <a href={`mailto:${pharmacy.owner.email}`} className="mt-3 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-teal-700 hover:underline dark:text-teal-200">
+              <a href={`mailto:${pharmacy.owner.email}`} className="mt-3 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[var(--brand-primary)] hover:underline dark:text-[var(--brand-primary)]">
                 <Mail className="h-3.5 w-3.5" /> Email owner
               </a>
             ) : null}
           </section>
 
           <section className={`${cardCls} p-4 sm:p-5`}>
-            <div className="flex items-center gap-2 text-xs text-[#6d7b73] dark:text-teal-100/55">
+            <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)] dark:text-[var(--text-tertiary)]">
               <Phone className="h-3.5 w-3.5" />
               <span>{pharmacy.phone || "No public phone"}</span>
             </div>
-            <div className="mt-2 flex items-center gap-2 text-xs text-[#6d7b73] dark:text-teal-100/55">
+            <div className="mt-2 flex items-center gap-2 text-xs text-[var(--text-secondary)] dark:text-[var(--text-tertiary)]">
               <Mail className="h-3.5 w-3.5" />
               <span className="break-all">{pharmacy.email || pharmacy.owner?.email || "No contact email"}</span>
             </div>
-            <div className="mt-2 flex items-center gap-2 text-xs text-[#6d7b73] dark:text-teal-100/55">
+            <div className="mt-2 flex items-center gap-2 text-xs text-[var(--text-secondary)] dark:text-[var(--text-tertiary)]">
               <MapPin className="h-3.5 w-3.5" />
               <span>{[pharmacy.city, pharmacy.county].filter(Boolean).join(", ") || "No location label"}</span>
             </div>

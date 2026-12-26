@@ -179,7 +179,7 @@ export function AdminReviewStatusStep({
   return (
     <div className={`${styles.form} ${styles.status} ${polish.wizardShell}`}>
       <div className={polish.topline}>
-        <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold bg-teal-500/10 text-teal-800 dark:text-teal-200 border border-teal-500/20">
+        <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold bg-[var(--brand-soft)] text-[var(--brand-primary)] border border-[var(--brand-soft-strong)]">
           <Clock3 className="h-3.5 w-3.5" />
           {isUnderReview ? "Under Review" : "Submitted for Review"}
         </span>

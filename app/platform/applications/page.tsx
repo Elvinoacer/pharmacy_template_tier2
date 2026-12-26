@@ -198,18 +198,18 @@ export default async function ApplicationsPage({
             <Link
               key={p.id}
               href={`/platform/pharmacies/${p.id}`}
-              className={`group block rounded-2xl border p-4 shadow-sm shadow-black/[0.02] transition duration-200 active:scale-[0.995] hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:shadow-none dark:focus-visible:ring-teal-300 sm:p-5 ${
+              className={`group block rounded-2xl border p-4 shadow-sm shadow-black/[0.02] transition duration-200 active:scale-[0.995] hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] dark:shadow-none dark:focus-visible:ring-[var(--brand-primary)] sm:p-5 ${
                 priority === "critical"
                   ? "border-rose-200 bg-rose-50/65 hover:border-rose-300 dark:border-rose-400/30 dark:bg-rose-500/10 dark:hover:bg-rose-500/15"
                   : priority === "high"
                     ? "border-amber-200 bg-amber-50/60 hover:border-amber-300 dark:border-amber-400/25 dark:bg-amber-500/[0.07] dark:hover:bg-amber-500/10"
-                    : "border-[#dce7e1] bg-white hover:border-teal-200 hover:bg-[#fbfdfc] dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-teal-300/25 dark:hover:bg-white/[0.055]"
+                    : "border-[var(--border-subtle)] bg-white hover:border-[var(--brand-primary)]/40 hover:bg-[var(--bg-surface-subtle)] dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-[var(--brand-primary)]/40 dark:hover:bg-white/[0.055]"
               }`}
             >
               <div className="flex min-w-0 items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="min-w-0 truncate text-base font-semibold text-[#14211d] dark:text-white">
+                    <p className="min-w-0 truncate text-base font-semibold text-[var(--text-primary)] dark:text-white">
                       {p.name}
                     </p>
                     <span
@@ -218,31 +218,31 @@ export default async function ApplicationsPage({
                       {priorityLabel(priority)}
                     </span>
                   </div>
-                  <p className="mt-1 truncate text-xs text-[#6d7d75] dark:text-teal-100/60">
+                  <p className="mt-1 truncate text-xs text-[#6d7d75] dark:text-[var(--text-tertiary)]/60">
                     /p/{p.slug}
                     {p.city ? ` · ${p.city}` : ""}
                   </p>
                 </div>
-                <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-[#9aa59f] transition group-hover:translate-x-0.5 group-hover:text-teal-700 dark:text-teal-200/45 dark:group-hover:text-teal-100" aria-hidden />
+                <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-tertiary)] transition group-hover:translate-x-0.5 group-hover:text-[var(--brand-primary-hover)] dark:text-[var(--brand-primary)] dark:group-hover:text-[var(--brand-primary-hover)]" aria-hidden />
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
                 <span className={`w-fit rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ${statusBadgeClass(p.status)}`}>
                   {formatStatus(p.status)}
                 </span>
-                <span className="text-right text-xs font-medium tabular-nums text-[#63736b] dark:text-teal-100/60 sm:text-left">
+                <span className="text-right text-xs font-medium tabular-nums text-[#63736b] dark:text-[var(--text-tertiary)]/60 sm:text-left">
                   {age == null ? "Date unavailable" : age === 0 ? "Submitted today" : `${age}d waiting`}
                 </span>
-                <span className={`text-xs ${p.licenseNumber ? "text-[#53645c] dark:text-teal-100/65" : "font-medium text-amber-700 dark:text-amber-200"}`}>
+                <span className={`text-xs ${p.licenseNumber ? "text-[#53645c] dark:text-[var(--text-tertiary)]/65" : "font-medium text-amber-700 dark:text-amber-200"}`}>
                   {p.licenseNumber ? `Licence ${p.licenseNumber}` : "Licence missing"}
                 </span>
-                <span className={`text-right text-xs sm:text-left ${hasPin ? "text-[#53645c] dark:text-teal-100/65" : "font-medium text-amber-700 dark:text-amber-200"}`}>
+                <span className={`text-right text-xs sm:text-left ${hasPin ? "text-[#53645c] dark:text-[var(--text-tertiary)]/65" : "font-medium text-amber-700 dark:text-amber-200"}`}>
                   {hasPin ? "Location pinned" : "Pin missing"}
                 </span>
               </div>
 
               {(priority === "critical" || priority === "high") && (
-                <div className="mt-3 flex items-center gap-2 border-t border-current/10 pt-3 text-xs font-medium text-[#56665f] dark:text-teal-50/70">
+                <div className="mt-3 flex items-center gap-2 border-t border-current/10 pt-3 text-xs font-medium text-[#56665f] dark:text-[var(--text-tertiary)]/70">
                   {priority === "critical" ? (
                     <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-rose-600 dark:text-rose-300" aria-hidden />
                   ) : (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Sparkles } from "lucide-react";
+import { Compass } from "lucide-react";
 import AssistResultCards, {
   AssistSkeleton,
   isAssistPayload,
@@ -62,7 +62,7 @@ export default function SearchAssistFallback({
     <div className="mt-6 min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:mt-8 sm:p-6">
       <div className="flex min-w-0 items-start gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)]">
-          <Sparkles className="h-4 w-4" aria-hidden="true" />
+          <Compass className="h-4 w-4" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="break-words text-sm font-semibold leading-snug text-[var(--text-primary)]">

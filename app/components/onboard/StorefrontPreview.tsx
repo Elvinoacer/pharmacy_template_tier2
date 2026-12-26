@@ -17,7 +17,6 @@ import {
   Search,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Stethoscope,
   Store,
   Wifi,
@@ -462,7 +461,7 @@ export default function StorefrontPreview({
                       onClick={handleOpenVerifiedDrawer}
                       title="Click to view regulatory credentials"
                     >
-                      <BadgeCheck className="h-3 w-3 text-emerald-300" aria-hidden />
+                      <BadgeCheck className="h-3 w-3 text-[#ebb387]" aria-hidden />
                       Verified · Open today
                     </button>
                   </div>
@@ -588,7 +587,7 @@ export default function StorefrontPreview({
                           {med.price} ·{" "}
                           <span
                             className={
-                              med.low ? "font-bold text-amber-600" : "text-emerald-700 font-semibold"
+                              med.low ? "font-bold text-[var(--status-warning)]" : "text-[var(--status-success)] font-semibold"
                             }
                           >
                             {stockCounts[med.key] || 0} in stock
@@ -650,7 +649,7 @@ export default function StorefrontPreview({
                     <div>
                       <strong className={styles.miniCardTitle}>Peter K. · Glucophage 1g</strong>
                       <p className={styles.miniCardMeta}>Diabetes repeat · KES 1,850</p>
-                      <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600">
+                      <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--status-success)]">
                         <Check size={11} /> M-PESA payment confirmed
                       </span>
                     </div>
@@ -761,7 +760,7 @@ export default function StorefrontPreview({
                     setToast({
                       title: "Live Chat Active",
                       copy: "Afyvia AI handles late-night medicine availability while you rest.",
-                      icon: Sparkles,
+                      icon: ShieldCheck,
                     })
                   }
                 >

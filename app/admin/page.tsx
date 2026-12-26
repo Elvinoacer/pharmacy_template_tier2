@@ -60,7 +60,7 @@ export default async function AdminDashboardPage() {
     <AdminShell
       user={user}
       title="Today’s workspace"
-      subtitle="Start with open requests, patient follow-ups, and stock that needs attention."
+      subtitle="Open requests, follow-ups, and stock priority."
       actions={
         <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
           <Link href="/admin/refills" className="btn-admin justify-center">
@@ -79,9 +79,9 @@ export default async function AdminDashboardPage() {
 
         <section aria-label="Manage what customers discover" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            ["/admin/medications", `${discoverableMedicines} medicines discoverable`, "Publish medicines and keep stock and prices current. Your pharmacy must be active and listed."],
-            ["/admin/refills", "Incoming medicine requests", "Review requests from prescription searches and update customers as you prepare their medicines."],
-            ["/admin/services", `${publishedServices} services discoverable`, "Publish services, set prices and manage online booking availability."],
+            ["/admin/medications", `${discoverableMedicines} medicines discoverable`, "Live stock and KES prices for listed items."],
+            ["/admin/refills", "Incoming medicine requests", "Review Rx searches and update patients."],
+            ["/admin/services", `${publishedServices} services discoverable`, "Prices and online booking slots."],
           ].map(([href, title, description]) => (
             <Link
               key={href}
@@ -196,7 +196,7 @@ export default async function AdminDashboardPage() {
 
           <AdminPanel title="Campaigns" description="Marketing activity">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--status-warning)]/20 bg-[var(--status-warning-soft)] text-[var(--status-warning)]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-warm)]/20 bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]">
                 <Megaphone className="h-6 w-6" />
               </div>
               <div>

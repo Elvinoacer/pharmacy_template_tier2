@@ -309,7 +309,7 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pro
       </main>
       <div className={styles.footerWrap}>
         <footer className={styles.footer}>
-          <span className="font-semibold text-[#f1f6f4]">{p.name}</span>
+          <span className="font-semibold text-[#f1f5f9]">{p.name}</span>
           <div>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>

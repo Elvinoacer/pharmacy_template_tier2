@@ -146,15 +146,15 @@ export function EmailVerificationStep({
       {verifiedSuccess ? (
         <div
           role="status"
-          className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-emerald-500/10 p-5 text-center transition-all animate-in fade-in"
+          className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--status-success-soft)] p-5 text-center transition-all animate-in fade-in"
         >
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-700 text-white mb-2">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--status-success)] text-[var(--brand-on-primary)] mb-2">
             <CheckCircle2 className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-bold text-emerald-950 dark:text-emerald-100">
+          <h3 className="text-base font-bold text-[var(--status-success)]">
             Email verified ✓
           </h3>
-          <p className="mt-1 text-xs text-emerald-800 dark:text-emerald-200">
+          <p className="mt-1 text-xs text-[var(--status-success)]">
             Advancing your application to premises and contact details...
           </p>
           <div className="mt-4">
@@ -172,7 +172,7 @@ export function EmailVerificationStep({
           {/* Waiting card */}
           <section className={`${polish.waitingPanel} rounded-2xl border p-5`}>
             <div className="flex items-start gap-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/10 text-teal-700 dark:text-teal-300">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                 <Clock3 className="h-5 w-5" />
               </span>
               <div className="flex-1 min-w-0">
@@ -204,7 +204,7 @@ export function EmailVerificationStep({
             </p>
           ) : null}
           {resendState.success ? (
-            <p className="rounded-xl bg-emerald-500/10 border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] p-3 text-xs font-semibold text-emerald-800 dark:text-emerald-200">
+            <p className="rounded-xl bg-[var(--status-success-soft)] border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] p-3 text-xs font-semibold text-[var(--status-success)]">
               {resendState.success}
             </p>
           ) : null}
@@ -214,7 +214,7 @@ export function EmailVerificationStep({
             </p>
           ) : null}
           {changeState.success ? (
-            <p className="rounded-xl bg-emerald-500/10 border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] p-3 text-xs font-semibold text-emerald-800 dark:text-emerald-200">
+            <p className="rounded-xl bg-[var(--status-success-soft)] border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] p-3 text-xs font-semibold text-[var(--status-success)]">
               {changeState.success}
             </p>
           ) : null}

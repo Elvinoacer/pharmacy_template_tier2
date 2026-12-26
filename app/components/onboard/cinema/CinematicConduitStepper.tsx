@@ -49,7 +49,7 @@ export function CinematicConduitStepper({ currentChapterIdx }: Props) {
             >
               <div className={styles.conduitBeacon}>
                 {isCompleted ? (
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                  <CheckCircle2 className="h-4 w-4 text-[#96c6fc]" />
                 ) : isActive ? (
                   <Film className="h-3.5 w-3.5 animate-pulse" />
                 ) : (
@@ -57,7 +57,7 @@ export function CinematicConduitStepper({ currentChapterIdx }: Props) {
                 )}
               </div>
               <div className="flex flex-col">
-                <span className="text-[9px] font-extrabold text-emerald-400/70 tracking-widest">
+                <span className="text-[9px] font-extrabold text-[#96c6fc]/80 tracking-widest">
                   {chapter.act}
                 </span>
                 <span className={styles.conduitTitle}>

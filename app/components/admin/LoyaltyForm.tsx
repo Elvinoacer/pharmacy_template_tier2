@@ -75,7 +75,7 @@ export default function LoyaltyForm({
               setDescription("Manual adjustment — compensation for delayed refill");
               toast.success("Reason template filled.");
             }}
-            className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#2dd4bf] to-[#0d6e5a] px-2 py-0.5 text-xs font-semibold text-white hover:brightness-110"
+            className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-primary)] px-2 py-0.5 text-xs font-semibold text-[var(--brand-on-primary)] hover:brightness-110"
             title="Use a reason template"
           >
             <Wand2 className="h-2.5 w-2.5" /> Template

@@ -13,14 +13,14 @@
   overflow: hidden;
   border-radius: 1.5rem;
   background:
-    radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.12), transparent 60%),
+    radial-gradient(circle at 50% 30%, rgba(150, 198, 252, 0.12), transparent 60%),
     radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.08), transparent 50%),
     linear-gradient(175deg, rgba(7, 24, 21, 0.98), rgba(2, 10, 9, 0.99));
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  border: 1px solid rgba(150, 198, 252, 0.25);
   box-shadow:
     0 24px 60px -12px rgba(0, 0, 0, 0.65),
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 0 40px rgba(16, 185, 129, 0.08);
+    inset 0 0 40px rgba(150, 198, 252, 0.08);
   user-select: none;
   touch-action: pan-y;
   cursor: grab;
@@ -51,7 +51,7 @@
   inset: -10%;
   background: radial-gradient(
     ellipse at 50% 40%,
-    rgba(16, 185, 129, 0.22) 0%,
+    rgba(150, 198, 252, 0.22) 0%,
     rgba(6, 182, 212, 0.12) 35%,
     transparent 70%
   );
@@ -107,12 +107,12 @@
   inset: 0;
   border-radius: 50%;
   background-image:
-    linear-gradient(rgba(16, 185, 129, 0.25) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 185, 129, 0.25) 1px, transparent 1px);
+    linear-gradient(rgba(150, 198, 252, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 198, 252, 0.25) 1px, transparent 1px);
   background-size: 28px 28px;
   background-position: center center;
   mask-image: radial-gradient(circle at center, black 30%, transparent 72%);
-  box-shadow: 0 0 60px rgba(16, 185, 129, 0.2);
+  box-shadow: 0 0 60px rgba(150, 198, 252, 0.2);
 }
 
 .radarSweepRing {
@@ -127,7 +127,7 @@
   position: absolute;
   inset: 28%;
   border-radius: 50%;
-  border: 1.5px solid rgba(16, 185, 129, 0.6);
+  border: 1.5px solid rgba(150, 198, 252, 0.6);
   animation: radarPulse 3.6s ease-out infinite;
 }
 
@@ -156,11 +156,11 @@
   inset: 0;
   border-radius: 1rem;
   background: linear-gradient(165deg, #092c24 0%, #041914 60%, #020c09 100%);
-  border: 1.5px solid rgba(16, 185, 129, 0.45);
+  border: 1.5px solid rgba(150, 198, 252, 0.45);
   box-shadow:
     0 16px 36px rgba(0, 0, 0, 0.7),
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 0 25px rgba(16, 185, 129, 0.15);
+    inset 0 0 25px rgba(150, 198, 252, 0.15);
   transform-style: preserve-3d;
   overflow: hidden;
 }
@@ -176,7 +176,7 @@
   background: linear-gradient(
     135deg,
     rgba(6, 182, 212, 0.15) 0%,
-    rgba(16, 185, 129, 0.08) 50%,
+    rgba(150, 198, 252, 0.08) 50%,
     rgba(4, 30, 24, 0.6) 100%
   );
   border: 1px solid rgba(6, 182, 212, 0.35);
@@ -202,7 +202,7 @@
   align-items: flex-end;
   gap: 5px;
   padding-bottom: 2px;
-  border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+  border-bottom: 1px solid rgba(150, 198, 252, 0.3);
 }
 
 .shelfBottle {
@@ -219,10 +219,10 @@
   transform: translateX(-50%);
   width: 58px;
   height: 72px;
-  border: 1px solid rgba(16, 185, 129, 0.5);
+  border: 1px solid rgba(150, 198, 252, 0.5);
   border-bottom: none;
   border-radius: 4px 4px 0 0;
-  background: rgba(16, 185, 129, 0.08);
+  background: rgba(150, 198, 252, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -234,8 +234,8 @@
   width: 48px;
   height: 6px;
   border-radius: 2px;
-  background: #10b981;
-  box-shadow: 0 0 10px #10b981;
+  background: #96c6fc;
+  box-shadow: 0 0 10px #96c6fc;
 }
 
 /* 3D Overhanging Canopy Awning */
@@ -246,7 +246,7 @@
   right: -10px;
   height: 28px;
   border-radius: 6px;
-  background: linear-gradient(180deg, #10b981 0%, #047857 70%, #064e3b 100%);
+  background: linear-gradient(180deg, #96c6fc 0%, #1b3a63 70%, #0d1624 100%);
   box-shadow:
     0 8px 18px rgba(0, 0, 0, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
@@ -256,7 +256,7 @@
   align-items: center;
   justify-content: space-around;
   padding-inline: 12px;
-  border-bottom: 2px solid #065f46;
+  border-bottom: 2px solid #1b3a63;
 }
 
 .canopyRib {
@@ -274,10 +274,10 @@
   padding: 5px 14px;
   border-radius: 8px;
   background: rgba(3, 20, 16, 0.92);
-  border: 1.5px solid #10b981;
+  border: 1.5px solid #96c6fc;
   box-shadow:
-    0 0 16px rgba(16, 185, 129, 0.5),
-    inset 0 0 8px rgba(16, 185, 129, 0.3);
+    0 0 16px rgba(150, 198, 252, 0.5),
+    inset 0 0 8px rgba(150, 198, 252, 0.3);
   text-align: center;
   white-space: nowrap;
   transform-style: preserve-3d;
@@ -288,11 +288,11 @@
   font-weight: 850;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #a7f3d0;
+  color: #e8eff7;
   text-shadow:
-    0 0 4px #10b981,
-    0 0 10px #10b981,
-    0 0 20px #059669;
+    0 0 4px #96c6fc,
+    0 0 10px #96c6fc,
+    0 0 20px #1d4f91;
   animation: neonGlowPulse 3s ease-in-out infinite;
 }
 
@@ -302,7 +302,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   color: #67e8f9;
-  text-shadow: 0 0 6px #06b6d4;
+  text-shadow: 0 0 6px #ebb387;
   margin-top: 1px;
 }
 
@@ -325,14 +325,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.8));
+  filter: drop-shadow(0 0 10px rgba(150, 198, 252, 0.8));
 }
 
 .crossArmHorizontal {
   position: absolute;
   width: 28px;
   height: 9px;
-  background: linear-gradient(135deg, #34d399, #10b981);
+  background: linear-gradient(135deg, #b8d9fd, #96c6fc);
   border-radius: 3px;
   border: 1px solid rgba(255, 255, 255, 0.6);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
@@ -342,7 +342,7 @@
   position: absolute;
   width: 9px;
   height: 28px;
-  background: linear-gradient(135deg, #34d399, #10b981);
+  background: linear-gradient(135deg, #b8d9fd, #96c6fc);
   border-radius: 3px;
   border: 1px solid rgba(255, 255, 255, 0.6);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
@@ -355,10 +355,10 @@
   position: absolute;
   inset-inline: -15px;
   height: 3px;
-  background: linear-gradient(90deg, transparent, #34d399, #ffffff, #34d399, transparent);
+  background: linear-gradient(90deg, transparent, #b8d9fd, #ffffff, #b8d9fd, transparent);
   box-shadow:
-    0 0 14px #10b981,
-    0 0 28px #10b981;
+    0 0 14px #96c6fc,
+    0 0 28px #96c6fc;
   pointer-events: none;
   transform: translateZ(30px);
   animation: scanVertical 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
@@ -369,8 +369,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(52, 211, 153, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(52, 211, 153, 0.12) 1px, transparent 1px);
+    linear-gradient(rgba(150, 198, 252, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 198, 252, 0.12) 1px, transparent 1px);
   background-size: 14px 14px;
   pointer-events: none;
   opacity: 0.7;
@@ -402,19 +402,19 @@
   overflow: hidden;
   box-shadow:
     0 6px 14px rgba(0, 0, 0, 0.45),
-    0 0 12px rgba(16, 185, 129, 0.5);
+    0 0 12px rgba(150, 198, 252, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.4);
   transform: rotate(-18deg);
 }
 
 .capsuleLeft {
   flex: 1;
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, #96c6fc, #1d4f91);
 }
 
 .capsuleRight {
   flex: 1;
-  background: linear-gradient(135deg, #ffffff, #d1fae5);
+  background: linear-gradient(135deg, #ffffff, #d3e1f2);
 }
 
 .orbitalMpesa {
@@ -435,15 +435,15 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #059669, #022c22);
-  border: 1.5px solid #34d399;
+  background: linear-gradient(135deg, #1d4f91, #0b0f14);
+  border: 1.5px solid #b8d9fd;
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
   box-shadow:
     0 6px 16px rgba(0, 0, 0, 0.5),
-    0 0 16px rgba(52, 211, 153, 0.6);
+    0 0 16px rgba(150, 198, 252, 0.6);
 }
 
 .orbitalPpb {
@@ -514,12 +514,12 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.64rem;
   font-weight: 750;
-  color: #6ee7b7;
+  color: #d3e1f2;
   letter-spacing: 0.06em;
-  background: rgba(16, 185, 129, 0.12);
+  background: rgba(150, 198, 252, 0.12);
   padding: 0.2rem 0.5rem;
   border-radius: 999px;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  border: 1px solid rgba(150, 198, 252, 0.3);
 }
 
 .recDot {
@@ -538,7 +538,7 @@
   background: rgba(4, 21, 17, 0.8);
   padding: 0.2rem;
   border-radius: 0.5rem;
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  border: 1px solid rgba(150, 198, 252, 0.25);
 }
 
 .cameraChip {
@@ -562,10 +562,10 @@
 }
 
 .cameraChipActive {
-  color: #04211a !important;
-  background: #10b981 !important;
+  color: #0b1524 !important;
+  background: #96c6fc !important;
   font-weight: 800;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 10px rgba(150, 198, 252, 0.5);
 }
 
 /* Audio visualizer equalizer button */
@@ -577,16 +577,16 @@
   border-radius: 0.45rem;
   font-size: 0.62rem;
   font-weight: 750;
-  color: #a7f3d0;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #e8eff7;
+  background: rgba(150, 198, 252, 0.12);
+  border: 1px solid rgba(150, 198, 252, 0.35);
   cursor: pointer;
   transition: all 180ms ease;
 }
 
 .audioToggleBtn:hover {
-  background: rgba(16, 185, 129, 0.22);
-  border-color: #10b981;
+  background: rgba(150, 198, 252, 0.22);
+  border-color: #96c6fc;
 }
 
 .eqWaves {
@@ -598,7 +598,7 @@
 
 .eqBar {
   width: 2px;
-  background: #10b981;
+  background: #96c6fc;
   border-radius: 1px;
 }
 
@@ -624,7 +624,7 @@
   padding: 0.4rem;
   border-radius: 1rem;
   background: rgba(5, 23, 19, 0.7);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  border: 1px solid rgba(150, 198, 252, 0.25);
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(12px);
 }
@@ -635,7 +635,7 @@
   left: 10%;
   right: 10%;
   height: 2px;
-  background: rgba(16, 185, 129, 0.15);
+  background: rgba(150, 198, 252, 0.15);
   transform: translateY(-50%);
   z-index: 0;
   pointer-events: none;
@@ -643,8 +643,8 @@
 
 .conduitFill {
   height: 100%;
-  background: linear-gradient(90deg, #10b981, #06b6d4);
-  box-shadow: 0 0 10px #10b981;
+  background: linear-gradient(90deg, #96c6fc, #ebb387);
+  box-shadow: 0 0 10px #96c6fc;
   transition: width 500ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -675,18 +675,18 @@
 }
 
 .conduitNodeActive .conduitBeacon {
-  background: #10b981;
-  color: #04211a;
+  background: #96c6fc;
+  color: #0b1524;
   box-shadow:
-    0 0 0 4px rgba(16, 185, 129, 0.25),
-    0 0 18px rgba(16, 185, 129, 0.8);
+    0 0 0 4px rgba(150, 198, 252, 0.25),
+    0 0 18px rgba(150, 198, 252, 0.8);
   transform: scale(1.12);
 }
 
 .conduitNodeCompleted .conduitBeacon {
-  background: rgba(16, 185, 129, 0.2);
-  border: 1.5px solid #10b981;
-  color: #34d399;
+  background: rgba(150, 198, 252, 0.2);
+  border: 1.5px solid #96c6fc;
+  color: #b8d9fd;
 }
 
 .conduitNodeUpcoming .conduitBeacon {
@@ -703,8 +703,8 @@
 }
 
 .conduitNodeActive .conduitTitle {
-  color: #a7f3d0;
-  text-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+  color: #e8eff7;
+  text-shadow: 0 0 8px rgba(150, 198, 252, 0.5);
 }
 
 .conduitNodeCompleted .conduitTitle {
@@ -745,7 +745,7 @@
 .tiltCard:hover {
   box-shadow:
     0 20px 40px -10px rgba(0, 0, 0, 0.5),
-    0 0 25px rgba(16, 185, 129, 0.15);
+    0 0 25px rgba(150, 198, 252, 0.15);
 }
 
 /* ==========================================================================
@@ -772,10 +772,10 @@
   height: 85vh;
   border-radius: 1.5rem;
   overflow: hidden;
-  border: 1.5px solid rgba(16, 185, 129, 0.4);
+  border: 1.5px solid rgba(150, 198, 252, 0.4);
   box-shadow:
     0 30px 90px rgba(0, 0, 0, 0.8),
-    0 0 60px rgba(16, 185, 129, 0.25);
+    0 0 60px rgba(150, 198, 252, 0.25);
   display: flex;
   flex-direction: column;
 }
@@ -789,7 +789,7 @@
   height: 36px;
   border-radius: 50%;
   background: rgba(3, 20, 16, 0.8);
-  border: 1px solid rgba(16, 185, 129, 0.4);
+  border: 1px solid rgba(150, 198, 252, 0.4);
   color: #e2e8f0;
   display: flex;
   align-items: center;
@@ -799,8 +799,8 @@
 }
 
 .cinemaModalClose:hover {
-  background: #10b981;
-  color: #04211a;
+  background: #96c6fc;
+  color: #0b1524;
   transform: rotate(90deg);
 }
 
@@ -846,8 +846,8 @@
 }
 
 @keyframes neonGlowPulse {
-  0%, 100% { opacity: 1; text-shadow: 0 0 6px #10b981, 0 0 16px #10b981; }
-  50% { opacity: 0.88; text-shadow: 0 0 3px #10b981, 0 0 10px #10b981; }
+  0%, 100% { opacity: 1; text-shadow: 0 0 6px #96c6fc, 0 0 16px #96c6fc; }
+  50% { opacity: 0.88; text-shadow: 0 0 3px #96c6fc, 0 0 10px #96c6fc; }
 }
 
 @keyframes fadeIn {

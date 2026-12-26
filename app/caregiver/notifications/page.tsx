@@ -38,10 +38,10 @@ export default async function CaregiverNotificationsPage() {
       subtitle="Pickup, refill, and reminder notifications for patients who granted you pickup notification permission."
     >
       {notifications.length === 0 ? (
-        <div className="rounded-2xl border border-[#e3ebe6] bg-white p-6 text-center sm:p-8">
-          <Bell className="mx-auto h-10 w-10 text-[#8a9a92]" />
-          <p className="mt-3 font-semibold text-[#0c1a14]">No notifications yet</p>
-          <p className="mt-1 text-sm text-[#5a6b62]">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-white p-6 text-center sm:p-8">
+          <Bell className="mx-auto h-10 w-10 text-[var(--text-tertiary)]" />
+          <p className="mt-3 font-semibold text-[var(--text-primary)]">No notifications yet</p>
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             {eligibleLinks.length === 0
               ? "No patients have granted you pickup notification permission yet."
               : "Pickup and refill notifications will appear here as soon as they are sent."}
@@ -54,22 +54,22 @@ export default async function CaregiverNotificationsPage() {
               key={n.id}
               className={`rounded-xl border px-4 py-3.5 sm:px-5 sm:py-4 ${
                 n.type === "pickup"
-                  ? "border-emerald-200 bg-emerald-50"
+                  ? "border-[var(--status-success)]/30 bg-[var(--status-success-soft)]"
                   : n.type === "reminder"
                     ? "border-blue-200 bg-blue-50"
-                    : "border-[#e3ebe6] bg-white"
+                    : "border-[var(--border-subtle)] bg-white"
               }`}
             >
               <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-[#0c1a14]">{n.title}</p>
-                  {n.body && <p className="mt-0.5 text-sm text-[#5a6b62]">{n.body}</p>}
-                  <p className="mt-1 text-sm text-[#8a9a92]">
+                  <p className="text-sm font-semibold text-[var(--text-primary)]">{n.title}</p>
+                  {n.body && <p className="mt-0.5 text-sm text-[var(--text-secondary)]">{n.body}</p>}
+                  <p className="mt-1 text-sm text-[var(--text-tertiary)]">
                     {n.customer?.fullName} · {formatDateTime(n.createdAt)} · {formatTimeAgo(n.createdAt)}
                   </p>
                 </div>
                 {n.type === "pickup" && (
-                  <span className="self-start rounded-full bg-emerald-100 px-2.5 py-1 text-sm font-semibold text-emerald-700">
+                  <span className="self-start rounded-full bg-[var(--status-success-soft)] px-2.5 py-1 text-sm font-semibold text-[var(--status-success)]">
                     Pickup
                   </span>
                 )}
@@ -79,7 +79,7 @@ export default async function CaregiverNotificationsPage() {
                   </span>
                 )}
                 {n.type === "refill" && (
-                  <span className="self-start rounded-full bg-[#e6f4ef] px-2.5 py-1 text-sm font-semibold text-[#0d6e5a]">
+                  <span className="self-start rounded-full bg-[var(--brand-soft)] px-2.5 py-1 text-sm font-semibold text-[var(--brand-primary)]">
                     Refill
                   </span>
                 )}

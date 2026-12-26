@@ -72,7 +72,7 @@ export function FinalReviewStep({ snapshot }: { snapshot: PharmacyOnboardingSnap
             <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
               <UserRound className="h-4 w-4 text-[var(--brand)]" /> Owner Account
             </span>
-            <span className="flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+            <span className="flex items-center gap-1 text-xs font-semibold text-[var(--status-success)]">
               <CheckCircle2 className="h-3.5 w-3.5" /> Verified
             </span>
           </div>
@@ -123,7 +123,7 @@ export function FinalReviewStep({ snapshot }: { snapshot: PharmacyOnboardingSnap
               <strong className="text-[var(--foreground)]">{pharmacy.phone}</strong>
             </div>
             {pharmacy.latitude != null && pharmacy.longitude != null ? (
-              <div className="sm:col-span-2 flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
+              <div className="sm:col-span-2 flex items-center gap-1.5 text-[var(--status-success)] font-medium">
                 <MapPin className="h-3.5 w-3.5" /> Premises GPS map pin securely captured
               </div>
             ) : null}
@@ -176,7 +176,7 @@ export function FinalReviewStep({ snapshot }: { snapshot: PharmacyOnboardingSnap
             </div>
             <div>
               <span className="text-[var(--muted)] block">Authority Declaration:</span>
-              <strong className="text-emerald-700 dark:text-emerald-400">
+              <strong className="text-[var(--status-success)]">
                 Confirmed by applicant ✓
               </strong>
             </div>
@@ -187,9 +187,9 @@ export function FinalReviewStep({ snapshot }: { snapshot: PharmacyOnboardingSnap
         <section className="rounded-2xl border border-[var(--line-2)] bg-[var(--card-elev)] p-4">
           <div className="flex items-center justify-between gap-3 mb-2">
             <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Verification Fee
+              <CheckCircle2 className="h-4 w-4 text-[var(--status-success)]" /> Verification Fee
             </span>
-            <span className="flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+            <span className="flex items-center gap-1 text-xs font-semibold text-[var(--status-success)]">
               {payment.waived ? "Waived by promo ✓" : payment.isBundlePaid ? "Paid (Bundle) ✓" : "Paid ✓"}
             </span>
           </div>

@@ -23,10 +23,10 @@ export default async function PortalMedicationCalendarPage() {
     // Explain instead of silently bouncing the user to another page.
     return (
       <PortalShell user={user} title="Medication Calendar">
-        <div className="mx-auto w-full max-w-7xl min-w-0 rounded-3xl border border-dashed border-teal-900/20 bg-white/80 p-4 text-center sm:p-8 md:p-10">
-          <Pill className="mx-auto h-8 w-8 text-[#0d6e5a]" aria-hidden />
-          <h2 className="mt-4 text-lg font-semibold text-[#0c1a14]">Nothing scheduled yet</h2>
-          <p className="mx-auto mt-2 max-w-md text-base leading-relaxed text-[#5a6b62]">
+        <div className="mx-auto w-full max-w-7xl min-w-0 rounded-3xl border border-dashed border-[var(--border-strong)] bg-white/80 p-4 text-center sm:p-8 md:p-10">
+          <Pill className="mx-auto h-8 w-8 text-[var(--brand-primary)]" aria-hidden />
+          <h2 className="mt-4 text-lg font-semibold text-[var(--text-primary)]">Nothing scheduled yet</h2>
+          <p className="mx-auto mt-2 max-w-md text-base leading-relaxed text-[var(--text-secondary)]">
             Your medication calendar fills in once a pharmacy you use has an active medication plan
             for you. Pick a pharmacy or check your prescriptions first.
           </p>
@@ -48,28 +48,28 @@ export default async function PortalMedicationCalendarPage() {
         <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
           <Link
             href="/portal/today"
-            className="min-h-11 min-w-11 inline-flex items-center gap-2 rounded-xl bg-[#0d6e5a] px-3 py-2 text-sm font-semibold text-white hover:bg-[#084c3f] shadow-2xs transition"
+            className="min-h-11 min-w-11 inline-flex items-center gap-2 rounded-xl bg-[var(--brand-primary)] px-3 py-2 text-sm font-semibold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)] shadow-2xs transition"
           >
             <Sunrise className="h-3.5 w-3.5" />
             <span>Today&apos;s board</span>
           </Link>
           <Link
             href="/portal/adherence"
-            className="min-h-11 min-w-11 inline-flex items-center gap-2 rounded-xl border border-[#e3ebe6] bg-white px-3 py-2 text-sm font-semibold text-[#0d6e5a] hover:bg-[#f2f7f4] shadow-2xs transition"
+            className="min-h-11 min-w-11 inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-white px-3 py-2 text-sm font-semibold text-[var(--brand-primary)] hover:bg-[var(--bg-surface-subtle)] shadow-2xs transition"
           >
             <TrendingUp className="h-3.5 w-3.5" />
             <span>Insights</span>
           </Link>
           <Link
             href="/portal/sync"
-            className="min-h-11 min-w-11 inline-flex items-center gap-2 rounded-xl border border-[#e3ebe6] bg-white px-3 py-2 text-sm font-semibold text-[#5a6b62] hover:bg-[#f2f7f4] shadow-2xs transition"
+            className="min-h-11 min-w-11 inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-white px-3 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)] shadow-2xs transition"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             <span>Med Sync</span>
           </Link>
           <Link
             href="/portal/prescriptions"
-            className="min-h-11 min-w-11 inline-flex items-center gap-2 rounded-xl border border-[#e3ebe6] bg-white px-3 py-2 text-sm font-semibold text-[#5a6b62] hover:bg-[#f2f7f4] shadow-2xs transition"
+            className="min-h-11 min-w-11 inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-white px-3 py-2 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)] shadow-2xs transition"
           >
             <Pill className="h-3.5 w-3.5" />
             <span>Prescriptions</span>

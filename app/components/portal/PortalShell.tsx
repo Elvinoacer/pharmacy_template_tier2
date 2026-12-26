@@ -7,7 +7,7 @@ import {
   FileText,
   HeartHandshake,
   MessageSquare,
-  Sparkles,
+  Award,
   Settings,
   User,
   Star,
@@ -44,7 +44,7 @@ export const PORTAL_LINKS = [
   { href: "/portal/feel", label: "How do you feel?", icon: HeartPulse, group: "health" },
   { href: "/portal/caregivers", label: "Caregivers", icon: HeartHandshake, group: "health" },
   { href: "/portal/messages", label: "Messages", icon: MessageSquare, group: "communication" },
-  { href: "/portal/loyalty", label: "Loyalty", icon: Sparkles, group: "rewards" },
+  { href: "/portal/loyalty", label: "Loyalty", icon: Award, group: "rewards" },
   { href: "/portal/preferences", label: "Preferences", icon: Settings, group: "settings" },
   { href: "/portal/profile", label: "Profile", icon: User, group: "settings" },
   { href: "/portal/feedback", label: "Feedback", icon: Star, group: "settings" },
@@ -56,7 +56,7 @@ export const PORTAL_GROUPS = {
   orders: { label: "Orders & Shopping", icon: ShoppingCart },
   health: { label: "Health & Care", icon: HeartPulse },
   communication: { label: "Communication", icon: MessageSquare },
-  rewards: { label: "Rewards", icon: Sparkles },
+  rewards: { label: "Rewards", icon: Award },
   settings: { label: "Settings", icon: Settings },
 } as const;
 

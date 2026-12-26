@@ -74,12 +74,12 @@ export default async function TripPlannerPage({
         {!planning && (
           <section className="card-premium p-4 sm:p-6">
             <div className="mb-4 flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e6f4ef] text-[#0d6e5a]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                 <Route className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <h2 className="text-base font-bold text-[#0c1a14]">Check medicines before you travel</h2>
-                <p className="mt-1 text-sm leading-relaxed text-[#5a6b62]">
+                <h2 className="text-base font-bold text-[var(--text-primary)]">Check medicines before you travel</h2>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
                   We check live stock across every listed pharmacy, rank them by how many of your
                   medicines they have, and show the total cost. Same active ingredient (brand ↔
                   generic) counts too — a pharmacist can dispense it the same way.
@@ -107,19 +107,19 @@ export default async function TripPlannerPage({
                       const meta = RISK_META[item.risk];
                       return (
                         <li key={item.prescriptionId}>
-                          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#e3ebe6] bg-white p-3 transition hover:border-[#0d6e5a]">
+                          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-white p-3 transition hover:border-[var(--brand-primary)]">
                             <input
                               type="checkbox"
                               name="rx"
                               value={item.prescriptionId}
                               defaultChecked={isActionable(item)}
-                              className="mt-1 h-4 w-4 shrink-0 accent-[#0d6e5a]"
+                              className="mt-1 h-4 w-4 shrink-0 accent-[var(--brand-primary)]"
                             />
                             <span className="min-w-0">
-                              <span className="block truncate text-sm font-semibold text-[#0c1a14]">
+                              <span className="block truncate text-sm font-semibold text-[var(--text-primary)]">
                                 {item.medicineName}
                               </span>
-                              <span className="mt-0.5 block text-sm text-[#5a6b62]">
+                              <span className="mt-0.5 block text-sm text-[var(--text-secondary)]">
                                 {daysLabel(item.daysRemaining)}
                                 {item.dosage ? ` · ${item.dosage}` : ""}
                               </span>
@@ -134,7 +134,7 @@ export default async function TripPlannerPage({
                   </ul>
                 </fieldset>
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-sm text-[#5a6b62]">
+                  <p className="text-sm text-[var(--text-secondary)]">
                     At-risk medicines are pre-selected — untick any you already have.
                   </p>
                   <button type="submit" className="btn-primary min-h-11 justify-center">
@@ -181,13 +181,13 @@ export default async function TripPlannerPage({
               <>
                 {/* Best two-stop plan, when no single pharmacy covers everything */}
                 {plan.twoStop && (
-                  <section className="rounded-2xl border-2 border-[#0d6e5a] bg-[#e6f4ef] p-4 sm:p-6">
+                  <section className="rounded-2xl border-2 border-[var(--brand-primary)] bg-[var(--brand-soft)] p-4 sm:p-6">
                     <div className="flex items-start gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0d6e5a] text-white">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)]">
                         <Route className="h-5 w-5" />
                       </span>
                       <div className="min-w-0">
-                        <h2 className="text-base font-bold text-[#0c1a14]">
+                        <h2 className="text-base font-bold text-[var(--text-primary)]">
                           No single pharmacy has everything — but two stops do
                         </h2>
                         <p className="mt-1 text-sm leading-relaxed text-[#29473c]">
@@ -203,7 +203,7 @@ export default async function TripPlannerPage({
                             <Link
                               key={stop.pharmacy.id}
                               href={`#pharmacy-${stop.pharmacy.id}`}
-                              className="inline-flex min-h-11 items-center gap-1 rounded-full bg-white px-3 text-sm font-semibold text-[#0d6e5a] hover:underline"
+                              className="inline-flex min-h-11 items-center gap-1 rounded-full bg-white px-3 text-sm font-semibold text-[var(--brand-primary)] hover:underline"
                             >
                               <Store className="h-3.5 w-3.5" /> Stop {idx + 1}: {stop.pharmacy.name}
                             </Link>
@@ -216,7 +216,7 @@ export default async function TripPlannerPage({
 
                 {/* Ranked pharmacy options */}
                 <section aria-label="Pharmacies ranked by how much of your list they stock" className="space-y-4">
-                  <h2 className="text-base font-bold text-[#0c1a14]">
+                  <h2 className="text-base font-bold text-[var(--text-primary)]">
                     Pharmacies that can fill your list
                   </h2>
                   {plan.options.slice(0, 5).map((option, idx) => (
@@ -232,8 +232,8 @@ export default async function TripPlannerPage({
                         <Info className="h-5 w-5" />
                       </span>
                       <div>
-                        <h2 className="text-base font-bold text-[#0c1a14]">Not covered by the plans above</h2>
-                        <p className="mt-1 text-sm text-[#5a6b62]">
+                        <h2 className="text-base font-bold text-[var(--text-primary)]">Not covered by the plans above</h2>
+                        <p className="mt-1 text-sm text-[var(--text-secondary)]">
                           These medicines need a phone call — stock checkers can&apos;t see them yet.
                         </p>
                       </div>
@@ -242,10 +242,10 @@ export default async function TripPlannerPage({
                       {plan.unstocked.map((item) => (
                         <li
                           key={item.prescriptionId}
-                          className="flex flex-col justify-between gap-2 rounded-xl bg-[#f4f7f4] px-3 py-3 sm:flex-row sm:items-center"
+                          className="flex flex-col justify-between gap-2 rounded-xl bg-[var(--bg-surface-subtle)] px-3 py-3 sm:flex-row sm:items-center"
                         >
-                          <span className="text-sm font-semibold text-[#0c1a14]">{item.medicineName}</span>
-                          <span className="text-sm text-[#5a6b62]">
+                          <span className="text-sm font-semibold text-[var(--text-primary)]">{item.medicineName}</span>
+                          <span className="text-sm text-[var(--text-secondary)]">
                             Not reported in stock anywhere — ask your pharmacy to order it.
                           </span>
                         </li>
@@ -253,10 +253,10 @@ export default async function TripPlannerPage({
                       {plan.unmatched.map((item) => (
                         <li
                           key={item.prescriptionId}
-                          className="flex flex-col justify-between gap-2 rounded-xl bg-[#f4f7f4] px-3 py-3 sm:flex-row sm:items-center"
+                          className="flex flex-col justify-between gap-2 rounded-xl bg-[var(--bg-surface-subtle)] px-3 py-3 sm:flex-row sm:items-center"
                         >
-                          <span className="text-sm font-semibold text-[#0c1a14]">{item.medicineName}</span>
-                          <span className="text-sm text-[#5a6b62]">
+                          <span className="text-sm font-semibold text-[var(--text-primary)]">{item.medicineName}</span>
+                          <span className="text-sm text-[var(--text-secondary)]">
                             No catalogue match yet — bring your prescription and confirm by phone.
                           </span>
                         </li>
@@ -264,7 +264,7 @@ export default async function TripPlannerPage({
                     </ul>
                     <Link
                       href="/portal/pharmacies"
-                      className="mt-3 inline-flex min-h-11 items-center gap-1 rounded-xl bg-[#0d6e5a] px-4 text-sm font-semibold text-white hover:bg-[#084c3f]"
+                      className="mt-3 inline-flex min-h-11 items-center gap-1 rounded-xl bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]"
                     >
                       <PhoneCall className="h-4 w-4" /> Find pharmacy phone numbers
                     </Link>
@@ -284,22 +284,22 @@ function PharmacyOptionCard({ option, rank }: { option: PharmacyTripOption; rank
   return (
     <article
       id={`pharmacy-${option.pharmacy.id}`}
-      className={`card-premium min-w-0 p-4 sm:p-6 ${allCovered ? "border-2 border-[#0d6e5a]" : ""}`}
+      className={`card-premium min-w-0 p-4 sm:p-6 ${allCovered ? "border-2 border-[var(--brand-primary)]" : ""}`}
     >
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             {rank === 1 && (
-              <span className="rounded-full bg-[#0d6e5a] px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
+              <span className="rounded-full bg-[var(--brand-primary)] px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-[var(--brand-on-primary)]">
                 Best match
               </span>
             )}
-            <h3 className="text-base font-bold text-[#0c1a14] sm:text-lg">{option.pharmacy.name}</h3>
+            <h3 className="text-base font-bold text-[var(--text-primary)] sm:text-lg">{option.pharmacy.name}</h3>
             {option.pharmacy.city && (
-              <span className="text-sm text-[#5a6b62]">{option.pharmacy.city}</span>
+              <span className="text-sm text-[var(--text-secondary)]">{option.pharmacy.city}</span>
             )}
           </div>
-          <p className="mt-1 text-sm font-semibold text-[#0d6e5a]">
+          <p className="mt-1 text-sm font-semibold text-[var(--brand-primary)]">
             {option.coveredCount} of {option.totalItems} medicines available
             {distanceLabel(option.distanceKm) ? ` · ${distanceLabel(option.distanceKm)}` : ""}
             {option.totalPrice > 0 ? ` · KSh ${formatPrice(option.totalPrice)} total` : ""}
@@ -318,7 +318,7 @@ function PharmacyOptionCard({ option, rank }: { option: PharmacyTripOption; rank
       {/* Coverage bar */}
       <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[#e6ede9]">
         <div
-          className="h-full rounded-full bg-[#0d6e5a] transition-[width]"
+          className="h-full rounded-full bg-[var(--brand-primary)] transition-[width]"
           style={{ width: `${Math.max(option.coveragePct, 4)}%` }}
         />
       </div>
@@ -328,11 +328,11 @@ function PharmacyOptionCard({ option, rank }: { option: PharmacyTripOption; rank
         {option.matches.map((match) => (
           <li
             key={match.prescriptionId}
-            className="flex flex-col justify-between gap-2 rounded-xl bg-[#f4f7f4] px-3 py-3 sm:flex-row sm:items-center"
+            className="flex flex-col justify-between gap-2 rounded-xl bg-[var(--bg-surface-subtle)] px-3 py-3 sm:flex-row sm:items-center"
           >
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-[#0c1a14]">{match.medicineName}</p>
-              <p className="text-sm text-[#5a6b62]">
+              <p className="text-sm font-semibold text-[var(--text-primary)]">{match.medicineName}</p>
+              <p className="text-sm text-[var(--text-secondary)]">
                 {match.kind === "exact" ? (
                   <>In stock · KSh {formatPrice(match.price)}</>
                 ) : (
@@ -345,13 +345,13 @@ function PharmacyOptionCard({ option, rank }: { option: PharmacyTripOption; rank
             <div className="flex shrink-0 items-center gap-2">
               <Link
                 href={match.listingHref}
-                className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-[#0d6e5a] hover:bg-[#e6f4ef] hover:underline"
+                className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-[var(--brand-primary)] hover:bg-[var(--brand-soft)] hover:underline"
               >
                 View listing
               </Link>
               <Link
                 href={`/portal/refills/new?prescriptionId=${match.prescriptionId}`}
-                className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-[#0d6e5a] px-3 text-sm font-semibold text-white hover:bg-[#084c3f]"
+                className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-[var(--brand-primary)] px-3 text-sm font-semibold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]"
               >
                 <Pill className="h-3.5 w-3.5" /> Request refill
               </Link>
@@ -363,21 +363,21 @@ function PharmacyOptionCard({ option, rank }: { option: PharmacyTripOption; rank
             key={item.prescriptionId}
             className="flex flex-col justify-between gap-2 rounded-xl border border-dashed border-[#dbe5df] px-3 py-3 sm:flex-row sm:items-center"
           >
-            <p className="text-sm font-semibold text-[#0c1a14]">{item.medicineName}</p>
-            <p className="text-sm text-[#8a9a92]">Not stocked here</p>
+            <p className="text-sm font-semibold text-[var(--text-primary)]">{item.medicineName}</p>
+            <p className="text-sm text-[var(--text-tertiary)]">Not stocked here</p>
           </li>
         ))}
       </ul>
 
       {option.substituteCount > 0 && (
-        <p className="mt-3 text-sm text-[#5a6b62]">
-          <Check className="mr-1 inline h-3.5 w-3.5 text-[#0d6e5a]" aria-hidden />
+        <p className="mt-3 text-sm text-[var(--text-secondary)]">
+          <Check className="mr-1 inline h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden />
           Substitutions are the same active ingredient — a pharmacist can dispense them exactly the
           same way. Ask at the counter if you prefer your usual brand.
         </p>
       )}
       {allCovered && option.missing.length === 0 && (
-        <p className="mt-3 flex items-center gap-1 text-sm font-semibold text-[#0d6e5a]">
+        <p className="mt-3 flex items-center gap-1 text-sm font-semibold text-[var(--brand-primary)]">
           <Check className="h-4 w-4" aria-hidden /> Everything on your list is available here in one stop.
           <ArrowRight className="h-4 w-4" aria-hidden />
         </p>

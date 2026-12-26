@@ -178,7 +178,7 @@ export default async function PlatformHomePage() {
               Network overview
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm leading-6 text-[var(--text-secondary)]">
-              Review waiting pharmacy applications, track network activity and jump into daily operations.
+              Pending applications, live volume, and network ops.
             </p>
           </div>
           <Link
@@ -238,7 +238,7 @@ export default async function PlatformHomePage() {
               Awaiting review
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-              Older submissions and follow-ups appear first
+              Oldest submissions first
             </p>
           </div>
           <Link
@@ -250,11 +250,11 @@ export default async function PlatformHomePage() {
         </div>
 
         {attention.length === 0 ? (
-          <p className="px-4 py-8 text-center text-sm text-[#6e7c75] dark:text-teal-100/65 sm:px-5 sm:py-10">
+          <p className="px-4 py-8 text-center text-sm text-[var(--text-secondary)] sm:px-5 sm:py-10">
             No applications waiting. Queue is clear.
           </p>
         ) : (
-          <ul className="divide-y divide-[#edf2ef] dark:divide-teal-200/10">
+          <ul className="divide-y divide-[var(--border-subtle)]">
             {attention.map((item) => {
               const priority = verificationPriority(item.status, item.submittedAt, item.createdAt);
               const age = daysSince(item.submittedAt ?? item.createdAt);
@@ -262,16 +262,16 @@ export default async function PlatformHomePage() {
                 <li key={item.id}>
                   <Link
                     href={`/platform/pharmacies/${item.id}`}
-                    className="flex min-h-[4rem] flex-col gap-2 px-4 py-3.5 transition active:bg-teal-50 hover:bg-[#f8fbf9] focus:outline-none focus-visible:bg-teal-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-500 dark:active:bg-teal-300/10 dark:hover:bg-teal-300/[0.06] dark:focus-visible:bg-teal-300/10 dark:focus-visible:ring-teal-300 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4"
+                    className="flex min-h-[4rem] flex-col gap-2 px-4 py-3.5 transition active:bg-[var(--brand-soft)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)] focus:outline-none focus-visible:bg-[var(--brand-soft)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-primary)] sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="truncate text-sm font-semibold text-[#1b2d25] dark:text-white">{item.name}</p>
+                        <p className="truncate text-sm font-semibold text-[var(--text-primary)]">{item.name}</p>
                         <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase ${priorityBadgeClass(priority)}`}>
                           {priorityLabel(priority)}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-[#718078] dark:text-teal-100/65">
+                      <p className="mt-1 text-xs text-[var(--text-secondary)]">
                         {item.city || "Location not set"}
                         {age != null ? ` · ${age === 0 ? "today" : `${age}d waiting`}` : ""}
                       </p>
@@ -280,7 +280,7 @@ export default async function PlatformHomePage() {
                       <span className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase ${statusBadgeClass(item.status)}`}>
                         {formatStatus(item.status)}
                       </span>
-                      <ArrowRight className="h-4 w-4 text-[#9aa59f] dark:text-teal-200/45" aria-hidden />
+                      <ArrowRight className="h-4 w-4 text-[var(--text-tertiary)]" aria-hidden />
                     </div>
                   </Link>
                 </li>
@@ -292,17 +292,17 @@ export default async function PlatformHomePage() {
 
       <section className="grid gap-4 lg:grid-cols-[1.35fr_.65fr]" aria-label="Network activity and quick actions">
         <div className={`${panelClass} p-4 sm:p-5 md:p-6`}>
-          <h2 className="text-base font-semibold text-[#1b2d25] dark:text-white sm:text-lg">Network activity</h2>
-          <p className="mt-1 text-xs text-[#74817b] dark:text-teal-100/60">Last 30 days across all pharmacies</p>
+          <h2 className="text-base font-semibold text-[var(--text-primary)] sm:text-lg">Network activity</h2>
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">Last 30 days</p>
           <div className="mt-4 grid gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-3">
             {[
               { label: "Orders", value: orders30d.toLocaleString("en-KE") },
               { label: "Refill requests", value: refills30d.toLocaleString("en-KE") },
               { label: "Collected online", value: kes(gmv30d) },
             ].map((item) => (
-              <div key={item.label} className="rounded-xl border border-[#e0e9e4] bg-[#f7faf8] p-3.5 dark:border-teal-200/10 dark:bg-black/20 sm:p-4">
-                <p className="text-xs font-medium text-[#6b7a73] dark:text-teal-100/65">{item.label}</p>
-                <p className="mt-1.5 text-lg font-semibold tabular-nums text-[#14211d] dark:text-white sm:mt-2 sm:text-xl">
+              <div key={item.label} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3.5 sm:p-4">
+                <p className="text-xs font-medium text-[var(--text-secondary)]">{item.label}</p>
+                <p className="mt-1.5 text-lg font-semibold tabular-nums text-[var(--text-primary)] sm:mt-2 sm:text-xl">
                   {item.value}
                 </p>
               </div>
@@ -311,8 +311,8 @@ export default async function PlatformHomePage() {
         </div>
 
         <div className={`${panelClass} p-4 sm:p-5 md:p-6`}>
-          <h2 className="text-base font-semibold text-[#1b2d25] dark:text-white sm:text-lg">Quick actions</h2>
-          <p className="mt-1 text-xs text-[#74817b] dark:text-teal-100/60">Most common control-center tasks</p>
+          <h2 className="text-base font-semibold text-[var(--text-primary)] sm:text-lg">Quick actions</h2>
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">Common tasks</p>
           <nav aria-label="Quick actions" className="mt-3 grid gap-1.5 sm:mt-4 sm:gap-2">
             {[
               ["Review applications", "/platform/applications"],
@@ -323,10 +323,10 @@ export default async function PlatformHomePage() {
               <Link
                 key={href}
                 href={href}
-                className="flex min-h-11 items-center justify-between rounded-xl border border-[#e0e9e4] bg-[#fbfdfc] px-3 py-2.5 text-sm font-medium text-[#354a40] transition active:scale-[0.98] hover:border-teal-200 hover:bg-teal-50 hover:text-teal-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-teal-200/10 dark:bg-white/[0.025] dark:text-teal-50/90 dark:hover:bg-teal-300/10 dark:hover:text-white dark:focus-visible:ring-teal-300"
+                className="flex min-h-11 items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-2.5 text-sm font-medium text-[var(--text-primary)] transition active:scale-[0.98] [@media(hover:hover)]:hover:border-[var(--border-strong)] [@media(hover:hover)]:hover:bg-[var(--brand-soft)] [@media(hover:hover)]:hover:text-[var(--brand-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
               >
                 {label}
-                <ArrowRight className="h-4 w-4 text-[#99a49f] dark:text-teal-200/50" aria-hidden />
+                <ArrowRight className="h-4 w-4 text-[var(--text-tertiary)]" aria-hidden />
               </Link>
             ))}
           </nav>
@@ -334,30 +334,30 @@ export default async function PlatformHomePage() {
       </section>
 
       <section className={`overflow-hidden ${panelClass}`}>
-        <div className="border-b border-[#e8efeb] px-4 py-3.5 dark:border-teal-200/10 sm:px-5 sm:py-4">
-          <h2 className="font-semibold text-[#1b2d25] dark:text-white">Top tenants</h2>
-          <p className="mt-0.5 text-xs text-[#74817b] dark:text-teal-100/60">By order value in the last 30 days</p>
+        <div className="border-b border-[var(--border-subtle)] px-4 py-3.5 sm:px-5 sm:py-4">
+          <h2 className="font-semibold text-[var(--text-primary)]">Top tenants</h2>
+          <p className="mt-0.5 text-xs text-[var(--text-secondary)]">By 30-day order value</p>
         </div>
         {topTenants.length === 0 ? (
-          <p className="px-4 py-8 text-center text-sm text-[#6e7c75] dark:text-teal-100/65 sm:px-5 sm:py-10">
+          <p className="px-4 py-8 text-center text-sm text-[var(--text-secondary)] sm:px-5 sm:py-10">
             No completed activity yet.
           </p>
         ) : (
-          <div className="divide-y divide-[#edf2ef] dark:divide-teal-200/10">
+          <div className="divide-y divide-[var(--border-subtle)]">
             {topTenants.map((tenant, index) => (
               <Link
                 key={tenant.id}
                 href={`/platform/pharmacies/${tenant.id}`}
-                className="flex min-h-[3.75rem] flex-wrap items-center gap-3 px-4 py-3 transition active:bg-teal-50 hover:bg-[#f8fbf9] focus:outline-none focus-visible:bg-teal-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-500 dark:active:bg-teal-300/10 dark:hover:bg-teal-300/[0.06] dark:focus-visible:bg-teal-300/10 dark:focus-visible:ring-teal-300 sm:min-h-16 sm:flex-nowrap sm:px-5 sm:py-3.5"
+                className="flex min-h-[3.75rem] flex-wrap items-center gap-3 px-4 py-3 transition active:bg-[var(--brand-soft)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)] focus:outline-none focus-visible:bg-[var(--brand-soft)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-primary)] sm:min-h-16 sm:flex-nowrap sm:px-5 sm:py-3.5"
               >
-                <span aria-label={`Rank ${index + 1}`} className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#d9e5df] bg-[#f2f7f4] text-xs font-semibold text-teal-700 dark:border-teal-200/15 dark:bg-teal-300/10 dark:text-teal-100">
+                <span aria-label={`Rank ${index + 1}`} className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[var(--border-subtle)] bg-[var(--brand-soft)] text-xs font-semibold tabular-nums text-[var(--brand-primary)]">
                   {index + 1}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-[#1c2c26] dark:text-white">{tenant.name}</p>
-                  <p className="mt-0.5 text-xs text-[#74817b] dark:text-teal-100/60">{tenant.orderCount} orders</p>
+                  <p className="truncate text-sm font-medium text-[var(--text-primary)]">{tenant.name}</p>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{tenant.orderCount} orders</p>
                 </div>
-                <p className="ml-10 text-sm font-semibold tabular-nums text-[#263c32] dark:text-teal-50 sm:ml-0">{kes(tenant.revenue)}</p>
+                <p className="ml-10 text-sm font-semibold tabular-nums text-[var(--text-primary)] sm:ml-0">{kes(tenant.revenue)}</p>
               </Link>
             ))}
           </div>

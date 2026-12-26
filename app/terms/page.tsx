@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ScrollProgressRail } from "@/app/components/motion";
 import PageHero from "../components/PageHero";
 import { platform } from "../lib/data";
 
@@ -22,7 +23,7 @@ const sections = [
 ] as const;
 
 const sectionClass =
-  "scroll-mt-28 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-7";
+  "scroll-mt-28 rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-7";
 const headingClass =
   "text-lg font-semibold leading-snug text-[var(--text-primary)]";
 const bodyClass =
@@ -31,6 +32,7 @@ const bodyClass =
 export default function TermsPage() {
   return (
     <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <ScrollProgressRail />
       <PageHero
         eyebrow="Legal"
         title="Terms of Service"

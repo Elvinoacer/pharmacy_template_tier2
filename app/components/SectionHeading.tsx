@@ -12,18 +12,27 @@ export default function SectionHeading({
   return (
     <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       {eyebrow ? (
-        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+        <p
+          className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--accent-warm)] ${
+            align === "center" ? "justify-center" : ""
+          }`}
+        >
+          <span className="h-px w-5 bg-[var(--accent-warm)]/60" aria-hidden="true" />
           {eyebrow}
         </p>
       ) : null}
       <h2
-        className="mt-2 text-balance text-[clamp(1.5rem,3.2vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.022em] text-[var(--text-primary)]"
+        className="mt-2.5 text-balance text-[clamp(1.75rem,3.5vw,2.6rem)] font-medium leading-[1.09] tracking-[-0.026em] text-[var(--text-primary)]"
         style={{ fontFamily: "var(--font-display), serif" }}
       >
         {title}
       </h2>
       {description ? (
-        <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
+        <p
+          className={`mt-3 max-w-[54ch] text-base leading-relaxed text-[var(--text-secondary)] ${
+            align === "center" ? "mx-auto" : ""
+          }`}
+        >
           {description}
         </p>
       ) : null}

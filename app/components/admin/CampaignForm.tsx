@@ -154,7 +154,7 @@ export default function CampaignForm({
             type="button"
             onClick={aiDraft}
             disabled={aiLoading}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#2dd4bf] to-[#0d6e5a] px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-[filter,box-shadow] hover:brightness-110 hover:shadow disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[var(--brand-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--brand-on-primary)] shadow-sm transition-[filter,box-shadow] hover:brightness-110 hover:shadow disabled:cursor-wait disabled:opacity-60"
             title="Let AI draft the body"
           >
             <Wand2 className={`h-3 w-3 ${aiLoading ? "animate-pulse" : ""}`} /> {aiLoading ? "Drafting…" : "AI draft"}

@@ -35,7 +35,7 @@ export function PortalReplyForm({ conversationId }: { conversationId: string }) 
       <button
         type="submit"
         disabled={pending || !body.trim()}
-        className="inline-flex w-full shrink-0 items-center justify-center gap-1 rounded-full bg-[#0d6e5a] px-3 py-2 text-xs font-semibold text-white hover:bg-[#084c3f] disabled:opacity-60 sm:w-auto"
+        className="inline-flex w-full shrink-0 items-center justify-center gap-1 rounded-full bg-[var(--brand-primary)] px-3 py-2 text-xs font-semibold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-60 sm:w-auto"
       >
         <Send className="h-3.5 w-3.5" /> {pending ? "…" : "Reply"}
       </button>

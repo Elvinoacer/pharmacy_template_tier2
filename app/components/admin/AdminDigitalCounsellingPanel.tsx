@@ -71,7 +71,7 @@ export function AdminDigitalCounsellingPanel({
     <div className="rounded-2xl border border-[var(--admin-border-2)] bg-[var(--admin-surface)] p-5 shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--admin-border)] pb-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-xs">
             <BookOpen className="h-4 w-4" />
           </span>
           <div>

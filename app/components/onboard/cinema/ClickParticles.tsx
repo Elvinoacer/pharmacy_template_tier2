@@ -28,12 +28,12 @@ interface Shockwave {
 }
 
 const PALETTE = [
-  "#10b981", // Emerald
-  "#06b6d4", // Cyan
-  "#34d399", // Mint
-  "#a7f3d0", // Light emerald
-  "#fbbf24", // Golden ember
-  "#ffffff", // White starlight
+  "#96c6fc", // Luminous Sapphire
+  "#1b3a63", // Midnight Sapphire
+  "#d3e1f2", // Mist Sapphire
+  "#ebb387", // Burnished Copper
+  "#f4cba9", // Champagne Copper
+  "#f1f5f9", // Alabaster starlight
 ];
 
 export function ClickParticles() {

@@ -45,13 +45,13 @@ export default async function PlatformNotificationsPage() {
         {metrics.map(({ label, value, icon: Icon }) => (
           <div
             key={label}
-            className="rounded-2xl border border-[#dce7e1] bg-white p-3.5 shadow-sm dark:border-white/10 dark:bg-white/[0.035] dark:shadow-none sm:p-4"
+            className="rounded-2xl border border-[var(--border-subtle)] bg-white p-3.5 shadow-sm dark:border-white/10 dark:bg-white/[0.035] dark:shadow-none sm:p-4"
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#718078] dark:text-teal-100/55">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-tertiary)] dark:text-[var(--text-tertiary)]">
                 {label}
               </p>
-              <Icon className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-200/70" aria-hidden />
+              <Icon className="h-4 w-4 shrink-0 text-[var(--brand-primary)] dark:text-[var(--brand-primary)]" aria-hidden />
             </div>
             <p className="mt-2 text-2xl font-semibold tracking-tight text-[#15231c] dark:text-white">{value}</p>
           </div>
@@ -73,7 +73,7 @@ export default async function PlatformNotificationsPage() {
           <span key={`${r.id}-attempt`} className="tabular-nums">{r.attempt}</span>,
           <span
             key={`${r.id}-error`}
-            className={r.error ? "text-rose-700 dark:text-rose-200" : "text-[#89958e] dark:text-teal-100/40"}
+            className={r.error ? "text-rose-700 dark:text-rose-200" : "text-[#89958e] dark:text-[var(--text-tertiary)]"}
           >
             {r.error || "—"}
           </span>,

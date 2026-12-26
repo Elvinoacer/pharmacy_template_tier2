@@ -280,7 +280,7 @@ export default function MedicinesDirectory({
         query={query}
         onQueryChange={setQuery}
         searchLabel="Search medicines"
-        searchPlaceholder="Name, pharmacy, or town"
+        searchPlaceholder="Medicine or town"
         chips={[
           {
             id: "all",

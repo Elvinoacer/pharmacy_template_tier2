@@ -163,15 +163,15 @@ export default async function AdminStorefrontStudioPage() {
           }
 
           html[data-theme="dark"] .storefront-studio-ux [class*="text-red-200"] {
-            color: #fda4af !important;
+            color: var(--status-danger) !important;
           }
 
           html[data-theme="dark"] .storefront-studio-ux [class*="text-emerald-200"] {
-            color: #6ee7b7 !important;
+            color: var(--status-success) !important;
           }
 
-          html[data-theme="dark"] .storefront-studio-ux [class*="text-teal-700"] {
-            color: #5eead4 !important;
+          html[data-theme="dark"] .storefront-studio-ux [class*="text-[var(--brand-primary)]"] {
+            color: var(--brand-primary) !important;
           }
 
           @media (min-width: 640px) {

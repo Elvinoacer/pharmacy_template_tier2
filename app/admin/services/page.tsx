@@ -8,7 +8,7 @@ import {
   ServiceManager,
   type ServiceRow,
 } from "@/app/components/admin/ServiceManager";
-import { CalendarCheck, Sparkles, Banknote, Eye } from "lucide-react";
+import { CalendarCheck, Stethoscope, Banknote, Eye } from "lucide-react";
 
 export const metadata = { title: "Pharmacy services" };
 
@@ -52,7 +52,7 @@ export default async function AdminServicesPage() {
     <AdminShell
       user={user}
       title="Pharmacy services"
-      subtitle="Keep the service catalogue operational: availability, pricing, visibility, and bookings in one workspace."
+      subtitle="Availability, pricing, and bookings."
       actions={
         <Link
           href="/admin/services/bookings"
@@ -70,7 +70,7 @@ export default async function AdminServicesPage() {
       )}
 
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <AdminCard label="Services" value={rows.length} hint={`${active} active`} icon={Sparkles} accent="accent" />
+        <AdminCard label="Services" value={rows.length} hint={`${active} active`} icon={Stethoscope} accent="accent" />
         <AdminCard label="Priced" value={priced} hint="Payment required" icon={Banknote} accent="info" />
         <AdminCard label="Bookings" value={bookings} hint="All recorded" icon={CalendarCheck} accent="neutral" />
         <AdminCard label="Public" value={active} hint="Visible online" icon={Eye} accent="accent" />

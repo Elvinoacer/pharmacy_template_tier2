@@ -26,9 +26,9 @@
   -webkit-overflow-scrolling: touch;
 }
 
-/* Solid opaque workspace surfaces aligned with canonical Clinical Daylight &
-   Calm Slate tokens. WorkspaceShell inherits its own dark-mode ramp from
-   workspace.css so we avoid re-declaring conflicting palette values here. */
+/* Solid opaque workspace surfaces aligned with canonical Alabaster & Midnight
+   Sapphire / Architectural Obsidian tokens. WorkspaceShell inherits its own
+   dark-mode ramp from workspace.css so we avoid conflicting palette values. */
 .surface :global(.shell-grid) {
   background-color: var(--bg-canvas);
   color: var(--text-primary);

@@ -45,12 +45,12 @@ export default async function CaregiverNewRefillPage({
         <div className="mx-auto w-full max-w-2xl">
           <div className="card-premium p-4 sm:p-5 lg:p-6">
             <div className="mb-4 flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e6f4ef] text-[#0d6e5a]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                 <Users className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-[#0c1a14]">Select a patient</p>
-                <p className="mt-0.5 text-sm text-[#5a6b62]">
+                <p className="text-sm font-semibold text-[var(--text-primary)]">Select a patient</p>
+                <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
                   You can only request refills for patients who have granted you refill permission.
                 </p>
               </div>
@@ -60,13 +60,13 @@ export default async function CaregiverNewRefillPage({
                 <Link
                   key={caregiverLink.customerId}
                   href={`/caregiver/refills/new?customerId=${encodeURIComponent(caregiverLink.customerId)}`}
-                  className="flex min-h-11 min-w-0 items-center justify-between gap-3 rounded-xl border border-[#e3ebe6] bg-white px-3 py-3 transition sm:px-4 hover:border-[#0d6e5a]/40 hover:bg-[#f7faf8]"
+                  className="flex min-h-11 min-w-0 items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-white px-3 py-3 transition sm:px-4 hover:border-[var(--brand-primary)]/40 hover:bg-[var(--bg-surface-subtle)]"
                 >
                   <div>
-                    <p className="text-sm font-semibold text-[#0c1a14]">{caregiverLink.customer.fullName}</p>
-                    <p className="mt-0.5 text-sm text-[#5a6b62]">Refill requests enabled</p>
+                    <p className="text-sm font-semibold text-[var(--text-primary)]">{caregiverLink.customer.fullName}</p>
+                    <p className="mt-0.5 text-sm text-[var(--text-secondary)]">Refill requests enabled</p>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-[#0d6e5a]" />
+                  <ArrowRight className="h-4 w-4 text-[var(--brand-primary)]" />
                 </Link>
               ))}
             </div>
@@ -109,62 +109,62 @@ export default async function CaregiverNewRefillPage({
         <aside className="space-y-3 lg:col-span-1">
           <div className="card-premium p-4">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e6f4ef] text-[#0d6e5a]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                 <Info className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-[#0c1a14]">Submitting on behalf</p>
-                <p className="mt-0.5 text-sm text-[#5a6b62]">
+                <p className="text-sm font-semibold text-[var(--text-primary)]">Submitting on behalf</p>
+                <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
                   This refill request will be attributed to <strong>{patient.fullName}</strong> and tagged as submitted by you ({link.caregiverName}).
                 </p>
               </div>
             </div>
           </div>
           <div className="card-premium p-4">
-            <p className="mb-3 text-sm font-semibold text-[#0c1a14]">What happens next</p>
+            <p className="mb-3 text-sm font-semibold text-[var(--text-primary)]">What happens next</p>
             <ol className="space-y-2.5 text-sm">
               <li className="flex items-start gap-2.5">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0d6e5a] text-sm font-bold text-white">1</span>
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] text-sm font-bold text-[var(--brand-on-primary)]">1</span>
                 <div>
-                  <p className="font-medium text-[#0c1a14]">Submitted</p>
-                  <p className="text-[#5a6b62]">Request enters the pharmacist queue</p>
+                  <p className="font-medium text-[var(--text-primary)]">Submitted</p>
+                  <p className="text-[var(--text-secondary)]">Request enters the pharmacist queue</p>
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0d6e5a] text-sm font-bold text-white">2</span>
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] text-sm font-bold text-[var(--brand-on-primary)]">2</span>
                 <div>
-                  <p className="font-medium text-[#0c1a14]">Under review</p>
-                  <p className="text-[#5a6b62]">Pharmacist verifies the prescription</p>
+                  <p className="font-medium text-[var(--text-primary)]">Under review</p>
+                  <p className="text-[var(--text-secondary)]">Pharmacist verifies the prescription</p>
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0d6e5a] text-sm font-bold text-white">3</span>
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] text-sm font-bold text-[var(--brand-on-primary)]">3</span>
                 <div>
-                  <p className="font-medium text-[#0c1a14]">Preparing</p>
-                  <p className="text-[#5a6b62]">Medication is being prepared</p>
+                  <p className="font-medium text-[var(--text-primary)]">Preparing</p>
+                  <p className="text-[var(--text-secondary)]">Medication is being prepared</p>
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0d6e5a] text-sm font-bold text-white">4</span>
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] text-sm font-bold text-[var(--brand-on-primary)]">4</span>
                 <div>
-                  <p className="font-medium text-[#0c1a14]">Ready for pickup</p>
-                  <p className="text-[#5a6b62]">Patient/caregiver notified automatically</p>
+                  <p className="font-medium text-[var(--text-primary)]">Ready for pickup</p>
+                  <p className="text-[var(--text-secondary)]">Patient/caregiver notified automatically</p>
                 </div>
               </li>
             </ol>
           </div>
           <div className="card-premium p-4">
             <div className="space-y-2 text-sm">
-              <div className="flex items-center gap-2 text-[#5a6b62]">
-                <Clock className="h-4 w-4 text-[#0d6e5a]" />
-                <span>Average review time: <strong className="text-[#0c1a14]">2 hours</strong></span>
+              <div className="flex items-center gap-2 text-[var(--text-secondary)]">
+                <Clock className="h-4 w-4 text-[var(--brand-primary)]" />
+                <span>Average review time: <strong className="text-[var(--text-primary)]">2 hours</strong></span>
               </div>
-              <div className="flex items-center gap-2 text-[#5a6b62]">
-                <Store className="h-4 w-4 text-[#0d6e5a]" />
+              <div className="flex items-center gap-2 text-[var(--text-secondary)]">
+                <Store className="h-4 w-4 text-[var(--brand-primary)]" />
                 <span>Pickup at any branch</span>
               </div>
-              <div className="flex items-center gap-2 text-[#5a6b62]">
-                <Truck className="h-4 w-4 text-[#0d6e5a]" />
+              <div className="flex items-center gap-2 text-[var(--text-secondary)]">
+                <Truck className="h-4 w-4 text-[var(--brand-primary)]" />
                 <span>Home delivery available</span>
               </div>
             </div>
@@ -173,8 +173,8 @@ export default async function CaregiverNewRefillPage({
 
         <div className="min-w-0 lg:col-span-2">
           <div className="card-premium p-4 sm:p-5 lg:p-6">
-            <p className="mb-1 text-sm font-semibold text-[#0c1a14]">Refill details</p>
-            <p className="mb-4 text-sm text-[#5a6b62]">
+            <p className="mb-1 text-sm font-semibold text-[var(--text-primary)]">Refill details</p>
+            <p className="mb-4 text-sm text-[var(--text-secondary)]">
               Select a prescription on file — medicine details are locked to the patient&apos;s record.
             </p>
             <CaregiverRefillForm

@@ -311,7 +311,7 @@ export default async function AdminMedicationsPage({
     <AdminShell
       user={user}
       title="Medicine catalogue"
-      subtitle={`${stats.total} in inventory · ${stats.active} active · stock, access and public listing at a glance`}
+      subtitle={`${stats.total} total · ${stats.active} active`}
       actions={
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap sm:justify-end">
           <Link
@@ -438,12 +438,12 @@ export default async function AdminMedicationsPage({
           )}
         </form>
 
-        <details className="rounded-xl border border-indigo-500/20 bg-indigo-500/10 open:pb-3">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center px-4 py-3 text-sm font-bold text-indigo-800 dark:text-indigo-200">
+        <details className="rounded-xl border border-[var(--brand-primary)]/20 bg-[var(--brand-soft)] open:pb-3">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center px-4 py-3 text-sm font-bold text-[var(--brand-primary)]">
             <span className="inline-flex items-center gap-2"><Package className="h-3.5 w-3.5" /> Automate stock with POS integration</span>
           </summary>
-          <p className="break-words px-4 text-sm leading-5 text-indigo-800/80 dark:text-indigo-200/80">
-            Keep inventory synced from your pharmacy POS. Contact <strong>0790670542</strong> for setup. Once configured, POST to <code className="md-code break-all">/api/integrations/pos</code> with your <code className="md-code">POS_API_KEY</code>.
+          <p className="break-words px-4 text-sm leading-5 text-[var(--text-secondary)]">
+            Sync inventory from your POS. Call <strong>0790670542</strong>, then POST to <code className="md-code break-all">/api/integrations/pos</code> with <code className="md-code">POS_API_KEY</code>.
           </p>
         </details>
 
@@ -452,7 +452,6 @@ export default async function AdminMedicationsPage({
             <h2 className="text-sm font-bold admin-text">{hasFilters ? "Filtered medicines" : "All medicines"}</h2>
             <p className="mt-0.5 text-sm admin-muted">Showing {paged.length} of {total}{hasFilters ? " matching" : ""}</p>
           </div>
-          <p className="text-sm admin-soft">Mobile uses a touch-first card layout; larger screens can switch views.</p>
         </div>
 
         {paged.length === 0 ? (

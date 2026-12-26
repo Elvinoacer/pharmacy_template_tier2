@@ -54,7 +54,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      images: p.coverImageUrl ? [p.coverImageUrl] : ["/images/care/editorial-pharmacy.png"],
+      images: p.coverImageUrl ? [p.coverImageUrl] : ["/images/studio/partner-pharmacy.webp"],
       type: "website",
     },
     other: coordinates
@@ -111,7 +111,7 @@ export default async function PharmacyProfilePage({
     url: `${platform.siteUrl}/pharmacies/${slug}`,
     name: p.name,
     description: p.description || p.tagline,
-    image: p.coverImageUrl || p.logoUrl || "/images/care/editorial-pharmacy.png",
+    image: p.coverImageUrl || p.logoUrl || "/images/studio/partner-pharmacy.webp",
     telephone: p.phone || undefined,
     email: p.email || undefined,
     address: {

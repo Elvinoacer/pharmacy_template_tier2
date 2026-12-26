@@ -10,11 +10,11 @@
 .shell-grid-admin {
   min-width: 0;
   max-width: 100%;
-  --workspace-rose-text: #b42318;
-  --workspace-amber-text: #924d05;
-  --workspace-emerald-text: #0b6e45;
-  --workspace-blue-text: #1d4ed8;
-  --workspace-slate-text: #3c4f47;
+  --workspace-rose-text: #a62424;
+  --workspace-amber-text: #8a4b08;
+  --workspace-emerald-text: #176042;
+  --workspace-blue-text: #1d4f91;
+  --workspace-slate-text: #404652;
 }
 
 /*
@@ -54,11 +54,11 @@ html[data-admin-theme="dark"] .afyvia-workspace-root,
 html[data-theme="dark"] .afyvia-workspace-root,
 html.dark .afyvia-workspace-root,
 .afyvia-workspace-root[data-theme="dark"] {
-  --workspace-rose-text: #fca5a5;
-  --workspace-amber-text: #fbbf24;
-  --workspace-emerald-text: #4ade80;
-  --workspace-blue-text: #93c5fd;
-  --workspace-slate-text: #b3c2bc;
+  --workspace-rose-text: #f9adad;
+  --workspace-amber-text: #f2c679;
+  --workspace-emerald-text: #6ed1a4;
+  --workspace-blue-text: #9fc9fd;
+  --workspace-slate-text: #c8d2de;
 }
 
 .shell-grid-admin main,
@@ -146,7 +146,7 @@ html.dark .afyvia-workspace-root,
 .shell-grid-admin [class~="bg-blue-500/10"],
 .shell-grid-admin [class~="bg-blue-500/12"],
 .shell-grid-admin [class~="bg-blue-500/15"] {
-  background-color: var(--status-info-soft, #e8f0fe) !important;
+  background-color: var(--status-info-soft, #e8f0fa) !important;
 }
 
 html[data-admin-theme="dark"] .shell-grid-admin [class~="bg-blue-50"],
@@ -164,7 +164,7 @@ html.dark .shell-grid-admin [class~="bg-blue-500/12"],
 html[data-admin-theme="dark"] .shell-grid-admin [class~="bg-blue-500/15"],
 html[data-theme="dark"] .shell-grid-admin [class~="bg-blue-500/15"],
 html.dark .shell-grid-admin [class~="bg-blue-500/15"] {
-  background-color: var(--status-info-soft, #14243d) !important;
+  background-color: var(--status-info-soft, #14243b) !important;
 }
 
 /* Legacy fixed borders and copy colors map to semantic workspace tokens. */

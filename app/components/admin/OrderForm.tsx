@@ -155,8 +155,8 @@ export default function OrderForm({
   return (
     <div className="space-y-4">
       {stkOrder && (
-        <div className="rounded-xl border border-teal-200 bg-teal-50/60 p-3">
-          <p className="mb-2 text-xs font-semibold text-teal-900">
+        <div className="rounded-xl border border-[var(--brand-primary)]/25 bg-[var(--brand-soft)] p-3">
+          <p className="mb-2 text-xs font-semibold text-[var(--brand-primary)]">
             Order {stkOrder.orderId.slice(0, 8).toUpperCase()} — complete IntaSend payment
           </p>
           <MpesaStkPanel
@@ -178,7 +178,7 @@ export default function OrderForm({
               window.location.reload();
             }}
           />
-          <p className="mt-2 text-xs text-teal-800">
+          <p className="mt-2 text-xs text-[var(--brand-primary)]">
             {autoDispatch
               ? "On success this counter sale auto-marks as dispatched with FEFO lot deduction."
               : "On success the order stays paid/reserved until you mark dispatched."}

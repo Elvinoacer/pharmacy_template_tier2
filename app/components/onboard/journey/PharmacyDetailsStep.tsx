@@ -9,7 +9,6 @@ import {
   CircleAlert,
   MapPin,
   Phone,
-  Sparkles,
   Store,
   Zap,
 } from "lucide-react";
@@ -246,7 +245,7 @@ export function PharmacyDetailsStep({
       {/* Energetic Milestone Encouragement Banner */}
       <div className={polish.energeticBanner} role="status">
         <span className={polish.energeticIcon}>
-          <Sparkles className="h-4 w-4" aria-hidden />
+          <Store className="h-4 w-4" aria-hidden />
         </span>
         <span className={polish.energeticText}>{subStepEncouragement}</span>
       </div>

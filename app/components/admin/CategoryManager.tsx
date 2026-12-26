@@ -473,7 +473,7 @@ export function CategoryManager({ initial }: { initial: CategoryRow[] }) {
                 !c.active ? "opacity-60" : ""
               }`}
             >
-              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-600/20 admin-accent-text">
+              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-emerald-500/20 to-[var(--brand-primary-hover)] admin-accent-text">
                 {c.imageUrl ? (
                   <Image src={c.imageUrl} alt="" fill className="object-cover" sizes="40px" />
                 ) : (

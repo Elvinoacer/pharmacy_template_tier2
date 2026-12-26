@@ -53,7 +53,7 @@ export function SegmentedControl<T extends string>({
       role="radiogroup"
       aria-label={ariaLabel}
       className={cn(
-        "afyvia-scroll-x inline-flex max-w-full items-center gap-1 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface-subtle)] p-1",
+        "afyvia-scroll-x inline-flex max-w-full items-center gap-1 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-1 shadow-[var(--specular-top)]",
         fullWidth && "w-full",
         className,
       )}
@@ -88,7 +88,7 @@ export function SegmentedControl<T extends string>({
                 : "min-h-12 sm:min-h-10 px-3.5 text-sm",
               fullWidth && "flex-1",
               selected
-                ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--elev-1)] border border-[var(--border-subtle)]"
+                ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--elev-1)] border border-[var(--border-subtle)] dark:border-[var(--border-strong)]"
                 : "border border-transparent text-[var(--text-secondary)] [@media(hover:hover)]:hover:text-[var(--text-primary)]",
             )}
           >

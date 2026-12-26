@@ -19,10 +19,10 @@ export default async function CaregiverPatientsPage() {
   if (links.length === 0) {
     return (
       <CaregiverShell user={user} title="My patients" subtitle="Patients you are authorised to support.">
-        <div className="rounded-2xl border border-[#e3ebe6] bg-white p-5 text-center sm:p-8">
-          <User className="mx-auto h-10 w-10 text-[#8a9a92]" />
-          <p className="mt-3 font-semibold text-[#0c1a14]">No linked patients yet</p>
-          <p className="mt-1 text-sm text-[#5a6b62]">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-white p-5 text-center sm:p-8">
+          <User className="mx-auto h-10 w-10 text-[var(--text-tertiary)]" />
+          <p className="mt-3 font-semibold text-[var(--text-primary)]">No linked patients yet</p>
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Accept a caregiver invitation link from a patient to get started.
           </p>
         </div>
@@ -60,19 +60,19 @@ export default async function CaregiverPatientsPage() {
           <Link
             key={link.id}
             href={`/caregiver/patients/${link.customerId}`}
-            className="card-premium min-h-11 min-w-0 p-4 transition sm:p-5 lg:p-6 hover:border-[#0d6e5a]/40 hover:shadow-lg"
+            className="card-premium min-h-11 min-w-0 p-4 transition sm:p-5 lg:p-6 hover:border-[var(--brand-primary)]/40 hover:shadow-lg"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="break-words text-base font-bold lg:text-lg text-[#0c1a14]">{link.customer.fullName}</p>
-                <p className="text-sm text-[#5a6b62]">
+                <p className="break-words text-base font-bold lg:text-lg text-[var(--text-primary)]">{link.customer.fullName}</p>
+                <p className="text-sm text-[var(--text-secondary)]">
                   {link.relationship || "Caregiver"}
                   {link.canRequestRefills ? " · Refills ✓" : ""}
                   {link.canLogAdherence ? " · Adherence ✓" : ""}
                   {link.canReceivePickupNotifications ? " · Pickup alerts ✓" : ""}
                 </p>
               </div>
-              <ArrowRight className="h-4 w-4 text-[#0d6e5a]" />
+              <ArrowRight className="h-4 w-4 text-[var(--brand-primary)]" />
             </div>
 
             <div className="mt-4 grid grid-cols-3 gap-2">

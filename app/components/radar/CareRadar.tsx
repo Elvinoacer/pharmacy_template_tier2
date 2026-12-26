@@ -139,26 +139,26 @@ export default function CareRadar({
   const selectedItem = blips.find((b) => b.id === selectedId) || null;
 
   return (
-    <div className="relative overflow-hidden rounded-[2rem] border border-teal-500/20 bg-[#071d18] p-4 text-white shadow-2xl sm:p-6 lg:p-8">
+    <div className="relative overflow-hidden rounded-[2rem] border border-[#273140] bg-[#0b0f14] p-4 text-[#f1f5f9] shadow-[0_24px_56px_-12px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-6 lg:p-8">
       {/* Header controls */}
       <div className="relative mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-teal-300">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#96c6fc]">
             <Radio className="h-3.5 w-3.5" aria-hidden />
             <span>{title}</span>
           </div>
-          <p className="mt-1 max-w-xl text-xs text-teal-100/80">{subtitle}</p>
+          <p className="mt-1 max-w-xl text-xs text-[#c8d2de]">{subtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {showTypeSwitcher ? (
             /* Type filters */
-            <div className="inline-flex flex-wrap rounded-xl border border-white/15 bg-black/30 p-1 text-xs">
+            <div className="inline-flex flex-wrap rounded-xl border border-[#273140] bg-[#11161e] p-1 text-xs">
               <button
                 type="button"
                 onClick={() => setFilterType("all")}
                 className={`min-h-9 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                  filterType === "all" ? "bg-teal-400 text-black" : "text-teal-100/80 hover:text-white"
+                  filterType === "all" ? "bg-[#96c6fc] text-[#0b1524]" : "text-[#c8d2de] hover:text-[#f1f5f9]"
                 }`}
               >
                 All ({items.length})
@@ -168,7 +168,7 @@ export default function CareRadar({
                   type="button"
                   onClick={() => setFilterType("pharmacy")}
                   className={`min-h-9 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                    filterType === "pharmacy" ? "bg-emerald-400 text-black" : "text-teal-100/80 hover:text-white"
+                    filterType === "pharmacy" ? "bg-[#6ed1a4] text-[#0b1524]" : "text-[#c8d2de] hover:text-[#f1f5f9]"
                   }`}
                 >
                   Pharmacies
@@ -179,7 +179,7 @@ export default function CareRadar({
                   type="button"
                   onClick={() => setFilterType("medicine")}
                   className={`min-h-9 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                    filterType === "medicine" ? "bg-cyan-400 text-black" : "text-teal-100/80 hover:text-white"
+                    filterType === "medicine" ? "bg-[#9fc9fd] text-[#0b1524]" : "text-[#c8d2de] hover:text-[#f1f5f9]"
                   }`}
                 >
                   Medicines
@@ -190,7 +190,7 @@ export default function CareRadar({
                   type="button"
                   onClick={() => setFilterType("service")}
                   className={`min-h-9 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                    filterType === "service" ? "bg-amber-300 text-black" : "text-teal-100/80 hover:text-white"
+                    filterType === "service" ? "bg-[#ebb387] text-[#0b1524]" : "text-[#c8d2de] hover:text-[#f1f5f9]"
                   }`}
                 >
                   Services
@@ -199,12 +199,12 @@ export default function CareRadar({
             </div>
           ) : (
             /* Quick range filters */
-            <div className="inline-flex flex-wrap rounded-xl border border-white/15 bg-black/30 p-1 text-xs">
+            <div className="inline-flex flex-wrap rounded-xl border border-[#273140] bg-[#11161e] p-1 text-xs">
               <button
                 type="button"
                 onClick={() => setMaxDistanceFilter(null)}
                 className={`min-h-9 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                  maxDistanceFilter === null ? "bg-teal-400 text-black" : "text-teal-100/80 hover:text-white"
+                  maxDistanceFilter === null ? "bg-[#96c6fc] text-[#0b1524]" : "text-[#c8d2de] hover:text-[#f1f5f9]"
                 }`}
               >
                 All ({items.length})
@@ -213,7 +213,7 @@ export default function CareRadar({
                 type="button"
                 onClick={() => setMaxDistanceFilter(10)}
                 className={`min-h-9 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                  maxDistanceFilter === 10 ? "bg-teal-400 text-black" : "text-teal-100/80 hover:text-white"
+                  maxDistanceFilter === 10 ? "bg-[#96c6fc] text-[#0b1524]" : "text-[#c8d2de] hover:text-[#f1f5f9]"
                 }`}
               >
                 ≤ 10 km
@@ -222,7 +222,7 @@ export default function CareRadar({
                 type="button"
                 onClick={() => setMaxDistanceFilter(25)}
                 className={`min-h-9 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                  maxDistanceFilter === 25 ? "bg-teal-400 text-black" : "text-teal-100/80 hover:text-white"
+                  maxDistanceFilter === 25 ? "bg-[#96c6fc] text-[#0b1524]" : "text-[#c8d2de] hover:text-[#f1f5f9]"
                 }`}
               >
                 ≤ 25 km
@@ -234,7 +234,7 @@ export default function CareRadar({
             <button
               type="button"
               onClick={onRequestLocation}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-teal-400/40 bg-teal-500/10 px-3 py-1.5 text-xs font-bold text-teal-300 transition hover:bg-teal-500/20"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#96c6fc]/40 bg-[#16263b] px-3 py-1.5 text-xs font-bold text-[#96c6fc] transition hover:bg-[#1e3452]"
             >
               <LocateFixed className="h-3.5 w-3.5" />
               <span>Near me</span>
@@ -244,20 +244,20 @@ export default function CareRadar({
       </div>
 
       {/* Radar Canvas Area */}
-      <div className="relative mx-auto aspect-square w-full max-w-[340px] select-none rounded-full border border-teal-500/30 bg-radial from-[#0d3b32]/40 via-[#07241e]/80 to-[#041511] p-3 shadow-inner sm:max-w-[440px] md:max-w-[480px]">
+      <div className="relative mx-auto aspect-square w-full max-w-[340px] select-none rounded-full border border-[#425066]/60 bg-radial from-[#1b3a63]/35 via-[#111a28]/85 to-[#080b10] p-3 shadow-inner sm:max-w-[440px] md:max-w-[480px]">
         {/* Concentric rings */}
-        {rings.map((factor, idx) => {
+        {rings.map((factor) => {
           const ringKm = Math.round(maxRangeKm * factor);
           return (
             <div
               key={factor}
-              className="pointer-events-none absolute inset-0 m-auto rounded-full border border-teal-500/20"
+              className="pointer-events-none absolute inset-0 m-auto rounded-full border border-[#96c6fc]/18"
               style={{
                 width: `${factor * 88}%`,
                 height: `${factor * 88}%`,
               }}
             >
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded bg-[#071d18] px-1 text-xs font-mono text-teal-400/75">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded bg-[#0b0f14] px-1 text-xs font-mono text-[#aab9cb]">
                 {ringKm} km
               </span>
             </div>
@@ -265,29 +265,29 @@ export default function CareRadar({
         })}
 
         {/* Crosshair lines */}
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-teal-500/15" />
-        <div className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-teal-500/15" />
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-[#96c6fc]/14" />
+        <div className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-[#96c6fc]/14" />
 
         {/* Cardinal Directions */}
-        <span className="pointer-events-none absolute left-1/2 top-2 -translate-x-1/2 text-xs font-bold text-teal-400">N</span>
-        <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-xs font-bold text-teal-400/70">S</span>
-        <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-teal-400/70">E</span>
-        <span className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-xs font-bold text-teal-400/70">W</span>
+        <span className="pointer-events-none absolute left-1/2 top-2 -translate-x-1/2 text-xs font-bold text-[#96c6fc]">N</span>
+        <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-xs font-bold text-[#aab9cb]">S</span>
+        <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-[#aab9cb]">E</span>
+        <span className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-xs font-bold text-[#aab9cb]">W</span>
 
         {/* Sweeping Radar Beam Animation */}
         <div
           className="pointer-events-none absolute inset-0 origin-center animate-[spin_6s_linear_infinite] rounded-full"
           style={{
             background:
-              "conic-gradient(from 0deg, transparent 0deg, transparent 315deg, rgba(45, 212, 191, 0.15) 350deg, rgba(45, 212, 191, 0.4) 360deg)",
+              "conic-gradient(from 0deg, transparent 0deg, transparent 315deg, rgba(150, 198, 252, 0.12) 350deg, rgba(150, 198, 252, 0.34) 360deg)",
           }}
         />
 
         {/* Center Beacon (User Location) */}
         <div className="absolute inset-0 m-auto flex h-6 w-6 items-center justify-center">
-          <span className="animate-radar-ring absolute h-10 w-10 rounded-full bg-teal-400/40" />
-          <div className="relative flex h-4 w-4 items-center justify-center rounded-full bg-teal-400 shadow-[0_0_12px_#2dd4bf]">
-            <Crosshair className="h-2.5 w-2.5 text-black" />
+          <span className="animate-radar-ring absolute h-10 w-10 rounded-full bg-[#96c6fc]/35" />
+          <div className="relative flex h-4 w-4 items-center justify-center rounded-full bg-[#96c6fc] shadow-[0_0_12px_rgba(150,198,252,0.8)]">
+            <Crosshair className="h-2.5 w-2.5 text-[#0b1524]" />
           </div>
         </div>
 
@@ -296,10 +296,10 @@ export default function CareRadar({
           const isSelected = blip.id === selectedId;
           const toneColor =
             blip.type === "pharmacy"
-              ? "bg-emerald-400 shadow-[0_0_8px_#34d399]"
+              ? "bg-[#6ed1a4] shadow-[0_0_8px_rgba(110,209,164,0.75)]"
               : blip.type === "medicine"
-                ? "bg-cyan-400 shadow-[0_0_8px_#22d3ee]"
-                : "bg-amber-400 shadow-[0_0_8px_#fbbf24]";
+                ? "bg-[#96c6fc] shadow-[0_0_8px_rgba(150,198,252,0.75)]"
+                : "bg-[#ebb387] shadow-[0_0_8px_rgba(235,179,135,0.75)]";
 
           return (
             <button
@@ -312,23 +312,23 @@ export default function CareRadar({
             >
               {/* Radar ping ring when selected */}
               {isSelected && (
-                <span className="animate-radar-ring absolute inset-0 rounded-full bg-white/50" />
+                <span className="animate-radar-ring absolute inset-0 rounded-full bg-white/45" />
               )}
 
               <div
                 className={`flex h-4 w-4 items-center justify-center rounded-full transition-transform duration-200 ${toneColor} ${
-                  isSelected ? "scale-150 ring-2 ring-white" : "group-hover:scale-125"
+                  isSelected ? "scale-150 ring-2 ring-[#f1f5f9]" : "group-hover:scale-125"
                 }`}
               >
-                {blip.type === "pharmacy" && <Store className="h-2.5 w-2.5 text-black" />}
-                {blip.type === "medicine" && <Pill className="h-2.5 w-2.5 text-black" />}
-                {blip.type === "service" && <HeartPulse className="h-2.5 w-2.5 text-black" />}
+                {blip.type === "pharmacy" && <Store className="h-2.5 w-2.5 text-[#0b1524]" />}
+                {blip.type === "medicine" && <Pill className="h-2.5 w-2.5 text-[#0b1524]" />}
+                {blip.type === "service" && <HeartPulse className="h-2.5 w-2.5 text-[#0b1524]" />}
               </div>
 
               {/* Mini floating label on hover/select */}
               <span
-                className={`pointer-events-none absolute left-1/2 top-7 -translate-x-1/2 whitespace-nowrap rounded-md bg-black/85 px-1.5 py-0.5 text-xs font-bold text-white transition-opacity ${
-                  isSelected ? "opacity-100 ring-1 ring-teal-400" : "opacity-0 group-hover:opacity-100"
+                className={`pointer-events-none absolute left-1/2 top-7 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#11161e]/95 px-1.5 py-0.5 text-xs font-bold text-[#f1f5f9] transition-opacity ${
+                  isSelected ? "opacity-100 ring-1 ring-[#96c6fc]" : "opacity-0 group-hover:opacity-100"
                 }`}
               >
                 {blip.name.slice(0, 18)}
@@ -350,22 +350,22 @@ export default function CareRadar({
                 onClick={() => setSelectedId(isSelected ? null : blip.id)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-left transition border ${
                   isSelected
-                    ? "bg-teal-500/20 border-teal-400 text-white ring-1 ring-teal-400 shadow-sm"
-                    : "bg-black/30 border-white/10 text-teal-100/70 hover:bg-white/10 hover:text-white"
+                    ? "bg-[#16263b] border-[#96c6fc] text-[#f1f5f9] ring-1 ring-[#96c6fc]/60 shadow-sm"
+                    : "bg-[#11161e] border-[#273140] text-[#c8d2de] hover:border-[#425066] hover:text-[#f1f5f9]"
                 }`}
               >
                 <span
                   className={`h-2 w-2 rounded-full shrink-0 ${
                     blip.type === "pharmacy"
-                      ? "bg-emerald-400"
+                      ? "bg-[#6ed1a4]"
                       : blip.type === "medicine"
-                        ? "bg-cyan-400"
-                        : "bg-amber-400"
+                        ? "bg-[#96c6fc]"
+                        : "bg-[#ebb387]"
                   }`}
                 />
                 <span className="font-semibold text-xs truncate max-w-[130px]">{blip.name}</span>
                 {blip.distanceKm != null && (
-                  <span className="text-xs font-mono text-teal-300">
+                  <span className="text-xs font-mono text-[#96c6fc]">
                     {distanceLabel(blip.distanceKm)}
                   </span>
                 )}
@@ -377,7 +377,7 @@ export default function CareRadar({
 
       {/* Empty fallback when filtered out */}
       {blips.length === 0 && (
-        <div className="mt-4 rounded-xl border border-teal-500/20 bg-black/40 p-4 text-center text-xs text-teal-200/70">
+        <div className="mt-4 rounded-xl border border-[#273140] bg-[#11161e] p-4 text-center text-xs text-[#aab9cb]">
           <p>No locations match the selected distance or type filter.</p>
           {(maxDistanceFilter !== null || filterType !== "all") && (
             <button
@@ -386,7 +386,7 @@ export default function CareRadar({
                 setMaxDistanceFilter(null);
                 setFilterType("all");
               }}
-              className="mt-2 inline-flex items-center gap-1 rounded-lg border border-teal-400/40 bg-teal-500/20 px-3 py-1 text-xs font-semibold text-teal-200 hover:bg-teal-500/30"
+              className="mt-2 inline-flex items-center gap-1 rounded-lg border border-[#96c6fc]/40 bg-[#16263b] px-3 py-1 text-xs font-semibold text-[#96c6fc] hover:bg-[#1e3452]"
             >
               Reset filters & show all
             </button>
@@ -396,16 +396,16 @@ export default function CareRadar({
 
       {/* Selected Item Card / Info Sheet */}
       {selectedItem ? (
-        <div className="relative mt-4 rounded-2xl border border-teal-400/30 bg-[#0a2923] p-4 text-white shadow-xl animate-in fade-in slide-in-from-bottom-2">
+        <div className="relative mt-4 rounded-2xl border border-[#425066] bg-[#161d27] p-4 text-[#f1f5f9] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.56),inset_0_1px_0_rgba(255,255,255,0.06)] animate-in fade-in slide-in-from-bottom-2">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3">
               <div
                 className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                   selectedItem.type === "pharmacy"
-                    ? "bg-emerald-500/20 text-emerald-300"
+                    ? "bg-[#122620] text-[#6ed1a4]"
                     : selectedItem.type === "medicine"
-                      ? "bg-cyan-500/20 text-cyan-300"
-                      : "bg-amber-500/20 text-amber-300"
+                      ? "bg-[#16263b] text-[#96c6fc]"
+                      : "bg-[#2c2019] text-[#ebb387]"
                 }`}
               >
                 {selectedItem.type === "pharmacy" && <Store className="h-5 w-5" />}
@@ -415,27 +415,27 @@ export default function CareRadar({
 
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-teal-200">
+                  <span className="rounded-full bg-[#212c3b] px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[#c8d2de]">
                     {selectedItem.type}
                   </span>
                   {selectedItem.distanceKm != null && (
-                    <span className="text-xs font-bold text-teal-300">
+                    <span className="text-xs font-bold font-mono text-[#96c6fc]">
                       {distanceLabel(selectedItem.distanceKm)}
                     </span>
                   )}
                   {selectedItem.badge && (
-                    <span className="rounded-full bg-teal-500/20 px-2 py-0.5 text-xs font-semibold text-teal-200">
+                    <span className="rounded-full bg-[#16263b] px-2 py-0.5 text-xs font-semibold text-[#96c6fc]">
                       {selectedItem.badge}
                     </span>
                   )}
                 </div>
 
-                <h4 className="mt-1 text-base font-bold text-white">{selectedItem.name}</h4>
+                <h4 className="mt-1 text-base font-bold text-[#f1f5f9]">{selectedItem.name}</h4>
                 {selectedItem.detail && (
-                  <p className="text-xs text-teal-100/75">{selectedItem.detail}</p>
+                  <p className="text-xs text-[#c8d2de]">{selectedItem.detail}</p>
                 )}
                 {selectedItem.subDetail && (
-                  <p className="text-xs text-teal-200/60">{selectedItem.subDetail}</p>
+                  <p className="text-xs text-[#aab9cb]">{selectedItem.subDetail}</p>
                 )}
               </div>
             </div>
@@ -443,22 +443,22 @@ export default function CareRadar({
             <button
               type="button"
               onClick={() => setSelectedId(null)}
-              className="rounded-lg p-1 text-teal-200/60 hover:bg-white/10 hover:text-white"
+              className="rounded-lg p-1 text-[#aab9cb] hover:bg-[#212c3b] hover:text-[#f1f5f9]"
               aria-label="Close details"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#273140] pt-3">
             <div>
               {selectedItem.price != null && (
-                <span className="text-sm font-bold text-emerald-300">
+                <span className="font-mono text-sm font-bold text-[#6ed1a4]">
                   KES {selectedItem.price.toLocaleString("en-KE")}
                 </span>
               )}
               {selectedItem.stock != null && (
-                <span className="ml-2 text-xs text-teal-200/70">
+                <span className="ml-2 text-xs text-[#aab9cb]">
                   ({selectedItem.stock} in stock)
                 </span>
               )}
@@ -468,7 +468,7 @@ export default function CareRadar({
               {selectedItem.phone && (
                 <a
                   href={`tel:${selectedItem.phone.replace(/[^\d+]/g, "")}`}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-teal-200 hover:bg-white/15"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#425066] bg-[#1b2430] text-[#c8d2de] hover:bg-[#212c3b] hover:text-[#f1f5f9]"
                   aria-label="Call"
                 >
                   <PhoneCall className="h-3.5 w-3.5" />
@@ -479,7 +479,7 @@ export default function CareRadar({
                   href={`https://wa.me/${selectedItem.whatsapp.replace(/\D/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-teal-200 hover:bg-white/15"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#425066] bg-[#1b2430] text-[#c8d2de] hover:bg-[#212c3b] hover:text-[#f1f5f9]"
                   aria-label="WhatsApp"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
@@ -490,7 +490,7 @@ export default function CareRadar({
                   href={`https://www.google.com/maps/dir/?api=1&destination=${selectedItem.latitude},${selectedItem.longitude}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-teal-200 hover:bg-white/15"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#425066] bg-[#1b2430] text-[#c8d2de] hover:bg-[#212c3b] hover:text-[#f1f5f9]"
                   aria-label="Directions"
                 >
                   <Navigation className="h-3.5 w-3.5" />
@@ -499,7 +499,7 @@ export default function CareRadar({
 
               <Link
                 href={selectedItem.href}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-500 px-3.5 py-1.5 text-xs font-bold text-black shadow transition hover:bg-teal-400"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#96c6fc] px-3.5 py-1.5 text-xs font-bold text-[#0b1524] shadow transition hover:bg-[#b8d9fd]"
               >
                 <span>
                   {selectedItem.actionLabel ||
@@ -515,12 +515,12 @@ export default function CareRadar({
           </div>
         </div>
       ) : (
-        <div className="mt-4 flex items-center justify-between text-xs text-teal-200/60">
+        <div className="mt-4 flex items-center justify-between text-xs text-[#aab9cb]">
           <p className="flex items-center gap-1.5">
-            <Compass className="h-3.5 w-3.5 text-teal-400" />
-            <span>Tap any blip or contact below to inspect distance, directions, and action options.</span>
+            <Compass className="h-3.5 w-3.5 text-[#96c6fc]" />
+            <span>Tap any blip or contact below to inspect distance, directions, and actions.</span>
           </p>
-          <span className="font-mono text-xs text-teal-300">
+          <span className="font-mono text-xs text-[#96c6fc]">
             {blips.length} contact{blips.length === 1 ? "" : "s"} locked
           </span>
         </div>

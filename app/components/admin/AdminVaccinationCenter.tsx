@@ -274,7 +274,7 @@ export function AdminVaccinationCenter({
                       <div className="flex justify-end gap-2">
                         <button
                           type="button"
-                          className="text-xs font-semibold text-teal-800"
+                          className="text-xs font-semibold text-[var(--brand-primary)]"
                           onClick={() => {
                             setPrefill(a);
                             setTab("administer");

@@ -137,7 +137,7 @@ export default function AdminMessageForm({
             type="button"
             onClick={aiDraft}
             disabled={aiLoading}
-            className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#2dd4bf] to-[#0d6e5a] px-2.5 py-0.5 text-xs font-semibold text-white transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-primary)] px-2.5 py-0.5 text-xs font-semibold text-[var(--brand-on-primary)] transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
             title="Let AI polish your draft"
           >
             <Wand2 className={`h-2.5 w-2.5 ${aiLoading ? "animate-pulse" : ""}`} /> {aiLoading ? "Polishing…" : "AI polish"}

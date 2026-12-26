@@ -310,7 +310,7 @@ export function AdminAdherenceCommandCenter({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search patient name, phone, drug name, or prescriber..."
-            className="w-full rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-card-2)] pl-10 pr-4 py-2.5 text-xs text-[var(--admin-text)] placeholder:text-[var(--admin-text-soft)] focus:border-[#0d6e5a] focus:bg-[var(--admin-card)] focus:outline-none"
+            className="w-full rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-card-2)] pl-10 pr-4 py-2.5 text-xs text-[var(--admin-text)] placeholder:text-[var(--admin-text-soft)] focus:border-[var(--brand-primary)] focus:bg-[var(--admin-card)] focus:outline-none"
           />
         </div>
 
@@ -320,7 +320,7 @@ export function AdminAdherenceCommandCenter({
             onClick={() => setActiveTab("outreach")}
             className={`flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold transition whitespace-nowrap ${
               activeTab === "outreach"
-                ? "bg-[#0d6e5a] text-white shadow-xs"
+                ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-xs"
                 : "bg-[var(--admin-card-2)] text-[var(--admin-text-muted)] hover:text-[var(--admin-text)] border border-[var(--admin-border)]"
             }`}
           >
@@ -332,7 +332,7 @@ export function AdminAdherenceCommandCenter({
             onClick={() => setActiveTab("sync")}
             className={`flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold transition whitespace-nowrap ${
               activeTab === "sync"
-                ? "bg-[#0d6e5a] text-white shadow-xs"
+                ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-xs"
                 : "bg-[var(--admin-card-2)] text-[var(--admin-text-muted)] hover:text-[var(--admin-text)] border border-[var(--admin-border)]"
             }`}
           >
@@ -344,7 +344,7 @@ export function AdminAdherenceCommandCenter({
             onClick={() => setActiveTab("chronic")}
             className={`flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold transition whitespace-nowrap ${
               activeTab === "chronic"
-                ? "bg-[#0d6e5a] text-white shadow-xs"
+                ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-xs"
                 : "bg-[var(--admin-card-2)] text-[var(--admin-text-muted)] hover:text-[var(--admin-text)] border border-[var(--admin-border)]"
             }`}
           >
@@ -356,7 +356,7 @@ export function AdminAdherenceCommandCenter({
             onClick={() => setActiveTab("lapsed")}
             className={`flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold transition whitespace-nowrap ${
               activeTab === "lapsed"
-                ? "bg-[#0d6e5a] text-white shadow-xs"
+                ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-xs"
                 : "bg-[var(--admin-card-2)] text-[var(--admin-text-muted)] hover:text-[var(--admin-text)] border border-[var(--admin-border)]"
             }`}
           >
@@ -410,7 +410,7 @@ export function AdminAdherenceCommandCenter({
                             {item.phone ? (
                               <a
                                 href={`tel:${item.phone}`}
-                                className="text-teal-700 font-mono font-semibold flex items-center gap-1 hover:underline text-xs mt-0.5"
+                                className="text-[var(--brand-primary)] font-mono font-semibold flex items-center gap-1 hover:underline text-xs mt-0.5"
                               >
                                 <Phone className="h-3 w-3" />
                                 <span>{item.phone}</span>
@@ -492,7 +492,7 @@ export function AdminAdherenceCommandCenter({
                               )}
                               <button
                                 onClick={() => openCallModal(item)}
-                                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0d6e5a] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#095243] shadow-xs transition"
+                                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--brand-primary)] px-3.5 py-2 text-xs font-bold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)] shadow-xs transition"
                               >
                                 <PhoneCall className="h-3.5 w-3.5" />
                                 <span>Log Call</span>
@@ -532,7 +532,7 @@ export function AdminAdherenceCommandCenter({
                         <span>Staff: {h.staffEmail}</span>
                         <span>Date: {formatDate(new Date(h.createdAt))}</span>
                         {h.nextFollowUpDate && (
-                          <span className="text-teal-700 font-bold">
+                          <span className="text-[var(--brand-primary)] font-bold">
                             Next follow-up: {formatDate(new Date(h.nextFollowUpDate))}
                           </span>
                         )}
@@ -592,7 +592,7 @@ export function AdminAdherenceCommandCenter({
                           <span className="text-[var(--admin-text-muted)] block">{e.phone || e.email}</span>
                         </td>
                         <td className="px-4 py-4">
-                          <span className="rounded-2xl bg-teal-100 px-3 py-1 text-xs font-extrabold text-[var(--admin-accent-text)]">
+                          <span className="rounded-2xl bg-[var(--brand-soft)] px-3 py-1 text-xs font-extrabold text-[var(--admin-accent-text)]">
                             Day {e.anchorDay} of month
                           </span>
                         </td>
@@ -687,7 +687,7 @@ export function AdminAdherenceCommandCenter({
                         <td className="px-4 py-4 text-right">
                           <button
                             onClick={() => openSyncModal(c)}
-                            className="rounded-xl bg-[#0d6e5a] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#095243] shadow-2xs transition"
+                            className="rounded-xl bg-[var(--brand-primary)] px-3.5 py-2 text-xs font-bold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)] shadow-2xs transition"
                           >
                             Calculate & Enroll
                           </button>
@@ -720,7 +720,7 @@ export function AdminAdherenceCommandCenter({
             </div>
             <div className="rounded-3xl border border-[var(--admin-border)] bg-[var(--admin-card)] p-5 shadow-2xs">
               <p className="text-xs font-medium text-[var(--admin-text-muted)]">Synchronized in Med Sync</p>
-              <p className="mt-1 text-3xl font-extrabold text-teal-700">
+              <p className="mt-1 text-3xl font-extrabold text-[var(--brand-primary)]">
                 {initialChronicData.summary.syncedPrescriptionsCount}
               </p>
             </div>
@@ -738,7 +738,7 @@ export function AdminAdherenceCommandCenter({
               onClick={() => setSelectedCondition("all")}
               className={`rounded-2xl px-3.5 py-1.5 text-xs font-bold transition ${
                 selectedCondition === "all"
-                  ? "bg-[#0d6e5a] text-white shadow-2xs"
+                  ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-2xs"
                   : "bg-[var(--admin-card)] text-[var(--admin-text-muted)] border border-[var(--admin-border)] hover:bg-[var(--admin-card-2)]"
               }`}
             >
@@ -752,7 +752,7 @@ export function AdminAdherenceCommandCenter({
                   onClick={() => setSelectedCondition(c.id)}
                   className={`rounded-2xl px-3.5 py-1.5 text-xs font-bold transition ${
                     selectedCondition === c.id
-                      ? "bg-[#0d6e5a] text-white shadow-2xs"
+                      ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-2xs"
                       : "bg-[var(--admin-card)] text-[var(--admin-text-muted)] border border-[var(--admin-border)] hover:bg-[var(--admin-card-2)]"
                   }`}
                 >
@@ -792,7 +792,7 @@ export function AdminAdherenceCommandCenter({
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-[var(--admin-text)] text-sm">{med.medicineName}</span>
                           {med.isSynced && (
-                            <span className="rounded bg-teal-100 px-2 py-0.5 text-xs font-bold text-[var(--admin-accent-text)]">
+                            <span className="rounded bg-[var(--brand-soft)] px-2 py-0.5 text-xs font-bold text-[var(--admin-accent-text)]">
                               Synced (Day {med.syncAnchorDay})
                             </span>
                           )}
@@ -939,7 +939,7 @@ export function AdminAdherenceCommandCenter({
                                 caregivers: p.caregivers,
                               })
                             }
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0d6e5a] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#095243] shadow-xs transition"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--brand-primary)] px-3.5 py-2 text-xs font-bold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)] shadow-xs transition"
                           >
                             <Phone className="h-3.5 w-3.5" />
                             <span>Intervene</span>
@@ -976,11 +976,11 @@ export function AdminAdherenceCommandCenter({
               </button>
             </div>
 
-            <div className="rounded-2xl bg-teal-50 p-3.5 text-xs text-[var(--admin-accent-text)] border border-teal-100">
+            <div className="rounded-2xl bg-[var(--brand-soft)] p-3.5 text-xs text-[var(--admin-accent-text)] border border-[var(--brand-primary)]/25">
               <span className="font-bold block">Clinical Trigger: {callModalItem.reasonDescription}</span>
               <div className="mt-1 flex items-center gap-4 text-[var(--admin-text-muted)]">
                 {callModalItem.phone && (
-                  <a href={`tel:${callModalItem.phone}`} className="hover:underline font-mono text-teal-800 font-bold">
+                  <a href={`tel:${callModalItem.phone}`} className="hover:underline font-mono text-[var(--brand-primary)] font-bold">
                     📞 {callModalItem.phone}
                   </a>
                 )}
@@ -994,7 +994,7 @@ export function AdminAdherenceCommandCenter({
                 <select
                   value={callOutcome}
                   onChange={(e) => setCallOutcome(e.target.value as any)}
-                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 bg-[var(--admin-card)] text-[var(--admin-text)] focus:border-[#0d6e5a]"
+                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 bg-[var(--admin-card)] text-[var(--admin-text)] focus:border-[var(--brand-primary)]"
                 >
                   <option value="reached_patient">Reached Patient</option>
                   <option value="reached_caregiver">Reached Designated Caregiver / Family</option>
@@ -1012,7 +1012,7 @@ export function AdminAdherenceCommandCenter({
                 <select
                   value={barrier}
                   onChange={(e) => setBarrier(e.target.value as any)}
-                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 bg-[var(--admin-card)] text-[var(--admin-text)] focus:border-[#0d6e5a]"
+                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 bg-[var(--admin-card)] text-[var(--admin-text)] focus:border-[var(--brand-primary)]"
                 >
                   <option value="none">No Barrier / Routine Educational Check-in</option>
                   <option value="side_effects">Experiencing Medication Side Effects</option>
@@ -1032,7 +1032,7 @@ export function AdminAdherenceCommandCenter({
                 <select
                   value={clinicalAction}
                   onChange={(e) => setClinicalAction(e.target.value as any)}
-                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 bg-[var(--admin-card)] text-[var(--admin-text)] focus:border-[#0d6e5a]"
+                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 bg-[var(--admin-card)] text-[var(--admin-text)] focus:border-[var(--brand-primary)]"
                 >
                   <option value="education">Provided Medication Education & Compliance Counseling</option>
                   <option value="adjusted_schedule">Adjusted Daily Reminder Time / Dose Slot</option>
@@ -1055,7 +1055,7 @@ export function AdminAdherenceCommandCenter({
                     onClick={() => handleTemplateChange("default")}
                     className={`rounded-xl px-2.5 py-1 text-xs font-bold ${
                       selectedMessageTemplate === "default"
-                        ? "bg-[#0d6e5a] text-white"
+                        ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
                         : "bg-[var(--admin-card-2)] text-[var(--admin-text-muted)] border border-[var(--admin-border)]"
                     }`}
                   >
@@ -1066,7 +1066,7 @@ export function AdminAdherenceCommandCenter({
                     onClick={() => handleTemplateChange("missed_dose")}
                     className={`rounded-xl px-2.5 py-1 text-xs font-bold ${
                       selectedMessageTemplate === "missed_dose"
-                        ? "bg-[#0d6e5a] text-white"
+                        ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
                         : "bg-[var(--admin-card-2)] text-[var(--admin-text-muted)] border border-[var(--admin-border)]"
                     }`}
                   >
@@ -1077,7 +1077,7 @@ export function AdminAdherenceCommandCenter({
                     onClick={() => handleTemplateChange("refill_overdue")}
                     className={`rounded-xl px-2.5 py-1 text-xs font-bold ${
                       selectedMessageTemplate === "refill_overdue"
-                        ? "bg-[#0d6e5a] text-white"
+                        ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
                         : "bg-[var(--admin-card-2)] text-[var(--admin-text-muted)] border border-[var(--admin-border)]"
                     }`}
                   >
@@ -1088,7 +1088,7 @@ export function AdminAdherenceCommandCenter({
                     onClick={() => handleTemplateChange("med_sync_invite")}
                     className={`rounded-xl px-2.5 py-1 text-xs font-bold ${
                       selectedMessageTemplate === "med_sync_invite"
-                        ? "bg-[#0d6e5a] text-white"
+                        ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
                         : "bg-[var(--admin-card-2)] text-[var(--admin-text-muted)] border border-[var(--admin-border)]"
                     }`}
                   >
@@ -1099,7 +1099,7 @@ export function AdminAdherenceCommandCenter({
                   value={customOutreachText}
                   onChange={(e) => setCustomOutreachText(e.target.value)}
                   rows={3}
-                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 text-[var(--admin-text)] focus:border-[#0d6e5a]"
+                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 text-[var(--admin-text)] focus:border-[var(--brand-primary)]"
                 />
               </div>
 
@@ -1110,7 +1110,7 @@ export function AdminAdherenceCommandCenter({
                   onChange={(e) => setCallNotes(e.target.value)}
                   placeholder="e.g. Advised patient on taking with meals, side effects discussed..."
                   rows={2}
-                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 text-[var(--admin-text)] focus:border-[#0d6e5a]"
+                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 text-[var(--admin-text)] focus:border-[var(--brand-primary)]"
                 />
               </div>
 
@@ -1120,7 +1120,7 @@ export function AdminAdherenceCommandCenter({
                   type="date"
                   value={nextFollowUpDate}
                   onChange={(e) => setNextFollowUpDate(e.target.value)}
-                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 bg-[var(--admin-card)] text-[var(--admin-text)] focus:border-[#0d6e5a]"
+                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 bg-[var(--admin-card)] text-[var(--admin-text)] focus:border-[var(--brand-primary)]"
                 />
               </div>
             </div>
@@ -1137,7 +1137,7 @@ export function AdminAdherenceCommandCenter({
                 type="button"
                 onClick={handleLogCallSubmit}
                 disabled={submittingCall}
-                className="rounded-xl bg-[#0d6e5a] px-4 py-2 text-xs font-bold text-white hover:bg-[#095243] shadow-2xs transition"
+                className="rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-xs font-bold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)] shadow-2xs transition"
               >
                 {submittingCall ? "Recording Call…" : "Save Clinical Record & Send Summary"}
               </button>
@@ -1180,7 +1180,7 @@ export function AdminAdherenceCommandCenter({
                       onClick={() => handleRecalculateSync(d)}
                       className={`rounded-2xl p-2.5 text-center border font-bold ${
                         syncAnchorDay === d
-                          ? "bg-[#0d6e5a] text-white border-[#0d6e5a] shadow-2xs"
+                          ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] border-[var(--brand-primary)] shadow-2xs"
                           : "bg-[var(--admin-card)] text-[var(--admin-text)] border-[var(--admin-border)] hover:bg-[var(--admin-card-2)]"
                       }`}
                     >
@@ -1194,7 +1194,7 @@ export function AdminAdherenceCommandCenter({
                 <div className="py-8 text-center text-[var(--admin-text-soft)]">Calculating bridge short-fills…</div>
               ) : syncPlanData ? (
                 <div className="space-y-3">
-                  <div className="rounded-2xl bg-teal-50 p-3.5 border border-teal-100">
+                  <div className="rounded-2xl bg-[var(--brand-soft)] p-3.5 border border-[var(--brand-primary)]/25">
                     <span className="font-bold text-[var(--admin-accent-text)] block">
                       Target First Unified Refill Date
                     </span>
@@ -1255,7 +1255,7 @@ export function AdminAdherenceCommandCenter({
                 type="button"
                 onClick={handleEnrollSyncSubmit}
                 disabled={submittingSync || !syncPlanData}
-                className="rounded-xl bg-[#0d6e5a] px-4 py-2 text-xs font-bold text-white hover:bg-[#095243] shadow-2xs transition"
+                className="rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-xs font-bold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)] shadow-2xs transition"
               >
                 {submittingSync ? "Enrolling…" : "Confirm Med Sync Enrollment"}
               </button>
@@ -1308,7 +1308,7 @@ export function AdminAdherenceCommandCenter({
                   max={24}
                   value={additionalRefills}
                   onChange={(e) => setAdditionalRefills(parseInt(e.target.value, 10) || 6)}
-                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 text-[var(--admin-text)] focus:border-[#0d6e5a]"
+                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 text-[var(--admin-text)] focus:border-[var(--brand-primary)]"
                 />
               </div>
 
@@ -1317,7 +1317,7 @@ export function AdminAdherenceCommandCenter({
                 <select
                   value={renewalContactMethod}
                   onChange={(e) => setRenewalContactMethod(e.target.value)}
-                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 bg-[var(--admin-card)] text-[var(--admin-text)] focus:border-[#0d6e5a]"
+                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 bg-[var(--admin-card)] text-[var(--admin-text)] focus:border-[var(--brand-primary)]"
                 >
                   <option value="email">Prescriber Email Inquiry</option>
                   <option value="phone">Direct Clinic Telephone</option>
@@ -1334,7 +1334,7 @@ export function AdminAdherenceCommandCenter({
                   value={renewalNotes}
                   onChange={(e) => setRenewalNotes(e.target.value)}
                   rows={3}
-                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 text-[var(--admin-text)] focus:border-[#0d6e5a]"
+                  className="w-full rounded-2xl border border-[var(--admin-border)] p-2.5 text-[var(--admin-text)] focus:border-[var(--brand-primary)]"
                 />
               </div>
             </div>

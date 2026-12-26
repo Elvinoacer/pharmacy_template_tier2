@@ -5,7 +5,7 @@ import { listCategoriesWithCounts } from "@/app/lib/medication-categories";
 import { AdminPanel, AdminEmptyState, AdminCard } from "@/app/components/admin/AdminUI";
 import { AdminShell } from "@/app/components/admin/AdminShell";
 import { CategoryManager } from "@/app/components/admin/CategoryManager";
-import { Tag, ArrowLeft, Package, FolderTree, Sparkles } from "lucide-react";
+import { Tag, ArrowLeft, Package, FolderTree, Pill } from "lucide-react";
 
 export const metadata = { title: "Medication categories" };
 
@@ -32,7 +32,7 @@ export default async function MedicationCategoriesPage() {
     <AdminShell
       user={user}
       title="Medicine categories"
-      subtitle="Keep the catalogue easy to browse by maintaining a clear, patient-friendly medicine taxonomy."
+      subtitle="Organise your catalogue for fast browsing."
       actions={
         <Link
           href="/admin/medications"
@@ -69,7 +69,7 @@ export default async function MedicationCategoriesPage() {
               label="Empty categories"
               value={emptyCats}
               hint="Ready for new products"
-              icon={Sparkles}
+              icon={Pill}
               accent="neutral"
             />
           </div>

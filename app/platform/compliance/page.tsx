@@ -43,8 +43,8 @@ export default async function CompliancePage() {
     >
       <section aria-labelledby="compliance-actions-title" className="mb-7 sm:mb-8">
         <div className="mb-3 flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-teal-700 dark:text-teal-200" aria-hidden />
-          <h2 id="compliance-actions-title" className="text-lg font-semibold text-[#1c2c26] dark:text-white">
+          <ShieldCheck className="h-4 w-4 text-[var(--brand-primary)] dark:text-[var(--brand-primary)]" aria-hidden />
+          <h2 id="compliance-actions-title" className="text-lg font-semibold text-[var(--text-primary)] dark:text-white">
             Privacy actions
           </h2>
         </div>
@@ -52,25 +52,25 @@ export default async function CompliancePage() {
         <div className="grid gap-3 lg:grid-cols-2">
           <form
             action={requestExportAction}
-            className="rounded-2xl border border-[#dce7e1] bg-white p-4 shadow-sm shadow-black/[0.02] dark:border-teal-200/15 dark:bg-teal-950/30 dark:shadow-none sm:p-5"
+            className="rounded-2xl border border-[var(--border-subtle)] bg-white p-4 shadow-sm shadow-black/[0.02] dark:border-[var(--border-subtle)] dark:bg-[var(--brand-soft)] dark:shadow-none sm:p-5"
           >
             <div className="flex items-start gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-300/10 dark:text-teal-200">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)] dark:bg-[var(--brand-soft)] dark:text-[var(--brand-primary)]">
                 <Download className="h-4 w-4" aria-hidden />
               </span>
               <div className="min-w-0">
                 <h3 className="text-sm font-semibold text-[#20332b] dark:text-white">Queue data export</h3>
-                <p className="mt-1 text-xs leading-5 text-[#6c7a73] dark:text-teal-100/60">
+                <p className="mt-1 text-xs leading-5 text-[#6c7a73] dark:text-[var(--text-tertiary)]/60">
                   Prepare a pharmacy data package for an approved access request.
                 </p>
               </div>
             </div>
 
             <label className="mt-4 block text-sm">
-              <span className="mb-1.5 block text-xs font-medium text-[#5f7068] dark:text-teal-100/65">Pharmacy</span>
+              <span className="mb-1.5 block text-xs font-medium text-[#5f7068] dark:text-[var(--text-tertiary)]/65">Pharmacy</span>
               <select
                 name="pharmacyId"
-                className="min-h-11 w-full rounded-xl border border-[#d7e2dc] bg-white px-3 text-sm text-[#1c2c26] outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 dark:border-white/15 dark:bg-[#081411] dark:text-white dark:focus:border-teal-300/45 dark:focus:ring-teal-300/10"
+                className="min-h-11 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)] outline-none transition focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)]"
               >
                 {pharmacies.map((pharmacy) => (
                   <option key={pharmacy.id} value={pharmacy.id}>
@@ -82,7 +82,7 @@ export default async function CompliancePage() {
 
             <button
               type="submit"
-              className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white transition active:scale-[0.98] hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-teal-200 dark:text-[#06110f] dark:hover:bg-teal-100 dark:focus-visible:ring-teal-200 dark:focus-visible:ring-offset-[#06110f] sm:w-auto"
+              className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)] transition active:scale-[0.98] hover:bg-[var(--brand-primary-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-[var(--brand-primary)] dark:text-[var(--brand-on-primary)] dark:hover:bg-[var(--brand-primary-hover)] dark:focus-visible:ring-[var(--brand-primary)] dark:focus-visible:ring-offset-[var(--bg-canvas)] sm:w-auto"
             >
               Queue export
             </button>
@@ -108,7 +108,7 @@ export default async function CompliancePage() {
               <span className="mb-1.5 block text-xs font-medium text-rose-800/80 dark:text-rose-100/65">Pharmacy</span>
               <select
                 name="pharmacyId"
-                className="min-h-11 w-full rounded-xl border border-rose-200 bg-white px-3 text-sm text-[#1c2c26] outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15 dark:border-rose-400/25 dark:bg-[#120b0c] dark:text-white dark:focus:border-rose-300/50 dark:focus:ring-rose-300/10"
+                className="min-h-11 w-full rounded-xl border border-rose-200 bg-white px-3 text-sm text-[var(--text-primary)] outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15 dark:border-rose-400/25 dark:bg-[#120b0c] dark:text-white dark:focus:border-rose-300/50 dark:focus:ring-rose-300/10"
               >
                 {pharmacies.map((pharmacy) => (
                   <option key={pharmacy.id} value={pharmacy.id}>
@@ -120,7 +120,7 @@ export default async function CompliancePage() {
 
             <button
               type="submit"
-              className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-rose-300 bg-white px-4 text-sm font-semibold text-rose-800 transition active:scale-[0.98] hover:bg-rose-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 focus-visible:ring-offset-rose-50 dark:border-rose-400/35 dark:bg-rose-400/10 dark:text-rose-100 dark:hover:bg-rose-400/15 dark:focus-visible:ring-rose-300 dark:focus-visible:ring-offset-[#06110f] sm:w-auto"
+              className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-rose-300 bg-white px-4 text-sm font-semibold text-rose-800 transition active:scale-[0.98] hover:bg-rose-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 focus-visible:ring-offset-rose-50 dark:border-rose-400/35 dark:bg-rose-400/10 dark:text-rose-100 dark:hover:bg-rose-400/15 dark:focus-visible:ring-rose-300 dark:focus-visible:ring-offset-[var(--bg-canvas)] sm:w-auto"
             >
               Queue deletion
             </button>
@@ -129,7 +129,7 @@ export default async function CompliancePage() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold text-[#1c2c26] dark:text-white">Data exports</h2>
+        <h2 className="mb-3 text-lg font-semibold text-[var(--text-primary)] dark:text-white">Data exports</h2>
         <PlatformTable
           headers={["Pharmacy", "Status", "Requested"]}
           empty="No export requests."
@@ -142,7 +142,7 @@ export default async function CompliancePage() {
       </section>
 
       <section className="mt-7 sm:mt-8">
-        <h2 className="mb-3 text-lg font-semibold text-[#1c2c26] dark:text-white">Deletion requests</h2>
+        <h2 className="mb-3 text-lg font-semibold text-[var(--text-primary)] dark:text-white">Deletion requests</h2>
         <PlatformTable
           headers={["Pharmacy", "Status", "Scheduled"]}
           empty="No deletion requests."
@@ -155,7 +155,7 @@ export default async function CompliancePage() {
       </section>
 
       <section className="mt-7 sm:mt-8">
-        <h2 className="mb-3 text-lg font-semibold text-[#1c2c26] dark:text-white">Sensitive access</h2>
+        <h2 className="mb-3 text-lg font-semibold text-[var(--text-primary)] dark:text-white">Sensitive access</h2>
         <PlatformTable
           headers={["Resource", "Id", "Purpose"]}
           empty="No sensitive access logs."
@@ -168,7 +168,7 @@ export default async function CompliancePage() {
       </section>
 
       <section className="mt-7 sm:mt-8">
-        <h2 className="mb-3 text-lg font-semibold text-[#1c2c26] dark:text-white">Retention</h2>
+        <h2 className="mb-3 text-lg font-semibold text-[var(--text-primary)] dark:text-white">Retention</h2>
         <PlatformTable
           headers={["Resource", "Days"]}
           empty="No retention policies."

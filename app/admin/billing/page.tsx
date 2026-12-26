@@ -13,7 +13,6 @@ import {
   Package,
   PlugZap,
   ShieldCheck,
-  Sparkles,
   Stethoscope,
   Store,
   Tag,
@@ -625,7 +624,7 @@ export default async function AdminBillingPage() {
               <div className="border-l border-[var(--admin-border)] p-4">Free</div>
               <div className="border-l border-[var(--admin-border)] p-4">
                 <span className="inline-flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-[var(--admin-accent)]" />
+                  <ShieldCheck className="h-4 w-4 text-[var(--admin-accent)]" />
                   Premium
                 </span>
               </div>

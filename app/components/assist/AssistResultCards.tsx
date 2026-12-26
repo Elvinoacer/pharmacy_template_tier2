@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Loader2, Sparkles } from "lucide-react";
+import { ArrowRight, Loader2, Search, Sparkles } from "lucide-react";
 import { getAssistIntent } from "@/app/lib/assist-catalog";
 
 export type AssistPayload = {
@@ -27,15 +27,15 @@ export function isAssistPayload(value: unknown): value is AssistPayload {
 export function AssistSkeleton({ theme = "adaptive" }: { theme?: AssistTheme }) {
   const bg =
     theme === "dark"
-      ? "bg-[#1e2a27]"
+      ? "bg-[#1b2430]"
       : theme === "light"
-        ? "bg-[#eaf0ed]"
+        ? "bg-[#f2ede4]"
         : "bg-[var(--bg-surface-subtle)]";
   const text =
     theme === "dark"
-      ? "text-[#b3c2bc]"
+      ? "text-[#c8d2de]"
       : theme === "light"
-        ? "text-[#3c4f47]"
+        ? "text-[#404652]"
         : "text-[var(--text-secondary)]";
 
   return (
@@ -60,51 +60,51 @@ export default function AssistResultCards({
   theme?: AssistTheme;
   onFollowup?: (query: string) => void;
 }) {
-  const icon = getAssistIntent(result.intent.id)?.icon ?? Sparkles;
+  const icon = getAssistIntent(result.intent.id)?.icon ?? Search;
   const Icon = icon;
 
   const shell =
     theme === "dark"
-      ? "border border-[#2d3e38] bg-[#16201e] hover:border-[#34d3bf]"
+      ? "border border-[#273140] bg-[#161d27] hover:border-[#96c6fc]"
       : theme === "light"
-        ? "border border-[#d1dad6] bg-white hover:border-[#0a6350]"
+        ? "border border-[#e2dcd0] bg-white hover:border-[#1b3a63]"
         : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--brand-primary)]";
   const pill =
     theme === "dark"
-      ? "border-[#28544b] bg-[#12322d] text-[#5eead4]"
+      ? "border-[#1e3452] bg-[#16263b] text-[#96c6fc]"
       : theme === "light"
-        ? "border-[#b6d7ce] bg-[#e3f1ed] text-[#0a6350]"
+        ? "border-[#d0dfef] bg-[#e8eff7] text-[#1b3a63]"
         : "border-[var(--border-subtle)] bg-[var(--brand-soft)] text-[var(--brand-primary)]";
   const messageText =
     theme === "dark"
-      ? "text-[#f1f6f4]"
+      ? "text-[#f1f5f9]"
       : theme === "light"
-        ? "text-[#0c1914]"
+        ? "text-[#14181f]"
         : "text-[var(--text-primary)]";
   const titleText = messageText;
   const descText =
     theme === "dark"
-      ? "text-[#b3c2bc]"
+      ? "text-[#c8d2de]"
       : theme === "light"
-        ? "text-[#3c4f47]"
+        ? "text-[#404652]"
         : "text-[var(--text-secondary)]";
   const chip =
     theme === "dark"
-      ? "border-[#2d3e38] bg-[#182220] text-[#c8d6d0] hover:border-[#5eead4] hover:text-white"
+      ? "border-[#273140] bg-[#1b2430] text-[#c8d2de] hover:border-[#96c6fc] hover:text-white"
       : theme === "light"
-        ? "border-[#d1dad6] bg-[#eaf0ed] text-[#0c1914] hover:border-[#0a6350]"
+        ? "border-[#e2dcd0] bg-[#f2ede4] text-[#14181f] hover:border-[#1b3a63]"
         : "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]";
   const footNote =
     theme === "dark"
-      ? "text-[#9ab0a7]"
+      ? "text-[#aab9cb]"
       : theme === "light"
-        ? "text-[#51645c]"
+        ? "text-[#545961]"
         : "text-[var(--text-tertiary)]";
   const primaryShell =
     theme === "dark"
-      ? "border border-[#34d3bf] bg-[#34d3bf] text-[#061a16] hover:bg-[#5eead4]"
+      ? "border border-[#96c6fc] bg-[#96c6fc] text-[#0b1524] hover:bg-[#b8d9fd]"
       : theme === "light"
-        ? "border border-[#0a6350] bg-[#0a6350] text-white hover:bg-[#074d3e]"
+        ? "border border-[#1b3a63] bg-[#1b3a63] text-white hover:bg-[#132947]"
         : "border border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]";
 
   return (

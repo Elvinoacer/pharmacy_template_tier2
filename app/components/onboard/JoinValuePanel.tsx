@@ -98,8 +98,15 @@ export default function JoinValuePanel({
         ) : null}
       </div>
 
-      {/* Desktop live storefront preview */}
-      <div className="mt-6 hidden lg:block">
+      {/* Desktop editorial flagship visual + live storefront preview */}
+      <div className="mt-5 hidden space-y-4 lg:block">
+        <figure className="afyvia-media-plate overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[#0b0f14] shadow-[var(--elev-1)]">
+          <img
+            src="/images/studio/partner-pharmacy.webp"
+            alt="Architectural dusk view of a licensed modern pharmacy flagship"
+            className="aspect-[16/9] w-full object-cover object-center"
+          />
+        </figure>
         <div className={styles.joinPreview}>
           <StorefrontPreview
             name={pharmacyName}

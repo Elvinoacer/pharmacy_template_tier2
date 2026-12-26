@@ -9,7 +9,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Smartphone,
-  Sparkles,
+  Pill,
 } from "lucide-react";
 import styles from "./VerificationTrustPreview.module.css";
 
@@ -132,7 +132,7 @@ export default function VerificationTrustPreview({
                 <MessageCircle className="mr-1 inline h-3 w-3" aria-hidden /> Direct WhatsApp
               </div>
               <div className={styles.mockBtnActive}>
-                <Sparkles className="mr-1 inline h-3 w-3" aria-hidden /> Instant Refill
+                <Pill className="mr-1 inline h-3 w-3" aria-hidden /> Instant Refill
               </div>
             </div>
           </div>

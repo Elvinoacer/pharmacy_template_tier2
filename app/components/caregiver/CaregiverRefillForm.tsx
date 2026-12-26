@@ -72,10 +72,10 @@ export function CaregiverRefillForm({
 
   if (prescriptions.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-[#e3ebe6] bg-white px-4 py-8 text-center sm:px-6 sm:py-10">
-        <Pill className="mx-auto h-8 w-8 text-[#8a9a92]" />
-        <p className="mt-2 text-sm font-semibold text-[#0c1a14]">No active prescriptions</p>
-        <p className="mt-1 text-sm text-[#5a6b62]">
+      <div className="rounded-2xl border border-dashed border-[var(--border-subtle)] bg-white px-4 py-8 text-center sm:px-6 sm:py-10">
+        <Pill className="mx-auto h-8 w-8 text-[var(--text-tertiary)]" />
+        <p className="mt-2 text-sm font-semibold text-[var(--text-primary)]">No active prescriptions</p>
+        <p className="mt-1 text-sm text-[var(--text-secondary)]">
           {customerName} has no active prescriptions on file. The patient should contact the pharmacy to have one added.
         </p>
       </div>
@@ -103,7 +103,7 @@ export function CaregiverRefillForm({
           ))}
         </select>
         {selected && (
-          <p className="mt-1.5 text-sm text-[#5a6b62]">
+          <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
             {selected.rxReference ? `Rx: ${selected.rxReference} · ` : ""}
             {(selected.refillsRemaining ?? 0) > 0
               ? `${selected.refillsRemaining} refills remaining.`
@@ -120,8 +120,8 @@ export function CaregiverRefillForm({
             onClick={() => setPickup("pickup")}
             className={`flex min-h-11 w-full min-w-11 items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm transition ${
               pickup === "pickup"
-                ? "border-[#0d6e5a] bg-[#e6f4ef] text-[#0c1a14]"
-                : "border-[#e3ebe6] bg-white text-[#5a6b62] hover:border-[#0d6e5a]/30"
+                ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--text-primary)]"
+                : "border-[var(--border-subtle)] bg-white text-[var(--text-secondary)] hover:border-[var(--brand-primary)]/30"
             }`}
           >
             <Store className="h-4 w-4" /> Pickup at pharmacy
@@ -131,8 +131,8 @@ export function CaregiverRefillForm({
             onClick={() => setPickup("delivery")}
             className={`flex min-h-11 w-full min-w-11 items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm transition ${
               pickup === "delivery"
-                ? "border-[#0d6e5a] bg-[#e6f4ef] text-[#0c1a14]"
-                : "border-[#e3ebe6] bg-white text-[#5a6b62] hover:border-[#0d6e5a]/30"
+                ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--text-primary)]"
+                : "border-[var(--border-subtle)] bg-white text-[var(--text-secondary)] hover:border-[var(--brand-primary)]/30"
             }`}
           >
             <Truck className="h-4 w-4" /> Home delivery
@@ -152,7 +152,7 @@ export function CaregiverRefillForm({
         />
       </div>
 
-      <div className="rounded-xl bg-[#e6f4ef] px-3 py-2.5 text-sm text-[#0d6e5a]">
+      <div className="rounded-xl bg-[var(--brand-soft)] px-3 py-2.5 text-sm text-[var(--brand-primary)]">
         Submitting on behalf of <strong>{customerName}</strong>. A pharmacist will review the request before it is prepared —
         you cannot approve it yourself.
       </div>

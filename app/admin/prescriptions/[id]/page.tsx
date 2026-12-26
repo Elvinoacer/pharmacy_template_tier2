@@ -485,7 +485,7 @@ export default async function PrescriptionDetailPage({
             title="AI clinical take"
             description="Prioritised observations for the pharmacist"
             action={
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 px-3 py-1 text-sm font-bold text-emerald-700 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-gradient-to-r from-emerald-500/20 to-[var(--brand-primary-hover)] px-3 py-1 text-sm font-bold text-emerald-700 dark:text-emerald-400">
                 <Sparkles className="h-3.5 w-3.5" /> AI
               </span>
             }
@@ -945,7 +945,7 @@ function KpiCard({
           <div
             className={`h-full rounded-full ${
               bar > 30
-                ? "bg-gradient-to-r from-emerald-500 to-[#0d6e5a]"
+                ? "bg-gradient-to-r from-[var(--status-success)] to-[var(--brand-primary)]"
                 : bar > 15
                 ? "bg-gradient-to-r from-amber-400 to-amber-500"
                 : "bg-gradient-to-r from-rose-500 to-rose-600"

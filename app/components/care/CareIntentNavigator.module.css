@@ -41,19 +41,19 @@
 
 .eyebrow {
   margin: 0 0 6px;
-  color: var(--brand-primary);
+  color: var(--accent-warm);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 .heading h2 {
   margin: 0;
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(1.5rem, 4vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.022em;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.026em;
   color: var(--text-primary);
 }
 

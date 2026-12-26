@@ -107,7 +107,7 @@ export default function PharmacyRoiCalculator() {
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--brand)] flex items-center gap-1.5">
               <TrendingUp size={15} /> Projected Return
             </span>
-            <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200">
+            <span className="rounded-full bg-[var(--status-success-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--status-success)]">
               {roiMultiplier}x ROI on KES 500
             </span>
           </div>
@@ -118,7 +118,7 @@ export default function PharmacyRoiCalculator() {
               KES {preservedMonthlyRevenue.toLocaleString()}
               <span className="text-sm font-sans font-normal text-[var(--muted)]"> / month</span>
             </p>
-            <p className="mt-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+            <p className="mt-0.5 text-xs font-medium text-[var(--status-success)]">
               ~KES {preservedAnnualRevenue.toLocaleString()} in recurring patient loyalty per year
             </p>
           </div>

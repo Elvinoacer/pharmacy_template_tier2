@@ -9,14 +9,17 @@ import {
   Building2,
   Camera,
   Check,
+  ChevronDown,
   FileUp,
   Loader2,
   MapPin,
   PackageSearch,
   Search,
   Send,
+  ShieldCheck,
   Split,
 } from "lucide-react";
+import { EditorialReveal } from "@/app/components/motion";
 import RefillForm from "@/app/components/RefillForm";
 import CareHero from "@/app/components/care/CareHero";
 import { UploadFeedback } from "@/app/components/prescription/UploadFeedback";
@@ -63,6 +66,9 @@ export default function PrescriptionFinder({
     initialResults?.map((r) => r.name).join("\n") || "",
   );
   const [area, setArea] = useState("");
+  const [showTypeForm, setShowTypeForm] = useState(
+    mode === "refill" || Boolean(initialResults?.length || initialError),
+  );
   const [busy, setBusy] = useState<"reading" | "searching" | null>(null);
   const [feedback, setFeedback] = useState<UploadFeedbackModel | null>(
     initialError
@@ -118,8 +124,11 @@ export default function PrescriptionFinder({
       return;
     }
     if (id === "focus_names") {
-      namesInput.current?.focus();
-      namesInput.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+      setShowTypeForm(true);
+      requestAnimationFrame(() => {
+        namesInput.current?.focus();
+        namesInput.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+      });
       return;
     }
     if (id === "search" || id === "retry_search") {
@@ -170,7 +179,10 @@ export default function PrescriptionFinder({
       const names = Array.isArray(data.names)
         ? data.names.filter((name: unknown) => typeof name === "string")
         : [];
-      if (names.length) setNames(names.join("\n"));
+      if (names.length) {
+        setNames(names.join("\n"));
+        setShowTypeForm(true);
+      }
       const next = feedbackFromApiPayload(
         data,
         photoReadFeedback({
@@ -188,7 +200,9 @@ export default function PrescriptionFinder({
       if (next.code === "unreadable" || next.tone === "error") {
         setShowReferral(true);
       }
-      requestAnimationFrame(() => namesInput.current?.focus());
+      if (names.length) {
+        requestAnimationFrame(() => namesInput.current?.focus());
+      }
     } catch {
       setFeedback(photoReadFeedback({ code: "network" }));
       setShowReferral(true);
@@ -359,8 +373,23 @@ export default function PrescriptionFinder({
         }
         description={
           mode === "refill"
-            ? "Tell us which medicine you need again. We’ll check the available listings and connect your refill to its supplying pharmacy."
-            : "Upload a photo or enter your medicine names. Review what’s available, then continue with your medicine request."
+            ? "Enter your medicine to check stock and request a refill."
+            : "Upload a photo or type names to compare stock."
+        }
+        imageSrc={
+          mode === "refill"
+            ? "/images/studio/story-mpesa-delivery.webp"
+            : "/images/studio/story-rx-verify.webp"
+        }
+        imageAlt={
+          mode === "refill"
+            ? "Sealed matte alabaster pharmacy refill parcel on sunlit travertine"
+            : "Licensed Kenyan pharmacist reviewing a folded cream prescription card"
+        }
+        caption={
+          mode === "refill"
+            ? "Refill matched to local stock"
+            : "Pharmacist-reviewed & verified"
         }
       />
       <NearbyLocation active={nearby} />
@@ -415,141 +444,181 @@ export default function PrescriptionFinder({
         </section>
       ) : (
         <>
-          <div className={styles.workspace}>
-            <section className={styles.upload} aria-labelledby="upload-heading">
-              <span className={styles.uploadIcon}>
-                <FileUp size={28} aria-hidden />
-              </span>
-              <p className={styles.kicker}>
-                {mode === "refill" ? "OPTION 1 · HAVE THE PACK OR SCRIPT?" : "OPTION 1 · FASTEST — UPLOAD A PHOTO"}
-              </p>
-              <h2 id="upload-heading">
-                Bring your prescription.
-                <br />
-                <em>We’ll help with the search.</em>
-              </h2>
-              <p>
-                A clear photo of the medicine names and strengths is all you
-                need to begin.
-              </p>
-              {uploadedPhoto && (
-                <div className={styles.preview}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- local data URL preview */}
-                  <img src={uploadedPhoto} alt="Uploaded prescription preview" />
+          <EditorialReveal immediate offsetY={10}>
+            <div className={styles.workspace}>
+              <section className={styles.upload} aria-labelledby="upload-heading">
+                <div className={styles.dropzoneTop}>
+                  <span className={styles.uploadIcon}>
+                    <FileUp size={26} aria-hidden />
+                  </span>
+                  <div className={styles.dropzoneHeading}>
+                    <p className={styles.kicker}>
+                      {mode === "refill" ? "Snap the pack or script" : "Fastest · Upload a photo"}
+                    </p>
+                    <h2 id="upload-heading">
+                      Bring your prescription. <em>We’ll match stock.</em>
+                    </h2>
+                  </div>
                 </div>
-              )}
-              <div className={styles.fileRow}>
-                <label className={styles.fileLabel}>
-                  <FileUp size={17} aria-hidden />{" "}
-                  {uploadedPhoto ? "Replace photo" : "Upload prescription"}
-                  <input
-                    ref={fileInput}
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp"
-                    disabled={!!busy}
-                    onChange={(e) => {
-                      void readPhoto(e.target.files?.[0]);
-                      e.target.value = "";
-                    }}
-                  />
-                </label>
-                <label className={styles.fileLabel}>
-                  <Camera size={17} aria-hidden /> Take photo
-                  <input
-                    ref={cameraInput}
-                    type="file"
-                    accept="image/*"
-                    capture="environment"
-                    disabled={!!busy}
-                    onChange={(e) => {
-                      void readPhoto(e.target.files?.[0]);
-                      e.target.value = "";
-                    }}
-                  />
-                </label>
-              </div>
-              <small>JPEG, PNG or WebP · Up to 5 MB</small>
-              <p className={styles.privacy}>
-                Photo reading uses our AI provider. Crop out personal details
-                before uploading. You review the names before searching; the
-                photo isn’t shared with pharmacies unless you attach it to a
-                referral (protected under Kenya&apos;s Data Protection Act 2019).
-              </p>
-            </section>
-            <form className={styles.form} onSubmit={search}>
-              <p className={styles.kicker}>
-                {mode === "refill" ? "OPTION 2 · KNOW THE NAME? TYPE IT" : "OPTION 2 · TYPE THE NAMES"}
-              </p>
-              <h2>
-                {mode === "refill"
-                  ? "What do you need to refill?"
-                  : "Which medicines do you need?"}
-              </h2>
-              {mode === "refill" && (
-                <p className={styles.helpHint}>
-                  Fastest for most people: type the medicine you already take.
-                  Use the photo if you have a new prescription.
+                <p>
+                  Clear photo of medicine names and strengths — we read and check nearby pharmacies.
                 </p>
-              )}
-              <p>
-                Enter the names yourself, or review the names read from your
-                photo.
-              </p>
-              <label htmlFor="prescription-names">
-                Medicine names & strengths <span>One per line · up to 12</span>
-              </label>
-              <textarea
-                id="prescription-names"
-                ref={namesInput}
-                value={names}
-                disabled={!!busy}
-                required
-                maxLength={1500}
-                rows={5}
-                onChange={(e) => {
-                  setNames(e.target.value);
-                  setResults(null);
-                }}
-                placeholder={
-                  "e.g. Metformin 500mg\nInclude the strength exactly as prescribed"
-                }
-              />
-              <label htmlFor="prescription-area">
-                Town or county <span>Optional</span>
-              </label>
-              <div className={styles.location}>
-                <MapPin size={16} aria-hidden />
-                <input
-                  id="prescription-area"
-                  maxLength={100}
-                  value={area}
+                <div className={styles.dropzoneBox}>
+                  {uploadedPhoto ? (
+                    <div className={styles.preview}>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- local data URL preview */}
+                      <img src={uploadedPhoto} alt="Uploaded prescription preview" />
+                    </div>
+                  ) : (
+                    <p className={styles.dropzoneHint}>
+                      JPEG, PNG or WebP · Up to 5 MB
+                    </p>
+                  )}
+                  <div className={styles.fileRow}>
+                    <label className={`${styles.fileLabel} ${styles.fileLabelPrimary}`}>
+                      <FileUp size={17} aria-hidden />{" "}
+                      {uploadedPhoto ? "Replace photo" : "Upload prescription"}
+                      <input
+                        ref={fileInput}
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        disabled={!!busy}
+                        onChange={(e) => {
+                          void readPhoto(e.target.files?.[0]);
+                          e.target.value = "";
+                        }}
+                      />
+                    </label>
+                    <label className={styles.fileLabel}>
+                      <Camera size={17} aria-hidden /> Take photo
+                      <input
+                        ref={cameraInput}
+                        type="file"
+                        accept="image/*"
+                        capture="environment"
+                        disabled={!!busy}
+                        onChange={(e) => {
+                          void readPhoto(e.target.files?.[0]);
+                          e.target.value = "";
+                        }}
+                      />
+                    </label>
+                  </div>
+                </div>
+                <div className={styles.privacy}>
+                  <p className={styles.privacyLine}>
+                    <ShieldCheck size={14} aria-hidden />
+                    <span>Crop personal details. Photos stay private unless you attach a referral.</span>
+                  </p>
+                  <details className={styles.privacyDetails}>
+                    <summary>
+                      Privacy &amp; KDPA 2019 details
+                      <ChevronDown size={14} aria-hidden className={styles.chevron} />
+                    </summary>
+                    <p>
+                      Photo reading uses our AI provider. You review the extracted names before
+                      searching, and your photo isn&apos;t shared with pharmacies unless you attach it
+                      to a referral (protected under Kenya&apos;s Data Protection Act 2019).
+                    </p>
+                  </details>
+                </div>
+                {!showTypeForm && (
+                  <button
+                    type="button"
+                    className={styles.typeToggle}
+                    onClick={() => {
+                      setShowTypeForm(true);
+                      requestAnimationFrame(() => namesInput.current?.focus());
+                    }}
+                  >
+                    or type names instead <ChevronDown size={15} aria-hidden />
+                  </button>
+                )}
+              </section>
+              <form
+                className={`${styles.form} ${showTypeForm ? styles.formExpanded : styles.formRail}`}
+                onSubmit={search}
+              >
+                <div className={styles.formHeader}>
+                  <div>
+                    <p className={styles.kicker}>
+                      {mode === "refill" ? "Know the name? Type it" : "Or type names"}
+                    </p>
+                    <h2>
+                      {mode === "refill"
+                        ? "What do you need to refill?"
+                        : "Enter medicines"}
+                    </h2>
+                  </div>
+                  {showTypeForm && mode !== "refill" && (
+                    <button
+                      type="button"
+                      className={styles.hideToggle}
+                      onClick={() => setShowTypeForm(false)}
+                    >
+                      Hide
+                    </button>
+                  )}
+                </div>
+                <p>
+                  Type names manually or review text read from your photo.
+                </p>
+                <label htmlFor="prescription-names">
+                  Medicine names & strengths <span>One per line · up to 12</span>
+                </label>
+                <textarea
+                  id="prescription-names"
+                  ref={namesInput}
+                  value={names}
                   disabled={!!busy}
+                  required
+                  maxLength={1500}
+                  rows={5}
                   onChange={(e) => {
-                    setArea(e.target.value);
+                    setNames(e.target.value);
                     setResults(null);
                   }}
-                  placeholder="Check across all areas"
+                  placeholder={
+                    "e.g. Metformin 500mg\nInclude strength as prescribed"
+                  }
                 />
-              </div>
-              <button
-                type="submit"
-                disabled={!!busy}
-                className={styles.primary}
-              >
-                {busy ? (
-                  <Loader2 className="animate-spin" size={17} aria-hidden />
-                ) : (
-                  <Search size={17} aria-hidden />
-                )}
-                {busy === "reading"
-                  ? "Reading your photo…"
-                  : busy === "searching"
-                    ? "Checking availability…"
-                    : "Find available medicines"}
-                <ArrowRight size={16} aria-hidden />
-              </button>
-            </form>
-          </div>
+                <label htmlFor="prescription-area">
+                  Town or county <span>Optional</span>
+                </label>
+                <div className={styles.location}>
+                  <MapPin size={16} aria-hidden />
+                  <input
+                    id="prescription-area"
+                    maxLength={100}
+                    value={area}
+                    disabled={!!busy}
+                    onChange={(e) => {
+                      setArea(e.target.value);
+                      setResults(null);
+                    }}
+                    placeholder="Check across all areas"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={!!busy}
+                  className={styles.primary}
+                >
+                  {busy ? (
+                    <Loader2 className="animate-spin" size={17} aria-hidden />
+                  ) : (
+                    <Search size={17} aria-hidden />
+                  )}
+                  {busy === "reading"
+                    ? "Reading your photo…"
+                    : busy === "searching"
+                      ? "Checking availability…"
+                      : "Find available medicines"}
+                  <ArrowRight size={16} aria-hidden />
+                </button>
+              </form>
+            </div>
+          </EditorialReveal>
           {feedback && (
             <UploadFeedback
               feedback={feedback}
@@ -649,7 +718,10 @@ export default function PrescriptionFinder({
                     <button
                       type="button"
                       className={pageStyles.primary}
-                      onClick={() => namesInput.current?.focus()}
+                      onClick={() => {
+                        setShowTypeForm(true);
+                        requestAnimationFrame(() => namesInput.current?.focus());
+                      }}
                     >
                       Edit names <ArrowRight size={16} aria-hidden />
                     </button>
@@ -743,8 +815,8 @@ export default function PrescriptionFinder({
                   </h4>
                   <p className="mt-1 text-sm text-[var(--text-secondary)]">
                     {uploadedPhoto
-                      ? "We’ll include the photo you uploaded. The pharmacy can read the names, check back-office stock, or clarify with your doctor."
-                      : "Verified pharmacies can check back-office inventory, source from certified distributors, or clarify with your doctor."}
+                      ? "Your photo goes with this request for pharmacist review."
+                      : "Verified pharmacists check back-office stock or confirm with your doctor."}
                   </p>
                 </div>
               </div>

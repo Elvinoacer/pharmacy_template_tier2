@@ -202,7 +202,7 @@ export default function LandingMobileActionBar() {
       data-mobile-care-dock="true"
       aria-label="Browse Afyvia"
       aria-hidden={!visible}
-      className={`fixed inset-x-2 z-50 grid grid-cols-5 gap-1 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] p-1.5 shadow-[var(--elev-3)] transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none lg:hidden ${
+      className={`fixed inset-x-2 z-50 grid grid-cols-5 gap-1 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/95 p-1.5 shadow-[var(--elev-3)] backdrop-blur-md transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none lg:hidden ${
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-[calc(100%+1rem)] opacity-0"
@@ -219,13 +219,13 @@ export default function LandingMobileActionBar() {
             href={action.href}
             aria-current={active ? "page" : undefined}
             tabIndex={visible ? undefined : -1}
-            className={`group relative flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[11px] font-semibold leading-tight transition-[transform,background-color,color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-surface-elevated)] ${
+            className={`group relative flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[11px] font-semibold leading-tight transition-[transform,background-color,color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus,var(--brand-primary))] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-surface-elevated)] ${
               active
                 ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)]"
             }`}
           >
-            <Icon className="h-[1.15rem] w-[1.15rem] shrink-0" strokeWidth={2} aria-hidden="true" />
+            <Icon className="h-[1.15rem] w-[1.15rem] shrink-0" strokeWidth={1.9} aria-hidden="true" />
             <span className="max-w-full truncate">{action.label}</span>
           </Link>
         );

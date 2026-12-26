@@ -41,12 +41,12 @@
   width: 100%;
   justify-content: center;
 }
-:global(html[data-theme="dark"]) .detail :global(.text-teal-800) { color: #5eead4; }
-:global(html[data-theme="dark"]) .detail :global(.text-blue-800) { color: #93c5fd; }
-:global(html[data-theme="dark"]) .detail :global(.text-amber-900) { color: #fcd34d; }
+:global(html[data-theme="dark"]) .detail :global([class*="text-teal-"]) { color: var(--brand-primary); }
+:global(html[data-theme="dark"]) .detail :global(.text-blue-800) { color: var(--status-info); }
+:global(html[data-theme="dark"]) .detail :global(.text-amber-900) { color: var(--status-warning); }
 :global(html[data-theme="dark"]) .detail :global(.text-emerald-800),
-:global(html[data-theme="dark"]) .detail :global(.text-emerald-900) { color: #6ee7b7; }
-:global(html[data-theme="dark"]) .detail :global(.text-slate-600) { color: #cbd5e1; }
+:global(html[data-theme="dark"]) .detail :global(.text-emerald-900) { color: var(--status-success); }
+:global(html[data-theme="dark"]) .detail :global(.text-slate-600) { color: var(--text-secondary); }
 @media (min-width: 640px) {
   .detail :global(section.admin-card.flex ul[role="log"]) {
     min-height: 360px;

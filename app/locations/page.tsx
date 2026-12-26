@@ -1,5 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, MapPin } from "lucide-react";
+import { PageHead } from "@/app/components/listing/pieces";
+import listStyles from "@/app/components/listing/listing.module.css";
+import { EditorialReveal } from "@/app/components/motion";
 import { listDiscoveryLocations } from "@/app/lib/services/local-discovery";
 import { locationPath } from "@/app/lib/seo";
 
@@ -12,61 +16,76 @@ export const metadata = {
 };
 export default async function LocationsPage() {
   const cities = await listDiscoveryLocations();
-  return <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-[var(--public-header-offset)]">
-    <header className="page-hero-glass">
-      <h1 className="text-3xl font-semibold">Find care by location</h1>
-      <p className="my-4 text-[var(--muted)]">
-        Explore towns with verified pharmacies on Afyvia. Pick a town to see its
-        pharmacies, medicines and services. Allow location while browsing{" "}
-        <Link href="/pharmacies" className="font-semibold text-[var(--brand)] underline-offset-4 hover:underline">
-          in the directory
-        </Link>{" "}
-        to sort by distance.
-      </p>
-    </header>
+  return <div className="mx-auto w-full max-w-6xl overflow-x-clip px-4 pb-16 pt-[var(--public-header-offset)] sm:px-6">
+    <PageHead
+      kicker="By town"
+      title="Locations"
+      lede="Pick a town to see verified pharmacies, live stock, and services."
+      aside={
+        <Link href="/pharmacies" className={listStyles.textLink}>
+          All pharmacies
+        </Link>
+      }
+      media={{
+        src: "/images/studio/partner-pharmacy.webp",
+        alt: "Licensed community pharmacy interior",
+      }}
+    />
 
     {cities.length > 0 ? (
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <EditorialReveal className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {cities.map((city) => (
           <Link
-            className="care-glass group flex min-h-20 items-center justify-between gap-3 rounded-2xl p-5 transition hover:border-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+            className="group flex min-h-20 items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] transition hover:-translate-y-0.5 hover:border-[var(--brand-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
             key={city}
             href={locationPath(city)}
           >
             <span className="flex min-w-0 items-center gap-3">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[var(--radius-md)] bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                 <MapPin className="h-5 w-5" aria-hidden />
               </span>
               <span className="min-w-0">
-                <strong className="block text-base font-semibold text-[var(--foreground)]">{city}</strong>
-                <span className="mt-0.5 block text-sm text-[var(--muted)]">
+                <strong className="block text-base font-semibold text-[var(--text-primary)]">{city}</strong>
+                <span className="mt-0.5 block text-sm text-[var(--text-secondary)]">
                   Pharmacies, medicines & services
                 </span>
               </span>
             </span>
-            <ArrowRight className="h-4 w-4 shrink-0 text-[var(--brand)] transition group-hover:translate-x-0.5" aria-hidden />
+            <ArrowRight className="h-4 w-4 shrink-0 text-[var(--brand-primary)] transition group-hover:translate-x-0.5" aria-hidden />
           </Link>
         ))}
-      </div>
+      </EditorialReveal>
     ) : (
-      <div className="care-glass mt-5 rounded-2xl p-8 text-center">
-        <p className="text-base font-semibold text-[var(--foreground)]">No locations published yet</p>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--muted)]">
-          Local listings appear as verified pharmacies publish their locations. In the
-          meantime, you can browse every pharmacy in the directory.
-        </p>
-        <Link href="/pharmacies" className="btn-primary mt-4 inline-flex min-h-11 items-center">
-          Browse all pharmacies
-        </Link>
-      </div>
+      <EditorialReveal className="mt-6 overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]">
+        <div className="grid items-center gap-6 p-6 sm:grid-cols-[minmax(0,1fr)_260px] sm:p-8">
+          <div className="text-left">
+            <p className="text-base font-semibold text-[var(--text-primary)]">No locations published yet</p>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
+              Local listings appear as verified pharmacies publish their locations. Browse every pharmacy in the directory meanwhile.
+            </p>
+            <Link href="/pharmacies" className="btn-primary mt-5 inline-flex min-h-11 items-center">
+              Browse all pharmacies
+            </Link>
+          </div>
+          <div className="afyvia-media-plate relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]">
+            <Image
+              src="/images/studio/partner-pharmacy.webp"
+              alt="Licensed community pharmacy interior"
+              fill
+              sizes="260px"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </EditorialReveal>
     )}
 
-    <p className="mt-8 text-sm">
-      <Link href="/pharmacies" className="font-semibold text-[var(--brand)] underline-offset-4 hover:underline">
+    <p className="mt-8 text-sm text-[var(--text-secondary)]">
+      <Link href="/pharmacies" className="font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline">
         Browse all pharmacies
       </Link>
-      <span className="mx-2 text-[var(--muted-2)]" aria-hidden>·</span>
-      <Link href="/for-pharmacies" className="font-semibold text-[var(--brand)] underline-offset-4 hover:underline">
+      <span className="mx-2 text-[var(--text-tertiary)]" aria-hidden>·</span>
+      <Link href="/for-pharmacies" className="font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline">
         Add your pharmacy to Afyvia
       </Link>
     </p>

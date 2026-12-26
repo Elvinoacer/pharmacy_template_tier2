@@ -42,11 +42,11 @@ export default async function PortalPreventivePage() {
       }
     >
       {data.counselling.length === 0 ? (
-        <div className="min-w-0 rounded-2xl border border-[#e3ebe6] bg-white p-4 text-base leading-relaxed text-[#5a6b62] dark:border-white/10 dark:bg-white/[0.035] dark:text-slate-400 sm:p-6 lg:p-8">
+        <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-white p-4 text-base leading-relaxed text-[var(--text-secondary)] dark:border-white/10 dark:bg-white/[0.035] dark:text-slate-400 sm:p-6 lg:p-8">
           No counselling sessions yet.{" "}
           <Link
             href={shopBase ? `${shopBase}/preventive` : "/preventive"}
-            className="inline-flex min-h-11 items-center font-semibold text-teal-800 underline-offset-4 hover:underline dark:text-teal-300"
+            className="inline-flex min-h-11 items-center font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline"
           >
             Request one
           </Link>
@@ -57,17 +57,17 @@ export default async function PortalPreventivePage() {
           {data.counselling.map((c) => (
             <li
               key={c.id}
-              className="min-w-0 rounded-2xl border border-[#e3ebe6] bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/[0.035] sm:p-5"
+              className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/[0.035] sm:p-5"
             >
-              <p className="break-words text-sm font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">{c.status}</p>
-              <h2 className="mt-1 break-words font-semibold text-[#0c1a14] dark:text-slate-100">
+              <p className="break-words text-sm font-bold uppercase tracking-wider text-[var(--brand-primary)]">{c.status}</p>
+              <h2 className="mt-1 break-words font-semibold text-[var(--text-primary)] dark:text-slate-100">
                 {COUNSELLING_TOPICS.find((t) => t.slug === c.topic)?.title || c.topic}
               </h2>
-              <p className="mt-1 break-words text-sm leading-relaxed text-[#5a6b62] dark:text-slate-400">
+              <p className="mt-1 break-words text-sm leading-relaxed text-[var(--text-secondary)] dark:text-slate-400">
                 {c.preferredDate || new Date(c.createdAt).toLocaleDateString()} · {c.format.replace(/_/g, " ")}
               </p>
               {c.summary && (
-                <p className="mt-3 break-words text-base leading-relaxed text-[#5a6b62] dark:text-slate-300">{c.summary}</p>
+                <p className="mt-3 break-words text-base leading-relaxed text-[var(--text-secondary)] dark:text-slate-300">{c.summary}</p>
               )}
             </li>
           ))}

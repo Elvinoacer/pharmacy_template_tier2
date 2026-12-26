@@ -1,15 +1,25 @@
-/* Public chrome styling — Clinical Daylight & Calm Slate.
+/* Public chrome styling — Alabaster & Midnight Sapphire / Architectural Obsidian.
    Uses canonical semantic tokens directly with zero [class~=...] overrides. */
 
 .publicChrome :global(#site-footer footer),
 .landingChrome :global(header) {
   transition:
-    background-color var(--dur-base, 220ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
-    border-color var(--dur-base, 220ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
-    color var(--dur-base, 220ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1));
+    background-color var(--dur-base, 260ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color var(--dur-base, 260ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
+    color var(--dur-base, 260ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .publicChrome :global(header [data-care-header-surface]) {
+  background-color: var(--bg-surface);
+  border-color: color-mix(in srgb, var(--border-subtle) 75%, transparent);
+  box-shadow: none;
+  transition:
+    background-color var(--dur-fast, 180ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color var(--dur-fast, 180ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--dur-fast, 180ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.publicChrome :global(header [data-care-header-surface][data-scrolled="true"]) {
   background-color: var(--bg-surface);
   border-color: var(--border-subtle);
   box-shadow: var(--elev-1);
@@ -22,7 +32,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .publicChrome :global(#site-footer footer),
-  .landingChrome :global(header) {
+  .landingChrome :global(header),
+  .publicChrome :global(header [data-care-header-surface]) {
     transition-duration: 0.01ms !important;
   }
 }

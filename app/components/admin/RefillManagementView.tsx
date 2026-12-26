@@ -231,7 +231,7 @@ export function RefillManagementView({
         <button
           type="button"
           onClick={() => setShowNewRefillModal(true)}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-110 active:scale-95 sm:w-auto"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-[var(--brand-primary-hover)] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-110 active:scale-95 sm:w-auto"
         >
           <Plus className="h-4 w-4" /> Record Inbound Refill
         </button>
@@ -299,7 +299,7 @@ export function RefillManagementView({
                     <button
                       type="button"
                       onClick={() => setReviewCockpitId(r.id)}
-                      className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-110 active:scale-[0.98]"
+                      className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-[var(--brand-primary-hover)] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-110 active:scale-[0.98]"
                     >
                       <ShieldAlert className="h-4 w-4" /> Review refill request
                     </button>

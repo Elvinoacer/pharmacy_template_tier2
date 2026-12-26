@@ -20,7 +20,6 @@ import {
   Megaphone,
   MessageCircle,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 
 const fieldClass =
@@ -148,7 +147,7 @@ export function PreventiveHealthHub({
                 <ul className="mt-3 space-y-1.5 text-xs text-[var(--text-secondary)]">
                   {selected.goals.map((g) => (
                     <li key={g} className="flex gap-2">
-                      <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" /> {g}
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" /> {g}
                     </li>
                   ))}
                 </ul>

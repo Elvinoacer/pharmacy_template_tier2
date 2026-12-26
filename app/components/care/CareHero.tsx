@@ -23,13 +23,30 @@ export default function CareHero({
   title,
   accent,
   description,
+  imageSrc,
+  imageAlt = "",
+  caption,
 }: {
   section: CareSection;
   eyebrow: string;
   title: string;
   accent: string;
   description: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  caption?: string;
 }) {
+  const resolvedSrc =
+    imageSrc ??
+    (section === "services"
+      ? "/images/studio/hero-apothecary.webp"
+      : "/images/studio/story-rx-verify.webp");
+  const resolvedCaption =
+    caption ??
+    (section === "services"
+      ? "PPB-licensed clinics & vaccines"
+      : "Live stock, verified KES prices");
+
   return (
     <section className={styles.hero}>
       <div className={styles.heroCopy}>
@@ -60,12 +77,8 @@ export default function CareHero({
       <figure className={styles.heroPhoto}>
         <div className={styles.heroImageFrame}>
           <Image
-            src={
-              section === "services"
-                ? "/images/care/editorial-pharmacy.png"
-                : "/images/care/medicine-still-life.png"
-            }
-            alt=""
+            src={resolvedSrc}
+            alt={imageAlt}
             fill
             priority
             sizes="(max-width: 700px) 100vw, 42vw"
@@ -74,11 +87,7 @@ export default function CareHero({
         </div>
         <figcaption className={styles.photoGlass}>
           <ShieldCheck size={16} className={styles.captionIcon} aria-hidden="true" />
-          <span>
-            {section === "services"
-              ? "Screenings, vaccinations, and consultations at PPB-licensed pharmacies."
-              : "Live stock and clear KES prices across verified local pharmacies."}
-          </span>
+          <span>{resolvedCaption}</span>
         </figcaption>
       </figure>
     </section>

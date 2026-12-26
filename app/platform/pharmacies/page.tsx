@@ -157,19 +157,19 @@ export default async function PharmaciesAdminPage({
           <Link
             key={pharmacy.id}
             href={`/platform/pharmacies/${pharmacy.id}`}
-            className="group min-w-0 rounded-2xl border border-[#dce7e1] bg-white p-4 shadow-sm transition duration-150 hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md active:translate-y-0 dark:border-white/10 dark:bg-white/[0.035] dark:shadow-none dark:hover:border-teal-300/25 dark:hover:bg-white/[0.05] sm:p-4.5"
+            className="group min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-white p-4 shadow-sm transition duration-150 hover:-translate-y-0.5 hover:border-[var(--brand-primary)]/40 hover:shadow-md active:translate-y-0 dark:border-white/10 dark:bg-white/[0.035] dark:shadow-none dark:hover:border-[var(--brand-primary)]/40 dark:hover:bg-white/[0.05] sm:p-4.5"
           >
             <div className="flex min-w-0 items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="truncate font-semibold text-[#17231d] dark:text-white">{pharmacy.name}</p>
-                <p className="mt-1 break-all text-xs text-[#718078] dark:text-teal-100/50">/p/{pharmacy.slug}</p>
+                <p className="truncate font-semibold text-[var(--text-primary)] dark:text-white">{pharmacy.name}</p>
+                <p className="mt-1 break-all text-xs text-[var(--text-tertiary)] dark:text-[var(--text-tertiary)]">/p/{pharmacy.slug}</p>
               </div>
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f3f7f4] text-[#708078] transition group-hover:bg-teal-50 group-hover:text-teal-700 dark:bg-white/5 dark:text-teal-100/50 dark:group-hover:bg-teal-300/10 dark:group-hover:text-teal-200">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface-subtle)] text-[#708078] transition group-hover:bg-[var(--brand-soft)] group-hover:text-[var(--brand-primary-hover)] dark:bg-white/5 dark:text-[var(--text-tertiary)] dark:group-hover:bg-[var(--brand-soft-strong)] dark:group-hover:text-[var(--brand-primary-hover)]">
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </span>
             </div>
 
-            <div className="mt-3 flex min-w-0 items-center gap-1.5 text-xs text-[#66766d] dark:text-teal-100/60">
+            <div className="mt-3 flex min-w-0 items-center gap-1.5 text-xs text-[#66766d] dark:text-[var(--text-tertiary)]/60">
               <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
               <span className="truncate">
                 {[pharmacy.city, pharmacy.county].filter(Boolean).join(", ") || "No location recorded"}
@@ -200,12 +200,12 @@ export default async function PharmaciesAdminPage({
         ))}
 
         {rows.length === 0 && (
-          <div className="lg:col-span-2 rounded-2xl border border-dashed border-[#cfdcd4] bg-white px-4 py-12 text-center dark:border-white/15 dark:bg-white/[0.025]">
-            <Store className="mx-auto h-6 w-6 text-[#839088] dark:text-teal-100/40" aria-hidden />
-            <p className="mt-3 text-sm font-medium text-[#53645a] dark:text-teal-100/70">No tenants match this search.</p>
+          <div className="lg:col-span-2 rounded-2xl border border-dashed border-[var(--border-subtle)] bg-white px-4 py-12 text-center dark:border-white/15 dark:bg-white/[0.025]">
+            <Store className="mx-auto h-6 w-6 text-[#839088] dark:text-[var(--text-tertiary)]" aria-hidden />
+            <p className="mt-3 text-sm font-medium text-[#53645a] dark:text-[var(--text-tertiary)]/70">No tenants match this search.</p>
             <Link
               href="/platform/pharmacies"
-              className="mt-3 inline-flex min-h-10 items-center rounded-xl px-3 text-xs font-semibold text-teal-700 hover:bg-teal-50 dark:text-teal-200 dark:hover:bg-teal-300/10"
+              className="mt-3 inline-flex min-h-10 items-center rounded-xl px-3 text-xs font-semibold text-[var(--brand-primary)] hover:bg-[var(--brand-soft)] dark:text-[var(--brand-primary)] dark:hover:bg-[var(--brand-soft)]"
             >
               Reset filters
             </Link>

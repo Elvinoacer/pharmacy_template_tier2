@@ -4,7 +4,7 @@ import { prisma } from "@/app/lib/db";
 import { AdminPanel, AdminEmptyState } from "@/app/components/admin/AdminUI";
 import { AdminShell } from "@/app/components/admin/AdminShell";
 import { formatDateTime } from "@/app/lib/time";
-import { Brain, AlertCircle, Mail, Phone, Clock, ChevronDown, User, Zap, Activity, Sparkles, ArrowRight } from "lucide-react";
+import { Brain, AlertCircle, Mail, Phone, Clock, ChevronDown, User, Zap, Activity, ShieldCheck, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = { title: "AI Escalations" };
@@ -47,7 +47,7 @@ export default async function AdminAiEscalationsPage() {
     <AdminShell
       user={user}
       title="AI review queue"
-      subtitle="Handle clinical escalations first, then review adherence risks that need human judgement."
+      subtitle="Handle clinical escalations first, then review adherence risks."
       actions={
         <Link href="/admin/adherence" className="btn-admin min-h-11 w-full justify-center sm:w-auto">
           <Activity className="h-4 w-4" /> Adherence follow-up
@@ -61,7 +61,7 @@ export default async function AdminAiEscalationsPage() {
             <p className="mt-1 text-2xl font-bold text-amber-600">{conversations.length}</p>
           </div>
           <div className="admin-stat p-4 sm:p-4">
-            <div className="flex items-start justify-between gap-2"><p className="text-sm font-semibold uppercase leading-4 tracking-wide admin-muted sm:text-sm">Total AI convos</p><Sparkles className="h-4 w-4 shrink-0 admin-accent-text" /></div>
+            <div className="flex items-start justify-between gap-2"><p className="text-sm font-semibold uppercase leading-4 tracking-wide admin-muted sm:text-sm">Total AI convos</p><Brain className="h-4 w-4 shrink-0 admin-accent-text" /></div>
             <p className="mt-1 text-2xl font-bold admin-text">{aiStats._count}</p>
           </div>
           <div className="admin-stat p-4 sm:p-4">
@@ -77,8 +77,8 @@ export default async function AdminAiEscalationsPage() {
         {adherenceAlerts.length > 0 && (
           <AdminPanel
             title="Adherence alerts"
-            description="Patients below 70% adherence in the last 14 days. Review these before lower-risk AI conversations."
-            action={<span className="inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-full border border-[var(--admin-border)] bg-[var(--admin-accent-soft)] px-3 text-sm font-semibold admin-accent-text sm:w-auto"><Sparkles className="h-3 w-3" /> AI-assisted triage</span>}
+            description="Patients below 70% adherence in the last 14 days."
+            action={<span className="inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-full border border-[var(--admin-border)] bg-[var(--admin-accent-soft)] px-3 text-sm font-semibold admin-accent-text sm:w-auto"><ShieldCheck className="h-3 w-3" /> AI-assisted triage</span>}
           >
             <ul className="space-y-3">
               {adherenceAlerts.map(({ prescription, rate, logCount }) => (

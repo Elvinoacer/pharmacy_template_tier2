@@ -116,7 +116,7 @@ export default async function CaregiverPatientDetailPage({
       actions={
         <Link
           href="/caregiver/patients"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#e6f4ef] px-3 py-1.5 text-sm font-semibold text-[#0d6e5a] transition hover:bg-[#d5efe6]"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-soft)] px-3 py-1.5 text-sm font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft-strong)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> All patients
         </Link>
@@ -157,31 +157,31 @@ export default async function CaregiverPatientDetailPage({
       {/* Today's doses */}
       <section className="mt-5 card-premium p-4 sm:mt-6 sm:p-5 lg:p-6">
         <div className="mb-4 flex flex-col items-stretch gap-2 sm:flex-row sm:items-start sm:justify-between">
-          <h2 className="flex items-center gap-2 text-base font-semibold text-[#0c1a14]">
-            <CalendarDays className="h-4 w-4 text-[#0d6e5a]" /> Today's doses
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--text-primary)]">
+            <CalendarDays className="h-4 w-4 text-[var(--brand-primary)]" /> Today's doses
           </h2>
           {!link.canLogAdherence && (
-            <span className="text-sm font-semibold text-[#8a9a92]">Read-only — patient has not granted adherence permission</span>
+            <span className="text-sm font-semibold text-[var(--text-tertiary)]">Read-only — patient has not granted adherence permission</span>
           )}
         </div>
         {todaysDoses.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#e3ebe6] px-4 py-6 text-center">
-            <Check className="mx-auto h-8 w-8 text-[#8a9a92]" />
-            <p className="mt-1 text-sm text-[#5a6b62]">No scheduled doses for today.</p>
+          <div className="rounded-xl border border-dashed border-[var(--border-subtle)] px-4 py-6 text-center">
+            <Check className="mx-auto h-8 w-8 text-[var(--text-tertiary)]" />
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">No scheduled doses for today.</p>
           </div>
         ) : (
           <ul className="space-y-2">
             {todaysDoses.map((d) => (
               <li
                 key={d.scheduleId}
-                className="flex min-w-0 flex-col items-stretch gap-3 rounded-xl bg-[#f4f7f4] px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4"
+                className="flex min-w-0 flex-col items-stretch gap-3 rounded-xl bg-[var(--bg-surface-subtle)] px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#0c1a14]">
+                  <p className="text-sm font-semibold text-[var(--text-primary)]">
                     {d.medicineName}
-                    {d.label ? <span className="ml-1 text-[#8a9a92]">· {d.label}</span> : null}
+                    {d.label ? <span className="ml-1 text-[var(--text-tertiary)]">· {d.label}</span> : null}
                   </p>
-                  <p className="text-sm text-[#5a6b62]">
+                  <p className="text-sm text-[var(--text-secondary)]">
                     {d.timeOfDay}
                     {d.dosage ? ` · ${d.dosage}` : ""}
                     {d.doseLog ? ` · already logged as ${d.doseLog.status}` : ""}
@@ -216,22 +216,22 @@ export default async function CaregiverPatientDetailPage({
 
       {/* Medications + schedules */}
       <section className="mt-5 card-premium p-4 sm:mt-6 sm:p-5 lg:p-6">
-        <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-[#0c1a14]">
-          <FileText className="h-4 w-4 text-[#0d6e5a]" /> Active medications
+        <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-[var(--text-primary)]">
+          <FileText className="h-4 w-4 text-[var(--brand-primary)]" /> Active medications
         </h2>
         {patient.prescriptions.length === 0 ? (
-          <p className="text-sm text-[#5a6b62]">No active prescriptions on file.</p>
+          <p className="text-sm text-[var(--text-secondary)]">No active prescriptions on file.</p>
         ) : (
           <ul className="space-y-3">
             {patient.prescriptions.map((p) => {
               const schedule = scheduleMap.get(p.id) ?? [];
               const rxStats = perRx.find((s) => s.prescriptionId === p.id);
               return (
-                <li key={p.id} className="rounded-xl border border-[#e3ebe6] bg-[#fafbfa] p-4">
+                <li key={p.id} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
                   <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#0c1a14]">{p.medicineName}</p>
-                      <p className="text-sm text-[#5a6b62]">
+                      <p className="text-sm font-semibold text-[var(--text-primary)]">{p.medicineName}</p>
+                      <p className="text-sm text-[var(--text-secondary)]">
                         {p.dosage || "—"}
                         {p.refillsRemaining != null ? ` · ${p.refillsRemaining} refills left` : ""}
                         {p.nextRefillDue ? ` · due ${formatDate(p.nextRefillDue)}` : ""}
@@ -242,7 +242,7 @@ export default async function CaregiverPatientDetailPage({
                           {schedule.map((s) => (
                             <span
                               key={s.id}
-                              className="inline-flex items-center gap-1 rounded-full bg-[#e6f4ef] px-2 py-0.5 text-sm font-medium text-[#0d6e5a]"
+                              className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-sm font-medium text-[var(--brand-primary)]"
                             >
                               <Clock className="h-2.5 w-2.5" />
                               {s.timeOfDay}
@@ -257,7 +257,7 @@ export default async function CaregiverPatientDetailPage({
                         <span
                           className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-sm font-semibold ${
                             rxStats.adherenceRate >= 80
-                              ? "bg-emerald-100 text-emerald-700"
+                              ? "bg-[var(--status-success-soft)] text-[var(--status-success)]"
                               : rxStats.adherenceRate >= 60
                                 ? "bg-amber-100 text-amber-700"
                                 : "bg-rose-100 text-rose-700"
@@ -269,7 +269,7 @@ export default async function CaregiverPatientDetailPage({
                       {link.canRequestRefills && (p.refillsRemaining ?? 0) > 0 && (
                         <Link
                           href={`/caregiver/refills/new?customerId=${customerId}&prescriptionId=${p.id}`}
-                          className="inline-flex items-center gap-1 rounded-full bg-[#0d6e5a] px-3 py-1 text-sm font-semibold text-white hover:bg-[#084c3f]"
+                          className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-primary)] px-3 py-1 text-sm font-semibold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]"
                         >
                           <Plus className="h-3 w-3" /> Request refill
                         </Link>
@@ -286,18 +286,18 @@ export default async function CaregiverPatientDetailPage({
       {/* Active refills + reminders + pickups */}
       <div className="mt-5 grid grid-cols-1 gap-4 sm:mt-6 sm:grid-cols-2 lg:grid-cols-3">
         <section className="card-premium min-w-0 p-4 sm:p-5">
-          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#0c1a14]">
-            <Pill className="h-4 w-4 text-[#0d6e5a]" /> Refill requests
+          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+            <Pill className="h-4 w-4 text-[var(--brand-primary)]" /> Refill requests
           </h2>
           {refillRequests.length === 0 ? (
-            <p className="text-sm text-[#5a6b62]">None in progress.</p>
+            <p className="text-sm text-[var(--text-secondary)]">None in progress.</p>
           ) : (
             <ul className="space-y-1.5">
               {refillRequests.map((r) => (
-                <li key={r.id} className="rounded-lg bg-[#f4f7f4] px-3 py-2 text-sm">
-                  <span className="font-semibold text-[#0c1a14]">{r.medicineName}</span>
-                  <span className="ml-2 capitalize text-[#5a6b62]">{r.status.replace(/_/g, " ")}</span>
-                  <span className="block text-sm text-[#8a9a92]">{formatDate(r.createdAt)}</span>
+                <li key={r.id} className="rounded-lg bg-[var(--bg-surface-subtle)] px-3 py-2 text-sm">
+                  <span className="font-semibold text-[var(--text-primary)]">{r.medicineName}</span>
+                  <span className="ml-2 capitalize text-[var(--text-secondary)]">{r.status.replace(/_/g, " ")}</span>
+                  <span className="block text-sm text-[var(--text-tertiary)]">{formatDate(r.createdAt)}</span>
                 </li>
               ))}
             </ul>
@@ -305,37 +305,37 @@ export default async function CaregiverPatientDetailPage({
         </section>
 
         <section className="card-premium min-w-0 p-4 sm:p-5">
-          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#0c1a14]">
-            <Bell className="h-4 w-4 text-[#0d6e5a]" /> Pickup alerts
+          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+            <Bell className="h-4 w-4 text-[var(--brand-primary)]" /> Pickup alerts
           </h2>
           {readyPickups.length > 0 ? (
             <ul className="space-y-1.5">
               {readyPickups.map((r) => (
                 <li
                   key={r.id}
-                  className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800"
+                  className="rounded-lg border border-[var(--status-success)]/30 bg-[var(--status-success-soft)] px-3 py-2 text-sm text-[var(--status-success)]"
                 >
                   <strong>{r.medicineName}</strong> is ready for pickup.
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-[#5a6b62]">No pickups ready right now.</p>
+            <p className="text-sm text-[var(--text-secondary)]">No pickups ready right now.</p>
           )}
         </section>
 
         <section className="card-premium min-w-0 p-4 sm:p-5">
-          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#0c1a14]">
-            <Clock className="h-4 w-4 text-[#0d6e5a]" /> Upcoming reminders
+          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+            <Clock className="h-4 w-4 text-[var(--brand-primary)]" /> Upcoming reminders
           </h2>
           {reminders.length === 0 ? (
-            <p className="text-sm text-[#5a6b62]">No upcoming reminders.</p>
+            <p className="text-sm text-[var(--text-secondary)]">No upcoming reminders.</p>
           ) : (
             <ul className="space-y-1.5">
               {reminders.map((r) => (
-                <li key={r.id} className="rounded-lg bg-[#f4f7f4] px-3 py-2 text-sm">
-                  <p className="font-medium text-[#0c1a14]">{r.title}</p>
-                  <p className="text-sm text-[#5a6b62]">{formatDateTime(r.scheduledFor)}</p>
+                <li key={r.id} className="rounded-lg bg-[var(--bg-surface-subtle)] px-3 py-2 text-sm">
+                  <p className="font-medium text-[var(--text-primary)]">{r.title}</p>
+                  <p className="text-sm text-[var(--text-secondary)]">{formatDateTime(r.scheduledFor)}</p>
                 </li>
               ))}
             </ul>
