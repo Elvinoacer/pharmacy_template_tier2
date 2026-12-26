@@ -844,17 +844,19 @@ export function MedicationCalendarView({
 
       {/* ── DOSE NOTE MODAL ── */}
       {activeDoseModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl border border-[#e3ebe6] bg-white p-4 shadow-2xl sm:p-6">
-            <div className="flex items-center justify-between">
-              <h3 className="font-bold text-base text-[#0c1a14]">
-                Dose Log Note: {activeDoseModal.medicineName}
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4">
+          <div className="w-full max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-5 shadow-[var(--elev-3)] sm:p-6">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-base font-bold text-[var(--text-primary)]">
+                Dose log note: {activeDoseModal.medicineName}
               </h3>
               <button
+                type="button"
                 onClick={() => setActiveDoseModal(null)}
-                className="rounded-full p-1 text-[#8a9a92] hover:bg-black/5"
+                aria-label="Close modal"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)]"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden />
               </button>
             </div>
 

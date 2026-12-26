@@ -241,7 +241,7 @@ export function BarcodeScanFlow() {
           <div className="relative mt-4 overflow-hidden rounded-2xl border border-white/10 bg-black shadow-inner">
             <video ref={videoRef} className="aspect-[4/3] max-h-[28rem] w-full object-cover sm:aspect-video" playsInline muted />
             <div className="pointer-events-none absolute inset-x-[12%] top-1/2 h-20 -translate-y-1/2 rounded-xl border-2 border-white/70 shadow-[0_0_0_999px_rgba(0,0,0,0.18)]" />
-            <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-black/70 p-2.5 text-sm font-medium text-white backdrop-blur-sm">
+            <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-[#06120e]/90 p-2.5 text-sm font-medium text-white">
               {scanning ? (
                 <>
                   <span className="typing-dot" /> Align one barcode inside the frame

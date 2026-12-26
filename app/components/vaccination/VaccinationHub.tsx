@@ -6,9 +6,7 @@ import Link from "next/link";
 import {
   ShieldCheck,
   Syringe,
-  Plane,
   CalendarCheck,
-  BookOpen,
   AlertTriangle,
   CheckCircle2,
   Info,
@@ -99,25 +97,25 @@ export function VaccinationHub({
           return (
             <div
               key={s.label}
-              className="liquid-glass care-glass rounded-2xl border border-[var(--public-health-ui-border)] bg-[var(--care-glass)] p-4 shadow-[0_12px_40px_rgba(8,40,32,0.06)] backdrop-blur-xl"
+              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)]"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#0d6e5a] to-[#084c3f] text-white shadow-md">
-                <Icon className="h-5 w-5" />
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <p className="mt-3 text-2xl font-semibold tracking-tight text-[var(--foreground)]">{s.value}</p>
-              <p className="mt-0.5 text-sm font-medium text-[var(--foreground)]">{s.label}</p>
-              <p className="mt-1 text-xs text-[var(--muted)]">{s.hint}</p>
+              <p className="clinical-num mt-3 text-2xl font-semibold tracking-tight text-[var(--text-primary)]">{s.value}</p>
+              <p className="mt-0.5 text-sm font-medium text-[var(--text-primary)]">{s.label}</p>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">{s.hint}</p>
             </div>
           );
         })}
       </div>
 
-      <div className="rounded-3xl border border-amber-200/80 bg-amber-50/80 p-5 sm:p-6">
+      <div className="rounded-2xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] p-5 sm:p-6">
         <div className="flex gap-3">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
-          <div>
-            <p className="text-sm font-semibold text-amber-950">Depends on local authorisation</p>
-            <p className="mt-1 text-sm leading-relaxed text-amber-900/80">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--status-warning)]" aria-hidden="true" />
+          <div className="max-w-[68ch]">
+            <p className="text-sm font-semibold text-[var(--text-primary)]">Depends on local authorisation</p>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
               {policyDisclaimer || DEFAULT_IMMUNIZATION_POLICY.publicDisclaimer}{" "}
               {brand.name} records lot numbers, consent, and immuniser credentials for every dose given on site.
             </p>
@@ -125,7 +123,7 @@ export function VaccinationHub({
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Vaccination sections">
         {(
           [
             ["vaccines", "Vaccines", Syringe],
@@ -137,14 +135,16 @@ export function VaccinationHub({
           <button
             key={id}
             type="button"
+            role="tab"
+            aria-selected={tab === id}
             onClick={() => setTab(id)}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${
               tab === id
-                ? "border border-[var(--brand)] bg-[var(--brand)] text-[var(--background)] shadow-md"
-                : "border border-[var(--public-health-ui-border)] bg-[var(--card)] text-[var(--brand-deep)] hover:bg-[var(--brand-tint)]"
+                ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
             }`}
           >
-            <Icon className="h-4 w-4" />
+            <Icon className="h-4 w-4" aria-hidden="true" />
             {label}
           </button>
         ))}
@@ -164,11 +164,12 @@ export function VaccinationHub({
               <button
                 key={id}
                 type="button"
+                aria-pressed={filter === id}
                 onClick={() => setFilter(id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
+                className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition ${
                   filter === id
-                    ? "border border-[var(--brand)] bg-[var(--brand)] text-[var(--background)]"
-                    : "border border-[var(--public-health-ui-border)] bg-[var(--card)] text-[var(--brand-deep)]"
+                    ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                    : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
                 }`}
               >
                 {label}
@@ -179,58 +180,58 @@ export function VaccinationHub({
             {filtered.map((v) => (
               <article
                 key={v.slug}
-                className="liquid-glass care-glass flex h-full flex-col rounded-3xl border border-[var(--public-health-ui-border)] bg-[var(--care-glass)] p-6 shadow-[0_16px_50px_rgba(8,40,32,0.07)] backdrop-blur-xl transition hover:border-[var(--brand)] hover:shadow-lg"
+                className="flex h-full flex-col rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)] transition hover:border-[var(--border-strong)] hover:shadow-[var(--elev-2)]"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand)]">
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">
                       {VACCINE_CATEGORY_LABELS[v.category as VaccineCategory] || v.category}
                       {v.seasonLabel ? ` · ${v.seasonLabel}` : ""}
                     </p>
                     <h3
-                      className="mt-1 text-xl font-semibold text-[var(--foreground)]"
+                      className="mt-1 text-xl font-semibold text-[var(--text-primary)]"
                       style={{ fontFamily: "var(--font-display), serif" }}
                     >
                       {v.name}
                     </h3>
-                    <p className="mt-1 text-xs text-[var(--muted)]">{v.antigen}</p>
+                    <p className="mt-1 text-xs text-[var(--text-secondary)]">{v.antigen}</p>
                   </div>
                   {v.priceKes != null && v.priceKes > 0 ? (
-                    <span className="shrink-0 rounded-full border border-[var(--public-health-ui-border)] bg-[var(--card)] px-2.5 py-1 text-xs font-bold text-[var(--foreground)]">
-                      KES {v.priceKes.toLocaleString()}
+                    <span className="clinical-num shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-1 text-xs font-bold text-[var(--text-primary)]">
+                      KES {v.priceKes.toLocaleString("en-KE")}
                     </span>
                   ) : v.pharmacyAdministered ? (
-                    <span className="shrink-0 rounded-full border border-emerald-700/60 bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:border-emerald-300/60 dark:text-emerald-100">
+                    <span className="shrink-0 rounded-full bg-[var(--status-success-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-success)]">
                       Campaign / MoH
                     </span>
                   ) : (
-                    <span className="shrink-0 rounded-full border border-[var(--public-health-ui-border)] bg-[var(--card)] px-2.5 py-1 text-xs font-bold text-[var(--muted)]">
+                    <span className="shrink-0 rounded-full bg-[var(--bg-surface-subtle)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]">
                       Info
                     </span>
                   )}
                 </div>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--muted)]">{v.description}</p>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--text-secondary)]">{v.description}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {v.diseasesPrevented.slice(0, 3).map((d) => (
                     <span
                       key={d}
-                      className="rounded-full border border-[var(--public-health-ui-border)] bg-[var(--card)] px-2 py-0.5 text-[11px] text-[var(--brand)]"
+                      className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-secondary)]"
                     >
                       {d}
                     </span>
                   ))}
                 </div>
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap items-center gap-3">
                   <Link
                     href={`/vaccinations/${v.slug}`}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-teal-800"
+                    className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[var(--brand-primary)] hover:underline"
                   >
-                    Vaccine information <ChevronRight className="h-4 w-4" />
+                    Vaccine information <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   {v.bookable && v.pharmacyAdministered && (
                     <Link
                       href={`/vaccinations/book?vaccine=${v.slug}`}
-                      className="btn-primary ml-auto inline-flex text-xs"
+                      className="btn-primary ml-auto min-h-11 px-4 text-xs"
                     >
                       Book this vaccine
                     </Link>
@@ -244,41 +245,42 @@ export function VaccinationHub({
 
       {tab === "schedules" && (
         <section className="grid gap-6 lg:grid-cols-2">
-          <div className="liquid-glass care-glass rounded-3xl border border-[var(--public-health-ui-border)] bg-[var(--care-glass)] p-6 shadow-sm backdrop-blur-xl">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)]">
             <div className="flex items-center gap-2">
-              <Users className="h-5 w-5 text-[var(--brand)]" />
-              <h3 className="text-lg font-semibold text-[var(--foreground)]" style={{ fontFamily: "var(--font-display), serif" }}>
-                Adult & travel schedule
+              <Users className="h-5 w-5 text-[var(--brand-primary)]" aria-hidden="true" />
+              <h3 className="text-lg font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display), serif" }}>
+                Adult &amp; travel schedule
               </h3>
             </div>
             <ul className="mt-4 space-y-4">
               {ADULT_IMMUNIZATION_SCHEDULE.map((row) => (
-                <li key={row.ageOrTrigger} className="border-b border-[var(--public-health-ui-border)] pb-3 last:border-0">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">{row.ageOrTrigger}</p>
-                  <p className="mt-1 text-sm font-medium text-[var(--foreground)]">{row.vaccines.join(" · ")}</p>
-                  <p className="mt-1 text-xs text-[var(--muted)]">{row.note}</p>
+                <li key={row.ageOrTrigger} className="border-b border-[var(--border-subtle)] pb-3 last:border-0">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">{row.ageOrTrigger}</p>
+                  <p className="mt-1 text-sm font-medium text-[var(--text-primary)]">{row.vaccines.join(" · ")}</p>
+                  <p className="mt-1 text-xs text-[var(--text-secondary)]">{row.note}</p>
                 </li>
               ))}
             </ul>
-            <TenantLink href="/vaccinations/schedule" className="mt-4 inline-flex text-sm font-semibold text-[var(--brand)]">
+            <TenantLink href="/vaccinations/schedule" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--brand-primary)] hover:underline">
               Full schedule →
-            </TenantLink>    </div>
-          <div className="liquid-glass care-glass rounded-3xl border border-[var(--public-health-ui-border)] bg-[var(--care-glass)] p-6 shadow-sm backdrop-blur-xl">
+            </TenantLink>
+          </div>
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)]">
             <div className="flex items-center gap-2">
-              <Baby className="h-5 w-5 text-[var(--brand)]" />
-              <h3 className="text-lg font-semibold text-[var(--foreground)]" style={{ fontFamily: "var(--font-display), serif" }}>
+              <Baby className="h-5 w-5 text-[var(--brand-primary)]" aria-hidden="true" />
+              <h3 className="text-lg font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display), serif" }}>
                 KEPI childhood schedule (information)
               </h3>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
+            <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
               Childhood vaccines in Kenya are given at public immunisation / MCH clinics. Bring the mother-child booklet.
               We review overdue doses and refer — we do not replace KEPI.
             </p>
             <ul className="mt-4 space-y-3">
               {KEPI_CHILDHOOD_SCHEDULE.map((row) => (
-                <li key={row.age} className="flex gap-3 text-sm">
-                  <span className="w-28 shrink-0 font-semibold text-[#084c3f]">{row.age}</span>
-                  <span className="text-[var(--public-health-editorial-body)]">{row.vaccines.join(", ")}</span>
+                <li key={row.age} className="flex flex-col gap-1 border-b border-[var(--border-subtle)] pb-2.5 text-sm last:border-0 sm:flex-row sm:gap-3">
+                  <span className="w-28 shrink-0 font-semibold text-[var(--brand-primary)]">{row.age}</span>
+                  <span className="text-[var(--text-secondary)]">{row.vaccines.join(", ")}</span>
                 </li>
               ))}
             </ul>
@@ -312,22 +314,22 @@ export function VaccinationHub({
           ].map((c) => {
             const Icon = c.icon;
             return (
-              <div key={c.title} className="liquid-glass care-glass rounded-3xl border border-[var(--public-health-ui-border)] bg-[var(--care-glass)] p-6 shadow-sm backdrop-blur-xl">
-                <Icon className="h-5 w-5 text-[var(--brand)]" />
-                <h3 className="mt-3 text-base font-semibold text-[var(--foreground)]">{c.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{c.body}</p>
+              <div key={c.title} className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)]">
+                <Icon className="h-5 w-5 text-[var(--brand-primary)]" aria-hidden="true" />
+                <h3 className="mt-3 text-base font-semibold text-[var(--text-primary)]">{c.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{c.body}</p>
               </div>
             );
           })}
-          <div className="md:col-span-2 rounded-3xl border border-[var(--public-health-ui-border)] bg-[var(--card)] p-6 shadow-sm backdrop-blur-xl">
-            <p className="flex items-center gap-2 text-sm font-semibold text-[var(--brand-deep)]">
-              <Info className="h-4 w-4" /> When we will not vaccinate today
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)] md:col-span-2">
+            <p className="flex items-center gap-2 text-sm font-semibold text-[var(--brand-primary)]">
+              <Info className="h-4 w-4" aria-hidden="true" /> When we will not vaccinate today
             </p>
-            <ul className="mt-3 grid gap-2 text-sm text-[var(--muted)] sm:grid-cols-2">
-              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--brand)]" /> Previous anaphylaxis to the same vaccine</li>
-              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--brand)]" /> Moderate/severe acute illness with fever</li>
-              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--brand)]" /> Live vaccine in pregnancy (we refer)</li>
-              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--brand)]" /> Antigen not authorised for pharmacy administration</li>
+            <ul className="mt-3 grid gap-2 text-sm text-[var(--text-secondary)] sm:grid-cols-2">
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" /> Previous anaphylaxis to the same vaccine</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" /> Moderate/severe acute illness with fever</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" /> Live vaccine in pregnancy (we refer)</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" /> Antigen not authorised for pharmacy administration</li>
             </ul>
           </div>
         </section>
@@ -336,10 +338,10 @@ export function VaccinationHub({
       {tab === "campaigns" && (
         <section className="space-y-4">
           {campaigns.length === 0 ? (
-            <div className="liquid-glass care-glass rounded-3xl border border-[var(--public-health-ui-border)] bg-[var(--care-glass)] px-6 py-12 text-center backdrop-blur-xl">
-              <Megaphone className="mx-auto h-8 w-8 text-[var(--brand)]" />
-              <p className="mt-3 text-sm font-semibold text-[var(--foreground)]">No public campaigns right now</p>
-              <p className="mt-1 text-sm text-[var(--muted)]">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-12 text-center shadow-[var(--elev-1)]">
+              <Megaphone className="mx-auto h-8 w-8 text-[var(--brand-primary)]" aria-hidden="true" />
+              <p className="mt-3 text-sm font-semibold text-[var(--text-primary)]">No public campaigns right now</p>
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
                 Seasonal flu, outbreak, and awareness drives appear here when the pharmacy publishes them.
               </p>
             </div>
@@ -352,29 +354,29 @@ export function VaccinationHub({
               return (
                 <article
                   key={c.slug}
-                  className="liquid-glass care-glass rounded-3xl border border-[var(--public-health-ui-border)] bg-[var(--care-glass)] p-6 shadow-sm backdrop-blur-xl transition hover:border-[var(--brand)] hover:shadow-md"
+                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)] transition hover:border-[var(--border-strong)]"
                 >
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand)]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">
                     {c.theme.replace(/_/g, " ")} · {c.targetPopulation}
                   </p>
                   <h3
-                    className="mt-1 text-xl font-semibold text-[var(--foreground)]"
+                    className="mt-1 text-xl font-semibold text-[var(--text-primary)]"
                     style={{ fontFamily: "var(--font-display), serif" }}
                   >
                     {c.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--public-health-editorial-body)]">{c.short}</p>
-                  <p className="mt-3 text-xs text-[var(--public-health-editorial-body)]">
-                    {new Date(c.startDate).toLocaleDateString()} 
-                    {c.endDate ? ` – ${new Date(c.endDate).toLocaleDateString()}` : ""}
+                  <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[var(--text-secondary)]">{c.short}</p>
+                  <p className="mt-3 text-xs text-[var(--text-tertiary)]">
+                    {new Date(c.startDate).toLocaleDateString("en-KE")}
+                    {c.endDate ? ` – ${new Date(c.endDate).toLocaleDateString("en-KE")}` : ""}
                     {c.walkInDays ? ` · Walk-ins: ${c.walkInDays}` : ""}
                   </p>
                   {progress != null && (
                     <div className="mt-3">
-                      <div className="h-2 overflow-hidden rounded-full bg-teal-100">
-                        <div className="h-full rounded-full bg-teal-700" style={{ width: `${progress}%` }} />
+                      <div className="h-2 overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
+                        <div className="h-full rounded-full bg-[var(--brand-primary)]" style={{ width: `${progress}%` }} />
                       </div>
-                      <p className="mt-1 text-[11px] text-[var(--public-health-editorial-body)]">
+                      <p className="clinical-num mt-1 text-xs text-[var(--text-secondary)]">
                         {c.dosesAdministered} of {c.targetDoses} target doses
                       </p>
                     </div>
@@ -384,7 +386,7 @@ export function VaccinationHub({
                       <Link
                         key={slug}
                         href={`/vaccinations/book?vaccine=${slug}&campaign=${c.slug}`}
-                        className="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-900"
+                        className="inline-flex min-h-11 items-center rounded-full bg-[var(--brand-soft)] px-4 text-xs font-semibold text-[var(--brand-primary)] hover:opacity-90"
                       >
                         Book {slug.replace(/-/g, " ")}
                       </Link>
@@ -395,11 +397,13 @@ export function VaccinationHub({
             })
           )}
           <div className="flex flex-wrap gap-3">
-            <TenantLink href="/preventive" className="btn-primary inline-flex text-sm">
-              <HeartPulse className="h-4 w-4" /> Preventive health & education
-            </TenantLink>      <TenantLink href="/vaccinations/book" className="inline-flex items-center gap-2 rounded-full border border-teal-900/15 px-5 py-2.5 text-sm font-semibold text-[#084c3f]">
+            <TenantLink href="/preventive" className="btn-primary min-h-12 px-5 text-sm">
+              <HeartPulse className="h-4 w-4" aria-hidden="true" /> Preventive health &amp; education
+            </TenantLink>
+            <TenantLink href="/vaccinations/book" className="btn-ghost min-h-12 px-5 text-sm">
               Book any vaccine
-            </TenantLink>    </div>
+            </TenantLink>
+          </div>
         </section>
       )}
     </div>

@@ -5,28 +5,19 @@ import React, {
   useEffect,
   useRef,
   useState,
-  useId,
 } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Search,
-  Sparkles,
   ArrowRight,
   Pin,
-  PinOff,
-  Clock,
-  Command,
   CornerDownLeft,
   X,
-  Bot,
-  Layers,
-  ChevronRight,
+  MessageSquare,
 } from "lucide-react";
 import type { SessionUser } from "@/app/lib/types";
 import {
   type WorkspaceRole,
-  type NavigationDestination,
   type SearchMatch,
   searchWorkspace,
   getContextualActions,
@@ -223,7 +214,7 @@ export function CommandCenter({
         actionableItems.push({
           id: "cmd-theme-light",
           label: "Switch to Light Theme",
-          description: "Change workspace appearance to clean clinical light theme",
+          description: "Change workspace appearance to high-contrast light theme",
           href: "#switch-theme-light",
           icon: "Sun",
           category: "context",
@@ -233,7 +224,7 @@ export function CommandCenter({
         actionableItems.push({
           id: "cmd-theme-dark",
           label: "Switch to Dark Theme",
-          description: "Change workspace appearance to cool charcoal dark theme",
+          description: "Change workspace appearance to calm dark theme",
           href: "#switch-theme-dark",
           icon: "Moon",
           category: "context",
@@ -245,7 +236,7 @@ export function CommandCenter({
         actionableItems.push({
           id: "cmd-theme-system",
           label: "Use System Theme",
-          description: "Sync workspace appearance automatically with your OS preference",
+          description: "Sync workspace appearance automatically with your device preference",
           href: "#switch-theme-system",
           icon: "Monitor",
           category: "context",
@@ -271,11 +262,11 @@ export function CommandCenter({
     actionableItems.push({
       id: "action-ask-afyvia",
       label: `Ask Afyvia: “${query}”`,
-      description: "Ask AI for workflow guidance, drug interactions, or navigation help",
+      description: "Get workflow guidance or navigation help for this task",
       href: "#ask-afyvia",
-      icon: "Sparkles",
+      icon: "MessageSquare",
       category: "ai",
-      badge: "AI Assist",
+      badge: "Assistant",
     });
   } else {
     // When query is empty, show:
@@ -419,15 +410,16 @@ export function CommandCenter({
         type="button"
         onClick={openDialog}
         aria-label="Open Afyvia Command Workspace (Press Command or Control K)"
+        title="Search workspace (⌘K)"
         className={`afyvia-command-bar-trigger ${triggerClassName}`}
       >
         <span className="afyvia-command-bar-icon-wrap">
-          <Search size={16} className="text-[var(--admin-accent)] shrink-0" aria-hidden />
+          <Search size={16} className="shrink-0 text-[var(--admin-accent)]" aria-hidden="true" />
         </span>
         <span className="afyvia-command-bar-text truncate">{placeholder}</span>
         <span className="afyvia-command-bar-kbd">
-          <kbd aria-hidden>⌘</kbd>
-          <kbd aria-hidden>K</kbd>
+          <kbd aria-hidden="true">⌘</kbd>
+          <kbd aria-hidden="true">K</kbd>
         </span>
       </button>
 
@@ -453,10 +445,12 @@ export function CommandCenter({
         <div className="afyvia-command-card">
           {/* Search Input Surface */}
           <div className="afyvia-command-input-row">
-            <Search size={20} className="text-[var(--admin-accent)] shrink-0" aria-hidden />
+            <Search size={20} className="shrink-0 text-[var(--admin-accent)]" aria-hidden="true" />
             <input
               ref={inputRef}
               type="text"
+              inputMode="search"
+              enterKeyHint="search"
               role="combobox"
               aria-expanded={isOpen}
               aria-autocomplete="list"
@@ -468,7 +462,7 @@ export function CommandCenter({
                 setIsAiMode(false);
               }}
               onKeyDown={handleKeyDown}
-              placeholder="Type a task, medicine, patient, or 'Ask Afyvia'…"
+              placeholder="Search tasks, medicines, pages…"
               className="afyvia-command-input"
             />
             {query && (
@@ -483,7 +477,7 @@ export function CommandCenter({
                 className="afyvia-command-clear-btn"
                 aria-label="Clear search"
               >
-                <X size={16} />
+                <X size={16} aria-hidden="true" />
               </button>
             )}
             <button
@@ -492,23 +486,24 @@ export function CommandCenter({
               className="afyvia-command-close-btn"
               aria-label="Close command center"
             >
-              <kbd>ESC</kbd>
+              <X size={18} className="sm:hidden" aria-hidden="true" />
+              <kbd className="hidden sm:inline-flex">ESC</kbd>
             </button>
           </div>
 
-          {/* AI Response Panel if activated */}
+          {/* Assistant Response Panel */}
           {isAiMode && (
             <div className="afyvia-ai-panel">
-              <div className="flex items-center gap-2 mb-2">
-                <Bot size={18} className="text-teal-600 dark:text-teal-400" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-300">
-                  Afyvia Command Assistant
+              <div className="mb-2 flex items-center gap-2">
+                <MessageSquare size={16} className="shrink-0 text-[var(--admin-accent-text)]" aria-hidden="true" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--admin-accent-text)]">
+                  Workspace Assistant
                 </span>
               </div>
               {aiLoading ? (
-                <div className="flex items-center gap-3 py-2 text-sm text-[var(--admin-text-muted)]">
-                  <span className="afyvia-pulse-dot" />
-                  <span>Checking clinical and workflow context…</span>
+                <div className="flex items-center gap-2.5 py-1.5 text-sm text-[var(--admin-text-muted)]">
+                  <span className="afyvia-assist-spinner" aria-hidden="true" />
+                  <span>Checking workflow context…</span>
                 </div>
               ) : (
                 <>
@@ -516,7 +511,7 @@ export function CommandCenter({
                     {aiAnswer}
                   </p>
                   {aiActions.length > 0 && (
-                    <div className="mt-3 flex flex-wrap gap-2 pt-2 border-t border-[var(--admin-border)]">
+                    <div className="mt-3 flex flex-wrap gap-2 border-t border-[var(--admin-border)] pt-2.5">
                       {aiActions.map((action) => (
                         <button
                           key={action.href}
@@ -526,10 +521,10 @@ export function CommandCenter({
                             closeDialog();
                             router.push(action.href);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--admin-accent-soft)] hover:bg-[var(--admin-hover)] text-xs font-semibold text-[var(--admin-accent-text)] border border-[var(--admin-accent-soft)] transition cursor-pointer"
+                          className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--admin-border-2)] bg-[var(--admin-panel)] px-3 py-1.5 text-xs font-semibold text-[var(--admin-accent-text)] transition hover:bg-[var(--admin-accent-soft)]"
                         >
                           <span>{action.label}</span>
-                          <ArrowRight size={13} />
+                          <ArrowRight size={13} aria-hidden="true" />
                         </button>
                       ))}
                     </div>
@@ -566,7 +561,7 @@ export function CommandCenter({
                     </span>
 
                     <div className="afyvia-command-item-content">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <span className="afyvia-command-item-label">{item.label}</span>
                         {item.badge && (
                           <span className="afyvia-command-item-badge">{item.badge}</span>
@@ -586,10 +581,10 @@ export function CommandCenter({
                           aria-label={isPinnedItem ? "Unpin location" : "Pin location"}
                           title={isPinnedItem ? "Unpin" : "Pin"}
                         >
-                          <Pin size={14} />
+                          <Pin size={14} aria-hidden="true" />
                         </button>
                       )}
-                      <span className="afyvia-command-enter-hint" aria-hidden>
+                      <span className="afyvia-command-enter-hint" aria-hidden="true">
                         <CornerDownLeft size={13} />
                       </span>
                     </div>
@@ -599,17 +594,17 @@ export function CommandCenter({
 
               {actionableItems.length === 0 && (
                 <div className="afyvia-command-empty">
-                  <p className="font-semibold text-sm">No direct tasks match “{query}”</p>
-                  <p className="text-xs text-[var(--admin-text-muted)] mt-1">
-                    Try asking Afyvia or browsing categories in the workspace rail.
+                  <p className="text-sm font-semibold">No direct tasks match “{query}”</p>
+                  <p className="mt-1 text-xs text-[var(--admin-text-muted)]">
+                    Try asking Afyvia or browsing categories in the workspace menu.
                   </p>
                   <button
                     type="button"
                     onClick={() => void handleAskAfyvia(query)}
-                    className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[var(--admin-accent-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--admin-accent-text)] hover:bg-[var(--admin-hover)]"
+                    className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--admin-border-2)] bg-[var(--admin-accent-soft)] px-4 py-2 text-sm font-semibold text-[var(--admin-accent-text)] hover:bg-[var(--admin-hover)]"
                   >
-                    <Sparkles size={15} />
-                    Ask Afyvia for assistance
+                    <MessageSquare size={15} aria-hidden="true" />
+                    Ask Afyvia for help
                   </button>
                 </div>
               )}
@@ -618,7 +613,7 @@ export function CommandCenter({
 
           {/* Footer keyboard hints */}
           <div className="afyvia-command-footer">
-            <div className="flex items-center gap-4 text-xs text-[var(--admin-text-soft)]">
+            <div className="hidden items-center gap-4 text-xs text-[var(--admin-text-soft)] sm:flex">
               <span className="flex items-center gap-1">
                 <kbd>↑</kbd> <kbd>↓</kbd> Navigate
               </span>
@@ -626,11 +621,11 @@ export function CommandCenter({
                 <kbd>↵</kbd> Select
               </span>
               <span className="flex items-center gap-1">
-                <kbd>esc</kbd> Dismiss
+                <kbd>esc</kbd> Close
               </span>
             </div>
-            <span className="text-[11px] text-[var(--admin-text-soft)] font-medium">
-              Afyvia Command Workspace
+            <span className="text-xs font-medium text-[var(--admin-text-soft)]">
+              Afyvia Workspace
             </span>
           </div>
         </div>

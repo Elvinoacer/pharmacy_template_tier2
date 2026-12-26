@@ -13,6 +13,7 @@ export type BadgeTone =
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: BadgeTone;
   dot?: boolean;
+  /** Retained for API compatibility; dots render statically to avoid false real-time telemetry cues. */
   pulse?: boolean;
 }
 
@@ -46,33 +47,26 @@ const DOT_STYLES: Record<BadgeTone, string> = {
 export function Badge({
   tone = "neutral",
   dot = false,
-  pulse = false,
+  pulse: _pulse = false,
   className,
   children,
   ...props
 }: BadgeProps) {
+  void _pulse;
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] border px-2.5 py-0.5 text-xs font-medium leading-5",
+        "inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] border px-2.5 py-0.5 text-xs font-semibold leading-5",
         TONE_STYLES[tone],
         className,
       )}
       {...props}
     >
       {dot && (
-        <span className="relative inline-flex h-2 w-2 shrink-0" aria-hidden="true">
-          {pulse && (
-            <span
-              className={cn(
-                "absolute inset-0 rounded-full opacity-70",
-                DOT_STYLES[tone],
-              )}
-              style={{ animation: "afyvia-pulse-ring 1.8s ease-out infinite" }}
-            />
-          )}
-          <span className={cn("relative h-2 w-2 rounded-full", DOT_STYLES[tone])} />
-        </span>
+        <span
+          className={cn("h-2 w-2 shrink-0 rounded-full", DOT_STYLES[tone])}
+          aria-hidden="true"
+        />
       )}
       {children}
     </span>

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function ImmunizationSchedulePage() {
   return (
-    <div className="bg-transparent">
+    <div className="bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <PageHero
         eyebrow="Immunisation information"
         title="Schedules for adults, travel, and children"
@@ -25,30 +25,30 @@ export default function ImmunizationSchedulePage() {
         ]}
       />
       <section className="px-4 pb-16 sm:px-6">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
-          <div className="liquid-glass care-glass rounded-3xl border border-[var(--care-border)] bg-[var(--care-glass)] p-6 shadow-sm backdrop-blur-xl">
-            <h2 className="text-xl font-semibold text-[var(--foreground)]" style={{ fontFamily: "var(--font-display), serif" }}>
-              Adult & travel
+        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)]">
+            <h2 className="text-xl font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display), serif" }}>
+              Adult &amp; travel
             </h2>
             <ul className="mt-4 space-y-4">
               {ADULT_IMMUNIZATION_SCHEDULE.map((row) => (
-                <li key={row.ageOrTrigger} className="border-b border-[var(--line-2)] pb-3">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">{row.ageOrTrigger}</p>
-                  <p className="mt-1 text-sm font-medium text-[var(--foreground)]">{row.vaccines.join(" · ")}</p>
-                  <p className="mt-1 text-xs text-[var(--muted)]">{row.note}</p>
+                <li key={row.ageOrTrigger} className="border-b border-[var(--border-subtle)] pb-3 last:border-0">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">{row.ageOrTrigger}</p>
+                  <p className="mt-1 text-sm font-medium text-[var(--text-primary)]">{row.vaccines.join(" · ")}</p>
+                  <p className="mt-1 text-xs text-[var(--text-secondary)]">{row.note}</p>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="liquid-glass care-glass rounded-3xl border border-[var(--care-border)] bg-[var(--care-glass)] p-6 shadow-sm backdrop-blur-xl">
-            <h2 className="text-xl font-semibold text-[var(--foreground)]" style={{ fontFamily: "var(--font-display), serif" }}>
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)]">
+            <h2 className="text-xl font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display), serif" }}>
               KEPI childhood (information)
             </h2>
             <ul className="mt-4 space-y-3 text-sm">
               {KEPI_CHILDHOOD_SCHEDULE.map((row) => (
-                <li key={row.age} className="flex gap-4 border-b border-[var(--line-2)] pb-2">
-                  <span className="w-28 shrink-0 font-semibold text-[var(--brand-deep)]">{row.age}</span>
-                  <span className="text-[var(--muted)]">{row.vaccines.join(", ")}</span>
+                <li key={row.age} className="flex flex-col gap-1 border-b border-[var(--border-subtle)] pb-3 last:border-0 sm:flex-row sm:gap-4">
+                  <span className="w-28 shrink-0 font-semibold text-[var(--brand-primary)]">{row.age}</span>
+                  <span className="text-[var(--text-secondary)]">{row.vaccines.join(", ")}</span>
                 </li>
               ))}
             </ul>

@@ -41,10 +41,10 @@ export default function MedicineProductImage({
 
   if (allFailed) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-cyan-500/10 p-4 text-center">
-        <div className="flex flex-col items-center gap-1.5 opacity-60">
-          <Pill className="h-8 w-8 text-[var(--brand)] animate-pulse" aria-hidden="true" />
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
+      <div className="flex h-full w-full items-center justify-center bg-[var(--bg-surface-subtle)] p-4 text-center">
+        <div className="flex flex-col items-center gap-2">
+          <Pill className="h-8 w-8 text-[var(--text-tertiary)]" aria-hidden="true" />
+          <span className="text-xs font-semibold tracking-wide text-[var(--text-secondary)]">
             {name || alt}
           </span>
         </div>

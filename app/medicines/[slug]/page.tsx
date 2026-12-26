@@ -275,19 +275,19 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
               <a href="#products" className="shrink-0 rounded-full bg-[var(--brand)] px-4 py-2 text-white shadow-sm transition hover:brightness-105">
                 Browse products ({items.length})
               </a>
-              <a href="#overview" className="shrink-0 rounded-full border border-[var(--medicine-ui-border)] bg-[var(--card)] px-4 py-2 text-[var(--foreground)] transition hover:bg-[var(--card-elev)]">
+              <a href="#overview" className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-[var(--text-primary)] transition hover:bg-[var(--bg-surface-subtle)]">
                 Category guidance
               </a>
               {otcGuidance && (
-                <a href="#safety" className="shrink-0 rounded-full border border-[var(--medicine-ui-border)] bg-[var(--card)] px-4 py-2 text-[var(--foreground)] transition hover:bg-[var(--card-elev)]">
+                <a href="#safety" className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-[var(--text-primary)] transition hover:bg-[var(--bg-surface-subtle)]">
                   Safety first
                 </a>
               )}
             </nav>
 
-            <div id="overview" className="scroll-mt-32 overflow-hidden rounded-3xl border border-[var(--medicine-ui-border)] bg-[var(--card)]/90 backdrop-blur-xl shadow-[var(--glass-shadow)] transition-all">
+            <div id="overview" className="scroll-mt-32 overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]  shadow-[var(--elev-1)] transition-all">
               <div className="grid min-w-0 lg:grid-cols-[minmax(0,.88fr)_minmax(0,1.12fr)]">
-                <div className="relative min-h-52 overflow-hidden bg-[var(--card-elev)] sm:min-h-64 lg:min-h-[360px]">
+                <div className="relative min-h-52 overflow-hidden bg-[var(--bg-surface-subtle)] sm:min-h-64 lg:min-h-[360px]">
                   <MedicineProductImage
                     src={cat.imageUrl}
                     alt={cat.name}
@@ -298,28 +298,28 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
                     sizes="(max-width:1024px) 100vw,44vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                  <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-black/50 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[.12em] text-white backdrop-blur-md sm:bottom-4 sm:left-4 sm:text-xs">
+                  <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-black/50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[.12em] text-white  sm:bottom-4 sm:left-4 sm:text-xs">
                     {cat.name}
                   </span>
                 </div>
 
                 <div className="min-w-0 p-4 sm:p-6 lg:p-8">
                   <div className="flex flex-wrap gap-2">
-                    <span className="rounded-full border border-[var(--medicine-ui-border)] bg-[var(--brand-soft)] px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-[var(--brand-deep)] sm:text-xs">
+                    <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--brand-soft)] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[var(--brand-deep)] sm:text-xs">
                       OTC category
                     </span>
                     {otcGuidance && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--medicine-ui-border)] bg-[var(--card-elev)] px-3 py-1 text-[10px] font-semibold text-[var(--muted)] sm:text-xs">
-                        <Clock3 className="h-3.5 w-3.5 text-[var(--brand)]" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] sm:text-xs">
+                        <Clock3 className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
                         {otcGuidance.maxSelfCareDuration}
                       </span>
                     )}
                   </div>
 
-                  <h2 className="mt-4 text-xl font-semibold leading-tight text-[var(--foreground)] sm:text-2xl" style={{ fontFamily: "var(--font-display), serif" }}>
+                  <h2 className="mt-4 text-xl font-semibold leading-tight text-[var(--text-primary)] sm:text-2xl" style={{ fontFamily: "var(--font-display), serif" }}>
                     Compare genuine products with clear pharmacist guidance
                   </h2>
-                  <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:text-base sm:leading-7">
+                  <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)] sm:text-base sm:leading-7">
                     {cat.description || (pharmacy ? "Review available medicines from this pharmacy and check safety guidance before starting home treatment." : "Review available medicines across verified Afyvia pharmacies and check safety guidance before starting home treatment.")}
                   </p>
 
@@ -329,20 +329,20 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
                       ["Available", String(available), "in stock now"],
                       ["Pharmacy", pharmacy?.name ?? "Afyvia network", pharmacy ? "live catalogue" : "verified pharmacies"],
                     ].map(([label, value, note], index) => (
-                      <div key={label} className={`rounded-2xl border border-[var(--medicine-ui-border)] bg-[var(--card-elev)]/80 backdrop-blur-md p-3 ${index === 2 ? "col-span-2 sm:col-span-1" : ""}`}>
-                        <span className="text-[10px] font-bold uppercase tracking-wide text-[var(--muted)]">{label}</span>
-                        <p className="mt-1 line-clamp-1 text-sm font-bold text-[var(--foreground)] sm:text-base">{value}</p>
-                        <p className="text-[10px] text-[var(--muted)]">{note}</p>
+                      <div key={label} className={`rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]  p-3 ${index === 2 ? "col-span-2 sm:col-span-1" : ""}`}>
+                        <span className="text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">{label}</span>
+                        <p className="mt-1 line-clamp-1 text-sm font-bold text-[var(--text-primary)] sm:text-base">{value}</p>
+                        <p className="text-xs text-[var(--text-secondary)]">{note}</p>
                       </div>
                     ))}
                   </div>
 
                   {otcGuidance?.commonActiveIngredients?.length ? (
                     <div className="mt-6">
-                      <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[var(--muted)] sm:text-xs">Common active ingredients</p>
+                      <p className="text-xs font-bold uppercase tracking-[.14em] text-[var(--text-secondary)] sm:text-xs">Common active ingredients</p>
                       <div className="mt-2 flex flex-wrap gap-2">
                         {otcGuidance.commonActiveIngredients.map((ingredient) => (
-                          <span key={ingredient} className="rounded-full border border-[var(--medicine-ui-border)] bg-[var(--brand-soft)] px-2.5 py-1 text-[10px] font-semibold text-[var(--brand-deep)] sm:text-xs">
+                          <span key={ingredient} className="rounded-full border border-[var(--border-subtle)] bg-[var(--brand-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--brand-deep)] sm:text-xs">
                             {ingredient}
                           </span>
                         ))}
@@ -352,10 +352,10 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
 
                   {cat.brands.length > 0 && (
                     <div className="mt-5">
-                      <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[var(--muted)] sm:text-xs">Common brands</p>
+                      <p className="text-xs font-bold uppercase tracking-[.14em] text-[var(--text-secondary)] sm:text-xs">Common brands</p>
                       <div className="mt-2 flex flex-wrap gap-2">
                         {cat.brands.map((brand) => (
-                          <span key={brand} className="rounded-full border border-[var(--medicine-ui-border)] bg-[var(--card-elev)] px-2.5 py-1 text-[10px] font-semibold text-[var(--foreground)] sm:text-xs">
+                          <span key={brand} className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] sm:text-xs">
                             {brand}
                           </span>
                         ))}
@@ -370,15 +370,15 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
             <div id="products" className="scroll-mt-32 mt-8 sm:mt-12">
               <div className="mb-4 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[var(--brand)] sm:text-xs">Current verified inventory</p>
-                  <h2 className="mt-1 text-xl font-semibold text-[var(--foreground)] sm:text-2xl" style={{ fontFamily: "var(--font-display), serif" }}>
+                  <p className="text-xs font-bold uppercase tracking-[.18em] text-[var(--brand-primary)] sm:text-xs">Current verified inventory</p>
+                  <h2 className="mt-1 text-xl font-semibold text-[var(--text-primary)] sm:text-2xl" style={{ fontFamily: "var(--font-display), serif" }}>
                     {pharmacy ? `${cat.name} available at ${pharmacy.name}` : `${cat.name} across Afyvia`}
                   </h2>
-                  <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
+                  <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                     {pharmacy ? "Live stock and direct pricing verified by the pharmacy." : "Live stock and pricing reported by verified pharmacies. Confirm when you reserve."}
                   </p>
                 </div>
-                <Link href={`${base || ""}/medicines?category=${encodeURIComponent(cat.slug)}`} className="inline-flex min-h-10 w-fit items-center rounded-full border border-[var(--medicine-ui-border)] bg-[var(--card)] px-4 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--card-elev)] transition">
+                <Link href={`${base || ""}/medicines?category=${encodeURIComponent(cat.slug)}`} className="inline-flex min-h-10 w-fit items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] transition">
                   Full catalogue filter →
                 </Link>
               </div>
@@ -386,10 +386,10 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
               {items.length > 0 ? (
                 <MedicineCatalogGrid items={items} />
               ) : (
-                <div className="rounded-3xl border border-[var(--medicine-ui-border)] bg-[var(--card)]/90 backdrop-blur-xl p-6 text-center shadow-sm sm:p-8">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--card-elev)] text-[var(--brand)]"><PackageSearch className="h-5 w-5" /></div>
-                  <h3 className="mt-3 text-sm font-bold text-[var(--foreground)]">No products currently listed in this category</h3>
-                  <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-[var(--muted)]">Browse the wider catalogue or contact our pharmacist to check warehouse availability.</p>
+                <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]  p-6 text-center shadow-sm sm:p-8">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-surface-subtle)] text-[var(--brand-primary)]"><PackageSearch className="h-5 w-5" /></div>
+                  <h3 className="mt-3 text-sm font-bold text-[var(--text-primary)]">No products currently listed in this category</h3>
+                  <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-[var(--text-secondary)]">Browse the wider catalogue or contact our pharmacist to check warehouse availability.</p>
                   <Link href={`${base}/medicines`} className="mt-4 inline-flex min-h-10 items-center rounded-full bg-[var(--brand)] px-4 text-xs font-semibold text-white">Browse all medicines</Link>
                 </div>
               )}
@@ -401,44 +401,44 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
           <section id="safety" className="scroll-mt-32 px-4 pb-10 sm:px-6 sm:pb-14">
             <div className="mx-auto max-w-6xl">
               <div className="mb-4 sm:mb-5">
-                <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[var(--brand)] sm:text-xs">Safety before self-treatment</p>
-                <h2 className="mt-1 text-xl font-semibold text-[var(--foreground)] sm:text-2xl" style={{ fontFamily: "var(--font-display), serif" }}>Know when self-care is appropriate</h2>
-                <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[var(--muted)] sm:text-sm">Use this safety guide as a helpful reference, not a diagnosis. Always consult a licensed clinician for severe, rapidly worsening, or concerning symptoms.</p>
+                <p className="text-xs font-bold uppercase tracking-[.18em] text-[var(--brand-primary)] sm:text-xs">Safety before self-treatment</p>
+                <h2 className="mt-1 text-xl font-semibold text-[var(--text-primary)] sm:text-2xl" style={{ fontFamily: "var(--font-display), serif" }}>Know when self-care is appropriate</h2>
+                <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">Use this safety guide as a helpful reference, not a diagnosis. Always consult a licensed clinician for severe, rapidly worsening, or concerning symptoms.</p>
               </div>
 
               <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
-                <article className="rounded-3xl border border-emerald-700/60 dark:border-emerald-200/50 bg-[var(--card)]/90 backdrop-blur-xl p-5 shadow-sm">
+                <article className="rounded-3xl border border-emerald-700/60 dark:border-emerald-200/50 bg-[var(--bg-surface)]  p-5 shadow-sm">
                   <div className="flex items-start gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-700 text-white"><CheckCircle2 className="h-5 w-5" /></span>
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-[.14em] text-emerald-700 dark:text-emerald-300 sm:text-xs">Safe for home care</p>
-                      <h3 className="mt-0.5 text-base font-bold text-[var(--foreground)]">Mild, familiar symptoms</h3>
+                      <p className="text-xs font-bold uppercase tracking-[.14em] text-emerald-700 dark:text-emerald-300 sm:text-xs">Safe for home care</p>
+                      <h3 className="mt-0.5 text-base font-bold text-[var(--text-primary)]">Mild, familiar symptoms</h3>
                     </div>
                   </div>
                   <ul className="mt-4 space-y-2.5">
                     {otcGuidance.selfCareAppropriate.map((item, index) => (
-                      <li key={index} className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
+                      <li key={index} className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-4 rounded-2xl border border-[var(--medicine-ui-border)] bg-[var(--card-elev)] p-3 text-xs text-[var(--muted)]">
-                    <strong className="text-[var(--foreground)]">When to check in:</strong> If symptoms do not improve within {otcGuidance.maxSelfCareDuration}, seek clinical evaluation.
+                  <div className="mt-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3 text-xs text-[var(--text-secondary)]">
+                    <strong className="text-[var(--text-primary)]">When to check in:</strong> If symptoms do not improve within {otcGuidance.maxSelfCareDuration}, seek clinical evaluation.
                   </div>
                 </article>
 
-                <article className="rounded-3xl border border-rose-700/60 dark:border-rose-200/50 bg-[var(--card)]/90 backdrop-blur-xl p-5 shadow-sm">
+                <article className="rounded-3xl border border-rose-700/60 dark:border-rose-200/50 bg-[var(--bg-surface)]  p-5 shadow-sm">
                   <div className="flex items-start gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-rose-700 text-white"><AlertOctagon className="h-5 w-5" /></span>
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-[.14em] text-rose-700 dark:text-rose-300 sm:text-xs">Seek medical care</p>
-                      <h3 className="mt-0.5 text-base font-bold text-[var(--foreground)]">Red flags and warning signs</h3>
+                      <p className="text-xs font-bold uppercase tracking-[.14em] text-rose-700 dark:text-rose-300 sm:text-xs">Seek medical care</p>
+                      <h3 className="mt-0.5 text-base font-bold text-[var(--text-primary)]">Red flags and warning signs</h3>
                     </div>
                   </div>
                   <ul className="mt-4 space-y-2.5">
                     {otcGuidance.medicalAttentionCriteria.map((item, index) => (
-                      <li key={index} className="flex items-start gap-2.5 text-xs font-medium leading-relaxed text-[var(--foreground)] sm:text-sm">
+                      <li key={index} className="flex items-start gap-2.5 text-xs font-medium leading-relaxed text-[var(--text-primary)] sm:text-sm">
                         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-rose-700 dark:text-rose-200" />
                         <span>{item}</span>
                       </li>
@@ -453,11 +453,11 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
               </div>
 
               {otcGuidance.pharmacistTips.length > 0 && (
-                <div className="mt-4 rounded-3xl border border-[var(--medicine-ui-border)] bg-[var(--card)]/90 backdrop-blur-xl p-5 shadow-sm sm:p-6">
-                  <h3 className="text-lg font-semibold text-[var(--foreground)]" style={{ fontFamily: "var(--font-display), serif" }}>Pharmacist tips for {cat.name}</h3>
+                <div className="mt-4 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]  p-5 shadow-sm sm:p-6">
+                  <h3 className="text-lg font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display), serif" }}>Pharmacist tips for {cat.name}</h3>
                   <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     {otcGuidance.pharmacistTips.map((tip, index) => (
-                      <div key={index} className="flex items-start gap-2.5 rounded-2xl border border-[var(--medicine-ui-border)] bg-[var(--card-elev)] p-3 text-xs leading-relaxed text-[var(--muted)]">
+                      <div key={index} className="flex items-start gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3 text-xs leading-relaxed text-[var(--text-secondary)]">
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand)]" />
                         <span>{tip}</span>
                       </div>
@@ -548,18 +548,18 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
           {/* Left Column: Product Imagery + Authenticity Badges */}
           <div className="min-w-0 space-y-4">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[var(--medicine-ui-border)] bg-[var(--card)]/80 backdrop-blur-xl shadow-[var(--glass-shadow)] sm:rounded-[2rem]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]  shadow-[var(--elev-1)] sm:rounded-[2rem]">
               {/* Top Floating Badges */}
               <div className="absolute left-3 top-3 z-10 flex flex-wrap gap-2 sm:left-4 sm:top-4">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white ">
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
                   Verified Stock
                 </span>
               </div>
 
               <div className="absolute right-3 top-3 z-10 sm:right-4 sm:top-4">
-                <div className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold backdrop-blur-md ${inStock ? "border-emerald-500/40 bg-emerald-950/70 text-emerald-300" : "border-rose-500/40 bg-rose-950/70 text-rose-300"}`}>
-                  <span className={`h-2 w-2 rounded-full ${inStock ? "bg-emerald-400 animate-pulse" : "bg-rose-400"}`} />
+                <div className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold  ${inStock ? "border-[var(--status-success)] bg-[var(--status-success-soft)] text-[var(--status-success)]" : "border-[var(--status-danger)] bg-[var(--status-danger-soft)] text-[var(--status-danger)]"}`}>
+                  <span className={`h-2 w-2 rounded-full ${inStock ? "bg-emerald-400 " : "bg-rose-400"}`} />
                   {inStock ? `${availableStock} available` : "Out of stock"}
                 </div>
               </div>
@@ -578,7 +578,7 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
             {gallery.length > 0 && (
               <div className="grid grid-cols-4 gap-2 sm:gap-3">
                 {gallery.map((src, index) => (
-                  <div key={`${src}-${index}`} className="relative aspect-square overflow-hidden rounded-2xl border border-[var(--medicine-ui-border)] bg-[var(--card)]/80 backdrop-blur-md transition hover:border-[var(--brand)]">
+                  <div key={`${src}-${index}`} className="relative aspect-square overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]  transition hover:border-[var(--brand)]">
                     <MedicineProductImage
                       src={src}
                       alt={`${med.medicationMaster.name} view ${index + 2}`}
@@ -593,21 +593,21 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
             )}
 
             {/* Quality & Trust Highlights */}
-            <div className="grid grid-cols-3 gap-2 rounded-2xl border border-[var(--medicine-ui-border)] bg-[var(--card-elev)]/80 backdrop-blur-md p-3 text-center text-xs">
+            <div className="grid grid-cols-3 gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]  p-3 text-center text-xs">
               <div className="p-1">
-                <ShieldCheck className="mx-auto h-4 w-4 text-[var(--brand)]" />
-                <p className="mt-1 font-bold text-[var(--foreground)] text-[11px]">100% Genuine</p>
-                <p className="text-[10px] text-[var(--muted)]">Certified supplier</p>
+                <ShieldCheck className="mx-auto h-4 w-4 text-[var(--brand-primary)]" />
+                <p className="mt-1 font-bold text-[var(--text-primary)] text-xs">100% Genuine</p>
+                <p className="text-xs text-[var(--text-secondary)]">Certified supplier</p>
               </div>
-              <div className="border-x border-[var(--medicine-ui-border)] p-1">
-                <Clock3 className="mx-auto h-4 w-4 text-[var(--brand)]" />
-                <p className="mt-1 font-bold text-[var(--foreground)] text-[11px]">15-Min Ready</p>
-                <p className="text-[10px] text-[var(--muted)]">Express dispensing</p>
+              <div className="border-x border-[var(--border-subtle)] p-1">
+                <Clock3 className="mx-auto h-4 w-4 text-[var(--brand-primary)]" />
+                <p className="mt-1 font-bold text-[var(--text-primary)] text-xs">15-Min Ready</p>
+                <p className="text-xs text-[var(--text-secondary)]">Express dispensing</p>
               </div>
               <div className="p-1">
-                <Truck className="mx-auto h-4 w-4 text-[var(--brand)]" />
-                <p className="mt-1 font-bold text-[var(--foreground)] text-[11px]">Fast Delivery</p>
-                <p className="text-[10px] text-[var(--muted)]">Discreet & sealed</p>
+                <Truck className="mx-auto h-4 w-4 text-[var(--brand-primary)]" />
+                <p className="mt-1 font-bold text-[var(--text-primary)] text-xs">Fast Delivery</p>
+                <p className="text-xs text-[var(--text-secondary)]">Discreet & sealed</p>
               </div>
             </div>
           </div>
@@ -615,7 +615,7 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
           {/* Right Column: Pricing, Ordering & Clear Actions */}
           <div className="min-w-0 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <Link href={categoryHref} className="rounded-full border border-[var(--medicine-ui-border)] bg-[var(--card)] px-3.5 py-1.5 text-xs font-semibold capitalize text-[var(--foreground)] hover:bg-[var(--card-elev)] transition">
+              <Link href={categoryHref} className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold capitalize text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] transition">
                 {categoryLabel}
               </Link>
               {med.overTheCounter && (
@@ -633,29 +633,29 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
             </div>
 
             {/* Price Card */}
-            <div className="rounded-3xl border border-[var(--medicine-ui-border)] bg-[var(--card)]/90 backdrop-blur-xl p-5 shadow-[var(--glass-shadow)] sm:p-6">
+            <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]  p-5 shadow-[var(--elev-1)] sm:p-6">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[.14em] text-[var(--muted)]">Pharmacy price</span>
-                  <p className="mt-1 text-3xl font-extrabold tracking-tight text-[var(--foreground)] sm:text-4xl">
+                  <span className="text-xs font-bold uppercase tracking-[.14em] text-[var(--text-secondary)]">Pharmacy price</span>
+                  <p className="mt-1 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
                     KES {formatPrice(Number(med.price))}
                   </p>
                 </div>
-                <span className="rounded-full border border-[var(--medicine-ui-border)] bg-[var(--card-elev)] px-3 py-1 text-[11px] font-semibold text-[var(--muted)]">
+                <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]">
                   All taxes & dispensing fees included
                 </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-2 border-t border-[var(--medicine-ui-border)] pt-4 text-xs">
-                <div className="rounded-2xl border border-[var(--medicine-ui-border)] bg-[var(--card-elev)] p-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wide text-[var(--muted)]">Dispensing pharmacy</span>
-                  <Link href={`${base}/about`} className="mt-1 block font-bold text-[var(--brand)] hover:underline truncate">
+              <div className="mt-4 grid grid-cols-2 gap-2 border-t border-[var(--border-subtle)] pt-4 text-xs">
+                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3">
+                  <span className="text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">Dispensing pharmacy</span>
+                  <Link href={`${base}/about`} className="mt-1 block font-bold text-[var(--brand-primary)] hover:underline truncate">
                     {pharmacy.name} ↗
                   </Link>
                 </div>
-                <div className="rounded-2xl border border-[var(--medicine-ui-border)] bg-[var(--card-elev)] p-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wide text-[var(--muted)]">Supply method</span>
-                  <p className="mt-1 font-bold text-[var(--foreground)]">
+                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3">
+                  <span className="text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">Supply method</span>
+                  <p className="mt-1 font-bold text-[var(--text-primary)]">
                     {med.prescriptionRequired ? "Prescription review" : "Direct purchase / Pickup"}
                   </p>
                 </div>
@@ -663,15 +663,15 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
             </div>
 
             {/* Clear Customer Order Actions */}
-            <div className="rounded-3xl border border-[var(--medicine-ui-border)] bg-[var(--card)]/90 backdrop-blur-xl p-5 shadow-[var(--glass-shadow)] sm:p-6 space-y-4">
+            <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]  p-5 shadow-[var(--elev-1)] sm:p-6 space-y-4">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-[.16em] text-[var(--brand)]">
+                <span className="text-xs font-bold uppercase tracking-[.16em] text-[var(--brand-primary)]">
                   {med.prescriptionRequired ? "Prescription Dispensing" : "Fast Order Options"}
                 </span>
-                <h2 className="mt-1 text-lg font-semibold text-[var(--foreground)] sm:text-xl" style={{ fontFamily: "var(--font-display), serif" }}>
+                <h2 className="mt-1 text-lg font-semibold text-[var(--text-primary)] sm:text-xl" style={{ fontFamily: "var(--font-display), serif" }}>
                   {med.prescriptionRequired ? "Order this medication with your prescription" : "Order now with M-Pesa or reserve for pickup"}
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
+                <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                   {med.prescriptionRequired
                     ? "A valid prescription from a registered doctor or clinic is required. Submit your prescription online — our licensed pharmacist will inspect it, confirm your dosage, and contact you immediately."
                     : "No account required. Fast checkout in under a minute — pay now with M-Pesa or pay at the counter when you collect your medicine."}
@@ -699,9 +699,9 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
 
                 <a
                   href={pharmacy.whatsappHref || pharmacy.phoneHref || `${base}/contact`}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[var(--medicine-ui-border)] bg-[var(--card-elev)] px-4 py-3 text-center text-sm font-semibold text-[var(--foreground)] transition hover:bg-[var(--card)]"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 py-3 text-center text-sm font-semibold text-[var(--text-primary)] transition hover:bg-[var(--bg-surface)]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[var(--brand)]" />
+                  <MessageCircle className="h-4 w-4 text-[var(--brand-primary)]" />
                   Ask Pharmacist a Question
                 </a>
               </div>
@@ -710,7 +710,7 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
                 <div className="pt-1">
                   <Link
                     href={`/portal/orders/new?medicationId=${med.id}&slug=${encodeURIComponent(med.slug)}&pharmacy=${pharmacySlug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand)] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-primary)] hover:underline"
                   >
                     Have a registered patient account? Sign in for portal checkout →
                   </Link>
@@ -718,21 +718,21 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
               )}
 
               {med.overTheCounter && (
-                <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-3.5 text-xs leading-relaxed text-[var(--foreground)]">
+                <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
                   <strong className="text-emerald-800 dark:text-emerald-300">Self-care note:</strong> OTC medicines are intended for short-term symptom relief. If symptoms worsen or do not resolve, consult a pharmacist or clinician.
                 </div>
               )}
             </div>
 
             {/* Pharmacy Contact & Location Snapshot */}
-            <div className="rounded-2xl border border-[var(--medicine-ui-border)] bg-[var(--card-elev)]/80 backdrop-blur-md p-4 text-xs">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]  p-4 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="font-bold text-[var(--foreground)] truncate">{pharmacy.name}</p>
-                  <p className="text-[11px] text-[var(--muted)] mt-0.5 truncate">{pharmacy.address.full || "Local licensed pharmacy"}</p>
+                  <p className="font-bold text-[var(--text-primary)] truncate">{pharmacy.name}</p>
+                  <p className="text-xs text-[var(--text-secondary)] mt-0.5 truncate">{pharmacy.address.full || "Local licensed pharmacy"}</p>
                 </div>
                 {pharmacy.phone && (
-                  <a href={`tel:${pharmacy.phone}`} className="shrink-0 inline-flex items-center gap-1 rounded-xl bg-[var(--card)] border border-[var(--medicine-ui-border)] px-2.5 py-1.5 text-xs font-semibold text-[var(--brand)]">
+                  <a href={`tel:${pharmacy.phone}`} className="shrink-0 inline-flex items-center gap-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-2.5 py-1.5 text-xs font-semibold text-[var(--brand-primary)]">
                     <Phone className="h-3 w-3" /> Call
                   </a>
                 )}
@@ -746,53 +746,53 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
       <section className="px-4 pb-10 sm:px-6 sm:pb-14">
         <div className="mx-auto max-w-6xl">
           <div className="mb-6">
-            <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[var(--brand)] sm:text-xs">Clinical summary</p>
-            <h2 className="mt-1 text-xl font-semibold text-[var(--foreground)] sm:text-2xl" style={{ fontFamily: "var(--font-display), serif" }}>
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-[var(--brand-primary)] sm:text-xs">Clinical summary</p>
+            <h2 className="mt-1 text-xl font-semibold text-[var(--text-primary)] sm:text-2xl" style={{ fontFamily: "var(--font-display), serif" }}>
               Essential usage & safety information
             </h2>
-            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
+            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
               Review verified clinical guidelines before taking this medication. Always follow the label instructions and pharmacist guidance.
             </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {med.medicationMaster.dosage && (
-              <article className="rounded-3xl border border-teal-500/30 bg-[var(--card)]/90 backdrop-blur-xl p-5 shadow-sm transition hover:shadow-md">
+              <article className="rounded-3xl border border-teal-500/30 bg-[var(--bg-surface)]  p-5 shadow-sm transition hover:shadow-md">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-500/10 text-[var(--brand)]"><Pill className="h-4 w-4" /></span>
-                  <p className="text-xs font-bold uppercase tracking-wide text-[var(--brand)]">How to Take</p>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-500/10 text-[var(--brand-primary)]"><Pill className="h-4 w-4" /></span>
+                  <p className="text-xs font-bold uppercase tracking-wide text-[var(--brand-primary)]">How to Take</p>
                 </div>
-                <p className="mt-3 text-xs leading-relaxed text-[var(--foreground)] sm:text-sm">{med.medicationMaster.dosage}</p>
+                <p className="mt-3 text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">{med.medicationMaster.dosage}</p>
               </article>
             )}
 
             {med.medicationMaster.indications && (
-              <article className="rounded-3xl border border-emerald-700/60 dark:border-emerald-200/50 bg-[var(--card)]/90 backdrop-blur-xl p-5 shadow-sm transition hover:shadow-md">
+              <article className="rounded-3xl border border-emerald-700/60 dark:border-emerald-200/50 bg-[var(--bg-surface)]  p-5 shadow-sm transition hover:shadow-md">
                 <div className="flex items-center gap-2">
                   <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-200"><CheckCircle2 className="h-4 w-4" /></span>
                   <p className="text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">What It Treats</p>
                 </div>
-                <div className="mt-3 text-xs leading-relaxed text-[var(--muted)] sm:text-sm"><Markdown>{med.medicationMaster.indications}</Markdown></div>
+                <div className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm"><Markdown>{med.medicationMaster.indications}</Markdown></div>
               </article>
             )}
 
             {med.medicationMaster.sideEffects && (
-              <article className="rounded-3xl border border-amber-500/30 bg-[var(--card)]/90 backdrop-blur-xl p-5 shadow-sm transition hover:shadow-md">
+              <article className="rounded-3xl border border-amber-500/30 bg-[var(--bg-surface)]  p-5 shadow-sm transition hover:shadow-md">
                 <div className="flex items-center gap-2">
                   <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600"><AlertOctagon className="h-4 w-4" /></span>
                   <p className="text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">Precautions</p>
                 </div>
-                <div className="mt-3 text-xs leading-relaxed text-[var(--muted)] sm:text-sm"><Markdown>{med.medicationMaster.sideEffects}</Markdown></div>
+                <div className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm"><Markdown>{med.medicationMaster.sideEffects}</Markdown></div>
               </article>
             )}
 
             {med.medicationMaster.storage && (
-              <article className="rounded-3xl border border-cyan-500/30 bg-[var(--card)]/90 backdrop-blur-xl p-5 shadow-sm transition hover:shadow-md">
+              <article className="rounded-3xl border border-cyan-500/30 bg-[var(--bg-surface)]  p-5 shadow-sm transition hover:shadow-md">
                 <div className="flex items-center gap-2">
                   <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600"><Thermometer className="h-4 w-4" /></span>
                   <p className="text-xs font-bold uppercase tracking-wide text-cyan-700 dark:text-cyan-300">Safe Storage</p>
                 </div>
-                <p className="mt-3 text-xs leading-relaxed text-[var(--muted)] sm:text-sm">{med.medicationMaster.storage}</p>
+                <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">{med.medicationMaster.storage}</p>
               </article>
             )}
           </div>
@@ -803,7 +803,7 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
                 <ShieldAlert className="h-5 w-5 text-rose-700 dark:text-rose-200" />
                 <h4 className="font-bold text-sm">Contraindications — Do Not Take If:</h4>
               </div>
-              <div className="mt-2 text-xs leading-relaxed text-[var(--foreground)] sm:text-sm">
+              <div className="mt-2 text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">
                 <Markdown>{med.medicationMaster.contraindications}</Markdown>
               </div>
             </div>
@@ -811,10 +811,10 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
 
           {/* Navigation Links with Dead Links Fixed */}
           <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <Link href={`${base}/medicines`} className="inline-flex min-h-10 items-center text-xs font-semibold text-[var(--brand)] hover:underline">
+            <Link href={`${base}/medicines`} className="inline-flex min-h-10 items-center text-xs font-semibold text-[var(--brand-primary)] hover:underline">
               ← Back to all medicines at {pharmacy.name}
             </Link>
-            <Link href="/health/self-care-guide" className="inline-flex min-h-10 items-center text-xs font-semibold text-[var(--brand)] hover:underline">
+            <Link href="/health/self-care-guide" className="inline-flex min-h-10 items-center text-xs font-semibold text-[var(--brand-primary)] hover:underline">
               Self-care vs when to see a doctor guide →
             </Link>
           </div>
@@ -826,17 +826,17 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
         <div className="mx-auto max-w-6xl">
           <div className="mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="inline-flex rounded-full border border-emerald-700/60 dark:border-emerald-200/50 bg-emerald-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[.14em] text-emerald-800 dark:text-emerald-300 sm:text-xs">
+              <span className="inline-flex rounded-full border border-emerald-700/60 dark:border-emerald-200/50 bg-emerald-500/10 px-3 py-1 text-xs font-bold uppercase tracking-[.14em] text-emerald-800 dark:text-emerald-300 sm:text-xs">
                 Digital Clinical Leaflet
               </span>
-              <h2 className="mt-2 text-xl font-semibold text-[var(--foreground)] sm:text-2xl" style={{ fontFamily: "var(--font-display), serif" }}>
+              <h2 className="mt-2 text-xl font-semibold text-[var(--text-primary)] sm:text-2xl" style={{ fontFamily: "var(--font-display), serif" }}>
                 Pharmacist advice & administration leaflet
               </h2>
-              <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
+              <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                 Interactive clinical guidance covering safe administration, food interactions, missed dose rules, and patient advice.
               </p>
             </div>
-            <Link href={`/health/counselling/${med.slug}`} className="inline-flex min-h-10 w-fit items-center rounded-full border border-[var(--medicine-ui-border)] bg-[var(--card)] px-4 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--card-elev)] transition">
+            <Link href={`/health/counselling/${med.slug}`} className="inline-flex min-h-10 w-fit items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] transition">
               Full counselling reference ↗
             </Link>
           </div>
@@ -849,15 +849,15 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
         <section className="px-4 pb-10 sm:px-6 sm:pb-14">
           <div className="mx-auto max-w-6xl">
             <div className="mb-4">
-              <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[var(--brand)] sm:text-xs">Keep exploring</p>
-              <h2 className="mt-1 text-xl font-semibold text-[var(--foreground)] sm:text-2xl" style={{ fontFamily: "var(--font-display), serif" }}>
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-[var(--brand-primary)] sm:text-xs">Keep exploring</p>
+              <h2 className="mt-1 text-xl font-semibold text-[var(--text-primary)] sm:text-2xl" style={{ fontFamily: "var(--font-display), serif" }}>
                 {altIds.length ? "Equivalent or alternative medicines" : `Related medicines in ${categoryLabel}`}
               </h2>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
               {related.map((item) => (
-                <Link key={item.id} href={`${base}/medicines/${item.slug}`} className="group min-w-0 overflow-hidden rounded-2xl border border-[var(--medicine-ui-border)] bg-[var(--card)]/90 backdrop-blur-md shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:rounded-3xl">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[var(--card-elev)]">
+                <Link key={item.id} href={`${base}/medicines/${item.slug}`} className="group min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]  shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:rounded-3xl">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[var(--bg-surface-subtle)]">
                     <MedicineProductImage
                       src={item.medicationMaster.imageUrl}
                       alt={item.medicationMaster.name}
@@ -868,8 +868,8 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
                     />
                   </div>
                   <div className="min-w-0 p-3 sm:p-4">
-                    <p className="line-clamp-2 text-xs font-semibold leading-snug text-[var(--foreground)] sm:text-sm">{item.medicationMaster.name}</p>
-                    <p className="mt-1.5 text-xs font-bold text-[var(--brand)] sm:text-sm">KES {formatPrice(Number(item.price))}</p>
+                    <p className="line-clamp-2 text-xs font-semibold leading-snug text-[var(--text-primary)] sm:text-sm">{item.medicationMaster.name}</p>
+                    <p className="mt-1.5 text-xs font-bold text-[var(--brand-primary)] sm:text-sm">KES {formatPrice(Number(item.price))}</p>
                   </div>
                 </Link>
               ))}

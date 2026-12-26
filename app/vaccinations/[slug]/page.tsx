@@ -43,9 +43,6 @@ export default async function VaccineInfoPage({ params }: Props) {
   const catalogVaccine = VACCINE_CATALOG.find((item) => item.slug === slug);
   if (!catalogVaccine) notFound();
 
-  // Global vaccine information is backed by the shared catalogue so the URL
-  // remains useful and indexable without a selected pharmacy. Storefront routes
-  // can still overlay pharmacy-specific availability, price and bookability.
   const pharmacy = await getResolvedPharmacyOrNull().catch(() => null);
   const tenantVaccine = pharmacy
     ? await getPublicVaccineBySlug(slug).catch(() => null)
@@ -58,7 +55,7 @@ export default async function VaccineInfoPage({ params }: Props) {
   const price = v.priceKes != null ? Number(v.priceKes) : null;
 
   return (
-    <div className="bg-transparent">
+    <div className="bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <PageHero
         eyebrow="Vaccine information sheet"
         title={v.name}
@@ -69,55 +66,55 @@ export default async function VaccineInfoPage({ params }: Props) {
         ]}
       />
       <section className="px-4 pb-16 sm:px-6">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          <article className="liquid-glass care-glass space-y-6 rounded-3xl border border-[var(--public-health-ui-border)] bg-[var(--care-glass)] p-6 shadow-sm backdrop-blur-xl sm:p-8">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand)]">
+        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <article className="space-y-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)] sm:p-8">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">
               {VACCINE_CATEGORY_LABELS[v.category as VaccineCategory] || v.category}
               {v.travelRelated ? " · Travel" : ""}
               {v.seasonLabel ? ` · ${v.seasonLabel}` : ""}
             </p>
-            <p className="text-sm leading-relaxed text-[var(--muted)]">{v.description}</p>
+            <p className="max-w-[68ch] text-base leading-relaxed text-[var(--text-secondary)]">{v.description}</p>
             <Block title="Who should get it" items={v.whoShouldGet} />
             <Block title="Who should wait" items={v.whoShouldWait} />
             <Block title="Contraindications" items={v.contraindications} />
             <Block title="Precautions" items={v.precautions} />
             <Block title="Common side effects" items={v.commonSideEffects} />
             <Block title="Rare risks" items={v.rareRisks} />
-            <div>
-              <h2 className="text-sm font-semibold text-[var(--foreground)]">Indications</h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{v.indications}</p>
+            <div className="max-w-[68ch]">
+              <h2 className="text-base font-semibold text-[var(--text-primary)]">Indications</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{v.indications}</p>
             </div>
             {v.regulatoryNotes && (
-              <div className="rounded-2xl border border-amber-700/60 bg-amber-500/10 p-4 text-sm text-[var(--foreground)] dark:border-amber-300/60">
-                <p className="font-semibold text-amber-800 dark:text-amber-200">Regulatory note</p>
-                <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">{v.regulatoryNotes}</p>
+              <div className="rounded-xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] p-4 text-sm text-[var(--text-primary)]">
+                <p className="font-semibold text-[var(--status-warning)]">Regulatory note</p>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">{v.regulatoryNotes}</p>
               </div>
             )}
           </article>
-          <aside className="liquid-glass care-glass h-fit space-y-4 rounded-3xl border border-[var(--public-health-ui-border)] bg-[var(--care-glass)] p-6 shadow-sm backdrop-blur-xl lg:sticky lg:top-28">
+          <aside className="h-fit space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)] lg:sticky lg:top-28">
             <dl className="space-y-3 text-sm">
               <Row k="Antigen" val={v.antigen} />
               <Row k="Route" val={v.route} />
               <Row k="Series" val={`${v.seriesDoses} dose${v.seriesDoses === 1 ? "" : "s"}`} />
               <Row k="Storage" val={v.storageRequirements} />
               {pharmacy && price != null && price > 0 && (
-                <Row k="Pharmacy price" val={`KES ${price.toLocaleString()}`} />
+                <Row k="Pharmacy price" val={`KES ${price.toLocaleString("en-KE")}`} numeric />
               )}
-              <Row k="VIS version" val={v.visVersion || "—"} />
+              <Row k="VIS version" val={v.visVersion || "—"} numeric />
             </dl>
 
             {pharmacy ? (
               bookable && v.pharmacyAdministered ? (
                 <Link
                   href={`${base}/vaccinations/book?vaccine=${v.slug}`}
-                  className="btn-primary mt-2 inline-flex min-h-11 w-full justify-center text-sm"
+                  className="btn-primary mt-2 inline-flex min-h-12 w-full justify-center text-sm"
                 >
                   Book this vaccine
                 </Link>
               ) : (
                 <Link
                   href={`${base}/preventive`}
-                  className="btn-primary mt-2 inline-flex min-h-11 w-full justify-center text-sm"
+                  className="btn-primary mt-2 inline-flex min-h-12 w-full justify-center text-sm"
                 >
                   Request counselling / referral
                 </Link>
@@ -125,7 +122,7 @@ export default async function VaccineInfoPage({ params }: Props) {
             ) : (
               <Link
                 href="/pharmacies"
-                className="btn-primary mt-2 inline-flex min-h-11 w-full justify-center text-sm"
+                className="btn-primary mt-2 inline-flex min-h-12 w-full justify-center text-sm"
               >
                 Choose a pharmacy
               </Link>
@@ -133,7 +130,7 @@ export default async function VaccineInfoPage({ params }: Props) {
 
             <Link
               href={pharmacy ? `${base}/vaccinations` : "/vaccinations"}
-              className="flex min-h-11 items-center justify-center text-center text-sm font-semibold text-[var(--brand)]"
+              className="flex min-h-11 items-center justify-center rounded-xl text-center text-sm font-semibold text-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
             >
               All vaccines
             </Link>
@@ -155,9 +152,9 @@ export default async function VaccineInfoPage({ params }: Props) {
 function Block({ title, items }: { title: string; items: string[] }) {
   if (!items.length) return null;
   return (
-    <div>
-      <h2 className="text-sm font-semibold text-[var(--foreground)]">{title}</h2>
-      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--muted)]">
+    <div className="max-w-[68ch]">
+      <h2 className="text-base font-semibold text-[var(--text-primary)]">{title}</h2>
+      <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--text-secondary)]">
         {items.map((i) => (
           <li key={i}>{i}</li>
         ))}
@@ -166,11 +163,11 @@ function Block({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-function Row({ k, val }: { k: string; val: string }) {
+function Row({ k, val, numeric }: { k: string; val: string; numeric?: boolean }) {
   return (
-    <div>
-      <dt className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand)]">{k}</dt>
-      <dd className="mt-0.5 text-[var(--foreground)]">{val}</dd>
+    <div className="border-b border-[var(--border-subtle)] pb-2.5 last:border-0 last:pb-0">
+      <dt className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">{k}</dt>
+      <dd className={`mt-0.5 text-[var(--text-primary)] ${numeric ? "clinical-num font-semibold" : ""}`}>{val}</dd>
     </div>
   );
 }

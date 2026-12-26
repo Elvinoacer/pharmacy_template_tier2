@@ -93,12 +93,12 @@ export function CaregiversView({ caregivers }: { caregivers: Caregiver[] }) {
                     <p className="text-xs text-[#5a6b62]">{c.relationship || "Caregiver"}</p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {c.caregiverEmail && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#f4f7f4] px-2 py-0.5 text-[10px] text-[#5a6b62]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#f4f7f4] px-2 py-0.5 text-xs text-[#5a6b62]">
                           <Mail className="h-2.5 w-2.5" /> {c.caregiverEmail}
                         </span>
                       )}
                       {c.caregiverPhone && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#f4f7f4] px-2 py-0.5 text-[10px] text-[#5a6b62]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#f4f7f4] px-2 py-0.5 text-xs text-[#5a6b62]">
                           <Phone className="h-2.5 w-2.5" /> {c.caregiverPhone}
                         </span>
                       )}
@@ -164,14 +164,14 @@ export function CaregiversView({ caregivers }: { caregivers: Caregiver[] }) {
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-[#5a6b62] line-through">{c.caregiverName}</p>
                     {c.caregiverEmail && (
-                      <p className="truncate text-[10px] text-[#8a9a92]">{c.caregiverEmail}</p>
+                      <p className="truncate text-xs text-[#8a9a92]">{c.caregiverEmail}</p>
                     )}
                   </div>
                   <form action={restoreCaregiverAction}>
                     <input type="hidden" name="id" value={c.id} />
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1 rounded-full bg-[#e6f4ef] px-2 py-1 text-[10px] font-semibold text-[#0d6e5a] transition hover:bg-[#d5efe6]"
+                      className="inline-flex items-center gap-1 rounded-full bg-[#e6f4ef] px-2 py-1 text-xs font-semibold text-[#0d6e5a] transition hover:bg-[#d5efe6]"
                       title="Restore caregiver"
                     >
                       <RotateCcw className="h-3 w-3" /> Restore
@@ -316,7 +316,7 @@ function PermissionChip({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${
         ok
           ? "bg-emerald-100 text-emerald-700"
           : "bg-slate-100 text-slate-500"

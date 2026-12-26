@@ -6,7 +6,6 @@ import { platform } from "../lib/data";
 import { listPublicHealthCampaigns } from "../lib/services/vaccination-service";
 import { getSessionUser } from "../lib/auth";
 import { prisma } from "../lib/db";
-import ChoosePharmacy from "@/app/components/ChoosePharmacy";
 import { loadStorefront } from "@/app/components/StorefrontGate";
 import { listMarketplacePharmacies } from "@/app/lib/tenant";
 
@@ -40,14 +39,14 @@ export default async function PreventivePage() {
   }
 
   return (
-    <div>
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <PageHero
         eyebrow="Preventive services"
         title="Counselling, campaigns, and public-health education"
         description="Pharmacies prevent illness as well as treat it. Book a counselling session, join a campaign, or read pharmacist-reviewed education — always within local professional scope."
         crumbs={[{ label: "Preventive health" }]}
       />
-      <section className="px-3 pb-14 sm:px-6 sm:pb-16">
+      <section className="px-4 pb-16 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <PreventiveHealthHub
             campaigns={campaigns.map((c) => ({

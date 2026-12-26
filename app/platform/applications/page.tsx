@@ -86,46 +86,42 @@ export default async function ApplicationsPage({
 
   return (
     <div className="space-y-5 sm:space-y-6">
-      <header className="overflow-hidden rounded-2xl border border-[#d7e5de] bg-[linear-gradient(145deg,#ffffff_0%,#f4fbf7_65%,#eaf7f1_100%)] px-4 py-5 shadow-sm shadow-black/[0.025] dark:border-teal-300/20 dark:bg-[linear-gradient(145deg,rgba(13,93,76,.35),rgba(6,17,15,.76)_58%,rgba(255,255,255,.03))] dark:shadow-none sm:rounded-3xl sm:px-6 sm:py-6 md:px-7">
+      <header className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-5 shadow-[var(--elev-1)] sm:px-6 sm:py-6">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-700/80 dark:text-teal-200/75">
+            <p className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
               Verification
             </p>
-            <h1
-              className="mt-1 text-2xl font-semibold tracking-tight text-[#14211d] dark:text-white sm:text-3xl md:text-4xl"
-              style={{ fontFamily: "var(--font-display), serif" }}
-            >
+            <h1 className="mt-1 text-[clamp(1.375rem,2.8vw,2rem)] font-bold tracking-[-0.025em] leading-[1.2] text-[var(--text-primary)]">
               Application queue
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#5f7068] dark:text-teal-50/75">
-              Work the highest-risk submissions first, then verify licence, location pin and contact
-              details before approval.
+            <p className="mt-1.5 max-w-2xl text-sm leading-6 text-[var(--text-secondary)]">
+              Work the highest-priority submissions first, then verify licence, location pin and contact details before approval.
             </p>
           </div>
 
           <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:justify-end">
-            <div className="rounded-xl border border-[#dce7e1] bg-white/80 px-3 py-2.5 text-center dark:border-white/10 dark:bg-white/[0.05]">
-              <p className="text-lg font-semibold tabular-nums text-[#14211d] dark:text-white">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3.5 py-2.5 text-center">
+              <p className="text-lg font-bold tabular-nums text-[var(--text-primary)]">
                 {sorted.length}
               </p>
-              <p className="text-[10px] font-medium uppercase tracking-wide text-[#75827c] dark:text-teal-100/60">
+              <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]">
                 Queue
               </p>
             </div>
-            <div className="rounded-xl border border-amber-200 bg-amber-50/85 px-3 py-2.5 text-center dark:border-amber-400/25 dark:bg-amber-400/10">
-              <p className="text-lg font-semibold tabular-nums text-amber-900 dark:text-amber-100">
+            <div className="rounded-xl border border-[var(--status-warning)]/25 bg-[var(--status-warning-soft)] px-3.5 py-2.5 text-center">
+              <p className="text-lg font-bold tabular-nums text-[var(--status-warning)]">
                 {highCount}
               </p>
-              <p className="text-[10px] font-medium uppercase tracking-wide text-amber-700 dark:text-amber-200/70">
+              <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--status-warning)]">
                 High
               </p>
             </div>
-            <div className="rounded-xl border border-rose-200 bg-rose-50/85 px-3 py-2.5 text-center dark:border-rose-400/25 dark:bg-rose-400/10">
-              <p className="text-lg font-semibold tabular-nums text-rose-900 dark:text-rose-100">
+            <div className="rounded-xl border border-[var(--status-danger)]/25 bg-[var(--status-danger-soft)] px-3.5 py-2.5 text-center">
+              <p className="text-lg font-bold tabular-nums text-[var(--status-danger)]">
                 {criticalCount}
               </p>
-              <p className="text-[10px] font-medium uppercase tracking-wide text-rose-700 dark:text-rose-200/70">
+              <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--status-danger)]">
                 Urgent
               </p>
             </div>
@@ -135,7 +131,7 @@ export default async function ApplicationsPage({
 
       <section
         aria-label="Application filters"
-        className="rounded-2xl border border-[#dce7e1] bg-white/75 p-3 shadow-sm shadow-black/[0.02] dark:border-teal-200/15 dark:bg-teal-950/25 dark:shadow-none sm:p-4"
+        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 shadow-[var(--elev-1)] sm:p-4"
       >
         <div className="-mx-1 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div className="flex w-max min-w-full gap-1.5">
@@ -149,10 +145,10 @@ export default async function ApplicationsPage({
                   key={tab.value}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`min-h-10 shrink-0 rounded-xl border px-3 py-2 text-xs font-semibold transition active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:focus-visible:ring-teal-300 ${
+                  className={`inline-flex min-h-11 shrink-0 items-center rounded-xl border px-3.5 py-2 text-xs font-semibold transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                     active
-                      ? "border-teal-200 bg-teal-50 text-teal-900 dark:border-teal-300/30 dark:bg-teal-300/15 dark:text-white"
-                      : "border-transparent bg-[#f4f7f5] text-[#5f7068] hover:border-[#d9e6df] hover:text-[#203c31] dark:bg-white/[0.035] dark:text-teal-100/70 dark:hover:border-white/10 dark:hover:text-white"
+                      ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--brand-primary)]"
+                      : "border-transparent bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] [@media(hover:hover)]:hover:border-[var(--border-strong)] [@media(hover:hover)]:hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {tab.label}
@@ -165,19 +161,19 @@ export default async function ApplicationsPage({
         <form method="GET" className="mt-3 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
           {status && <input type="hidden" name="status" value={status} />}
           <div className="relative min-w-0">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#87938e] dark:text-teal-100/40" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" />
             <input
               type="search"
               name="q"
               defaultValue={q}
               placeholder="Search pharmacy, licence or city…"
               aria-label="Search applications"
-              className="h-11 w-full rounded-xl border border-[#d7e2dc] bg-white pl-9 pr-3 text-sm text-[#1c2c26] outline-none transition placeholder:text-[#8b9792] focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 dark:border-white/15 dark:bg-black/20 dark:text-white dark:placeholder:text-teal-100/40 dark:focus:border-teal-300/45 dark:focus:ring-teal-300/10"
+              className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] pl-9 pr-3 text-base text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-tertiary)] focus-visible:border-[var(--brand-primary)] focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]/20 md:min-h-11 md:text-sm"
             />
           </div>
           <button
             type="submit"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98] hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-teal-200 dark:text-[#06110f] dark:hover:bg-teal-100 dark:focus-visible:ring-teal-200 dark:focus-visible:ring-offset-[#06110f]"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--brand-primary)] px-5 text-sm font-semibold text-[var(--brand-on-primary)] transition active:scale-[0.98] [@media(hover:hover)]:hover:bg-[var(--brand-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] md:min-h-11"
           >
             Search queue
           </button>
@@ -186,9 +182,9 @@ export default async function ApplicationsPage({
 
       <section aria-label="Application results" className="space-y-2.5">
         {sorted.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-[#cfded7] bg-white/55 px-5 py-12 text-center dark:border-white/15 dark:bg-white/[0.025] sm:px-6 sm:py-14">
-            <p className="text-sm font-semibold text-[#22372e] dark:text-teal-50/90">Queue is clear</p>
-            <p className="mt-1 text-xs text-[#75827c] dark:text-teal-100/55">
+          <div className="rounded-2xl border border-dashed border-[var(--border-control)] bg-[var(--bg-surface-subtle)] px-5 py-12 text-center sm:px-6 sm:py-14">
+            <p className="text-sm font-semibold text-[var(--text-primary)]">Queue is clear</p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
               No applications match the current filter.
             </p>
           </div>

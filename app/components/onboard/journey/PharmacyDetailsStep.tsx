@@ -11,8 +11,6 @@ import {
   Phone,
   Sparkles,
   Store,
-  Volume2,
-  VolumeX,
   Zap,
 } from "lucide-react";
 import { updatePharmacyDraftAction, type OnboardState } from "@/app/actions/onboard";
@@ -100,18 +98,12 @@ export function PharmacyDetailsStep({
   const [city, setCity] = useState(pharmacy?.city || "");
   const [county, setCounty] = useState(pharmacy?.county || "");
   const [showManualLocation, setShowManualLocation] = useState(false);
-  const [soundActive, setSoundActive] = useState(() => cinematicAudio.getActive());
 
   const locationReady = Boolean(city && latitude != null && longitude != null);
   const [subStep, setSubStep] = useState<1 | 2 | 3>(locationReady ? 2 : 1);
 
   const [state, formAction, pending] = useActionState(updatePharmacyDraftAction, {} as OnboardState);
   const hasSavedRef = useRef(false);
-
-  function toggleSound() {
-    const next = cinematicAudio.toggle();
-    setSoundActive(next);
-  }
 
   useEffect(() => {
     if (typeof window !== "undefined" && city) {
@@ -171,26 +163,15 @@ export function PharmacyDetailsStep({
   return (
     <div className={`${styles.form} ${polish.wizardShell}`} aria-busy={pending}>
       <div className={polish.topline}>
-        <div className="flex items-center gap-2">
-          <span className={polish.stepPill}>Step 3 · Premises & Contact</span>
-          <button
-            type="button"
-            onClick={toggleSound}
-            className={`${polish.soundToggleBtn} ${soundActive ? polish.soundToggleBtnActive : ""}`}
-            title="Toggle 3D cinema sound feedback"
-          >
-            {soundActive ? <Volume2 size={12} /> : <VolumeX size={12} />}
-            <span>{soundActive ? "Sound On" : "Muted"}</span>
-          </button>
-        </div>
+        <span className={polish.stepPill}>Step 2 of 5 · Premises &amp; Contact</span>
         <span className={locationReady ? polish.savedPill : polish.securePill}>
           {locationReady ? (
             <>
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" aria-hidden /> Premises mapped
+              <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-success)]" aria-hidden="true" /> Premises mapped
             </>
           ) : (
             <>
-              <MapPin className="h-3.5 w-3.5 text-amber-500" aria-hidden /> Map pin required
+              <MapPin className="h-3.5 w-3.5 text-[var(--status-warning)]" aria-hidden="true" /> Map pin required
             </>
           )}
         </span>

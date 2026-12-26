@@ -153,22 +153,23 @@ export function RefillRow({
 
         {/* Actions & Update */}
         <td>
-          <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+          <div className="flex flex-wrap items-center gap-2" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               onClick={() => (onReview ? onReview(refill.id) : setShowReview(true))}
-              className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-700 px-2.5 py-1 text-sm font-bold text-white shadow-sm hover:brightness-110 transition"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--brand-primary)] px-3.5 text-sm font-semibold text-[var(--brand-on-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-primary-hover)]"
             >
-              <ShieldCheck className="h-3 w-3" /> Review
+              <ShieldCheck className="h-4 w-4" /> Review
             </button>
 
             <button
               type="button"
               onClick={() => setShowContact(true)}
-              title="Contact Patient"
-              className="inline-flex items-center rounded-lg border border-[var(--admin-border)] bg-[var(--admin-inset)] p-1 text-sm admin-soft hover:admin-text hover:bg-[var(--admin-inset-2)] transition"
+              title="Message patient"
+              aria-label={`Message ${customerLabel}`}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--brand-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-soft)]"
             >
-              <MessageSquare className="h-3 w-3 text-emerald-600" />
+              <MessageSquare className="h-4 w-4" />
             </button>
 
             <form action={onStatusChange} className="flex items-center gap-1">
@@ -183,7 +184,7 @@ export function RefillRow({
                 disabled={pending}
                 onChange={(e) => e.currentTarget.form?.requestSubmit()}
                 title="Change status — applies immediately"
-                className="min-h-11 rounded-lg border border-[var(--admin-border-2)] bg-[var(--admin-inset)] px-2 py-1 text-sm admin-text focus:border-[var(--admin-accent)] focus:outline-none disabled:opacity-60"
+                className="min-h-11 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-2.5 text-sm text-[var(--text-primary)] focus-visible:border-[var(--brand-primary)] focus-visible:outline-none disabled:opacity-60"
               >
                 {REFILL_STATUSES.map((s) => (
                   <option key={s.value} value={s.value}>

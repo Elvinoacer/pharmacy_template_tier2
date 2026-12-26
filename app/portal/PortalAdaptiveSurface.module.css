@@ -2,6 +2,8 @@
   min-width: 0;
   min-height: 100dvh;
   overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
 }
 
 .surface :global(.shell-grid),
@@ -24,118 +26,103 @@
   -webkit-overflow-scrolling: touch;
 }
 
-/* Portal-scoped dark tokens. These intentionally live on the portal wrapper so
-   legacy fixed palette utilities inside older portal views inherit a coherent
-   dark surface without changing public/admin visual systems. */
-:global(html[data-theme="dark"]) .surface {
-  --background: #07110e;
-  --foreground: #edf8f3;
-  --muted: #a7b8b0;
-  --muted-2: #7f958b;
-  --card: #0f1c18;
-  --card-elev: #13231e;
-  --brand: #2dd4bf;
-  --brand-deep: #99f6e4;
-  --brand-soft: rgba(45, 212, 191, 0.12);
-  --brand-tint: rgba(45, 212, 191, 0.07);
-  --surface: rgba(15, 28, 24, 0.84);
-  --line: rgba(148, 163, 184, 0.14);
-  --line-2: rgba(148, 163, 184, 0.22);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28), 0 6px 18px rgba(0, 0, 0, 0.16);
-  --shadow: 0 8px 26px rgba(0, 0, 0, 0.24);
-  --shadow-md: 0 16px 42px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.38);
-  --shadow-xl: 0 32px 80px rgba(0, 0, 0, 0.44);
-  color-scheme: dark;
+/* Solid opaque workspace surfaces aligned with canonical Clinical Daylight &
+   Calm Slate tokens. WorkspaceShell inherits its own dark-mode ramp from
+   workspace.css so we avoid re-declaring conflicting palette values here. */
+.surface :global(.shell-grid) {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
 }
 
-:global(html[data-theme="dark"]) .surface :global(.shell-grid) {
-  background: var(--background) !important;
-  color: var(--foreground) !important;
+.surface :global(.card-premium),
+.surface :global(.card-stat) {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+  box-shadow: var(--elev-1);
 }
 
-:global(html[data-theme="dark"]) .surface :global(.shell-sidebar),
-:global(html[data-theme="dark"]) .surface :global(.shell-header),
-:global(html[data-theme="dark"]) .surface :global(.sidebar-drawer) {
-  background-color: color-mix(in srgb, var(--card) 96%, transparent) !important;
-  border-color: var(--line) !important;
-  color: var(--foreground) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global(.shell-header) {
-  box-shadow: 0 1px 0 var(--line);
-}
-
-:global(html[data-theme="dark"]) .surface :global(.card-premium),
-:global(html[data-theme="dark"]) .surface :global(.card-stat) {
-  background: var(--card) !important;
-  border-color: var(--line) !important;
-  color: var(--foreground) !important;
-}
-
-/* Legacy light surfaces still used by refills, screenings, sync and vaccines. */
+/* Legacy light utility compatibility inside dark mode for older portal views
+   while routes migrate progressively to canonical semantic classes. */
 :global(html[data-theme="dark"]) .surface :global(.bg-white),
 :global(html[data-theme="dark"]) .surface :global([class~="bg-white/80"]),
 :global(html[data-theme="dark"]) .surface :global([class~="bg-white/90"]),
 :global(html[data-theme="dark"]) .surface :global([class~="bg-white/95"]) {
-  background-color: var(--card) !important;
+  background-color: var(--bg-surface);
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="bg-[#f4f7f4]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="bg-[#f8faf8]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="bg-[#f8faf9]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="bg-[#fafbfa]"]),
 :global(html[data-theme="dark"]) .surface :global([class~="bg-[#fafcfb]"]),
 :global(html[data-theme="dark"]) .surface :global([class~="bg-[#f2f7f4]"]),
 :global(html[data-theme="dark"]) .surface :global([class~="bg-[#f0f9f6]"]),
 :global(html[data-theme="dark"]) .surface :global(.bg-gray-50),
-:global(html[data-theme="dark"]) .surface :global(.bg-gray-100) {
-  background-color: var(--card-elev) !important;
+:global(html[data-theme="dark"]) .surface :global(.bg-gray-100),
+:global(html[data-theme="dark"]) .surface :global(.bg-slate-50),
+:global(html[data-theme="dark"]) .surface :global(.bg-slate-100) {
+  background-color: var(--bg-surface-subtle);
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="bg-[#e6f4ef]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="bg-[#eef5f2]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="bg-[#d5efe6]"]),
 :global(html[data-theme="dark"]) .surface :global(.bg-teal-50),
 :global(html[data-theme="dark"]) .surface :global([class*="bg-teal-50/"]),
 :global(html[data-theme="dark"]) .surface :global(.bg-teal-100),
 :global(html[data-theme="dark"]) .surface :global([class*="bg-teal-100/"]) {
-  background-color: rgba(45, 212, 191, 0.11) !important;
+  background-color: var(--brand-soft);
 }
 
 :global(html[data-theme="dark"]) .surface :global(.bg-emerald-50),
 :global(html[data-theme="dark"]) .surface :global([class*="bg-emerald-50/"]),
 :global(html[data-theme="dark"]) .surface :global(.bg-emerald-100) {
-  background-color: rgba(16, 185, 129, 0.12) !important;
+  background-color: color-mix(in srgb, var(--status-success) 16%, var(--bg-surface));
 }
 
 :global(html[data-theme="dark"]) .surface :global(.bg-amber-50),
 :global(html[data-theme="dark"]) .surface :global([class*="bg-amber-50/"]),
 :global(html[data-theme="dark"]) .surface :global(.bg-amber-100) {
-  background-color: rgba(245, 158, 11, 0.12) !important;
+  background-color: color-mix(in srgb, var(--status-warning) 16%, var(--bg-surface));
 }
 
 :global(html[data-theme="dark"]) .surface :global(.bg-rose-50),
 :global(html[data-theme="dark"]) .surface :global([class*="bg-rose-50/"]),
 :global(html[data-theme="dark"]) .surface :global(.bg-rose-100) {
-  background-color: rgba(244, 63, 94, 0.12) !important;
+  background-color: color-mix(in srgb, var(--status-danger) 16%, var(--bg-surface));
 }
 
-:global(html[data-theme="dark"]) .surface :global([class*="from-teal-50"]) {
-  background-image: linear-gradient(135deg, rgba(45, 212, 191, 0.14), var(--card), rgba(16, 185, 129, 0.08)) !important;
+:global(html[data-theme="dark"]) .surface :global(.bg-blue-50),
+:global(html[data-theme="dark"]) .surface :global(.bg-blue-100) {
+  background-color: color-mix(in srgb, var(--status-info) 16%, var(--bg-surface));
 }
 
-/* Legacy foreground utilities. */
+:global(html[data-theme="dark"]) .surface :global(.bg-purple-50),
+:global(html[data-theme="dark"]) .surface :global(.bg-purple-100) {
+  background-color: var(--bg-surface-elevated);
+}
+
 :global(html[data-theme="dark"]) .surface :global([class~="text-[#0c1a14]"]),
 :global(html[data-theme="dark"]) .surface :global(.text-gray-800),
 :global(html[data-theme="dark"]) .surface :global(.text-gray-900) {
-  color: var(--foreground) !important;
+  color: var(--text-primary);
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="text-[#5a6b62]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="text-[#3d4f46]"]),
 :global(html[data-theme="dark"]) .surface :global(.text-gray-500),
 :global(html[data-theme="dark"]) .surface :global(.text-gray-600),
-:global(html[data-theme="dark"]) .surface :global(.text-gray-700) {
-  color: var(--muted) !important;
+:global(html[data-theme="dark"]) .surface :global(.text-gray-700),
+:global(html[data-theme="dark"]) .surface :global(.text-slate-600),
+:global(html[data-theme="dark"]) .surface :global(.text-slate-700) {
+  color: var(--text-secondary);
 }
 
-:global(html[data-theme="dark"]) .surface :global([class~="text-[#8a9a92]"]) {
-  color: var(--muted-2) !important;
+:global(html[data-theme="dark"]) .surface :global([class~="text-[#8a9a92]"]),
+:global(html[data-theme="dark"]) .surface :global(.text-slate-500),
+:global(html[data-theme="dark"]) .surface :global(.text-slate-400) {
+  color: var(--text-tertiary);
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="text-[#0d6e5a]"]),
@@ -145,98 +132,121 @@
 :global(html[data-theme="dark"]) .surface :global(.text-teal-800),
 :global(html[data-theme="dark"]) .surface :global(.text-teal-900),
 :global(html[data-theme="dark"]) .surface :global(.text-teal-950) {
-  color: var(--brand-deep) !important;
+  color: var(--brand-primary);
 }
 
 :global(html[data-theme="dark"]) .surface :global(.text-emerald-700),
-:global(html[data-theme="dark"]) .surface :global(.text-emerald-800) {
-  color: #6ee7b7 !important;
+:global(html[data-theme="dark"]) .surface :global(.text-emerald-800),
+:global(html[data-theme="dark"]) .surface :global(.text-emerald-900) {
+  color: var(--status-success);
 }
 
 :global(html[data-theme="dark"]) .surface :global(.text-amber-700),
 :global(html[data-theme="dark"]) .surface :global(.text-amber-800),
 :global(html[data-theme="dark"]) .surface :global(.text-amber-900) {
-  color: #fcd34d !important;
+  color: var(--status-warning);
 }
 
 :global(html[data-theme="dark"]) .surface :global(.text-rose-600),
 :global(html[data-theme="dark"]) .surface :global(.text-rose-700),
-:global(html[data-theme="dark"]) .surface :global(.text-rose-800) {
-  color: #fda4af !important;
+:global(html[data-theme="dark"]) .surface :global(.text-rose-800),
+:global(html[data-theme="dark"]) .surface :global(.text-rose-900) {
+  color: var(--status-danger);
 }
 
-/* Hairline borders need enough contrast on charcoal cards. */
+:global(html[data-theme="dark"]) .surface :global(.text-blue-700),
+:global(html[data-theme="dark"]) .surface :global(.text-blue-800),
+:global(html[data-theme="dark"]) .surface :global(.text-blue-900) {
+  color: var(--status-info);
+}
+
+:global(html[data-theme="dark"]) .surface :global(.text-purple-700),
+:global(html[data-theme="dark"]) .surface :global(.text-purple-800),
+:global(html[data-theme="dark"]) .surface :global(.text-purple-900) {
+  color: #e9d5ff;
+}
+
 :global(html[data-theme="dark"]) .surface :global([class~="border-[#e3ebe6]"]),
 :global(html[data-theme="dark"]) .surface :global([class~="border-[#d0ece3]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="border-[#f0f4f2]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="border-[#ccd7d1]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="border-black/5"]),
 :global(html[data-theme="dark"]) .surface :global(.border-gray-100),
 :global(html[data-theme="dark"]) .surface :global(.border-gray-200),
 :global(html[data-theme="dark"]) .surface :global([class~="border-white/60"]) {
-  border-color: var(--line) !important;
+  border-color: var(--border-subtle);
 }
 
 :global(html[data-theme="dark"]) .surface :global(.border-teal-200),
 :global(html[data-theme="dark"]) .surface :global([class*="border-teal-200/"]) {
-  border-color: rgba(45, 212, 191, 0.26) !important;
+  border-color: color-mix(in srgb, var(--brand-primary) 34%, transparent);
 }
 
 :global(html[data-theme="dark"]) .surface :global(.border-emerald-200) {
-  border-color: rgba(16, 185, 129, 0.28) !important;
+  border-color: color-mix(in srgb, var(--status-success) 34%, transparent);
 }
 
 :global(html[data-theme="dark"]) .surface :global(.border-amber-200),
 :global(html[data-theme="dark"]) .surface :global(.border-amber-300) {
-  border-color: rgba(245, 158, 11, 0.3) !important;
+  border-color: color-mix(in srgb, var(--status-warning) 36%, transparent);
 }
 
 :global(html[data-theme="dark"]) .surface :global(.border-rose-200),
 :global(html[data-theme="dark"]) .surface :global(.border-rose-300) {
-  border-color: rgba(244, 63, 94, 0.3) !important;
+  border-color: color-mix(in srgb, var(--status-danger) 36%, transparent);
 }
 
-:global(html[data-theme="dark"]) .surface :global(.input-premium),
-:global(html[data-theme="dark"]) .surface :global(select),
-:global(html[data-theme="dark"]) .surface :global(input),
-:global(html[data-theme="dark"]) .surface :global(textarea) {
-  background-color: var(--card-elev);
-  border-color: var(--line-2);
-  color: var(--foreground);
+:global(html[data-theme="dark"]) .surface :global([class*="from-teal-50"]) {
+  background-image: none;
+  background-color: var(--bg-surface-subtle);
 }
 
-:global(html[data-theme="dark"]) .surface :global(input::placeholder),
-:global(html[data-theme="dark"]) .surface :global(textarea::placeholder) {
-  color: var(--muted-2);
+/* Inputs & controls adhere strictly to --border-control (>=3:1 UI contrast). */
+.surface :global(.input-premium),
+.surface :global(select),
+.surface :global(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"])),
+.surface :global(textarea) {
+  background-color: var(--bg-surface);
+  border-color: var(--border-control);
+  color: var(--text-primary);
 }
 
-:global(html[data-theme="dark"]) .surface :global(select option) {
-  background: var(--card-elev);
-  color: var(--foreground);
+.surface :global(input::placeholder),
+.surface :global(textarea::placeholder) {
+  color: var(--text-tertiary);
+}
+
+.surface :global(select option) {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
 }
 
 :global(html[data-theme="dark"]) .surface :global(.btn-ghost) {
-  background: var(--card-elev);
-  color: var(--brand-deep);
-  border-color: var(--line-2);
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-control);
 }
 
-:global(html[data-theme="dark"]) .surface :global(.btn-icon:hover),
-:global(html[data-theme="dark"]) .surface :global(.nav-link-portal:hover) {
-  background: var(--brand-soft);
-  color: var(--brand-deep);
+@media (hover: hover) {
+  :global(html[data-theme="dark"]) .surface :global(.btn-icon:hover),
+  :global(html[data-theme="dark"]) .surface :global(.nav-link-portal:hover) {
+    background-color: var(--brand-soft);
+    color: var(--brand-primary);
+  }
 }
 
-/* Mobile-first portal ergonomics. The 0–639px rules are the base;
-   tablet (640–1023px) and desktop (1024px+) progressively enhance them. */
+/* Mobile-first portal ergonomics (320px–1440px+). */
 .surface :global(.page-container) {
   width: 100%;
   max-width: 1280px;
   margin-inline: auto;
-  padding: 16px 16px 64px;
+  padding: 16px 12px 64px;
 }
 
 .surface :global(.shell-header) {
-  min-height: 64px;
-  gap: 8px !important;
-  padding-inline: 16px !important;
+  min-height: 60px;
+  gap: 8px;
+  padding-inline: 12px;
 }
 
 .surface :global(.shell-header) > * {
@@ -249,8 +259,8 @@
 
 .surface :global(.card-premium),
 .surface :global(.card-stat) {
-  border-radius: 16px;
-  padding: 16px !important;
+  border-radius: var(--radius-lg, 1rem);
+  padding: 16px;
 }
 
 .surface :global(.btn-primary),
@@ -270,32 +280,6 @@
   text-align: center;
 }
 
-.surface :global(.theme-toggle) {
-  width: 44px !important;
-  height: 44px !important;
-  min-width: 44px !important;
-  min-height: 44px !important;
-}
-
-.surface :global(.workspace-command-trigger-responsive) {
-  width: 44px !important;
-  height: 44px !important;
-  min-width: 44px !important;
-  min-height: 44px !important;
-  max-width: 44px !important;
-  justify-content: center;
-  padding-inline: 12px !important;
-}
-
-.surface :global(.workspace-command-trigger-responsive) :global(.afyvia-command-bar-text),
-.surface :global(.workspace-command-trigger-responsive) :global(.afyvia-command-bar-kbd) {
-  display: none;
-}
-
-.surface :global(.afyvia-workspace-root) {
-  --afyvia-dock-height: 64px;
-}
-
 .surface :global(.afyvia-dock-item),
 .surface :global(.afyvia-context-chip),
 .surface :global(.afyvia-context-dropdown-item),
@@ -313,55 +297,10 @@
   min-width: 44px;
 }
 
-.surface :global(.afyvia-dock-label),
-.surface :global(.afyvia-context-chip),
-.surface :global(.afyvia-sheet-link),
-.surface :global(.afyvia-command-item-label),
-.surface :global(.afyvia-command-item-desc),
-.surface :global(.afyvia-mobile-sheet-header p),
-.surface :global(.afyvia-mobile-sheet-footer) {
-  font-size: 14px;
-}
-
 .surface :global(.afyvia-command-item-desc) {
   overflow: visible;
   text-overflow: clip;
   white-space: normal;
-}
-
-.surface :global(.afyvia-mobile-sheet) button,
-.surface :global(.afyvia-mobile-sheet) a,
-.surface :global(.afyvia-mobile-sheet) p,
-.surface :global(.afyvia-mobile-sheet) span,
-.surface :global(.afyvia-mobile-sheet) kbd,
-.surface :global(.afyvia-contextual-surface) button,
-.surface :global(.afyvia-contextual-surface) a,
-.surface :global(.afyvia-contextual-surface) p,
-.surface :global(.afyvia-contextual-surface) span,
-.surface :global(.afyvia-command-dialog) button,
-.surface :global(.afyvia-command-dialog) a,
-.surface :global(.afyvia-command-dialog) p,
-.surface :global(.afyvia-command-dialog) span,
-.surface :global(.afyvia-command-dialog) kbd,
-.surface :global(.afyvia-rail-label),
-.surface :global(.afyvia-flyout-eyebrow),
-.surface :global(.afyvia-flyout-title),
-.surface :global(.afyvia-flyout-desc),
-.surface :global(.afyvia-flyout-item-label),
-.surface :global(.afyvia-flyout-item-sub) {
-  font-size: 14px;
-}
-
-.surface :global(.afyvia-dock-badge),
-.surface :global(.afyvia-rail-badge) {
-  min-width: 24px;
-  height: 24px;
-  font-size: 14px;
-}
-
-.surface :global(.overflow-x-auto) {
-  margin-inline: 0;
-  padding-bottom: 4px;
 }
 
 .surface :global(table) {
@@ -370,15 +309,11 @@
 
 .surface :global(th),
 .surface :global(td) {
-  padding-inline: 12px !important;
+  padding-inline: 12px;
 }
 
 .surface :global(.rounded-3xl) {
-  border-radius: 16px;
-}
-
-.surface :global(.space-y-8) {
-  row-gap: 24px;
+  border-radius: var(--radius-lg, 1rem);
 }
 
 .surface :global(pre),
@@ -387,34 +322,29 @@
   overflow-wrap: anywhere;
 }
 
+@media (min-width: 375px) {
+  .surface :global(.page-container) {
+    padding-inline: 16px;
+  }
+
+  .surface :global(.shell-header) {
+    padding-inline: 16px;
+  }
+}
+
 @media (min-width: 640px) {
   .surface :global(.page-container) {
     padding: 24px 24px 64px;
   }
 
   .surface :global(.shell-header) {
-    gap: 12px !important;
-    padding-inline: 24px !important;
+    gap: 12px;
+    padding-inline: 24px;
   }
 
   .surface :global(.card-premium),
   .surface :global(.card-stat) {
-    padding: 24px !important;
-  }
-
-  .surface :global(.workspace-command-trigger-responsive) {
-    width: 100% !important;
-    max-width: 320px !important;
-    justify-content: flex-start;
-  }
-
-  .surface :global(.workspace-command-trigger-responsive) :global(.afyvia-command-bar-text) {
-    display: block;
-    font-size: 14px;
-  }
-
-  .surface :global(.workspace-command-trigger-responsive) :global(.afyvia-command-bar-kbd) {
-    display: none;
+    padding: 20px;
   }
 }
 
@@ -424,15 +354,7 @@
   }
 
   .surface :global(.shell-header) {
-    padding-inline: 32px !important;
-  }
-
-  .surface :global(.workspace-command-trigger-responsive) {
-    max-width: 440px !important;
-  }
-
-  .surface :global(.workspace-command-trigger-responsive) :global(.afyvia-command-bar-kbd) {
-    display: flex;
+    padding-inline: 32px;
   }
 }
 

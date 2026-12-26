@@ -403,7 +403,7 @@ export default function StorefrontPreview({
             </div>
             <div className={styles.urlPill}>
               <ShieldCheck size={11} aria-hidden />
-              <em>afyvia.health/p/{slug || "your-pharmacy"}</em>
+              <em>afyvia.gtss.software/p/{slug || "your-pharmacy"}</em>
             </div>
           </div>
 

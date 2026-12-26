@@ -127,60 +127,57 @@ export function GuestOrderForm({
   if (state?.success && state.orderId) {
     return (
       <div className="space-y-4">
-        <div className="liquid-glass rounded-2xl border border-emerald-700/60 bg-emerald-500/10 p-6 text-center text-[var(--foreground)] dark:border-emerald-300/60">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-emerald-700/60 bg-emerald-700 text-white shadow-sm dark:border-emerald-300/60">
-            <Check className="h-6 w-6" />
+        <div className="rounded-2xl border border-[var(--status-success)] bg-[var(--status-success-soft)] p-6 text-center text-[var(--text-primary)]">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--status-success)] text-[var(--brand-on-primary)]">
+            <Check className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="mt-4 text-lg font-semibold text-[var(--foreground)]">Order reserved</h3>
-          <p className="mt-2 text-sm text-[var(--muted)]">{state.success}</p>
-          <p className="mt-3 font-mono text-sm font-bold text-emerald-800 dark:text-emerald-100">
+          <h3 className="mt-4 text-lg font-semibold text-[var(--text-primary)]">Order reserved</h3>
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">{state.success}</p>
+          <p className="clinical-num mt-3 text-sm font-bold text-[var(--status-success)]">
             Ref: {state.orderId.slice(0, 8).toUpperCase()}
           </p>
           {state.total != null && (
-            <p className="mt-1 text-sm font-semibold text-[var(--foreground)]">
-              KES {state.total.toLocaleString()}
+            <p className="clinical-num mt-1 text-sm font-semibold text-[var(--text-primary)]">
+              KES {state.total.toLocaleString("en-KE")}
             </p>
           )}
         </div>
 
-        {state.onlinePaymentsEnabled && <>
-        {/* Pay now — no account needed; phone already on the order */}
-        <div className="rounded-2xl border border-[var(--public-flow-ui-border)] bg-[var(--card)] p-5 text-[var(--foreground)] shadow-sm">
-          <h4 className="flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">
-            <Smartphone className="h-4 w-4 text-[var(--brand)]" />
-            Pay with M-Pesa
-          </h4>
-          <p className="mt-1 text-xs text-[var(--muted)]">
-            Optional — you can also pay when you collect. Stock is already held for you.
-          </p>
-          <div className="mt-3">
-            <MpesaPayButton
-              orderId={state.orderId}
-              accessToken={state.accessToken}
-              defaultPhone={state.phone || ""}
-              guestMode
-            />
+        {state.onlinePaymentsEnabled && (
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-[var(--text-primary)] shadow-[var(--elev-1)]">
+            <h4 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+              <Smartphone className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" />
+              Pay with M-Pesa
+            </h4>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+              Optional — you can also pay when you collect. Stock is already held for you.
+            </p>
+            <div className="mt-3">
+              <MpesaPayButton
+                orderId={state.orderId}
+                accessToken={state.accessToken}
+                defaultPhone={state.phone || ""}
+                guestMode
+              />
+            </div>
           </div>
-        </div>
+        )}
 
-        </>}
-
-        {/* Soft account nudge — never blocks purchase */}
         {state.suggestAccount && (
-          <div className="rounded-2xl border border-[var(--public-flow-ui-border)] bg-[var(--brand-soft)]/20 p-5 text-[var(--foreground)]">
-            <h4 className="flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">
-              <Bell className="h-4 w-4 text-[var(--brand)]" />
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 text-[var(--text-primary)]">
+            <h4 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+              <Bell className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" />
               Want dose reminders later?
             </h4>
-            <p className="mt-1 text-xs text-[var(--muted)]">
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
               Creating a free account is optional. It unlocks refill history, loyalty, and
               medication reminders — your reservation already stands without one.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Link href="/register" className="btn-primary !py-2 text-sm">
+              <Link href="/register" className="btn-primary min-h-11 px-5 text-sm">
                 Create free account
               </Link>
-              <TenantLink href="/medicines" className="btn-ghost btn-ghost-sm">
+              <TenantLink href="/medicines" className="btn-ghost min-h-11 px-5 text-sm">
                 Browse more
               </TenantLink>
             </div>
@@ -189,10 +186,10 @@ export function GuestOrderForm({
 
         {!state.suggestAccount && (
           <div className="flex flex-wrap justify-center gap-3">
-            <TenantLink href="/medicines" className="btn-primary btn-primary-sm">
+            <TenantLink href="/medicines" className="btn-primary min-h-11 px-5 text-sm">
               Browse more
             </TenantLink>
-            <Link href="/portal/orders" className="btn-ghost !py-2 text-sm">
+            <Link href="/portal/orders" className="btn-ghost min-h-11 px-5 text-sm">
               View my orders
             </Link>
           </div>
@@ -203,15 +200,12 @@ export function GuestOrderForm({
 
   if (medications.length === 0) {
     return (
-      <div className="rounded-xl border border-amber-700/60 bg-amber-500/10 px-4 py-4 text-sm text-amber-900 dark:border-amber-300/60 dark:text-amber-100">
+      <div className="rounded-xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] px-4 py-4 text-sm text-[var(--text-primary)]">
         No OTC products are currently available with unreserved stock for online order. Please visit the pharmacy or call us.
       </div>
     );
   }
 
-  // Card grid: fuzzy-ranked top matches; the selected card always stays visible.
-  // Plain computation (no hook) — this sits after early returns, and the
-  // ranking cost over a ≤40-row pool is trivial per keystroke.
   const pool = pharmacyId ? catalog : medications;
   const queryTerm = productSearch.trim();
   let visibleProducts: Med[];
@@ -233,24 +227,24 @@ export function GuestOrderForm({
   const showProductSearch = poolSize > 6 || !!pharmacyId;
 
   return (
-    <form action={formAction} className="space-y-5 text-[var(--foreground)]">
+    <form action={formAction} className="space-y-6 text-[var(--text-primary)]">
       {pharmacyId ? <input type="hidden" name="pharmacyId" value={pharmacyId} /> : null}
       {pharmacySlug ? <input type="hidden" name="pharmacySlug" value={pharmacySlug} /> : null}
-      {/* Soft login nudge — dismissible, never blocks checkout */}
+
       {showLoginNudge && !isLoggedIn && (
-        <div className="relative rounded-xl border border-[var(--public-flow-ui-border)] bg-[var(--brand-soft)]/20 px-3 py-2.5 pr-9 text-sm text-[var(--foreground)]">
+        <div className="relative rounded-xl border border-[var(--border-subtle)] bg-[var(--brand-soft)] px-4 py-3 pr-12 text-sm text-[var(--text-primary)]">
           <button
             type="button"
             onClick={() => setShowLoginNudge(false)}
-            className="absolute right-2 top-2 rounded p-0.5 text-[var(--muted)] hover:bg-[var(--card-elev)]"
+            className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]"
             aria-label="Dismiss"
           >
-            <X className="h-3.5 w-3.5" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
           <p className="text-xs leading-relaxed">
-            <Bell className="mr-1 inline h-3.5 w-3.5 text-[var(--brand)]" />
+            <Bell className="mr-1 inline h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" />
             <span className="font-semibold">No account needed</span> to reserve.{" "}
-            <Link href="/login?next=/order" className="font-semibold text-[var(--brand)] underline">
+            <Link href="/login?next=/order" className="font-semibold text-[var(--brand-primary)] underline underline-offset-2">
               Sign in
             </Link>{" "}
             only if you want dose reminders and order history — takes a few seconds.
@@ -259,8 +253,11 @@ export function GuestOrderForm({
       )}
 
       {state?.error && (
-        <div className="flex items-start gap-2 rounded-xl border border-rose-700/60 bg-rose-500/10 px-3 py-2.5 text-sm text-rose-700 dark:border-rose-300/60 dark:text-rose-100">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm text-[var(--text-primary)]"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-danger)]" aria-hidden="true" />
           <span>{state.error}</span>
         </div>
       )}
@@ -272,16 +269,18 @@ export function GuestOrderForm({
           <div className="relative mb-3">
             <input
               type="search"
+              inputMode="search"
+              enterKeyHint="search"
               value={productSearch}
               onChange={(e) => setProductSearch(e.target.value)}
-              placeholder="Search products — brands and typos work (panadol, brufen…)"
+              placeholder="Search products (e.g. paracetamol, ibuprofen…)"
               aria-label="Search products"
-              className="input-premium pr-4"
+              className="input-premium min-h-12 text-base md:text-sm"
             />
           </div>
         )}
         <input type="hidden" name="medicationId" value={medicationId} />
-        <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Choose a product">
+        <div className="grid gap-2.5 sm:grid-cols-2" role="radiogroup" aria-label="Choose a product">
           {visibleProducts.map((m) => {
             const active = m.id === medicationId;
             const out = m.stockQty <= 0;
@@ -293,26 +292,28 @@ export function GuestOrderForm({
                 aria-checked={active}
                 disabled={out}
                 onClick={() => handleMedicationChange(m.id)}
-                className={`min-w-0 rounded-xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+                className={`min-h-12 min-w-0 rounded-xl border p-3.5 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                   active
-                    ? "border-[var(--brand)] bg-[var(--brand-soft)]/40 shadow-sm"
-                    : "border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] hover:border-[var(--brand)]"
-                } ${out ? "cursor-not-allowed opacity-50" : ""}`}
+                    ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] shadow-[var(--elev-1)]"
+                    : "border-[var(--border-control)] bg-[var(--bg-surface)] hover:border-[var(--brand-primary)]"
+                } ${out ? "cursor-not-allowed opacity-60" : ""}`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="min-w-0 break-words text-sm font-semibold leading-5">{m.name}</span>
+                  <span className="min-w-0 break-words text-sm font-semibold leading-5 text-[var(--text-primary)]">{m.name}</span>
                   <span
                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                      active ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[var(--public-flow-ui-border)]"
+                      active
+                        ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                        : "border-[var(--border-control)]"
                     }`}
-                    aria-hidden
+                    aria-hidden="true"
                   >
                     {active ? <Check className="h-3 w-3" /> : null}
                   </span>
                 </div>
-                <div className="mt-1.5 flex items-center gap-2 text-xs text-[var(--muted)]">
-                  <span className="font-bold text-[var(--foreground)]">KES {m.price.toLocaleString()}</span>
-                  <span aria-hidden>·</span>
+                <div className="mt-1.5 flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+                  <span className="clinical-num font-bold text-[var(--text-primary)]">KES {m.price.toLocaleString("en-KE")}</span>
+                  <span aria-hidden="true">·</span>
                   <span>{out ? "Out of stock" : m.stockQty <= 3 ? `Only ${m.stockQty} left` : "In stock"}</span>
                 </div>
               </button>
@@ -320,7 +321,7 @@ export function GuestOrderForm({
           })}
         </div>
         {productSearch.trim() && visibleProducts.length === 0 && (
-          <p className="mt-2 rounded-xl border border-dashed border-[var(--public-flow-ui-border)] px-3 py-3 text-xs text-[var(--muted)]">
+          <p className="mt-2 rounded-xl border border-dashed border-[var(--border-control)] px-3.5 py-3 text-xs text-[var(--text-secondary)]">
             Nothing matches “{productSearch.trim()}”. Try the generic name (e.g. paracetamol) or clear the search.
           </p>
         )}
@@ -331,19 +332,20 @@ export function GuestOrderForm({
         <legend className="label-premium">2 · How much? *</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 disabled={quantity <= 1}
                 aria-label="Decrease quantity"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] transition hover:border-[var(--brand)] disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition hover:border-[var(--brand-primary)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)]"
               >
-                <Minus className="h-4 w-4" />
+                <Minus className="h-4 w-4" aria-hidden="true" />
               </button>
               <input
                 name="quantity"
                 type="number"
+                inputMode="numeric"
                 min={1}
                 max={maxQty}
                 value={quantity}
@@ -351,7 +353,7 @@ export function GuestOrderForm({
                   const val = Number(e.target.value) || 1;
                   setQuantity(Math.max(1, Math.min(maxQty, val)));
                 }}
-                className="input-premium w-20 text-center font-bold"
+                className="input-premium clinical-num min-h-12 w-24 text-center text-base font-bold"
                 required
                 disabled={!selected || selected.stockQty <= 0}
                 aria-label="Quantity"
@@ -361,23 +363,25 @@ export function GuestOrderForm({
                 onClick={() => setQuantity((q) => Math.min(maxQty, q + 1))}
                 disabled={quantity >= maxQty}
                 aria-label="Increase quantity"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] transition hover:border-[var(--brand)] disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition hover:border-[var(--brand-primary)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)]"
               >
-                <Plus className="h-4 w-4" />
+                <Plus className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
             {selected && selected.stockQty > 0 && selected.stockQty < 20 && (
-              <p className="mt-1 text-[11px] text-[var(--muted)]">Maximum available: {selected.stockQty}</p>
+              <p className="mt-1.5 text-xs text-[var(--text-tertiary)]">Maximum available: {selected.stockQty}</p>
             )}
           </div>
-          <div className="flex flex-col justify-end rounded-xl border border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] px-4 py-3" aria-live="polite">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+          <div className="flex flex-col justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 py-3" aria-live="polite">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">
               {selected ? selected.name : "Select a product"}
             </p>
-            <p className="mt-0.5 text-sm font-bold">
-              {quantity} × KES {(selected?.price ?? 0).toLocaleString()}
+            <p className="clinical-num mt-0.5 text-sm font-medium text-[var(--text-secondary)]">
+              {quantity} × KES {(selected?.price ?? 0).toLocaleString("en-KE")}
             </p>
-            <p className="mt-1 text-lg font-black text-[var(--brand)]">KES {total.toLocaleString()}</p>
+            <p className="clinical-num mt-1 text-lg font-bold text-[var(--brand-primary)]">
+              KES {total.toLocaleString("en-KE")}
+            </p>
           </div>
         </div>
       </fieldset>
@@ -387,17 +391,24 @@ export function GuestOrderForm({
         <legend className="label-premium">3 · Your details</legend>
         <div className="space-y-4">
           <div>
-            <label htmlFor="guest-full-name" className="label-premium !text-xs">Full name *</label>
+            <label htmlFor="guest-full-name" className="label-premium">Full name *</label>
             <div className="relative">
-              <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
-              <input id="guest-full-name" name="fullName" required className="input-premium !pl-10" placeholder="Jane Wanjiku" autoComplete="name" />
+              <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" aria-hidden="true" />
+              <input
+                id="guest-full-name"
+                name="fullName"
+                required
+                className="input-premium min-h-12 pl-10 text-base md:text-sm"
+                placeholder="Jane Wanjiku"
+                autoComplete="name"
+              />
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="guest-phone" className="label-premium !text-xs">Phone (M-Pesa) *</label>
+              <label htmlFor="guest-phone" className="label-premium">Phone (M-Pesa) *</label>
               <div className="relative">
-                <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
+                <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" aria-hidden="true" />
                 <input
                   id="guest-phone"
                   name="phone"
@@ -405,16 +416,23 @@ export function GuestOrderForm({
                   required
                   inputMode="tel"
                   autoComplete="tel"
-                  className="input-premium !pl-10"
-                  placeholder="07xx xxx xxx"
+                  className="input-premium min-h-12 pl-10 text-base md:text-sm"
+                  placeholder="07XX XXX XXX"
                 />
               </div>
             </div>
             <div>
-              <label htmlFor="guest-email" className="label-premium !text-xs">Email (optional)</label>
+              <label htmlFor="guest-email" className="label-premium">Email (optional)</label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
-                <input id="guest-email" name="email" type="email" className="input-premium !pl-10" placeholder="you@email.com" autoComplete="email" />
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" aria-hidden="true" />
+                <input
+                  id="guest-email"
+                  name="email"
+                  type="email"
+                  className="input-premium min-h-12 pl-10 text-base md:text-sm"
+                  placeholder="you@email.com"
+                  autoComplete="email"
+                />
               </div>
             </div>
           </div>
@@ -427,19 +445,19 @@ export function GuestOrderForm({
         {supportsDelivery ? (
           <>
             <input type="hidden" name="pickupPreference" value={pickup} />
-            <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Pickup or delivery">
+            <div className="grid gap-2.5 sm:grid-cols-2" role="radiogroup" aria-label="Pickup or delivery">
               <button
                 type="button"
                 role="radio"
                 aria-checked={pickup === "pickup"}
                 onClick={() => setPickup("pickup")}
-                className={`flex min-h-11 items-center gap-2.5 rounded-xl border p-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+                className={`flex min-h-12 items-center gap-2.5 rounded-xl border px-3.5 py-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                   pickup === "pickup"
-                    ? "border-[var(--brand)] bg-[var(--brand-soft)]/40"
-                    : "border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] hover:border-[var(--brand)]"
+                    ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--text-primary)]"
+                    : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
                 }`}
               >
-                <Store className="h-4 w-4 text-[var(--brand)]" aria-hidden />
+                <Store className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
                 Collect in store
               </button>
               <button
@@ -447,29 +465,31 @@ export function GuestOrderForm({
                 role="radio"
                 aria-checked={pickup === "delivery"}
                 onClick={() => setPickup("delivery")}
-                className={`flex min-h-11 items-center gap-2.5 rounded-xl border p-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+                className={`flex min-h-12 items-center gap-2.5 rounded-xl border px-3.5 py-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                   pickup === "delivery"
-                    ? "border-[var(--brand)] bg-[var(--brand-soft)]/40"
-                    : "border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] hover:border-[var(--brand)]"
+                    ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--text-primary)]"
+                    : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
                 }`}
               >
-                <Bike className="h-4 w-4 text-[var(--brand)]" aria-hidden />
-                Home delivery
-                <span className="font-normal text-[var(--muted)]">(fee confirmed after)</span>
+                <Bike className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                <span>
+                  Home delivery{" "}
+                  <span className="font-normal text-[var(--text-secondary)]">(fee confirmed after)</span>
+                </span>
               </button>
             </div>
             {deliveryRadiusKm ? (
-              <p className="mt-1 text-xs text-[var(--muted)]">
+              <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
                 Local delivery available within {deliveryRadiusKm} km.
               </p>
             ) : deliveryNotes ? (
-              <p className="mt-1 text-xs text-[var(--muted)]">{deliveryNotes}</p>
+              <p className="mt-1.5 text-xs text-[var(--text-secondary)]">{deliveryNotes}</p>
             ) : null}
           </>
         ) : (
           <div>
             <input type="hidden" name="pickupPreference" value="pickup" />
-            <div className="rounded-xl border border-[var(--public-flow-ui-border)] bg-[var(--card-elev)]/50 px-3 py-2.5 text-xs text-[var(--muted)]">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 py-3 text-xs text-[var(--text-secondary)]">
               Collect in store (this pharmacy does not offer home delivery).
             </div>
           </div>
@@ -490,10 +510,10 @@ export function GuestOrderForm({
                 role="radio"
                 aria-checked={active}
                 onClick={() => setReason(option.value)}
-                className={`min-h-11 rounded-full border px-3.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+                className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                   active
-                    ? "border-[var(--brand)] bg-[var(--brand)] text-white"
-                    : "border-[var(--public-flow-ui-border)] bg-[var(--card-elev)] text-[var(--foreground)] hover:border-[var(--brand)] hover:bg-[var(--brand-tint)]"
+                    ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                    : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
                 }`}
                 title={option.hint}
               >
@@ -502,7 +522,7 @@ export function GuestOrderForm({
             );
           })}
         </div>
-        <p className="mt-1.5 text-xs text-[var(--muted)]">
+        <p className="mt-2 text-xs text-[var(--text-secondary)]">
           Staff review this before dispatch so we know why the medicine is needed. Pick the closest — staff can ask more later.
         </p>
       </fieldset>
@@ -513,46 +533,56 @@ export function GuestOrderForm({
           id="guest-notes"
           name="notes"
           rows={2}
-          className="input-premium"
-          placeholder={reason === "other" ? "Tell us briefly why you need it, plus any landmark or preferred time…" : "Landmark, preferred time, etc."}
+          className="input-premium text-base md:text-sm"
+          placeholder={
+            reason === "other"
+              ? "Tell us briefly why you need it, plus any landmark or preferred time…"
+              : "Landmark, preferred time, etc."
+          }
         />
       </div>
 
-      {onlinePaymentsEnabled && <label className="flex cursor-pointer items-start gap-2 rounded-xl border border-[var(--public-flow-ui-border)] bg-[var(--card-elev)]/40 px-3 py-2.5 text-sm">
-        <input
-          type="checkbox"
-          name="payNow"
-          value="on"
-          checked={payNow}
-          onChange={(e) => setPayNow(e.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded border-[var(--public-flow-ui-border)] text-[var(--brand)] focus:ring-[var(--brand)]"
-        />
-        <span>
-          <span className="font-semibold text-[var(--foreground)]">Pay with M-Pesa after reserve</span>
-          <span className="mt-0.5 block text-xs text-[var(--muted)]">
-            We hold stock first, then open STK on your phone. Uncheck to pay at collection only.
+      {onlinePaymentsEnabled && (
+        <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface-subtle)] px-4 py-3 text-sm">
+          <input
+            type="checkbox"
+            name="payNow"
+            value="on"
+            checked={payNow}
+            onChange={(e) => setPayNow(e.target.checked)}
+            className="mt-0.5 h-5 w-5 rounded border-[var(--border-control)] accent-[var(--brand-primary)]"
+          />
+          <span>
+            <span className="font-semibold text-[var(--text-primary)]">Pay with M-Pesa after reserve</span>
+            <span className="mt-0.5 block text-xs text-[var(--text-secondary)]">
+              We hold stock first, then open STK on your phone. Uncheck to pay at collection only.
+            </span>
           </span>
-        </span>
-      </label>}
+        </label>
+      )}
 
-      <p className="text-xs text-[var(--muted)]">
-        No account required. Remote orders are <strong>reservations</strong> — staff dispatch when
+      <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+        No account required. Remote orders are <strong className="text-[var(--text-primary)]">reservations</strong> — staff dispatch when
         you collect or when the rider leaves. Counter sales can be auto-dispatched by the pharmacist.
       </p>
 
       <button
         type="submit"
         disabled={pending || !selected || selected.stockQty <= 0 || !reason}
-        className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-100 disabled:saturate-50"
+        className="btn-primary min-h-12 w-full"
       >
         {pending ? (
           "Reserving…"
         ) : (
           <>
-            <ShoppingBag className="h-4 w-4" />
-            {onlinePaymentsEnabled && payNow ? "Reserve & pay" : "Reserve only"}
-            {total > 0 ? ` — KES ${total.toLocaleString()}` : ""}
-            <Send className="h-4 w-4 opacity-70" />
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            <span>
+              {onlinePaymentsEnabled && payNow ? "Reserve & pay" : "Reserve only"}
+              {total > 0 ? (
+                <span className="clinical-num"> — KES {total.toLocaleString("en-KE")}</span>
+              ) : null}
+            </span>
+            <Send className="h-4 w-4" aria-hidden="true" />
           </>
         )}
       </button>

@@ -99,28 +99,28 @@ export default async function CaregiverRefillsPage() {
           <section className="card-premium min-w-0 p-4 sm:p-5 lg:p-6">
             <h2 className="mb-3 text-base font-semibold text-[#0c1a14] lg:text-lg">All requests</h2>
 
-            <div className="space-y-3 sm:hidden">
+            <div className="space-y-3 md:hidden">
               {refills.map((r) => {
                 const meta = refillStatusMeta(r.status);
                 return (
-                  <article key={r.id} className="rounded-xl border border-[#e3ebe6] bg-[#fafbfa] p-4">
-                    <div className="flex flex-col gap-2">
+                  <article key={r.id} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+                    <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="break-words text-sm font-semibold text-[#0c1a14]">{r.medicineName}</p>
-                        <p className="mt-1 break-words text-sm text-[#5a6b62]">{r.customer?.fullName ?? "—"}</p>
+                        <p className="break-words text-sm font-semibold text-[var(--text-primary)]">{r.medicineName}</p>
+                        <p className="mt-0.5 break-words text-sm text-[var(--text-secondary)]">{r.customer?.fullName ?? "—"}</p>
                       </div>
-                      <span className={`inline-flex min-h-9 w-fit items-center rounded-full px-3 py-1.5 text-sm font-semibold ${meta.color}`}>
+                      <span className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-xs font-semibold ${meta.color}`}>
                         {meta.label}
                       </span>
                     </div>
-                    <dl className="mt-4 grid grid-cols-1 gap-3">
+                    <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
                       <div>
-                        <dt className="text-sm font-medium text-[#8a9a92]">Submitted</dt>
-                        <dd className="mt-0.5 text-sm text-[#0c1a14]">{formatDate(r.createdAt)}</dd>
+                        <dt className="text-xs font-medium text-[var(--text-tertiary)]">Submitted</dt>
+                        <dd className="mt-0.5 text-[var(--text-primary)]">{formatDate(r.createdAt)}</dd>
                       </div>
                       <div>
-                        <dt className="text-sm font-medium text-[#8a9a92]">Last updated</dt>
-                        <dd className="mt-0.5 text-sm text-[#0c1a14]">{formatDateTime(r.statusUpdatedAt)}</dd>
+                        <dt className="text-xs font-medium text-[var(--text-tertiary)]">Updated</dt>
+                        <dd className="mt-0.5 text-[var(--text-primary)]">{formatDateTime(r.statusUpdatedAt)}</dd>
                       </div>
                     </dl>
                   </article>
@@ -128,11 +128,11 @@ export default async function CaregiverRefillsPage() {
               })}
             </div>
 
-            <div className="hidden overflow-x-auto sm:block">
-              <table className="min-w-[720px] w-full text-sm">
+            <div className="afyvia-scroll-x hidden md:block">
+              <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-sm uppercase tracking-wide text-[#8a9a92]">
-                    <th className="whitespace-nowrap pb-3 pr-4 font-semibold">Patient</th>
+                  <tr className="text-left text-xs uppercase tracking-wide text-[var(--text-tertiary)]">
+                    <th className="afyvia-sticky-col whitespace-nowrap pb-3 pr-4 font-semibold">Patient</th>
                     <th className="whitespace-nowrap pb-3 pr-4 font-semibold">Medication</th>
                     <th className="whitespace-nowrap pb-3 pr-4 font-semibold">Status</th>
                     <th className="whitespace-nowrap pb-3 pr-4 font-semibold">Submitted</th>
@@ -143,16 +143,16 @@ export default async function CaregiverRefillsPage() {
                   {refills.map((r) => {
                     const meta = refillStatusMeta(r.status);
                     return (
-                      <tr key={r.id} className="border-t border-[#e3ebe6]">
-                        <td className="py-3 pr-4 font-medium text-[#0c1a14]">{r.customer?.fullName ?? "—"}</td>
-                        <td className="py-3 pr-4 text-[#5a6b62]">{r.medicineName}</td>
+                      <tr key={r.id} className="border-t border-[var(--border-subtle)]">
+                        <td className="afyvia-sticky-col py-3 pr-4 font-medium text-[var(--text-primary)]">{r.customer?.fullName ?? "—"}</td>
+                        <td className="py-3 pr-4 text-[var(--text-secondary)]">{r.medicineName}</td>
                         <td className="py-3 pr-4">
-                          <span className={`inline-flex min-h-9 items-center rounded-full px-3 py-1.5 text-sm font-semibold ${meta.color}`}>
+                          <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${meta.color}`}>
                             {meta.label}
                           </span>
                         </td>
-                        <td className="whitespace-nowrap py-3 pr-4 text-[#5a6b62]">{formatDate(r.createdAt)}</td>
-                        <td className="whitespace-nowrap py-3 text-[#5a6b62]">{formatDateTime(r.statusUpdatedAt)}</td>
+                        <td className="whitespace-nowrap py-3 pr-4 text-[var(--text-secondary)]">{formatDate(r.createdAt)}</td>
+                        <td className="whitespace-nowrap py-3 text-[var(--text-secondary)]">{formatDateTime(r.statusUpdatedAt)}</td>
                       </tr>
                     );
                   })}

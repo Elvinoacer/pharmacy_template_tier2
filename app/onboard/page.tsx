@@ -19,9 +19,6 @@ import JoinValuePanel from "@/app/components/onboard/JoinValuePanel";
 import styles from "@/app/components/onboard/OnboardSurface.module.css";
 import { isIntasendConfigured } from "@/app/lib/services/intasend";
 
-import { ClickParticles } from "@/app/components/onboard/cinema/ClickParticles";
-import { CinematicSceneWrapper } from "@/app/components/onboard/cinema/CinematicSceneWrapper";
-
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Join as a pharmacy | Afyvia",
@@ -59,46 +56,34 @@ export default async function OnboardPage({ searchParams }: PageProps) {
     redirect("/admin");
   }
 
-  // Stage 1 (New visitor with no pharmacy draft yet): render conversion pitch split with 3D Cinema
+  // Stage 1 (New visitor with no pharmacy draft yet): calm split value panel + registration form
   if (stage === "ACCOUNT" && !snapshot.pharmacy) {
     return (
       <div className={styles.frame}>
-        <ClickParticles />
         <div className={styles.split}>
           <JoinValuePanel />
           <div id="pharmacy-application" className={styles.work}>
-            <CinematicSceneWrapper stageKey="ACCOUNT">
-              <AccountStep snapshot={snapshot} />
-            </CinematicSceneWrapper>
+            <AccountStep snapshot={snapshot} />
           </div>
         </div>
       </div>
     );
   }
 
-  // Unified canonical journey container
   return (
     <OnboardingJourneyShell
       snapshot={snapshot}
       activeStage={stage}
       isReviewEdit={isReviewEdit}
     >
-      {stage === "ACCOUNT" ? (
-        <AccountStep snapshot={snapshot} />
-      ) : null}
-
-      {stage === "EMAIL_VERIFICATION" ? (
-        <EmailVerificationStep snapshot={snapshot} />
-      ) : null}
-
+      {stage === "ACCOUNT" ? <AccountStep snapshot={snapshot} /> : null}
+      {stage === "EMAIL_VERIFICATION" ? <EmailVerificationStep snapshot={snapshot} /> : null}
       {stage === "PHARMACY_DETAILS" ? (
         <PharmacyDetailsStep snapshot={snapshot} isReviewEdit={isReviewEdit} />
       ) : null}
-
       {stage === "VERIFICATION_INFORMATION" ? (
         <VerificationInformationStep snapshot={snapshot} isReviewEdit={isReviewEdit} />
       ) : null}
-
       {stage === "VERIFICATION_PAYMENT" ? (
         <VerificationPaymentStep
           snapshot={snapshot}
@@ -106,26 +91,17 @@ export default async function OnboardPage({ searchParams }: PageProps) {
           paymentAvailable={intasendConfigured}
         />
       ) : null}
-
-      {stage === "FINAL_REVIEW" ? (
-        <FinalReviewStep snapshot={snapshot} />
-      ) : null}
-
+      {stage === "FINAL_REVIEW" ? <FinalReviewStep snapshot={snapshot} /> : null}
       {stage === "AWAITING_ADMIN_REVIEW" || stage === "NEEDS_INFORMATION" || stage === "REJECTED" ? (
         <AdminReviewStatusStep snapshot={snapshot} />
       ) : null}
-
       {stage === "POST_APPROVAL_SETUP" ? (
         <PharmacySetupStep snapshot={snapshot} initialStep={params.setupStep} />
       ) : null}
-
       {stage === "SERVICE_ACTIVATION" ? (
         <ServiceActivationStep snapshot={snapshot} paymentAvailable={intasendConfigured} />
       ) : null}
-
-      {stage === "READY_TO_LAUNCH" ? (
-        <ReadyToLaunchStep snapshot={snapshot} />
-      ) : null}
+      {stage === "READY_TO_LAUNCH" ? <ReadyToLaunchStep snapshot={snapshot} /> : null}
     </OnboardingJourneyShell>
   );
 }

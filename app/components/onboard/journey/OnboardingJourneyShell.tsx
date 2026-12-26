@@ -1,21 +1,10 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Film,
-  Maximize2,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowLeft, Check, ShieldCheck } from "lucide-react";
+import { Stepper } from "@/app/components/ui";
 import styles from "@/app/components/onboard/OnboardSurface.module.css";
-import { Pharmacy3DStage } from "@/app/components/onboard/cinema/Pharmacy3DStage";
-import { CinematicModal3D } from "@/app/components/onboard/cinema/CinematicModal3D";
-import { CinematicConduitStepper } from "@/app/components/onboard/cinema/CinematicConduitStepper";
-import { CinematicSceneWrapper } from "@/app/components/onboard/cinema/CinematicSceneWrapper";
-import { ClickParticles } from "@/app/components/onboard/cinema/ClickParticles";
-import { cinematicAudio } from "@/app/components/onboard/cinema/CinematicAudio";
 
 type PharmacyOnboardingStage =
   | "ACCOUNT"
@@ -42,6 +31,7 @@ type OnboardingChapter =
 type JourneyChapterMeta = {
   id: OnboardingChapter;
   label: string;
+  description: string;
   stages: PharmacyOnboardingStage[];
 };
 
@@ -63,21 +53,24 @@ type OnboardingShellSnapshot = {
 };
 
 const JOURNEY_CHAPTERS: JourneyChapterMeta[] = [
-  { id: "account", label: "Account", stages: ["ACCOUNT", "EMAIL_VERIFICATION"] },
-  { id: "pharmacy", label: "Premises", stages: ["PHARMACY_DETAILS"] },
+  { id: "account", label: "Account", description: "Owner email", stages: ["ACCOUNT", "EMAIL_VERIFICATION"] },
+  { id: "pharmacy", label: "Premises", description: "Location & phone", stages: ["PHARMACY_DETAILS"] },
   {
     id: "verification",
     label: "Verification",
+    description: "Licence & fee",
     stages: ["VERIFICATION_INFORMATION", "VERIFICATION_PAYMENT", "FINAL_REVIEW"],
   },
   {
     id: "review",
     label: "Review",
+    description: "PPB check",
     stages: ["AWAITING_ADMIN_REVIEW", "NEEDS_INFORMATION", "REJECTED"],
   },
   {
     id: "launch",
     label: "Launch",
+    description: "Go live",
     stages: ["POST_APPROVAL_SETUP", "SERVICE_ACTIVATION", "READY_TO_LAUNCH", "COMPLETE"],
   },
 ];
@@ -113,116 +106,56 @@ export function OnboardingJourneyShell({
   const currentChapterId = getChapterForStage(activeStage);
   const currentChapterIdx = CHAPTER_INDEX_MAP[currentChapterId];
   const pharmacy = snapshot.pharmacy;
-  const [cinemaModalOpen, setCinemaModalOpen] = useState(false);
 
   return (
-    <div className={styles.frame}>
-      {/* 3D Global Click Particle & Shockwave Canvas */}
-      <ClickParticles />
+    <div className={styles.narrow}>
+      {/* Context bar */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        {pharmacy?.name ? (
+          <p className={styles.kicker}>
+            <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="truncate">{pharmacy.name}</span>
+            {pharmacy.slug ? (
+              <span className={styles.kickerPath}>· /p/{pharmacy.slug}</span>
+            ) : null}
+          </p>
+        ) : (
+          <p className={styles.kicker}>
+            <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+            Pharmacy verification
+          </p>
+        )}
 
-      {/* Top navigation context & review-edit escape link */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          {pharmacy?.name ? (
-            <p className={styles.kicker}>
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-              {pharmacy.name}
-              {pharmacy.slug ? (
-                <span className={styles.kickerPath}>
-                  · /p/{pharmacy.slug}
-                </span>
-              ) : null}
-            </p>
-          ) : (
-            <p className={styles.kicker}>
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />
-              Afyvia 3D Pharmacy Odyssey
-            </p>
-          )}
-
-          <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
-            <Film size={10} /> 3D CINEMA ACTIVE
-          </span>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              cinematicAudio.playClick();
-              setCinemaModalOpen(true);
-            }}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 border border-emerald-500/30 transition-all"
-            title="Expand Full 3D Cinema Experience"
-          >
-            <Maximize2 size={12} />
-            <span>3D Cinema View</span>
-          </button>
-
-          {isReviewEdit ? (
-            <Link href="/onboard?stage=review" className={styles.quietLink}>
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
-              Return to review
-            </Link>
-          ) : null}
-        </div>
+        {isReviewEdit ? (
+          <Link href="/onboard?stage=review" className={styles.quietLink}>
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Return to review
+          </Link>
+        ) : null}
       </div>
 
-      {/* 3D Cyber Optical Conduit Stepper */}
-      <CinematicConduitStepper currentChapterIdx={currentChapterIdx} />
-
-      {/* Dual Engine Studio: 3D Stage + Cinematic Forms */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: Interactive 3D Pharmacy Stage (Sticky on Desktop) */}
-        <aside
-          className="lg:col-span-5 xl:col-span-5 lg:sticky lg:top-20 order-first lg:order-none"
-          aria-label="3D Pharmacy Simulation"
-        >
-          <Pharmacy3DStage
-            initialName={pharmacy?.name || "Your Pharmacy"}
-            initialCity={pharmacy?.city || "Kenya"}
-            initialSlug={pharmacy?.slug || "your-pharmacy"}
-            activeStage={activeStage}
-            compact={false}
-            onExpandCinema={() => setCinemaModalOpen(true)}
-          />
-
-          {/* Holographic Telemetry Deck */}
-          <div className="mt-3 p-3.5 rounded-xl bg-slate-950/70 border border-emerald-500/25 backdrop-blur-md shadow-lg">
-            <div className="flex items-center justify-between text-[11px] font-bold text-emerald-400">
-              <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                STAGE TELEMETRY
-              </span>
-              <span className="font-mono text-[10px] text-slate-400">
-                ACT {currentChapterIdx + 1} OF 5
-              </span>
-            </div>
-            <p className="mt-1.5 text-[11px] text-slate-300 leading-relaxed">
-              Your 3D pharmacy reflects your input in real-time. Neon signage, PPB encryption seals, and M-PESA STK rails are live in this simulation.
-            </p>
-          </div>
-        </aside>
-
-        {/* Right Column: Step Forms inside 3D Scene Wrapper */}
-        <div className="lg:col-span-7 xl:col-span-7 min-w-0">
-          <CinematicSceneWrapper stageKey={activeStage}>
-            <div id="pharmacy-application" className={styles.work}>
-              {children}
-            </div>
-          </CinematicSceneWrapper>
-        </div>
+      {/* Clear Stepper Progress (uses canonical UI primitive) */}
+      <div className="mb-5 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)]">
+        <Stepper
+          steps={JOURNEY_CHAPTERS.map((chapter) => ({
+            id: chapter.id,
+            label: chapter.label,
+            description: chapter.description,
+          }))}
+          currentStep={currentChapterIdx}
+        />
       </div>
 
-      {/* Full-Screen 3D Cinema Immersion Modal */}
-      <CinematicModal3D
-        isOpen={cinemaModalOpen}
-        onClose={() => setCinemaModalOpen(false)}
-        pharmacyName={pharmacy?.name || "Your Pharmacy"}
-        city={pharmacy?.city || "Kenya"}
-        slug={pharmacy?.slug || "your-pharmacy"}
-        activeStage={activeStage}
-      />
+      {/* Active step form */}
+      <div id="pharmacy-application" className={styles.work}>
+        {children}
+      </div>
+
+      {/* Quiet draft reassurance footer */}
+      <p className="mt-5 flex items-center justify-center gap-2 text-center text-xs text-[var(--text-tertiary)]">
+        <Check className="h-3.5 w-3.5 shrink-0 text-[var(--status-success)]" aria-hidden="true" />
+        Progress saves automatically. Your pharmacy stays private until approved.
+      </p>
     </div>
   );
 }

@@ -472,7 +472,8 @@ export default function PrescriptionFinder({
               <p className={styles.privacy}>
                 Photo reading uses our AI provider. Crop out personal details
                 before uploading. You review the names before searching; the
-                photo isn’t shared with pharmacies.
+                photo isn’t shared with pharmacies unless you attach it to a
+                referral (protected under Kenya&apos;s Data Protection Act 2019).
               </p>
             </section>
             <form className={styles.form} onSubmit={search}>
@@ -670,31 +671,31 @@ export default function PrescriptionFinder({
               )}
 
               {splitPlan && splitPlan.offers.length > 1 && (
-                <article className="mt-6 rounded-3xl border border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--card-elev)] p-5 shadow-xs">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] pb-3">
+                <article className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
                     <div>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-600/10 px-2.5 py-1 text-xs font-bold text-teal-700 dark:text-teal-300">
-                        <Split className="h-3.5 w-3.5" /> Multi-Pharmacy Split Fulfillment
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--brand-primary)]">
+                        <Split className="h-3.5 w-3.5" aria-hidden /> Multi-Pharmacy Split Fulfillment
                       </span>
-                      <h4 className="mt-1 text-sm font-bold text-[var(--foreground)]">
+                      <h4 className="mt-1.5 text-sm font-bold text-[var(--text-primary)]">
                         Fulfill {splitPlan.totalCovered} of {results.length} medicines across {splitPlan.offers.length} pharmacies
                       </h4>
                     </div>
-                    <span className="text-sm font-extrabold text-[var(--foreground)]">
+                    <span className="clinical-num text-sm font-bold text-[var(--text-primary)]">
                       Total: KES {splitPlan.totalPrice.toLocaleString("en-KE")}
                     </span>
                   </div>
-                  <p className="mt-2 text-xs text-[var(--muted)]">
+                  <p className="mt-2 text-xs text-[var(--text-secondary)]">
                     When no single pharmacy has every medicine, our split coverage plan pairs your items with the closest pharmacies in stock.
                   </p>
                   <div className="mt-4 space-y-3">
                     {splitPlan.offers.map((planOffer, idx) => (
-                      <div key={planOffer.pharmacy.id} className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--card)] p-3.5 shadow-xs">
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand)]">Pharmacy #{idx + 1}</span>
-                            <h5 className="text-xs font-bold text-[var(--foreground)]">{planOffer.pharmacy.name}</h5>
-                            <p className="text-[11px] text-[var(--muted)]">
+                      <div key={planOffer.pharmacy.id} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="min-w-0">
+                            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--brand-primary)]">Pharmacy #{idx + 1}</span>
+                            <h5 className="text-sm font-bold text-[var(--text-primary)]">{planOffer.pharmacy.name}</h5>
+                            <p className="text-xs text-[var(--text-secondary)]">
                               {[planOffer.pharmacy.city, planOffer.pharmacy.county].filter(Boolean).join(", ")}
                             </p>
                           </div>
@@ -704,16 +705,16 @@ export default function PrescriptionFinder({
                               setRequest(planOffer);
                               window.scrollTo({ top: 0, behavior: "instant" });
                             }}
-                            className="inline-flex items-center gap-1 rounded-xl bg-[#0d6e5a] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#084c3f]"
+                            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-xs font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)]"
                           >
-                            Request {planOffer.lines.length} med{planOffer.lines.length === 1 ? "" : "s"} <ArrowRight className="h-3.5 w-3.5" />
+                            Request {planOffer.lines.length} med{planOffer.lines.length === 1 ? "" : "s"} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                           </button>
                         </div>
-                        <ul className="mt-2.5 divide-y divide-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] border-t border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] pt-2 text-xs">
+                        <ul className="mt-3 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] pt-2 text-xs">
                           {planOffer.lines.map((l) => (
-                            <li key={l.requested} className="flex items-center justify-between py-1 text-[11px]">
-                              <span className="text-[var(--foreground)] font-medium">{l.requested}</span>
-                              <span className="font-bold text-[var(--foreground)]">KES {l.match.price.toLocaleString("en-KE")}</span>
+                            <li key={l.requested} className="flex items-center justify-between gap-2 py-1.5">
+                              <span className="font-medium text-[var(--text-primary)]">{l.requested}</span>
+                              <span className="clinical-num font-bold text-[var(--text-primary)]">KES {l.match.price.toLocaleString("en-KE")}</span>
                             </li>
                           ))}
                         </ul>
@@ -728,19 +729,19 @@ export default function PrescriptionFinder({
           {(showReferral || (results && (!offer || offer.missing.length > 0))) && (
             <article
               ref={referralSection}
-              className="mt-6 rounded-3xl border border-amber-700/60 bg-amber-500/10 p-5 shadow-xs dark:border-amber-300/60 dark:bg-amber-950/20"
+              className="mt-6 rounded-2xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] p-5 shadow-[var(--elev-1)] sm:p-6"
             >
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-amber-700/60 bg-amber-500/20 text-amber-800 dark:border-amber-300/60 dark:text-amber-100">
-                  <Building2 className="h-5 w-5" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[var(--status-warning)] border border-[var(--border-subtle)]">
+                  <Building2 className="h-5 w-5" aria-hidden />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h4 className="text-sm font-bold text-[var(--foreground)]">
+                  <h4 className="text-base font-bold text-[var(--text-primary)]">
                     {results
                       ? "Missing medicines? Send this prescription to a pharmacist"
                       : "Keep going — a pharmacist can take this from here"}
                   </h4>
-                  <p className="mt-0.5 text-xs text-[var(--muted)]">
+                  <p className="mt-1 text-sm text-[var(--text-secondary)]">
                     {uploadedPhoto
                       ? "We’ll include the photo you uploaded. The pharmacy can read the names, check back-office stock, or clarify with your doctor."
                       : "Verified pharmacies can check back-office inventory, source from certified distributors, or clarify with your doctor."}
@@ -756,66 +757,83 @@ export default function PrescriptionFinder({
               )}
 
               {referralSuccess ? null : (
-                <form onSubmit={handleReferralSubmit} className="mt-4 space-y-3 text-xs">
-                  <div className="grid gap-3 sm:grid-cols-3">
+                <form onSubmit={handleReferralSubmit} className="mt-5 space-y-4">
+                  <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1 block font-semibold text-[var(--foreground)]">Your full name *</label>
+                      <label htmlFor="referral-full-name" className="mb-1.5 block text-sm font-semibold text-[var(--text-primary)]">
+                        Your full name *
+                      </label>
                       <input
+                        id="referral-full-name"
+                        name="fullName"
                         required
+                        autoComplete="name"
                         value={referralName}
                         onChange={(e) => setReferralName(e.target.value)}
                         placeholder="e.g. Jane Kamau"
-                        className="input-admin w-full text-xs"
+                        className="input-premium min-h-12 text-base md:text-sm"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block font-semibold text-[var(--foreground)]">Phone number *</label>
+                      <label htmlFor="referral-phone" className="mb-1.5 block text-sm font-semibold text-[var(--text-primary)]">
+                        Phone number *
+                      </label>
                       <input
+                        id="referral-phone"
+                        name="phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
                         required
                         value={referralPhone}
                         onChange={(e) => setReferralPhone(e.target.value)}
                         placeholder="07XX XXX XXX"
-                        className="input-admin w-full text-xs"
+                        className="input-premium min-h-12 text-base md:text-sm"
                       />
-                    </div>
-                    <div>
-                      <label className="mb-1 block font-semibold text-[var(--foreground)]">Target Pharmacy *</label>
-                      <input
-                        type="search"
-                        value={pharmacyQuery}
-                        onChange={(e) => setPharmacyQuery(e.target.value)}
-                        placeholder="Search by name or town"
-                        className="input-admin mb-1.5 w-full text-xs"
-                        aria-label="Search pharmacies"
-                      />
-                      <select
-                        value={referralPharmacySlug}
-                        onChange={(e) => setReferralPharmacySlug(e.target.value)}
-                        className="input-admin w-full text-xs"
-                        required
-                      >
-                        {filteredPharmacies.length > 0 ? (
-                          filteredPharmacies.map((p) => (
-                            <option key={p.id} value={p.slug}>
-                              {p.name} ({p.city || "Kenya"}
-                              {p.distanceKm != null ? ` · ${p.distanceKm.toFixed(1)} km` : ""})
-                            </option>
-                          ))
-                        ) : (
-                          <option value="">
-                            {pharmacies.length ? "No pharmacies match that search" : "Nearby verified pharmacy"}
-                          </option>
-                        )}
-                      </select>
                     </div>
                   </div>
-                  <div className="flex justify-end pt-1">
+                  <div>
+                    <label htmlFor="referral-pharmacy" className="mb-1.5 block text-sm font-semibold text-[var(--text-primary)]">
+                      Target Pharmacy *
+                    </label>
+                    <input
+                      type="search"
+                      inputMode="search"
+                      value={pharmacyQuery}
+                      onChange={(e) => setPharmacyQuery(e.target.value)}
+                      placeholder="Filter pharmacies by name or town"
+                      className="input-premium mb-2 min-h-12 text-base md:text-sm"
+                      aria-label="Search pharmacies"
+                    />
+                    <select
+                      id="referral-pharmacy"
+                      name="pharmacySlug"
+                      value={referralPharmacySlug}
+                      onChange={(e) => setReferralPharmacySlug(e.target.value)}
+                      className="input-premium min-h-12 text-base md:text-sm"
+                      required
+                    >
+                      {filteredPharmacies.length > 0 ? (
+                        filteredPharmacies.map((p) => (
+                          <option key={p.id} value={p.slug}>
+                            {p.name} ({p.city || "Kenya"}
+                            {p.distanceKm != null ? ` · ${p.distanceKm.toFixed(1)} km` : ""})
+                          </option>
+                        ))
+                      ) : (
+                        <option value="">
+                          {pharmacies.length ? "No pharmacies match that search" : "Nearby verified pharmacy"}
+                        </option>
+                      )}
+                    </select>
+                  </div>
+                  <div className="pt-1">
                     <button
                       type="submit"
                       disabled={referralBusy}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--brand)] bg-[var(--brand)] px-4 py-2 text-xs font-bold text-[var(--background)] transition hover:brightness-95 disabled:cursor-not-allowed disabled:border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] disabled:bg-[var(--card-elev)] disabled:text-[var(--muted)] disabled:opacity-100"
+                      className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] disabled:cursor-not-allowed disabled:border disabled:border-[var(--border-control)] disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] sm:w-auto"
                     >
-                      {referralBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
+                      {referralBusy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
                       {referralBusy ? "Submitting referral…" : "Submit prescription to pharmacy"}
                     </button>
                   </div>

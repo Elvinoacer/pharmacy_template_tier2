@@ -1,50 +1,74 @@
-.nav { composes: liquid from "./LiquidGlass.module.css"; }
 .nav {
   display: none;
 }
+
 @media (max-width: 767px) {
   .nav {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     position: fixed;
     z-index: 45;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    left: 12px;
-    right: 12px;
-    justify-content: space-around;
-    gap: 3px;
-    background: var(--care-glass);
-    backdrop-filter: blur(28px);
-    -webkit-backdrop-filter: blur(28px);
-    border: 1px solid var(--care-border);
-    border-radius: 22px;
-    padding: 9px 5px;
-    box-shadow: 0 8px 32px #102b292b;
+    bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+    left: 0.5rem;
+    right: 0.5rem;
+    gap: 4px;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 6px;
+    box-shadow: var(--elev-3);
     opacity: 0;
     pointer-events: none;
     transform: translateY(calc(100% + 1rem));
-    transition: opacity 180ms ease, transform 180ms ease;
+    transition:
+      opacity var(--dur-base, 200ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
+      transform var(--dur-base, 200ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1));
   }
+
   .nav[data-visible="true"] {
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);
   }
+
   .nav a {
     display: flex;
-    flex: 1;
+    min-width: 0;
+    min-height: 48px;
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 6px;
-    min-height: 42px;
-    color: var(--muted);
-    border-radius: 14px;
-    font-size: 8px;
+    gap: 3px;
+    padding: 6px 2px;
+    color: var(--text-secondary);
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      background-color var(--dur-fast, 160ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
+      color var(--dur-fast, 160ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1));
   }
-  .nav a[aria-current] {
-    color: var(--brand);
-    background: var(--brand-soft);
+
+  .nav a span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
+
+  .nav a[aria-current="page"] {
+    color: var(--brand-on-primary);
+    background: var(--brand-primary);
+  }
+
+  .nav a:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+
   :global(body:has(input:focus)) .nav,
   :global(body:has(textarea:focus)) .nav,
   :global(body:has(select:focus)) .nav {
@@ -53,7 +77,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav {
+  .nav,
+  .nav a {
     transition: none;
   }
 }

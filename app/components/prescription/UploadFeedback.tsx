@@ -13,34 +13,34 @@ const TONE: Record<
   { wrap: string; icon: typeof Info; iconClass: string }
 > = {
   info: {
-    wrap: "border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--brand-soft)] text-[var(--foreground)]",
+    wrap: "border-[var(--border-strong)] bg-[var(--brand-soft)] text-[var(--text-primary)]",
     icon: Info,
-    iconClass: "text-[var(--brand)]",
+    iconClass: "text-[var(--brand-primary)]",
   },
   success: {
-    wrap: "border-emerald-700/60 bg-emerald-50 text-emerald-950 dark:border-emerald-300/60 dark:bg-emerald-950/30 dark:text-emerald-100",
+    wrap: "border-[var(--status-success)] bg-[var(--status-success-soft)] text-[var(--text-primary)]",
     icon: CheckCircle2,
-    iconClass: "text-emerald-700 dark:text-emerald-300",
+    iconClass: "text-[var(--status-success)]",
   },
   warning: {
-    wrap: "border-amber-700/60 bg-amber-50 text-amber-950 dark:border-amber-300/60 dark:bg-amber-950/30 dark:text-amber-100",
+    wrap: "border-[var(--status-warning)] bg-[var(--status-warning-soft)] text-[var(--text-primary)]",
     icon: AlertCircle,
-    iconClass: "text-amber-700 dark:text-amber-300",
+    iconClass: "text-[var(--status-warning)]",
   },
   error: {
-    wrap: "border-rose-700/60 bg-rose-50 text-rose-950 dark:border-rose-300/60 dark:bg-rose-950/40 dark:text-rose-100",
+    wrap: "border-[var(--status-danger)] bg-[var(--status-danger-soft)] text-[var(--text-primary)]",
     icon: AlertCircle,
-    iconClass: "text-rose-700 dark:text-rose-300",
+    iconClass: "text-[var(--status-danger)]",
   },
 };
 
 const BUTTON: Record<NonNullable<FeedbackAction["variant"]>, string> = {
   primary:
-    "bg-[var(--foreground)] text-[var(--background)] hover:opacity-90",
+    "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]",
   secondary:
-    "border border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--brand)] hover:bg-[var(--brand-soft)]",
+    "border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]",
   ghost:
-    "text-[var(--brand)] underline-offset-2 hover:underline",
+    "text-[var(--brand-primary)] underline-offset-2 hover:underline",
 };
 
 export function UploadFeedback({
@@ -65,12 +65,12 @@ export function UploadFeedback({
       <div className="flex items-start gap-3">
         <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${tone.iconClass}`} aria-hidden />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-bold leading-snug">{feedback.title}</p>
-          <p className="mt-1 text-xs leading-6">{feedback.message}</p>
+          <p className="text-sm font-semibold leading-snug text-[var(--text-primary)]">{feedback.title}</p>
+          <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">{feedback.message}</p>
           {feedback.actions.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2">
               {feedback.actions.map((action) => {
-                const className = `inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${BUTTON[action.variant || "secondary"]}`;
+                const className = `inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${BUTTON[action.variant || "secondary"]}`;
                 if (action.href) {
                   return (
                     <Link key={action.id} href={action.href} className={className}>

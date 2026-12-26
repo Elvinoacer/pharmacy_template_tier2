@@ -188,24 +188,24 @@ export function StorefrontMedicineShelf({
 
       {groups ? (
         <div className={styles.viewBar}>
-          <span className="text-xs font-semibold text-[var(--muted)]">
+          <span className="text-xs font-semibold text-[var(--text-secondary)]">
             {shown.length} in-stock medicines
           </span>
-          <div className={styles.viewSwitch} role="group" aria-label="Shelf layout">
+          <div className={styles.viewSwitch} role="group" aria-label="Catalogue layout">
             <button
               type="button"
               aria-pressed={viewMode === "aisles"}
               onClick={() => setViewMode("aisles")}
-              title="Browse by curated category aisles"
+              title="Browse by category groups"
             >
               <Rows className="h-3.5 w-3.5" aria-hidden />
-              Aisles
+              Categories
             </button>
             <button
               type="button"
               aria-pressed={viewMode === "grid"}
               onClick={() => setViewMode("grid")}
-              title="View full gallery grid"
+              title="View full grid"
             >
               <LayoutGrid className="h-3.5 w-3.5" aria-hidden />
               Grid
@@ -215,7 +215,7 @@ export function StorefrontMedicineShelf({
       ) : null}
 
       {shown.length === 0 ? (
-        <EmptyShelf title={initialQuery ? "Nothing matches that name" : "The shelf is still being stocked"}>
+        <EmptyShelf title={initialQuery ? "No medicines match that search" : "No medicines listed yet"}>
           <p>
             {initialQuery
               ? `No published medicine at ${pharmacyName} matches “${initialQuery}”.`
@@ -233,10 +233,10 @@ export function StorefrontMedicineShelf({
             trust={
               groups.lead.prescriptionRequired
                 ? `A pharmacist at ${pharmacyName} reviews this before dispensing.`
-                : `No prescription needed. Reserve it directly from ${pharmacyName}.`
+                : `Over the counter — reserve directly from ${pharmacyName}.`
             }
-            priceLabel={groups.lead.price > 0 ? shelfPrice(groups.lead.price, false) : "Ask the pharmacy"}
-            meta={groups.lead.detail || (groups.lead.prescriptionRequired ? "Prescription" : "No prescription")}
+            priceLabel={groups.lead.price > 0 ? shelfPrice(groups.lead.price, false) : "Ask pharmacy"}
+            meta={groups.lead.detail || (groups.lead.prescriptionRequired ? "Rx required" : "Over the counter")}
             priority
           />
           {groups.shelves.map((aisle) => (
@@ -254,15 +254,15 @@ export function StorefrontMedicineShelf({
                     imageUrl={item.imageUrl}
                     category={item.category}
                     prescriptionRequired={item.prescriptionRequired}
-                    priceLabel={item.price > 0 ? shelfPrice(item.price) : "Ask"}
-                    meta={item.detail || (item.prescriptionRequired ? "Prescription" : "No prescription")}
+                    priceLabel={item.price > 0 ? shelfPrice(item.price) : "Ask pharmacy"}
+                    meta={item.detail || (item.prescriptionRequired ? "Rx required" : "Over the counter")}
                   />
                 ))}
               </div>
             </Aisle>
           ))}
           {groups.loose.length > 0 ? (
-            <Aisle title="Also on the shelf">
+            <Aisle title="More medicines">
               <div className={styles.rail}>
                 {groups.loose.map((item) => (
                   <MedicineTile

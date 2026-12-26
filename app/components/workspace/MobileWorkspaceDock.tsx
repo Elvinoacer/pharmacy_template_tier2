@@ -10,11 +10,11 @@ import {
   Store,
   LogOut,
   ChevronRight,
+  Phone,
 } from "lucide-react";
 import type { SessionUser } from "@/app/lib/types";
 import {
   type WorkspaceRole,
-  type NavigationDestination,
   getWorkspaceGroups,
   getDestinationsForGroup,
   getDestinationForPath,
@@ -58,17 +58,26 @@ export function MobileWorkspaceDock({
 
   const openSheet = () => {
     setSheetOpen(true);
-    sheetRef.current?.showModal();
+    if (sheetRef.current && !sheetRef.current.open) {
+      sheetRef.current.showModal();
+    }
   };
 
   const closeSheet = () => {
-    sheetRef.current?.close();
+    if (sheetRef.current?.open) {
+      sheetRef.current.close();
+    }
     setSheetOpen(false);
   };
 
   useEffect(() => {
-    closeSheet();
+    if (sheetRef.current?.open) {
+      sheetRef.current.close();
+    }
+    setSheetOpen(false);
   }, [pathname]);
+
+  const showEmergencyLine = role === "portal" || role === "caregiver";
 
   return (
     <>
@@ -82,7 +91,15 @@ export function MobileWorkspaceDock({
           {primaryGroups.map((group) => {
             const isRouteActive = activeGroupId === group.id;
             const dests = getDestinationsForGroup(role, group.id, user);
-            const targetHref = dests[0]?.href || (role === "admin" ? "/admin" : "/portal");
+            const targetHref =
+              dests[0]?.href ||
+              (role === "admin"
+                ? "/admin"
+                : role === "platform"
+                  ? "/platform"
+                  : role === "caregiver"
+                    ? "/caregiver"
+                    : "/portal");
             const isPending = activeNavHref === targetHref && stage !== "idle";
 
             let badgeCount = 0;
@@ -99,6 +116,7 @@ export function MobileWorkspaceDock({
                 onClick={() => startNavigation(targetHref, group.label)}
                 className={`afyvia-dock-item ${isRouteActive ? "active" : ""} ${isPending ? "is-navigating-pending" : ""}`}
                 aria-current={isRouteActive ? "page" : undefined}
+                title={group.label}
               >
                 <span className="relative inline-flex items-center justify-center">
                   <WorkspaceIcon name={group.icon} size={20} />
@@ -120,11 +138,12 @@ export function MobileWorkspaceDock({
             aria-expanded={sheetOpen}
             aria-haspopup="dialog"
             aria-label="More workspaces and settings"
+            title="More workspaces"
             className={`afyvia-dock-item ${
               secondaryGroups.some((g) => g.id === activeGroupId) ? "active" : ""
             }`}
           >
-            <MoreHorizontal size={20} />
+            <MoreHorizontal size={20} aria-hidden="true" />
             <span className="afyvia-dock-label">More</span>
           </button>
         </div>
@@ -150,10 +169,10 @@ export function MobileWorkspaceDock({
         <div className="afyvia-mobile-sheet-content">
           <div className="afyvia-mobile-sheet-header">
             <div className="min-w-0 flex-1">
-              <h2 className="text-base font-semibold text-[var(--admin-text)]">
+              <h2 className="truncate text-base font-semibold text-[var(--admin-text)]">
                 More Workspaces
               </h2>
-              <p className="text-xs text-[var(--admin-text-muted)]">
+              <p className="truncate text-xs text-[var(--admin-text-muted)]">
                 {brand?.name || "Afyvia Workspace"}
               </p>
             </div>
@@ -163,20 +182,20 @@ export function MobileWorkspaceDock({
               className="afyvia-mobile-sheet-close"
               aria-label="Close sheet"
             >
-              <X size={18} />
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
 
           {/* Pharmacy switcher if available */}
           {pharmacySwitcher && (
-            <div className="px-4 py-2 border-b border-[var(--admin-border)]">
+            <div className="border-b border-[var(--admin-border)] px-4 py-2.5">
               {pharmacySwitcher}
             </div>
           )}
 
           {role === "admin" && (
             <div
-              className="px-4 py-2.5 border-b border-[var(--admin-border)]"
+              className="border-b border-[var(--admin-border)] px-4 py-2.5"
               onClick={() => closeSheet()}
             >
               <AdminPlanStatusMobileCard />
@@ -184,24 +203,22 @@ export function MobileWorkspaceDock({
           )}
 
           {/* Quick Command Trigger in Sheet */}
-          <div className="px-4 py-2.5 border-b border-[var(--admin-border)]">
+          <div className="border-b border-[var(--admin-border)] px-4 py-2.5">
             <button
               type="button"
               onClick={() => {
                 closeSheet();
                 onOpenCommandCenter();
               }}
-              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[var(--admin-hover)] text-xs font-semibold text-[var(--admin-text)] border border-[var(--admin-border)] cursor-pointer"
+              className="flex min-h-12 w-full cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--admin-border-control,var(--admin-border-2))] bg-[var(--admin-card-2)] px-3.5 py-2.5 text-sm font-medium text-[var(--admin-text)] transition-colors hover:bg-[var(--admin-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--admin-accent)]"
             >
-              <Search size={15} className="text-[var(--admin-accent)] shrink-0" />
-              <span className="flex-1 text-left">Search or ask Afyvia…</span>
-              <kbd className="px-1.5 py-0.5 rounded bg-[var(--admin-panel)] text-[10px] text-[var(--admin-text-soft)] border border-[var(--admin-border)]">⌘K</kbd>
+              <Search size={16} className="shrink-0 text-[var(--admin-accent)]" aria-hidden="true" />
+              <span className="flex-1 truncate text-left">Search tasks, pages…</span>
             </button>
           </div>
 
           {/* Secondary Groups & Pages */}
           <div className="afyvia-mobile-sheet-body">
-            {/* Show all groups and destinations in a clean grouped list */}
             {groups.map((group) => {
               const dests = getDestinationsForGroup(role, group.id, user);
               if (dests.length === 0) return null;
@@ -227,9 +244,9 @@ export function MobileWorkspaceDock({
                           }}
                           className={`afyvia-sheet-link ${isItemActive ? "active" : ""} ${isPending ? "is-navigating-pending" : ""}`}
                         >
-                          <WorkspaceIcon name={dest.icon} size={16} />
-                          <span className="truncate flex-1">{dest.label}</span>
-                          <ChevronRight size={14} className="opacity-40" />
+                          <WorkspaceIcon name={dest.icon} size={17} />
+                          <span className="flex-1 truncate">{dest.label}</span>
+                          <ChevronRight size={15} className="shrink-0 text-[var(--admin-text-soft)]" aria-hidden="true" />
                         </Link>
                       );
                     })}
@@ -239,31 +256,55 @@ export function MobileWorkspaceDock({
             })}
           </div>
 
-          {/* Sheet Footer: Storefront, Theme, Logout */}
+          {/* Sheet Footer: Emergency (patient/caregiver), Storefront, Theme, Logout */}
           <div className="afyvia-mobile-sheet-footer">
-            <div className="flex items-center justify-between gap-3 mb-3">
-              {brand?.slug && (
+            {showEmergencyLine && (
+              <div className="mb-3 flex items-center gap-2 rounded-xl border border-[var(--admin-border)] bg-[var(--admin-danger-soft)] px-3 py-2 text-xs font-medium text-[#b42318] dark:text-[#fca5a5]">
+                <Phone size={14} className="shrink-0" aria-hidden="true" />
+                <span className="min-w-0 flex-1">
+                  Emergency? Call{" "}
+                  <a href="tel:999" className="font-bold underline">
+                    999
+                  </a>{" "}
+                  or{" "}
+                  <a href="tel:112" className="font-bold underline">
+                    112
+                  </a>
+                </span>
+              </div>
+            )}
+
+            <div className="mb-2 flex items-center justify-between gap-3">
+              {brand?.slug ? (
                 <Link
                   href={`/p/${brand.slug}`}
-                  className="flex items-center gap-2 text-xs font-medium text-[var(--admin-text-muted)] hover:text-[var(--admin-text)]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl px-2 text-sm font-medium text-[var(--admin-text-muted)] hover:bg-[var(--admin-hover)] hover:text-[var(--admin-text)]"
                 >
-                  <Store size={15} />
+                  <Store size={16} aria-hidden="true" />
                   <span>View storefront</span>
                 </Link>
+              ) : (
+                <span className="text-xs font-medium text-[var(--admin-text-soft)]">
+                  Theme
+                </span>
               )}
-              {themeControl}
+              {themeControl && (
+                <div className="flex min-h-11 min-w-11 shrink-0 items-center justify-center">
+                  {themeControl}
+                </div>
+              )}
             </div>
 
-            <div className="pt-2 border-t border-[var(--admin-border)] flex items-center justify-between">
-              <span className="text-xs text-[var(--admin-text-soft)] truncate max-w-[180px]">
+            <div className="flex items-center justify-between gap-3 border-t border-[var(--admin-border)] pt-2">
+              <span className="min-w-0 flex-1 truncate text-xs text-[var(--admin-text-soft)]">
                 {user.email}
               </span>
-              <form action={logoutAction}>
+              <form action={logoutAction} className="shrink-0">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-[#b42318] hover:bg-[var(--admin-danger-soft)] dark:text-[#fca5a5]"
                 >
-                  <LogOut size={14} />
+                  <LogOut size={15} aria-hidden="true" />
                   <span>Sign out</span>
                 </button>
               </form>

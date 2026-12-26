@@ -199,7 +199,7 @@ export async function AdminAdherencePanel({ customerId }: { customerId: string }
             {recentDoses.map((d) => (
               <li
                 key={d.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--admin-inset-2)] px-3 py-2 text-xs bg-white/40"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-xs"
               >
                 <div>
                   <span className="font-bold admin-text">{d.prescription.medicineName}</span>

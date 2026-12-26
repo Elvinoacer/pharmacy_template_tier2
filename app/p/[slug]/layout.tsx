@@ -11,7 +11,7 @@ export default async function PharmacyLayout({ children, params }: { children: R
 
   return (
     <TenantBrandProvider value={{ name: data.profile.name, slug: data.profile.slug, network: "Afyvia" }}>
-      <div className={`${styles.themeScope} afyvia-artwork-surface min-h-screen`}>
+      <div className={`${styles.themeScope} min-h-screen`}>
         <div className={styles.themeControl} aria-label="Storefront theme control">
           <ThemeToggle compact />
         </div>

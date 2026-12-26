@@ -1,9 +1,15 @@
+/* ==========================================================================
+   Services Route Surface — Clinical Daylight & Calm Slate
+   Zero !important override chains, zero backdrop-blur, zero photo-bleed.
+   ========================================================================== */
+
 .surface {
-  --service-ui-border: color-mix(in srgb, var(--foreground) 60%, var(--card));
+  --service-ui-border: var(--border-subtle);
+  --service-control-border: var(--border-control);
   min-width: 0;
   overflow-x: clip;
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
 }
 
 .surface :global(section),
@@ -20,93 +26,38 @@
 .surface :global(select),
 .surface :global(textarea) {
   max-width: 100%;
-  border-color: var(--service-ui-border) !important;
-  background-color: var(--card) !important;
-  color: var(--foreground) !important;
+  border-color: var(--border-control);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
 }
 
 .surface :global(input::placeholder),
 .surface :global(textarea::placeholder) {
-  color: var(--muted);
+  color: var(--text-tertiary);
 }
 
-:global(html[data-theme="dark"]) .surface :global(.bg-white),
-:global(html[data-theme="dark"]) .surface :global([class*="bg-white/"]) {
-  background-color: var(--card) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="text-[#0c1a14]"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-[#2c3e35]"]) {
-  color: var(--foreground) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="text-[#5a6b62]"]) {
-  color: var(--muted) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="text-emerald-700"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-emerald-800"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-emerald-900"]) {
-  color: #b9f6d5 !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="text-teal-600"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-teal-700"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-teal-800"]) {
-  color: #99f6e4 !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="bg-emerald-50"]),
-:global(html[data-theme="dark"]) .surface :global([class*="bg-emerald-500/"]) {
-  background-color: rgba(16, 185, 129, .14) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="border-emerald-200"]),
-:global(html[data-theme="dark"]) .surface :global([class*="border-emerald-500/"]) {
-  border-color: rgba(52, 211, 153, .34) !important;
-}
-
-@media (max-width: 639px) {
-  .surface :global(form) {
-    width: 100%;
-  }
-
-  .surface :global(form > *) {
-    max-width: 100%;
-  }
-
-  .surface :global(button),
-  .surface :global(a) {
-    overflow-wrap: anywhere;
-  }
-
+@media (max-width: 767px) {
   .surface :global(form input),
   .surface :global(form select),
+  .surface :global(form textarea) {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
   .surface :global(form button) {
-    min-height: 44px;
+    min-height: 48px;
   }
 }
-
-@media (max-width: 420px) {
-  .surface :global(form [class*="grid-cols-"]) {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  .surface :global([class*="rounded-3xl"]) {
-    border-radius: 1.2rem;
-  }
-}
-
 
 .surface :global(button:focus-visible),
 .surface :global(a:focus-visible),
 .surface :global(input:focus-visible),
 .surface :global(select:focus-visible),
 .surface :global(textarea:focus-visible) {
-  outline: 3px solid var(--brand);
-  outline-offset: 3px;
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 .surface :global(button:disabled) {
-  opacity: 1;
+  opacity: 0.65;
 }

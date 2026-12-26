@@ -149,13 +149,13 @@ export default function PharmacyChooser({ pharmacies, next }: Props) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search pharmacy or area…"
-              className="h-12 w-full min-w-0 rounded-xl border border-[var(--line-2)] bg-[var(--card-elev)] pl-10 pr-3 text-base text-[var(--foreground)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--brand)] focus:bg-[var(--card)] sm:text-sm"
+              className="h-12 w-full min-w-0 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] pl-10 pr-3 text-base text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] sm:text-sm"
             />
           </div>
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as "near" | "name")}
-            className="h-12 w-full rounded-xl border border-[var(--line-2)] bg-[var(--card-elev)] px-3 text-base font-semibold text-[var(--foreground)] outline-none focus:border-[var(--brand)] sm:w-auto sm:min-w-36 sm:text-sm"
+            className="h-12 w-full rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-base font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] sm:w-auto sm:min-w-36 sm:text-sm"
           >
             <option value="near">Nearest first</option>
             <option value="name">Name A–Z</option>
@@ -177,39 +177,37 @@ export default function PharmacyChooser({ pharmacies, next }: Props) {
               onClick={(event) => {
                 if (isPlainPrimaryClick(event)) setOpeningSlug(p.slug);
               }}
-              className={`group min-w-0 overflow-hidden rounded-2xl border bg-[var(--card)] shadow-sm transition duration-200 sm:rounded-[1.5rem] ${
+              className={`afyvia-hover-card group min-w-0 overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--bg-surface)] shadow-[var(--elev-1)] transition duration-150 ${
                 opening
-                  ? "border-[var(--brand)] ring-2 ring-[var(--brand-soft)]"
-                  : "border-[var(--line-2)] hover:-translate-y-0.5 hover:border-[var(--brand)] hover:shadow-lg"
+                  ? "border-[var(--brand-primary)] ring-2 ring-[var(--brand-soft)]"
+                  : "border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
               }`}
             >
-              <div className="relative h-36 overflow-hidden bg-[var(--card-elev)] sm:h-40">
+              <div className="relative h-36 overflow-hidden bg-[var(--bg-surface-subtle)] sm:h-40">
                 {p.coverImageUrl ? (
-                  <img src={p.coverImageUrl} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                  <img src={p.coverImageUrl} alt="" className="h-full w-full object-cover" />
                 ) : p.logoUrl ? (
-                  <div className="flex h-full items-center justify-center bg-[linear-gradient(135deg,var(--brand-soft),var(--card-elev))] p-6">
-                    <div className="absolute -left-8 -top-8 h-28 w-28 rounded-full bg-[var(--brand)] opacity-10 blur-2xl" aria-hidden="true" />
-                    <div className="absolute -bottom-10 -right-8 h-32 w-32 rounded-full bg-[var(--brand)] opacity-10 blur-2xl" aria-hidden="true" />
-                    <img src={p.logoUrl} alt={`${p.name} logo`} className="relative max-h-20 max-w-[70%] rounded-2xl bg-white/90 object-contain p-3 shadow-sm" />
+                  <div className="flex h-full items-center justify-center bg-[var(--bg-surface-subtle)] p-6">
+                    <img src={p.logoUrl} alt={`${p.name} logo`} className="relative max-h-20 max-w-[70%] rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-white object-contain p-3 shadow-xs" />
                   </div>
                 ) : (
-                  <div className="flex h-full items-center justify-center bg-[linear-gradient(135deg,var(--brand-soft),var(--card-elev))]">
+                  <div className="flex h-full items-center justify-center bg-[var(--bg-surface-subtle)]">
                     <div className="text-center">
-                      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--line-2)] bg-[var(--card)] text-[var(--brand)] shadow-sm">
+                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--brand-primary)]">
                         <Store className="h-6 w-6" aria-hidden="true" />
                       </div>
-                      <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--brand)]">Pharmacy profile</p>
+                      <p className="mt-2 text-xs font-semibold text-[var(--text-secondary)]">Pharmacy storefront</p>
                     </div>
                   </div>
                 )}
 
-                {hasCover && <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" aria-hidden="true" />}
+                {hasCover && <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" aria-hidden="true" />}
 
-                <div className={`absolute inset-x-3 bottom-3 flex min-w-0 items-end justify-between gap-3 sm:inset-x-4 ${hasCover ? "text-white" : "text-[var(--foreground)]"}`}>
-                  <div className={`min-w-0 ${hasCover ? "" : "rounded-xl bg-[var(--card)]/90 px-2.5 py-2 shadow-sm backdrop-blur"}`}>
+                <div className={`absolute inset-x-3 bottom-3 flex min-w-0 items-end justify-between gap-3 sm:inset-x-4 ${hasCover ? "text-white" : "text-[var(--text-primary)]"}`}>
+                  <div className={`min-w-0 ${hasCover ? "" : "rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 shadow-xs"}`}>
                     <h3 className="truncate text-base font-semibold sm:text-lg">{p.name}</h3>
-                    <p className={`mt-0.5 flex min-w-0 items-center gap-1 text-[11px] ${hasCover ? "text-white/85" : "text-[var(--muted)]"}`}>
-                      <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <p className={`mt-0.5 flex min-w-0 items-center gap-1 text-xs ${hasCover ? "text-white/90" : "text-[var(--text-secondary)]"}`}>
+                      <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span className="truncate">{place}</span>
                     </p>
                   </div>
@@ -219,22 +217,22 @@ export default function PharmacyChooser({ pharmacies, next }: Props) {
 
               <div className="min-w-0 p-3.5 sm:p-4">
                 <div className="flex min-w-0 items-center justify-between gap-3">
-                  <span className="inline-flex min-w-0 items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-[var(--brand)]">
-                    <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" /> Verified
+                  <span className="inline-flex min-w-0 items-center gap-1 text-xs font-semibold text-[var(--status-success)]">
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> Verified pharmacy
                   </span>
                   {p.distance != null && (
-                    <span className="shrink-0 text-[11px] font-bold text-[var(--brand)] sm:text-xs">
+                    <span className="clinical-num shrink-0 text-xs font-semibold text-[var(--brand-primary)]">
                       {p.distance < 1 ? `${Math.round(p.distance * 1000)} m` : `${p.distance.toFixed(1)} km`} away
                     </span>
                   )}
                 </div>
-                <p className="mt-2 line-clamp-2 min-h-8 text-xs leading-4 text-[var(--muted)]">{p.tagline || `Pharmacy in ${place}`}</p>
-                <div className="mt-3 flex min-h-10 items-center justify-between gap-3 border-t border-[var(--line)] pt-3 text-sm font-semibold text-[var(--brand)] sm:mt-4">
+                <p className="mt-2 line-clamp-2 min-h-8 text-xs leading-relaxed text-[var(--text-secondary)]">{p.tagline || `Licensed pharmacy in ${place}`}</p>
+                <div className="mt-3 flex min-h-11 items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3 text-sm font-semibold text-[var(--brand-primary)] sm:mt-4">
                   <span>{opening ? `Opening ${destination}…` : `Continue to ${destination}`}</span>
                   {opening ? (
                     <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
                   ) : (
-                    <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
                   )}
                 </div>
               </div>
@@ -244,7 +242,7 @@ export default function PharmacyChooser({ pharmacies, next }: Props) {
       </div>
 
       {visible.length === 0 && (
-        <div className="mt-6 rounded-2xl border border-dashed border-[var(--line-2)] bg-[var(--card)] p-6 text-center text-sm text-[var(--muted)] sm:p-10">
+        <div className="mt-6 rounded-[var(--radius-lg)] border border-dashed border-[var(--border-control)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-secondary)] sm:p-10">
           No pharmacies match your search.
         </div>
       )}

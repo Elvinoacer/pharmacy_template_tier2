@@ -18,22 +18,22 @@ export const metadata = { title: "Adherence insights" };
 function MedBar({ med }: { med: MedAdherence }) {
   const pct = med.rate ?? 0;
   return (
-    <li className="rounded-2xl border border-[#e3ebe6] bg-white p-4">
+    <li className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
       <div className="flex min-w-0 items-baseline justify-between gap-3">
-        <p className="min-w-0 truncate text-sm font-semibold text-[#0c1a14] sm:text-base">
+        <p className="min-w-0 truncate text-sm font-semibold text-[var(--text-primary)] sm:text-base">
           {med.medicineName}
         </p>
-        <p className="shrink-0 text-sm font-bold tabular-nums text-[#0d6e5a]">
+        <p className="clinical-num shrink-0 text-sm font-bold text-[var(--brand-primary)]">
           {med.rate == null ? "—" : `${med.rate}%`}
         </p>
       </div>
-      <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[#e6efe9]">
+      <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
         <div
-          className="h-full rounded-full bg-[#0d6e5a] transition-all duration-500"
+          className="h-full rounded-full bg-[var(--brand-primary)] transition-[width] duration-200"
           style={{ width: `${pct}%` }}
         />
       </div>
-      <p className="mt-2 text-xs text-[#5a6b62] sm:text-sm">
+      <p className="mt-2 text-xs text-[var(--text-secondary)] sm:text-sm">
         {med.adherent} of {med.logged} logged doses taken
       </p>
     </li>
@@ -52,20 +52,20 @@ function WeekdayBars({ weekdays }: { weekdays: WeekdayStat[] }) {
     >
       {weekdays.map((d) => (
         <div key={d.weekday} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
-          <span className="text-[10px] font-bold tabular-nums text-[#0d6e5a] sm:text-xs">
+          <span className="clinical-num text-xs font-bold text-[var(--brand-primary)]">
             {d.rate == null ? "–" : `${d.rate}%`}
           </span>
-          <div className="flex h-24 w-full items-end overflow-hidden rounded-lg bg-[#eef5f1] sm:h-28">
+          <div className="flex h-24 w-full items-end overflow-hidden rounded-lg bg-[var(--bg-surface-subtle)] sm:h-28">
             {d.rate == null ? (
-              <div className="h-full w-full border-b-2 border-dashed border-[#c3d6cb]" />
+              <div className="h-full w-full border-b-2 border-dashed border-[var(--border-control)]" />
             ) : (
               <div
-                className="w-full rounded-t-lg bg-[#0d6e5a] transition-all duration-500"
+                className="w-full rounded-t-lg bg-[var(--brand-primary)] transition-[height] duration-200"
                 style={{ height: `${(d.rate / maxRate) * 100}%` }}
               />
             )}
           </div>
-          <span className="text-xs font-semibold text-[#5a6b62] sm:text-sm">{d.label}</span>
+          <span className="text-xs font-semibold text-[var(--text-secondary)] sm:text-sm">{d.label}</span>
         </div>
       ))}
     </div>
@@ -74,18 +74,18 @@ function WeekdayBars({ weekdays }: { weekdays: WeekdayStat[] }) {
 
 function TimeOfDayStats({ stats }: { stats: TimeOfDayStat[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
       {stats.map((s) => (
         <li
           key={s.bucketKey}
-          className="flex flex-col items-center gap-1 rounded-2xl border border-[#e3ebe6] bg-white px-2 py-3 text-center"
+          className="flex flex-col items-center gap-1 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-3 text-center"
         >
-          <span className="text-sm font-semibold capitalize text-[#0c1a14]">{s.label}</span>
-          <span className="text-xl font-bold tabular-nums text-[#0d6e5a] sm:text-2xl">
+          <span className="text-sm font-semibold capitalize text-[var(--text-primary)]">{s.label}</span>
+          <span className="clinical-num text-xl font-bold text-[var(--brand-primary)] sm:text-2xl">
             {s.rate == null ? "—" : `${s.rate}%`}
           </span>
-          <span className="text-xs text-[#5a6b62]">
-            {s.logged === 0 ? "no doses yet" : `${s.logged} logged`}
+          <span className="text-xs text-[var(--text-secondary)]">
+            {s.logged === 0 ? "No doses yet" : `${s.logged} logged`}
           </span>
         </li>
       ))}
@@ -159,23 +159,23 @@ export default async function PortalAdherenceInsightsPage() {
               <div className="flex flex-col items-center gap-5 sm:flex-row sm:gap-7">
                 <div className="relative shrink-0" role="img" aria-label={`30-day adherence ${rate}%`}>
                   <svg width="128" height="128" viewBox="0 0 128 128" className="-rotate-90">
-                    <circle cx="64" cy="64" r={R} fill="none" stroke="#e6efe9" strokeWidth="11" />
+                    <circle cx="64" cy="64" r={R} fill="none" stroke="var(--bg-surface-subtle)" strokeWidth="11" />
                     <circle
                       cx="64"
                       cy="64"
                       r={R}
                       fill="none"
-                      stroke="#0d6e5a"
+                      stroke="var(--brand-primary)"
                       strokeWidth="11"
                       strokeLinecap="round"
                       strokeDasharray={`${filled} ${C - filled}`}
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-3xl font-bold tabular-nums text-[#0c1a14]">
+                    <span className="clinical-num text-3xl font-bold text-[var(--text-primary)]">
                       {rate}%
                     </span>
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#5a6b62]">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
                       taken
                     </span>
                   </div>

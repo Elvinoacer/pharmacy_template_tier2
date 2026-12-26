@@ -15,25 +15,20 @@ import {
   Thermometer,
   Sparkles,
   AlertTriangle,
-  HelpCircle,
   CheckCircle2,
   ShieldCheck,
   RotateCcw,
   Printer,
   Share2,
-  PhoneCall,
-  ExternalLink,
   Volume2,
   VolumeX,
   Lock,
   HeartPulse,
-  Info,
   Check,
-  Flame,
   LayoutGrid,
   FileText,
   AlertOctagon,
-  ChevronRight,
+  Lightbulb,
 } from "lucide-react";
 
 export default function DigitalCounsellingCard({
@@ -48,7 +43,6 @@ export default function DigitalCounsellingCard({
   const [copiedShare, setCopiedShare] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  // Stop speaking when unmounted or changed
   useEffect(() => {
     return () => {
       if (typeof window !== "undefined" && window.speechSynthesis) {
@@ -69,13 +63,13 @@ export default function DigitalCounsellingCard({
         ? `${window.location.origin}/health/counselling/${counselling.medicineKey}`
         : `/health/counselling/${counselling.medicineKey}`;
 
-    const text = `📋 Digital Medication Counselling Leaflet for ${counselling.brandNames[0]} (${counselling.genericName})\n\n💊 How to take: ${counselling.howToTake.technique}\n⏰ When: ${counselling.whenToTake.bestTimeOfDay}\n🍽️ Food: ${counselling.foodAndDrink.summary}\n🌡️ Storage: ${counselling.storage.temperatureRange}\n⚠️ Key side effects: ${counselling.sideEffects.expected.map((s) => s.effect).join(", ")}\n🔄 Missed dose: ${counselling.missedDose.neverDoubleUpRule}\n\nFull guide: ${fullGuideUrl}`;
+    const text = `Digital Medication Counselling Leaflet for ${counselling.brandNames[0]} (${counselling.genericName})\n\nHow to take: ${counselling.howToTake.technique}\nWhen: ${counselling.whenToTake.bestTimeOfDay}\nFood: ${counselling.foodAndDrink.summary}\nStorage: ${counselling.storage.temperatureRange}\nKey side effects: ${counselling.sideEffects.expected.map((s) => s.effect).join(", ")}\nMissed dose: ${counselling.missedDose.neverDoubleUpRule}\n\nFull guide: ${fullGuideUrl}`;
 
     if (navigator.share) {
       navigator
         .share({
           title: `${counselling.brandNames[0]} Counselling Leaflet`,
-          text: text,
+          text,
           url: typeof window !== "undefined" ? window.location.href : fullGuideUrl,
         })
         .catch(() => {
@@ -120,41 +114,37 @@ export default function DigitalCounsellingCard({
     : null;
 
   return (
-    <div className="min-w-0 overflow-hidden rounded-3xl border border-[var(--health-ui-border)] bg-[var(--card)] text-[var(--foreground)] shadow-sm transition-all print:border-none print:shadow-none">
-      {/* Luxury Hero Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#063b31] via-[#0d6e5a] to-[#128a71] p-6 sm:p-8 text-white">
-        {/* Subtle decorative background circles */}
-        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/5 blur-2xl" />
-        <div className="pointer-events-none absolute -left-10 -bottom-10 h-48 w-48 rounded-full bg-emerald-400/10 blur-xl" />
-
-        <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
+    <div className="min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--elev-1)] print:border-none print:shadow-none">
+      {/* Header Band */}
+      <div className="bg-[#0c2620] p-5 text-[#f1f6f4] sm:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1 text-sm font-bold uppercase tracking-wider text-emerald-100 backdrop-blur-md border border-white/10">
-                <Sparkles className="h-3 w-3 text-emerald-300" />
-                Digital Clinical Leaflet
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#254f45] bg-[#12322d] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#5eead4]">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                Clinical Leaflet
               </span>
-              <span className="rounded-full bg-emerald-950/40 px-3 py-0.5 text-sm font-semibold text-emerald-200 border border-emerald-400/20">
+              <span className="rounded-full border border-[#254f45] bg-[#182220] px-3 py-0.5 text-xs font-semibold text-[#c4d9d1]">
                 12-Pillar Standard
               </span>
-              <span className="rounded-full bg-teal-900/60 px-3 py-0.5 text-sm font-semibold text-white">
+              <span className="rounded-full border border-[#254f45] bg-[#182220] px-3 py-0.5 text-xs font-semibold text-[#f1f6f4]">
                 {counselling.categoryName}
               </span>
             </div>
 
             <h2
-              className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl"
+              className="mt-3 text-2xl font-bold tracking-tight text-[#f1f6f4] sm:text-3xl"
               style={{ fontFamily: "var(--font-display), serif" }}
             >
               {counselling.brandNames[0]}
               {counselling.genericName && counselling.genericName !== counselling.brandNames[0] && (
-                <span className="ml-3 font-normal text-emerald-100 text-lg sm:text-2xl opacity-90">
+                <span className="ml-2.5 text-lg font-normal text-[#c4d9d1] sm:text-xl">
                   ({counselling.genericName})
                 </span>
               )}
             </h2>
 
-            <p className="mt-2 text-sm sm:text-sm text-emerald-50 leading-relaxed max-w-xl">
+            <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[#c4d9d1]">
               {counselling.standardDosageSummary}
             </p>
           </div>
@@ -164,32 +154,32 @@ export default function DigitalCounsellingCard({
               <button
                 type="button"
                 onClick={toggleSpeech}
-                title="Read counselling aloud"
-                className={`min-h-11 min-w-11 flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition backdrop-blur-md ${
+                aria-pressed={isSpeaking}
+                className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-4 text-xs font-semibold transition ${
                   isSpeaking
-                    ? "bg-amber-400 text-amber-950 font-bold shadow-md animate-pulse"
-                    : "bg-white/15 text-white hover:bg-white/25 border border-white/10"
+                    ? "border-[#ecc968] bg-[#ecc968] text-[#061a16]"
+                    : "border-[#445750] bg-[#12322d] text-[#f1f6f4] hover:bg-[#1b463f]"
                 }`}
               >
-                {isSpeaking ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                {isSpeaking ? <VolumeX className="h-4 w-4" aria-hidden="true" /> : <Volume2 className="h-4 w-4" aria-hidden="true" />}
                 <span>{isSpeaking ? "Pause Narration" : "Listen (TTS)"}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleShare}
-                className="min-h-11 min-w-11 flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white hover:bg-white/25 transition backdrop-blur-md border border-white/10"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#445750] bg-[#12322d] px-4 text-xs font-semibold text-[#f1f6f4] transition hover:bg-[#1b463f]"
               >
-                {copiedShare ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Share2 className="h-3.5 w-3.5" />}
-                <span>{copiedShare ? "Link Copied!" : "Share"}</span>
+                {copiedShare ? <Check className="h-4 w-4 text-[#5eead4]" aria-hidden="true" /> : <Share2 className="h-4 w-4" aria-hidden="true" />}
+                <span>{copiedShare ? "Link Copied" : "Share"}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handlePrint}
-                className="min-h-11 min-w-11 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-teal-950 shadow-sm hover:bg-emerald-50 transition"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#34d3bf] px-4 text-xs font-bold text-[#061a16] transition hover:bg-[#5eead4]"
               >
-                <Printer className="h-3.5 w-3.5 text-teal-800" />
+                <Printer className="h-4 w-4" aria-hidden="true" />
                 <span>Print Leaflet</span>
               </button>
             </div>
@@ -197,34 +187,35 @@ export default function DigitalCounsellingCard({
         </div>
       </div>
 
-      {/* Interactive Toolbar & View Switcher */}
-      <div className="grid grid-cols-1 gap-3 border-b border-[var(--health-ui-border)] bg-[var(--card-elev)] px-4 py-4 text-sm print:hidden sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:px-6">
-        {/* Navigation Tabs */}
+      {/* Interactive Toolbar */}
+      <div className="flex flex-col gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 py-3.5 text-sm print:hidden sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            aria-pressed={activeTab === "pillars"}
             onClick={() => setActiveTab("pillars")}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2 font-bold transition ${
+            className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 text-xs font-semibold transition ${
               activeTab === "pillars"
-                ? "bg-[var(--brand)] text-[var(--background)] shadow-xs"
-                : "bg-[var(--card)] border border-[var(--health-ui-border)] text-[var(--muted)] hover:bg-[var(--card-elev)] hover:text-[var(--foreground)]"
+                ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
             }`}
           >
-            <ShieldCheck className="h-3.5 w-3.5" />
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             12-Pillar Guide
           </button>
 
           {specialFormGuide && (
             <button
               type="button"
+              aria-pressed={activeTab === "form"}
               onClick={() => setActiveTab("form")}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2 font-bold transition ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 text-xs font-semibold transition ${
                 activeTab === "form"
-                  ? "bg-[var(--brand)] text-[var(--background)] shadow-xs"
-                  : "bg-[var(--card)] border border-[var(--health-ui-border)] text-[var(--muted)] hover:bg-[var(--card-elev)] hover:text-[var(--foreground)]"
+                  ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                  : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
               }`}
             >
-              <Pill className="h-3.5 w-3.5" />
+              <Pill className="h-4 w-4" aria-hidden="true" />
               {counselling.specialDosageForm?.formName} Technique
             </button>
           )}
@@ -232,44 +223,46 @@ export default function DigitalCounsellingCard({
           {deviceGuide && (
             <button
               type="button"
+              aria-pressed={activeTab === "device"}
               onClick={() => setActiveTab("device")}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2 font-bold transition ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 text-xs font-semibold transition ${
                 activeTab === "device"
-                  ? "bg-[var(--brand)] text-[var(--background)] shadow-xs"
-                  : "bg-[var(--card)] border border-[var(--health-ui-border)] text-[var(--muted)] hover:bg-[var(--card-elev)] hover:text-[var(--foreground)]"
+                  ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                  : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
               }`}
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
               {counselling.device?.deviceName}
             </button>
           )}
         </div>
 
-        {/* View Mode Toggle (Grid vs Leaflet) */}
         {activeTab === "pillars" && (
-          <div className="flex items-center gap-1 rounded-xl border border-[var(--health-ui-border)] bg-[var(--card-elev)] p-1">
+          <div className="flex w-fit items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1">
             <button
               type="button"
+              aria-pressed={viewMode === "grid"}
               onClick={() => setViewMode("grid")}
-              className={`flex items-center gap-1 rounded-lg px-3 py-1 text-sm font-bold transition ${
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold transition ${
                 viewMode === "grid"
-                  ? "bg-[var(--brand)] text-[var(--background)] shadow-xs"
-                  : "bg-[var(--card)] text-[var(--muted)] hover:bg-[var(--card-elev)] hover:text-[var(--foreground)]"
+                  ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
-              <LayoutGrid className="h-3 w-3" />
+              <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
               Cards
             </button>
             <button
               type="button"
+              aria-pressed={viewMode === "leaflet"}
               onClick={() => setViewMode("leaflet")}
-              className={`flex items-center gap-1 rounded-lg px-3 py-1 text-sm font-bold transition ${
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold transition ${
                 viewMode === "leaflet"
-                  ? "bg-[var(--brand)] text-[var(--background)] shadow-xs"
-                  : "bg-[var(--card)] text-[var(--muted)] hover:bg-[var(--card-elev)] hover:text-[var(--foreground)]"
+                  ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
-              <FileText className="h-3 w-3" />
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
               Document
             </button>
           </div>
@@ -278,202 +271,141 @@ export default function DigitalCounsellingCard({
 
       {/* Main 12-Pillar Guide Body */}
       {activeTab === "pillars" && (
-        <div className="p-6 sm:p-8 space-y-8">
-          {/* Golden Rule Callout Banner */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-amber-500/40 bg-amber-700/10 p-4 text-sm">
+        <div className="space-y-6 p-5 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] p-4 text-sm">
             <div className="flex items-start gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-700 text-white font-bold shadow-xs">
-                ⚠️
-              </span>
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--status-warning)]" aria-hidden="true" />
               <div>
-                <strong className="text-amber-950 dark:text-amber-200 font-bold text-sm block">
+                <strong className="block text-sm font-bold text-[var(--text-primary)]">
                   Golden Safety Rule: {counselling.missedDose.neverDoubleUpRule}
                 </strong>
-                <p className="mt-0.5 text-amber-900 dark:text-amber-300 leading-relaxed text-sm">
+                <p className="mt-0.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {counselling.missedDose.ruleOfThumb}
                 </p>
               </div>
             </div>
             <Link
               href="/health/counselling"
-              className="min-h-11 min-w-11 inline-flex items-center gap-1 rounded-full bg-amber-700/20 px-3 py-1 text-sm font-extrabold text-amber-900 dark:text-amber-200 hover:bg-amber-700/30 transition border border-amber-500/30"
+              className="inline-flex min-h-11 items-center rounded-full border border-[var(--status-warning)] bg-[var(--bg-surface)] px-4 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
             >
               Missed Dose Calculator →
             </Link>
           </div>
 
-          {/* View Mode 1: High-End Interactive Card Grid */}
           {viewMode === "grid" ? (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {/* Pillar 1: How to take */}
-              <PillarCard
-                pillarNumber={1}
-                title="How to Take"
-                icon={<Pill className="h-4 w-4" />}
-                accent="teal"
-              >
-                <p className="font-semibold text-teal-950 text-sm leading-relaxed">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <PillarCard pillarNumber={1} title="How to Take" icon={<Pill className="h-4 w-4" aria-hidden="true" />} tone="brand">
+                <p className="text-sm font-semibold leading-relaxed text-[var(--text-primary)]">
                   {counselling.howToTake.technique}
                 </p>
                 <ul className="mt-3 space-y-2">
                   {counselling.howToTake.instructions.map((ins, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-[#4a5b52]">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
+                    <li key={i} className="flex items-start gap-2 text-sm text-[var(--text-secondary)]">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand-primary)]" />
                       <span>{ins}</span>
                     </li>
                   ))}
                 </ul>
                 {counselling.howToTake.swallowWholeWarning && (
-                  <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/80 p-2 text-sm font-bold text-amber-900">
-                    ⚠️ Swallow whole — do NOT crush or chew.
+                  <div className="mt-3 rounded-lg border border-[var(--status-warning)] bg-[var(--status-warning-soft)] p-2.5 text-xs font-semibold text-[var(--text-primary)]">
+                    Swallow whole — do NOT crush or chew.
                   </div>
                 )}
               </PillarCard>
 
-              {/* Pillar 2: When to take */}
-              <PillarCard
-                pillarNumber={2}
-                title="When to Take"
-                icon={<Clock className="h-4 w-4" />}
-                accent="indigo"
-              >
-                <p className="font-semibold text-indigo-950 text-sm">
-                  {counselling.whenToTake.bestTimeOfDay}
-                </p>
-                <p className="mt-2 text-sm text-[#4a5b52] leading-relaxed">
+              <PillarCard pillarNumber={2} title="When to Take" icon={<Clock className="h-4 w-4" aria-hidden="true" />} tone="info">
+                <p className="text-sm font-semibold text-[var(--text-primary)]">{counselling.whenToTake.bestTimeOfDay}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {counselling.whenToTake.circadianRationale}
                 </p>
-                <div className="mt-3 rounded-xl border border-indigo-100 bg-indigo-50/60 p-2 text-sm text-indigo-950">
-                  💡 <strong>Routine tip:</strong> {counselling.whenToTake.routineIntegrationTip}
+                <div className="mt-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-2.5 text-xs text-[var(--text-primary)]">
+                  <strong>Routine tip:</strong> {counselling.whenToTake.routineIntegrationTip}
                 </div>
               </PillarCard>
 
-              {/* Pillar 3: How often */}
-              <PillarCard
-                pillarNumber={3}
-                title="How Often (Frequency)"
-                icon={<Calendar className="h-4 w-4" />}
-                accent="teal"
-              >
-                <p className="font-semibold text-teal-950 text-sm">
-                  {counselling.howOftenToTake.frequencySchedule}
+              <PillarCard pillarNumber={3} title="How Often (Frequency)" icon={<Calendar className="h-4 w-4" aria-hidden="true" />} tone="brand">
+                <p className="text-sm font-semibold text-[var(--text-primary)]">{counselling.howOftenToTake.frequencySchedule}</p>
+                <p className="mt-2 text-sm text-[var(--text-secondary)]">
+                  Interval: <strong className="clinical-num text-[var(--text-primary)]">{counselling.howOftenToTake.intervalHours}</strong>
                 </p>
-                <p className="mt-2 text-sm text-[#4a5b52]">
-                  Interval: <strong>{counselling.howOftenToTake.intervalHours}</strong>
-                </p>
-                <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50/70 p-2 text-sm text-rose-950 font-medium">
-                  🛑 <strong>Maximum Limit:</strong> {counselling.howOftenToTake.maxDailyDose}
+                <div className="mt-3 rounded-lg border border-[var(--status-danger)] bg-[var(--status-danger-soft)] p-2.5 text-xs font-semibold text-[var(--text-primary)]">
+                  <strong>Maximum Limit:</strong> {counselling.howOftenToTake.maxDailyDose}
                 </div>
               </PillarCard>
 
-              {/* Pillar 4: Food & Drink Rules */}
-              <PillarCard
-                pillarNumber={4}
-                title="Food & Drink Instructions"
-                icon={<Utensils className="h-4 w-4" />}
-                accent="amber"
-              >
-                <div className="inline-block rounded-full bg-amber-100 px-3 py-0.5 text-sm font-extrabold uppercase tracking-wider text-amber-900 border border-amber-300">
+              <PillarCard pillarNumber={4} title="Food & Drink Instructions" icon={<Utensils className="h-4 w-4" aria-hidden="true" />} tone="warning">
+                <div className="inline-block rounded-full bg-[var(--status-warning-soft)] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--status-warning)]">
                   {counselling.foodAndDrink.rule.replace(/_/g, " ")}
                 </div>
-                <p className="mt-2 font-semibold text-[#0c1a14] text-sm">
-                  {counselling.foodAndDrink.summary}
-                </p>
-                <p className="mt-2 text-sm text-[#4a5b52] leading-relaxed">
-                  {counselling.foodAndDrink.detailedGuidance}
-                </p>
-                <div className="mt-3 space-y-1 text-sm">
+                <p className="mt-2 text-sm font-semibold text-[var(--text-primary)]">{counselling.foodAndDrink.summary}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{counselling.foodAndDrink.detailedGuidance}</p>
+                <div className="mt-3 space-y-1 text-xs">
                   {counselling.foodAndDrink.grapefruitInteraction && (
-                    <p className="text-rose-700 font-bold">🚫 Avoid Grapefruit juice (interacts with metabolism)</p>
+                    <p className="font-semibold text-[var(--status-danger)]">Avoid grapefruit juice (interacts with metabolism)</p>
                   )}
                   {counselling.foodAndDrink.dairyCalciumInteraction && (
-                    <p className="text-amber-800 font-bold">🥛 Space dairy/calcium 2h apart (binding interaction)</p>
+                    <p className="font-semibold text-[var(--status-warning)]">Space dairy/calcium 2h apart (binding interaction)</p>
                   )}
-                  <p className="text-[var(--health-editorial-body)]">🍷 {counselling.foodAndDrink.alcoholWarning}</p>
+                  <p className="text-[var(--text-secondary)]">{counselling.foodAndDrink.alcoholWarning}</p>
                 </div>
               </PillarCard>
 
-              {/* Pillar 5: How to store */}
-              <PillarCard
-                pillarNumber={5}
-                title="Storage & Shelf-Life"
-                icon={<Thermometer className="h-4 w-4" />}
-                accent="cyan"
-              >
-                <p className="font-semibold text-cyan-950 text-sm">
-                  {counselling.storage.temperatureRange}
-                </p>
-                <div className="mt-2 flex flex-wrap gap-2">
+              <PillarCard pillarNumber={5} title="Storage & Shelf-Life" icon={<Thermometer className="h-4 w-4" aria-hidden="true" />} tone="info">
+                <p className="text-sm font-semibold text-[var(--text-primary)]">{counselling.storage.temperatureRange}</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
                   {counselling.storage.refrigerationRequired ? (
-                    <span className="rounded-md bg-blue-100 px-2 py-0.5 text-sm font-extrabold text-blue-900">
-                      ❄️ Refrigerate (2–8°C)
+                    <span className="rounded-md bg-[var(--status-info-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--status-info)]">
+                      Refrigerate (2–8°C)
                     </span>
                   ) : (
-                    <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-sm font-extrabold text-emerald-900">
-                      🌡️ Room Temp (&lt; 25°C)
+                    <span className="rounded-md bg-[var(--status-success-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--status-success)]">
+                      Room Temp (&lt; 25°C)
                     </span>
                   )}
                   {counselling.storage.inUseExpirationDays && (
-                    <span className="rounded-md bg-purple-100 px-2 py-0.5 text-sm font-extrabold text-purple-900">
-                      📅 Discard after {counselling.storage.inUseExpirationDays} days
+                    <span className="rounded-md bg-[var(--accent-warm-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--accent-warm)]">
+                      Discard after {counselling.storage.inUseExpirationDays} days
                     </span>
                   )}
                 </div>
-                <p className="mt-2 text-sm text-[#4a5b52]">
-                  {counselling.storage.homeLocationAdvice}
-                </p>
+                <p className="mt-2 text-sm text-[var(--text-secondary)]">{counselling.storage.homeLocationAdvice}</p>
               </PillarCard>
 
-              {/* Pillar 6: Special Dosage Form */}
-              <PillarCard
-                pillarNumber={6}
-                title="Special Formulation Technique"
-                icon={<Sparkles className="h-4 w-4" />}
-                accent="teal"
-              >
+              <PillarCard pillarNumber={6} title="Special Formulation Technique" icon={<Sparkles className="h-4 w-4" aria-hidden="true" />} tone="brand">
                 {counselling.specialDosageForm ? (
                   <div>
-                    <span className="rounded-md bg-teal-100 px-2 py-0.5 text-sm font-extrabold text-teal-900">
+                    <span className="rounded-md bg-[var(--brand-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--brand-primary)]">
                       {counselling.specialDosageForm.formName}
                     </span>
-                    <p className="mt-2 text-sm font-semibold text-[#0c1a14]">
+                    <p className="mt-2 text-sm font-semibold text-[var(--text-primary)]">
                       {counselling.specialDosageForm.highlightedInstruction}
                     </p>
                     <button
                       type="button"
                       onClick={() => setActiveTab("form")}
-                      className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-teal-800 hover:underline"
+                      className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--brand-primary)] hover:underline"
                     >
-                      Open Full Step-by-Step Guide →
+                      Open Step-by-Step Guide →
                     </button>
                   </div>
                 ) : (
-                  <p className="text-sm text-[var(--health-editorial-body)]">
+                  <p className="text-sm text-[var(--text-secondary)]">
                     Standard solid oral tablet/capsule formulation. Swallow with adequate water in an upright posture.
                   </p>
                 )}
               </PillarCard>
 
-              {/* Pillar 7: Expected Side Effects */}
-              <PillarCard
-                pillarNumber={7}
-                title="Expected Side Effects & Red Flags"
-                icon={<AlertTriangle className="h-4 w-4" />}
-                accent="rose"
-              >
+              <PillarCard pillarNumber={7} title="Expected Side Effects & Red Flags" icon={<AlertTriangle className="h-4 w-4" aria-hidden="true" />} tone="danger">
                 <div className="space-y-2">
-                  <div className="space-y-2">
-                    {counselling.sideEffects.expected.map((se, i) => (
-                      <div key={i} className="rounded-lg bg-rose-50/60 p-2 text-sm border border-rose-100">
-                        <p className="font-bold text-rose-950">{se.effect}</p>
-                        <p className="mt-0.5 text-sm text-rose-800">{se.homeManagement}</p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="rounded-xl border border-rose-300 bg-rose-100/60 p-3 text-sm text-rose-950">
-                    <strong className="block font-bold">🚨 Emergency Red Flags:</strong>
-                    <ul className="mt-1 space-y-0.5 list-disc list-inside">
+                  {counselling.sideEffects.expected.map((se, i) => (
+                    <div key={i} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-2.5 text-xs">
+                      <p className="font-semibold text-[var(--text-primary)]">{se.effect}</p>
+                      <p className="mt-0.5 text-[var(--text-secondary)]">{se.homeManagement}</p>
+                    </div>
+                  ))}
+                  <div className="rounded-lg border border-[var(--status-danger)] bg-[var(--status-danger-soft)] p-3 text-xs text-[var(--text-primary)]">
+                    <strong className="block font-bold text-[var(--status-danger)]">Emergency Red Flags (call 999 / 112):</strong>
+                    <ul className="mt-1 list-inside list-disc space-y-0.5">
                       {counselling.sideEffects.emergencyRedFlags.slice(0, 2).map((rf, i) => (
                         <li key={i}>{rf}</li>
                       ))}
@@ -482,110 +414,72 @@ export default function DigitalCounsellingCard({
                 </div>
               </PillarCard>
 
-              {/* Pillar 8: Missed Dose Protocol */}
-              <PillarCard
-                pillarNumber={8}
-                title="What To Do If Dose Is Missed"
-                icon={<RotateCcw className="h-4 w-4" />}
-                accent="indigo"
-              >
-                <p className="font-semibold text-indigo-950 text-sm">
-                  {counselling.missedDose.ruleOfThumb}
-                </p>
-                <p className="mt-2 text-sm text-[#4a5b52] leading-relaxed">
+              <PillarCard pillarNumber={8} title="If a Dose Is Missed" icon={<RotateCcw className="h-4 w-4" aria-hidden="true" />} tone="info">
+                <p className="text-sm font-semibold text-[var(--text-primary)]">{counselling.missedDose.ruleOfThumb}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {counselling.missedDose.specificScenarioGuidance}
                 </p>
-                <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 p-2 text-sm font-extrabold text-rose-950">
-                  🛑 {counselling.missedDose.neverDoubleUpRule}
+                <div className="mt-3 rounded-lg border border-[var(--status-danger)] bg-[var(--status-danger-soft)] p-2.5 text-xs font-semibold text-[var(--text-primary)]">
+                  {counselling.missedDose.neverDoubleUpRule}
                 </div>
               </PillarCard>
 
-              {/* Pillar 9: Course Completion & AMR */}
-              <PillarCard
-                pillarNumber={9}
-                title="Importance of Completing Course"
-                icon={<ShieldCheck className="h-4 w-4" />}
-                accent="purple"
-              >
-                <div className="inline-block rounded-full bg-purple-100 px-3 py-0.5 text-sm font-extrabold uppercase tracking-wider text-purple-900 border border-purple-300">
+              <PillarCard pillarNumber={9} title="Completing Your Course" icon={<ShieldCheck className="h-4 w-4" aria-hidden="true" />} tone="info">
+                <div className="inline-block rounded-full bg-[var(--status-info-soft)] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--status-info)]">
                   {counselling.courseCompletion.importance} Adherence
                 </div>
-                <p className="mt-2 font-semibold text-purple-950 text-sm">
-                  {counselling.courseCompletion.rationale}
-                </p>
+                <p className="mt-2 text-sm font-semibold text-[var(--text-primary)]">{counselling.courseCompletion.rationale}</p>
                 {counselling.courseCompletion.antimicrobialResistanceWarning && (
-                  <div className="mt-3 rounded-xl border border-purple-200 bg-purple-50 p-2 text-sm text-purple-950 font-medium">
-                    🛡️ <strong>AMR Protection:</strong> {counselling.courseCompletion.antimicrobialResistanceWarning}
+                  <div className="mt-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-2.5 text-xs text-[var(--text-primary)]">
+                    <strong>AMR Protection:</strong> {counselling.courseCompletion.antimicrobialResistanceWarning}
                   </div>
                 )}
               </PillarCard>
 
-              {/* Pillar 10: Device Guide */}
-              <PillarCard
-                pillarNumber={10}
-                title="Device Protocol"
-                icon={<Sparkles className="h-4 w-4" />}
-                accent="teal"
-              >
+              <PillarCard pillarNumber={10} title="Device Protocol" icon={<Sparkles className="h-4 w-4" aria-hidden="true" />} tone="brand">
                 {counselling.device ? (
                   <div>
-                    <span className="rounded-md bg-teal-100 px-2 py-0.5 text-sm font-extrabold text-teal-900">
+                    <span className="rounded-md bg-[var(--brand-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--brand-primary)]">
                       {counselling.device.deviceName}
                     </span>
-                    <p className="mt-2 text-sm font-semibold text-[#0c1a14]">
-                      {counselling.device.quickInstructions}
-                    </p>
+                    <p className="mt-2 text-sm font-semibold text-[var(--text-primary)]">{counselling.device.quickInstructions}</p>
                     <button
                       type="button"
                       onClick={() => setActiveTab("device")}
-                      className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-teal-800 hover:underline"
+                      className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--brand-primary)] hover:underline"
                     >
-                      View Illustrated Device Protocol →
+                      View Device Protocol →
                     </button>
                   </div>
                 ) : (
-                  <p className="text-sm text-[var(--health-editorial-body)]">
+                  <p className="text-sm text-[var(--text-secondary)]">
                     No specialized medical device is required for this medication formulation.
                   </p>
                 )}
               </PillarCard>
 
-              {/* Pillar 11: Safe Handling & Disposal */}
-              <PillarCard
-                pillarNumber={11}
-                title="Safe Handling & Disposal"
-                icon={<Lock className="h-4 w-4" />}
-                accent="teal"
-              >
-                <p className="text-sm font-semibold text-[#0c1a14]">
-                  {counselling.safeHandling.safeDisposal}
-                </p>
-                <div className="mt-3 space-y-2 text-sm text-[#4a5b52]">
-                  <p>🧼 {counselling.safeHandling.handHygiene}</p>
-                  <p>🔒 {counselling.safeHandling.childProofing}</p>
-                  <p className="text-rose-700 font-bold">🚫 {counselling.safeHandling.neverShareMessage}</p>
+              <PillarCard pillarNumber={11} title="Safe Handling & Disposal" icon={<Lock className="h-4 w-4" aria-hidden="true" />} tone="brand">
+                <p className="text-sm font-semibold text-[var(--text-primary)]">{counselling.safeHandling.safeDisposal}</p>
+                <div className="mt-3 space-y-1.5 text-xs text-[var(--text-secondary)]">
+                  <p>{counselling.safeHandling.handHygiene}</p>
+                  <p>{counselling.safeHandling.childProofing}</p>
+                  <p className="font-semibold text-[var(--status-danger)]">{counselling.safeHandling.neverShareMessage}</p>
                 </div>
               </PillarCard>
 
-              {/* Pillar 12: When to Return */}
-              <PillarCard
-                pillarNumber={12}
-                title="When to Return to Clinician"
-                icon={<HeartPulse className="h-4 w-4" />}
-                accent="rose"
-              >
-                <p className="text-sm font-semibold text-rose-950">
+              <PillarCard pillarNumber={12} title="When to Return" icon={<HeartPulse className="h-4 w-4" aria-hidden="true" />} tone="danger">
+                <p className="text-sm font-semibold text-[var(--text-primary)]">
                   Improvement timeline: <strong>{counselling.whenToReturn.expectedImprovementTimeline}</strong>
                 </p>
-                <div className="mt-2 space-y-1 text-sm text-[#4a5b52]">
-                  <p className="font-bold text-teal-900">👨‍⚕️ Pharmacist Review If:</p>
-                  <ul className="list-disc list-inside text-sm space-y-0.5">
+                <div className="mt-2 space-y-1.5 text-xs text-[var(--text-secondary)]">
+                  <p className="font-semibold text-[var(--brand-primary)]">Pharmacist Review If:</p>
+                  <ul className="list-inside list-disc space-y-0.5">
                     {counselling.whenToReturn.pharmacistConsultTriggers.slice(0, 2).map((t, i) => (
                       <li key={i}>{t}</li>
                     ))}
                   </ul>
-                  <p className="font-bold text-rose-900 mt-2">🚨 Doctor Emergency If:</p>
-                  <ul className="list-disc list-inside text-sm text-rose-800 space-y-0.5">
+                  <p className="pt-1 font-semibold text-[var(--status-danger)]">Emergency Care If:</p>
+                  <ul className="list-inside list-disc space-y-0.5 text-[var(--text-primary)]">
                     {counselling.whenToReturn.doctorEmergencyTriggers.slice(0, 2).map((t, i) => (
                       <li key={i}>{t}</li>
                     ))}
@@ -594,25 +488,24 @@ export default function DigitalCounsellingCard({
               </PillarCard>
             </div>
           ) : (
-            /* View Mode 2: Clean Formal Patient Leaflet Document */
-            <div className="max-w-4xl mx-auto space-y-6 text-sm text-[var(--foreground)] leading-relaxed bg-[var(--card-elev)] p-6 sm:p-8 rounded-3xl border border-[var(--health-ui-border)]">
-              <div className="border-b border-[var(--health-ui-border)] pb-4">
-                <h3 className="text-lg font-bold text-[var(--foreground)]">
+            <div className="mx-auto max-w-[68ch] space-y-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 text-sm leading-relaxed text-[var(--text-primary)] sm:p-8">
+              <div className="border-b border-[var(--border-subtle)] pb-4">
+                <h3 className="text-lg font-bold text-[var(--text-primary)]">
                   Clinical Patient Leaflet: {counselling.brandNames[0]} ({counselling.genericName})
                 </h3>
-                <p className="text-sm text-[var(--muted)] mt-0.5">
+                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
                   Standard 12-Pillar Medication Administration Protocol · Afyvia Pharmacy
                 </p>
               </div>
 
-              <div className="space-y-4 divide-y divide-[var(--health-ui-border)]">
+              <div className="space-y-4 divide-y divide-[var(--border-subtle)]">
                 <LeafletRow title="1. How to take" content={counselling.howToTake.technique} />
                 <LeafletRow title="2. When to take" content={`${counselling.whenToTake.bestTimeOfDay} — ${counselling.whenToTake.circadianRationale}`} />
                 <LeafletRow title="3. Frequency" content={`${counselling.howOftenToTake.frequencySchedule}. Maximum daily cap: ${counselling.howOftenToTake.maxDailyDose}`} />
                 <LeafletRow title="4. Food & drink" content={`${counselling.foodAndDrink.summary} ${counselling.foodAndDrink.detailedGuidance}`} />
                 <LeafletRow title="5. Storage" content={`${counselling.storage.temperatureRange}. ${counselling.storage.homeLocationAdvice}`} />
                 <LeafletRow title="6. Special dosage form" content={counselling.specialDosageForm ? `${counselling.specialDosageForm.formName}: ${counselling.specialDosageForm.highlightedInstruction}` : "Standard oral tablet/capsule."} />
-                <LeafletRow title="7. Side effects" content={`Common: ${counselling.sideEffects.expected.map(e => e.effect).join(", ")}. Red flags: ${counselling.sideEffects.emergencyRedFlags.join("; ")}`} />
+                <LeafletRow title="7. Side effects" content={`Common: ${counselling.sideEffects.expected.map((e) => e.effect).join(", ")}. Red flags: ${counselling.sideEffects.emergencyRedFlags.join("; ")}`} />
                 <LeafletRow title="8. Missed dose" content={`${counselling.missedDose.ruleOfThumb} ${counselling.missedDose.neverDoubleUpRule}`} />
                 <LeafletRow title="9. Course completion" content={`${counselling.courseCompletion.rationale} ${counselling.courseCompletion.antimicrobialResistanceWarning || ""}`} />
                 <LeafletRow title="10. Device protocol" content={counselling.device ? `${counselling.device.deviceName}: ${counselling.device.quickInstructions}` : "None required."} />
@@ -624,34 +517,34 @@ export default function DigitalCounsellingCard({
         </div>
       )}
 
-      {/* Special Dosage Form Tab */}
       {activeTab === "form" && specialFormGuide && (
-        <div className="p-6 sm:p-8 space-y-6">
-          <div className="rounded-2xl border border-teal-500/30 bg-teal-500/10 p-5">
-            <div className="flex items-center gap-2 text-[var(--foreground)] font-bold text-base">
-              <Pill className="h-5 w-5 text-[var(--brand)]" />
+        <div className="space-y-6 p-5 sm:p-8">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--brand-soft)] p-5">
+            <div className="flex items-center gap-2 text-base font-bold text-[var(--text-primary)]">
+              <Pill className="h-5 w-5 text-[var(--brand-primary)]" aria-hidden="true" />
               {specialFormGuide.title}
             </div>
-            <p className="mt-1 text-sm text-[var(--muted)] leading-relaxed">
+            <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-[var(--text-secondary)]">
               {specialFormGuide.shortDescription}
             </p>
           </div>
 
           <div className="space-y-4">
-            <h4 className="font-bold text-sm text-[var(--foreground)]">Step-by-Step Technique:</h4>
+            <h4 className="text-sm font-bold text-[var(--text-primary)]">Step-by-Step Technique</h4>
             <div className="grid gap-3 sm:grid-cols-2">
               {specialFormGuide.steps.map((st) => (
-                <div key={st.stepNumber} className="rounded-2xl border border-[var(--health-ui-border)] bg-[var(--card)] p-4">
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--brand)] text-sm font-bold text-white">
+                <div key={st.stepNumber} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="clinical-num flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[var(--brand-primary)] text-xs font-bold text-[var(--brand-on-primary)]">
                       {st.stepNumber}
                     </span>
-                    <h5 className="font-bold text-sm text-[var(--foreground)]">{st.title}</h5>
+                    <h5 className="text-sm font-semibold text-[var(--text-primary)]">{st.title}</h5>
                   </div>
-                  <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">{st.instruction}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{st.instruction}</p>
                   {st.keyNote && (
-                    <p className="mt-2 rounded-lg bg-teal-500/10 px-2 py-1 text-sm font-semibold text-[var(--foreground)] border border-teal-500/20">
-                      💡 {st.keyNote}
+                    <p className="mt-2 flex items-start gap-1.5 rounded-lg bg-[var(--brand-soft)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)]">
+                      <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                      <span>{st.keyNote}</span>
                     </p>
                   )}
                 </div>
@@ -660,28 +553,28 @@ export default function DigitalCounsellingCard({
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4">
-              <h5 className="font-bold text-sm text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Essential Do&apos;s
+            <div className="rounded-xl border border-[var(--status-success)] bg-[var(--status-success-soft)] p-4">
+              <h5 className="flex items-center gap-2 text-sm font-bold text-[var(--status-success)]">
+                <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Essential Do&apos;s
               </h5>
-              <ul className="mt-2 space-y-1 text-sm text-[var(--foreground)]">
+              <ul className="mt-2 space-y-1.5 text-sm text-[var(--text-primary)]">
                 {specialFormGuide.crucialDoList.map((d, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-700" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-success)]" />
                     <span>{d}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4">
-              <h5 className="font-bold text-sm text-rose-800 dark:text-rose-200 flex items-center gap-2">
-                <AlertOctagon className="h-4 w-4 text-rose-600" /> Crucial Don&apos;ts
+            <div className="rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] p-4">
+              <h5 className="flex items-center gap-2 text-sm font-bold text-[var(--status-danger)]">
+                <AlertOctagon className="h-4 w-4" aria-hidden="true" /> Crucial Don&apos;ts
               </h5>
-              <ul className="mt-2 space-y-1 text-sm text-[var(--foreground)]">
+              <ul className="mt-2 space-y-1.5 text-sm text-[var(--text-primary)]">
                 {specialFormGuide.crucialDontList.map((d, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-600" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-danger)]" />
                     <span>{d}</span>
                   </li>
                 ))}
@@ -691,34 +584,34 @@ export default function DigitalCounsellingCard({
         </div>
       )}
 
-      {/* Device Tab */}
       {activeTab === "device" && deviceGuide && (
-        <div className="p-6 sm:p-8 space-y-6">
-          <div className="rounded-2xl border border-cyan-500/30 bg-cyan-500/10 p-5">
-            <div className="flex items-center gap-2 text-[var(--foreground)] font-bold text-base">
-              <Sparkles className="h-5 w-5 text-cyan-600" />
+        <div className="space-y-6 p-5 sm:p-8">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--status-info-soft)] p-5">
+            <div className="flex items-center gap-2 text-base font-bold text-[var(--text-primary)]">
+              <Sparkles className="h-5 w-5 text-[var(--status-info)]" aria-hidden="true" />
               {deviceGuide.title}
             </div>
-            <p className="mt-1 text-sm text-[var(--muted)] leading-relaxed">
+            <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-[var(--text-secondary)]">
               {deviceGuide.shortDescription}
             </p>
           </div>
 
           <div className="space-y-4">
-            <h4 className="font-bold text-sm text-[var(--foreground)]">Device Step-by-Step Instructions:</h4>
+            <h4 className="text-sm font-bold text-[var(--text-primary)]">Device Step-by-Step Instructions</h4>
             <div className="grid gap-3 sm:grid-cols-2">
               {deviceGuide.steps.map((st) => (
-                <div key={st.stepNumber} className="rounded-2xl border border-[var(--health-ui-border)] bg-[var(--card)] p-4">
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-cyan-700 text-sm font-bold text-white">
+                <div key={st.stepNumber} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="clinical-num flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[var(--status-info)] text-xs font-bold text-[var(--brand-on-primary)]">
                       {st.stepNumber}
                     </span>
-                    <h5 className="font-bold text-sm text-[var(--foreground)]">{st.title}</h5>
+                    <h5 className="text-sm font-semibold text-[var(--text-primary)]">{st.title}</h5>
                   </div>
-                  <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">{st.instruction}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{st.instruction}</p>
                   {st.keyNote && (
-                    <p className="mt-2 rounded-lg bg-cyan-500/10 px-2 py-1 text-sm font-semibold text-[var(--foreground)] border border-cyan-500/20">
-                      💡 {st.keyNote}
+                    <p className="mt-2 flex items-start gap-1.5 rounded-lg bg-[var(--status-info-soft)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)]">
+                      <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--status-info)]" aria-hidden="true" />
+                      <span>{st.keyNote}</span>
                     </p>
                   )}
                 </div>
@@ -735,54 +628,43 @@ function PillarCard({
   pillarNumber,
   title,
   icon,
-  accent,
+  tone,
   children,
 }: {
   pillarNumber: number;
   title: string;
   icon: React.ReactNode;
-  accent: "teal" | "indigo" | "amber" | "cyan" | "rose" | "purple";
+  tone: "brand" | "info" | "warning" | "danger";
   children: React.ReactNode;
 }) {
-  const accentStyles = {
-    teal: "border-teal-500/30 bg-teal-500/5 hover:border-teal-500/60",
-    indigo: "border-indigo-500/30 bg-indigo-500/5 hover:border-indigo-500/60",
-    amber: "border-amber-500/30 bg-amber-700/5 hover:border-amber-500/60",
-    cyan: "border-cyan-500/30 bg-cyan-500/5 hover:border-cyan-500/60",
-    rose: "border-rose-500/30 bg-rose-500/5 hover:border-rose-500/60",
-    purple: "border-purple-500/30 bg-purple-500/5 hover:border-purple-500/60",
-  };
-
-  const badgeStyles = {
-    teal: "bg-teal-700 text-white",
-    indigo: "bg-indigo-700 text-white",
-    amber: "bg-amber-600 text-white",
-    cyan: "bg-cyan-700 text-white",
-    rose: "bg-rose-700 text-white",
-    purple: "bg-purple-700 text-white",
+  const badgeClasses = {
+    brand: "bg-[var(--brand-soft)] text-[var(--brand-primary)]",
+    info: "bg-[var(--status-info-soft)] text-[var(--status-info)]",
+    warning: "bg-[var(--status-warning-soft)] text-[var(--status-warning)]",
+    danger: "bg-[var(--status-danger-soft)] text-[var(--status-danger)]",
   };
 
   return (
-    <div className={`group rounded-2xl border p-5 shadow-xs transition-all duration-200 hover:shadow-md ${accentStyles[accent]}`}>
-      <div className="flex items-center justify-between">
+    <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] transition hover:border-[var(--border-strong)]">
+      <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className={`flex h-6 w-6 items-center justify-center rounded-lg text-sm font-black shadow-xs ${badgeStyles[accent]}`}>
+          <span className={`clinical-num flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${badgeClasses[tone]}`}>
             {pillarNumber}
           </span>
-          <h3 className="font-bold text-[var(--foreground)] text-sm sm:text-sm">{title}</h3>
+          <h3 className="text-sm font-bold text-[var(--text-primary)]">{title}</h3>
         </div>
-        <span className="text-[var(--muted)] group-hover:scale-110 transition">{icon}</span>
+        <span className="text-[var(--text-tertiary)]">{icon}</span>
       </div>
-      <div className="mt-3 text-[var(--muted)]">{children}</div>
+      <div className="mt-3">{children}</div>
     </div>
   );
 }
 
 function LeafletRow({ title, content }: { title: string; content: string }) {
   return (
-    <div className="grid gap-2 pt-3 sm:grid-cols-12">
-      <div className="font-bold text-[var(--brand)] sm:col-span-4">{title}</div>
-      <div className="text-[var(--foreground)] sm:col-span-8">{content}</div>
+    <div className="grid gap-1.5 pt-3 sm:grid-cols-12">
+      <div className="font-semibold text-[var(--brand-primary)] sm:col-span-4">{title}</div>
+      <div className="text-[var(--text-primary)] sm:col-span-8">{content}</div>
     </div>
   );
 }

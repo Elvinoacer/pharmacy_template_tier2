@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { Plus, Search } from "lucide-react";
 import TenantLink from "./TenantLink";
 import { faqs } from "../lib/data";
 import {
@@ -21,19 +22,21 @@ export default function FaqAccordion({
   limit?: number;
   items?: FaqEntry[];
 }) {
-  const categories = useMemo(() => Array.from(new Set(items.map((f) => f.category))), [items]);
+  const categories = useMemo(
+    () => Array.from(new Set(items.map((f) => f.category))),
+    [items],
+  );
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(initialCategory || "All");
   const [openId, setOpenId] = useState<number | null>(0);
 
   // Deep link: /faq#faq-<slug> opens and scrolls to that answer.
-  // Syncing React state from the URL hash requires the effect (external system).
   useEffect(() => {
     const hash = window.location.hash;
     if (!hash.startsWith("#faq-")) return;
     const index = items.findIndex((f) => `#${faqAnchor(f.question)}` === hash);
     if (index === -1) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time URL → state sync
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time URL -> state sync
     setOpenId(index);
     const t = window.setTimeout(() => {
       document.getElementById(faqAnchor(items[index].question))?.scrollIntoView({
@@ -46,17 +49,14 @@ export default function FaqAccordion({
 
   const ranked = useMemo(() => {
     const trimmed = query.trim();
-    let list: Array<FaqEntry>;
     if (trimmed) {
-      list = rankCatalog(trimmed, items, (f) => ({
+      return rankCatalog(trimmed, items, (f) => ({
         title: f.question,
         meta: f.category,
         body: f.answer,
       })).map((entry) => entry.item);
-    } else {
-      list = items;
     }
-    return list;
+    return items;
   }, [items, query]);
 
   const filtered = useMemo(() => {
@@ -67,44 +67,41 @@ export default function FaqAccordion({
   }, [ranked, category, limit]);
 
   const filterClass = (active: boolean) =>
-    `shrink-0 rounded-full border px-3.5 py-2 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:text-xs ${
+    `afyvia-focus-ring inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-4 text-xs font-semibold transition-colors sm:min-h-10 ${
       active
-        ? "border-[var(--brand)] bg-[var(--brand)] text-[var(--background)]"
-        : "border-[color-mix(in_srgb,var(--foreground)_55%,var(--card))] bg-[var(--card)] text-[var(--muted)] hover:border-[var(--brand)] hover:bg-[var(--brand-tint)] hover:text-[var(--foreground)]"
+        ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+        : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)]"
     }`;
 
   return (
     <div className="min-w-0">
-      <div className="space-y-3 sm:space-y-4">
+      <div className="space-y-4">
         <div className="relative min-w-0">
-          <svg
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-2)]"
-            width="17"
-            height="17"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-3-3" strokeLinecap="round" />
-          </svg>
+          <Search
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]"
+            aria-hidden="true"
+          />
           <input
             type="search"
+            inputMode="search"
+            enterKeyHint="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search questions — typos forgiven…"
-            className="h-12 w-full min-w-0 rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--card-elev)] pl-10 pr-4 text-base text-[var(--foreground)] shadow-sm outline-none transition-colors placeholder:text-[var(--muted)] focus:border-[var(--brand)] focus:bg-[var(--card)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--brand)_28%,transparent)] sm:text-sm"
+            placeholder="Search questions (e.g. prescription, M-Pesa, delivery)"
+            className="afyvia-focus-ring h-12 w-full min-w-0 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] pl-10 pr-4 text-base text-[var(--text-primary)] outline-none transition-colors placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)]"
             aria-label="Search FAQs"
           />
         </div>
 
         <div
-          className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+          className="flex flex-wrap gap-2"
           aria-label="Filter FAQs by topic"
         >
-          <button type="button" onClick={() => setCategory("All")} className={filterClass(category === "All")}>
+          <button
+            type="button"
+            onClick={() => setCategory("All")}
+            className={filterClass(category === "All")}
+          >
             All
           </button>
           {categories.map((c) => (
@@ -120,12 +117,15 @@ export default function FaqAccordion({
         </div>
       </div>
 
-      <div className="mt-5 space-y-2.5 sm:mt-6 sm:space-y-3" role="list">
+      <div className="mt-6 space-y-3" role="list">
         {filtered.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-[color-mix(in_srgb,var(--foreground)_55%,var(--card))] bg-[var(--card)] px-4 py-8 text-center sm:px-6 sm:py-10">
-            <p className="text-sm leading-6 text-[var(--muted)]">
+          <div className="rounded-[var(--radius-lg)] border border-dashed border-[var(--border-control)] bg-[var(--bg-surface-subtle)] px-5 py-8 text-center">
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
               No questions match your search. Try another term or{" "}
-              <TenantLink href="/contact" className="font-semibold text-[var(--brand)] underline underline-offset-2">
+              <TenantLink
+                href="/contact"
+                className="font-semibold text-[var(--brand-primary)] underline underline-offset-4"
+              >
                 contact us
               </TenantLink>
               .
@@ -137,33 +137,35 @@ export default function FaqAccordion({
           const id = items.indexOf(faq);
           const open = openId === id;
           const anchor = faqAnchor(faq.question);
-          const highlight = query.trim() ? highlightTitle(faq.question, query.trim()) : null;
+          const highlight = query.trim()
+            ? highlightTitle(faq.question, query.trim())
+            : null;
           return (
             <div
               key={`${faq.question}-${i}`}
               id={anchor}
-              className={`scroll-mt-24 overflow-hidden rounded-2xl border transition-colors ${
+              className={`scroll-mt-28 overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--bg-surface)] transition-colors ${
                 open
-                  ? "border-[var(--brand)] bg-[var(--card)]"
-                  : "border-[color-mix(in_srgb,var(--foreground)_55%,var(--card))] bg-[var(--card)]"
+                  ? "border-[var(--brand-primary)]"
+                  : "border-[var(--border-subtle)]"
               }`}
               role="listitem"
             >
               <button
                 type="button"
-                className="flex min-h-[68px] w-full min-w-0 items-start justify-between gap-3 px-4 py-4 text-left transition-colors hover:bg-[var(--brand-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand)] sm:min-h-[76px] sm:gap-4 sm:px-5"
+                className="afyvia-focus-ring flex min-h-14 w-full min-w-0 cursor-pointer items-start justify-between gap-4 px-4 py-4 text-left transition-colors hover:bg-[var(--bg-surface-subtle)] sm:px-5"
                 onClick={() => setOpenId(open ? null : id)}
                 aria-expanded={open}
               >
                 <span className="min-w-0 flex-1">
-                  <span className="mb-1 block text-[9px] font-bold uppercase tracking-[0.15em] text-[var(--brand)] sm:text-[10px] sm:tracking-wider">
+                  <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--brand-primary)]">
                     {faq.category}
                   </span>
-                  <span className="block break-words text-[13px] font-semibold leading-5 text-[var(--foreground)] sm:text-base sm:leading-6">
+                  <span className="block break-words text-[15px] font-semibold leading-snug text-[var(--text-primary)] sm:text-base">
                     {highlight ? (
                       <>
                         {highlight.before}
-                        <mark className="rounded bg-[var(--brand-soft)] px-0.5 text-[var(--brand-deep)]">
+                        <mark className="rounded bg-[var(--brand-soft)] px-0.5 text-[var(--brand-primary)]">
                           {highlight.match}
                         </mark>
                         {highlight.after}
@@ -174,20 +176,18 @@ export default function FaqAccordion({
                   </span>
                 </span>
                 <span
-                  className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--foreground)_55%,var(--brand-tint))] bg-[var(--brand-tint)] text-[var(--brand)] transition-transform ${
+                  className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--brand-soft)] text-[var(--brand-primary)] transition-transform duration-150 ${
                     open ? "rotate-45" : ""
                   }`}
-                  aria-hidden
+                  aria-hidden="true"
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M12 5v14M5 12h14" strokeLinecap="round" />
-                  </svg>
+                  <Plus className="h-4 w-4" aria-hidden="true" />
                 </span>
               </button>
 
               {open && (
-                <div className="border-t border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--card-elev)] px-4 pb-4 pt-3 sm:px-5 sm:pb-5">
-                  <p className="break-words text-[13px] leading-6 text-[var(--muted)] sm:text-sm sm:leading-relaxed">
+                <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 pb-5 pt-4 sm:px-5">
+                  <p className="max-w-[68ch] break-words text-sm leading-relaxed text-[var(--text-secondary)]">
                     {faq.answer}
                   </p>
                 </div>

@@ -82,7 +82,7 @@ export function DoseReminderBanner({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-sm font-bold text-[#0c1a14] sm:text-base">Doses need confirmation</h3>
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">
               <Sparkles className="h-3 w-3 text-amber-600" />
               {items.length} pending
             </span>
@@ -105,7 +105,7 @@ export function DoseReminderBanner({
                 <Pill className="mt-0.5 h-4 w-4 shrink-0 text-[#0d6e5a]" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-[#0c1a14]">{item.medicineName}</p>
-                  <p className="mt-0.5 text-[11px] text-[#5a6b62]">
+                  <p className="mt-0.5 text-xs text-[#5a6b62]">
                     <span className="font-mono font-semibold text-[#0d6e5a]">{item.timeOfDay}</span>
                     {item.label ? ` · ${item.label}` : ""}
                     {item.dosage ? ` · ${item.dosage}` : ""}

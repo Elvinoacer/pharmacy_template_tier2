@@ -49,7 +49,7 @@ export default async function BookVaccinationPage({ searchParams }: Props) {
   }
 
   return (
-    <div className="bg-transparent">
+    <div className="bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <PageHero
         eyebrow="Vaccination clinic"
         title="Book, screen, and consent"

@@ -95,14 +95,14 @@ export function VerificationPaymentStep({
       </p>
 
       {isReturned && !payment.paid ? (
-        <div className="mb-5 rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-teal-50/50 dark:bg-teal-950/30 p-4">
+        <div className="mb-5 rounded-[var(--radius-lg)] border border-[color-mix(in_srgb,var(--brand-primary)_30%,transparent)] bg-[var(--brand-soft)] p-4">
           <div className="flex items-center gap-3">
-            <Loader2 className="h-5 w-5 animate-spin text-[var(--brand)] shrink-0" />
+            <Loader2 className="h-5 w-5 shrink-0 animate-spin text-[var(--brand-primary)]" aria-hidden="true" />
             <div className="min-w-0 flex-1">
-              <strong className="block text-sm font-bold text-teal-950 dark:text-teal-100">
+              <strong className="block text-sm font-semibold text-[var(--text-primary)]">
                 Confirming payment with IntaSend…
               </strong>
-              <p className="text-xs text-[var(--muted)]">
+              <p className="text-xs text-[var(--text-secondary)]">
                 Checking your transaction status. This screen will advance
                 automatically once confirmed.
               </p>
@@ -114,7 +114,7 @@ export function VerificationPaymentStep({
 
       {/* Feedback states */}
       {state.success ? (
-        <p className={`${styles.alert} ${styles.alertOk} mb-4`} role="alert">
+        <p className={`${styles.alert} ${styles.alertOk} mb-4`} role="status">
           {state.success}
         </p>
       ) : null}
@@ -132,10 +132,12 @@ export function VerificationPaymentStep({
         </p>
       ) : null}
 
-      <section className="mb-5 rounded-2xl border border-[var(--brand)] bg-[var(--brand-soft)]/30 p-4">
-        <h3 className="font-semibold">One-time verification · KES {currentCost}</h3>
-        <p className="mt-2 text-sm">No monthly payment is required to join or launch. Your free plan includes 5 public medicine listings, 2 services, 10 direct Afyvia prescription referrals per month, reservations and bookings.</p>
-        <p className="mt-2 text-xs text-[var(--muted)]">Upgrade later to Premium for KES 500/month when you need unlimited direct Afyvia prescription referrals, more listings or premium tools.</p>
+      <section className="mb-5 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+        <h3 className="text-base font-semibold text-[var(--text-primary)]">
+          One-time verification · <span className="clinical-num">KES {currentCost}</span>
+        </h3>
+        <p className="mt-2 text-sm text-[var(--text-secondary)]">No monthly payment is required to join or launch. Your free plan includes 5 public medicine listings, 2 services, 10 direct Afyvia prescription referrals per month, reservations and bookings.</p>
+        <p className="mt-2 text-xs text-[var(--text-tertiary)]">Upgrade later to Premium for KES 500/month when you need unlimited direct Afyvia prescription referrals, more listings or premium tools.</p>
       </section>
 
       {/* Payment Action Form */}
@@ -156,7 +158,7 @@ export function VerificationPaymentStep({
               }
               className={`btn-ghost justify-center ${polish.secondaryAction}`}
             >
-              <ArrowLeft className="h-4 w-4" aria-hidden /> Return to review
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Return to review
             </button>
           ) : null}
 
@@ -170,23 +172,23 @@ export function VerificationPaymentStep({
               : isWaivedZero
                 ? "Continue (Waiver Applied · KES 0)"
                 : `Pay KES ${currentCost} via IntaSend / M-PESA`}
-            {!pending ? <ArrowRight className="h-4 w-4" aria-hidden /> : null}
+            {!pending ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : null}
           </button>
         </div>
       </form>
 
       <details
-        className="mt-5 rounded-xl border border-[color-mix(in_srgb,var(--foreground)_30%,var(--card-elev))] bg-[color-mix(in_srgb,var(--card-elev)_45%,transparent)]"
+        className="mt-5 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]"
         open={Boolean(grant)}
       >
-        <summary className="flex cursor-pointer list-none items-center gap-2 px-3.5 py-3 text-xs font-semibold text-[var(--muted)] marker:hidden">
-          <Tag className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden />
+        <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-4 py-3 text-xs font-semibold text-[var(--text-primary)] marker:hidden">
+          <Tag className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" />
           <span>Have a voucher or need help with the fee?</span>
-          <span className="ml-auto text-[10px] font-medium uppercase tracking-wider text-[var(--muted)]">
+          <span className="ml-auto text-xs font-medium text-[var(--text-tertiary)]">
             Optional
           </span>
         </summary>
-        <div className="space-y-4 border-t border-[color-mix(in_srgb,var(--foreground)_20%,var(--card-elev))] p-3.5">
+        <div className="space-y-4 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
           <form action={action} className="space-y-2">
             <input type="hidden" name="pharmacyId" value={pharmacy.id} />
             <input type="hidden" name="intent" value="apply_promo" />

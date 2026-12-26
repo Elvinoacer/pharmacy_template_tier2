@@ -68,13 +68,15 @@ export function DataTable<T>({
           {caption && <caption className="sr-only">{caption}</caption>}
           <thead className="sticky top-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]">
             <tr>
-              {columns.map((col) => (
+              {columns.map((col, colIndex) => (
                 <th
                   key={col.key}
                   scope="col"
                   className={cn(
                     "whitespace-nowrap px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]",
                     ALIGN_CLASS[col.align ?? (col.numeric ? "right" : "left")],
+                    colIndex === 0 &&
+                      "afyvia-sticky-col bg-[var(--bg-surface-subtle)] z-20",
                     col.headerClassName,
                   )}
                 >
@@ -87,15 +89,16 @@ export function DataTable<T>({
             {rows.map((row, index) => (
               <tr
                 key={getRowKey(row, index)}
-                className="transition-colors hover:bg-[var(--bg-surface-subtle)]/55"
+                className="transition-colors [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)]/65"
               >
-                {columns.map((col) => (
+                {columns.map((col, colIndex) => (
                   <td
                     key={col.key}
                     className={cn(
                       "px-4 py-3.5 text-[var(--text-primary)]",
                       ALIGN_CLASS[col.align ?? (col.numeric ? "right" : "left")],
                       col.numeric && "clinical-num",
+                      colIndex === 0 && "afyvia-sticky-col",
                       col.cellClassName,
                     )}
                   >

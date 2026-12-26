@@ -78,10 +78,10 @@ export default async function ServiceDetailPage({ params }: Props) {
     }
     return (
       <div className="mx-auto max-w-xl px-6 pb-24 pt-[var(--public-header-offset)] text-center">
-        <h1 className="text-2xl font-semibold text-[var(--foreground)]" style={{ fontFamily: "var(--font-display), serif" }}>
+        <h1 className="text-2xl font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display), serif" }}>
           Service not currently available
         </h1>
-        <p className="mt-3 text-sm text-[var(--muted)]">
+        <p className="mt-3 text-sm text-[var(--text-secondary)]">
           Explore other verified clinical services or check back soon.
         </p>
         <Link
@@ -217,7 +217,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                     href={`https://www.google.com/maps/dir/?api=1&destination=${pharmacy.latitude},${pharmacy.longitude}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--muted)] hover:text-[var(--brand)]"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--brand)]"
                   >
                     <Navigation className="h-3 w-3 text-teal-700 dark:text-teal-200" /> Get directions ↗
                   </a>

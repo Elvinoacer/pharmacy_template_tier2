@@ -250,27 +250,33 @@ export function MpesaStkPanel({
   if (phase === "success") {
     return (
       <div
-        className={`rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-left ${className}`}
+        role="status"
+        aria-live="polite"
+        className={`rounded-xl border border-[var(--status-success)] bg-[var(--status-success-soft)] p-4 text-left ${className}`}
       >
-        <div className="flex items-start gap-2">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
-            <Check className="h-4 w-4" />
+        <div className="flex items-start gap-3">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--status-success)] text-[var(--brand-on-primary)]">
+            <Check className="h-4 w-4" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-emerald-900">{paidByMpesa ? "M-Pesa payment confirmed" : "Order settled"}</p>
-            <p className="mt-0.5 text-xs text-emerald-800">{message}</p>
+            <p className="text-sm font-semibold text-[var(--text-primary)]">
+              {paidByMpesa ? "M-Pesa payment confirmed" : "Order settled"}
+            </p>
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{message}</p>
             {receipt && (
-              <p className="mt-1 font-mono text-[10px] text-emerald-700">Receipt: {receipt}</p>
+              <p className="clinical-num mt-1.5 text-xs font-semibold text-[var(--status-success)]">
+                Receipt: {receipt}
+              </p>
             )}
           </div>
           {onClose && (
             <button
               type="button"
               onClick={onClose}
-              className="text-emerald-700 hover:text-emerald-900"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
               aria-label="Close payment status"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -280,103 +286,109 @@ export function MpesaStkPanel({
 
   return (
     <div
-      className={`space-y-2.5 rounded-xl border border-[#e3ebe6] bg-white p-3.5 text-left shadow-2xs ${className}`}
+      className={`space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-left shadow-[var(--elev-1)] ${className}`}
     >
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
-          <Smartphone className="h-4 w-4 text-[#0d6e5a]" />
-          <p className={`font-semibold text-[#0c1a14] ${compact ? "text-xs" : "text-sm"}`}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Smartphone className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+          <p className={`font-semibold text-[var(--text-primary)] ${compact ? "text-xs" : "text-sm"}`}>
             {staffMode ? "Counter M-Pesa" : "Pay with M-Pesa"}
           </p>
         </div>
-        <div className="flex items-center gap-1 text-[10px] font-medium text-[#5a6b62]">
-          <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-50 px-1.5 py-0.5 text-emerald-800">
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center rounded-md bg-[var(--status-success-soft)] px-2 py-0.5 text-xs font-medium text-[var(--status-success)]">
             Direct to Pharmacy Till / PayBill
           </span>
+          {onClose && phase === "idle" && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
+              aria-label="Close payment panel"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
-        {onClose && phase === "idle" && (
-          <button
-            type="button"
-            onClick={onClose}
-            className="text-[#5a6b62] hover:text-[#0c1a14]"
-            aria-label="Close payment panel"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        )}
       </div>
 
       {!notConfigured && (
-        <>
-          <label className="sr-only" htmlFor={`mpesa-phone-${orderId}`}>
+        <div>
+          <label
+            htmlFor={`mpesa-phone-${orderId}`}
+            className="mb-1.5 block text-xs font-semibold text-[var(--text-primary)]"
+          >
             M-Pesa phone number
           </label>
           <input
             id={`mpesa-phone-${orderId}`}
             type="tel"
+            inputMode="tel"
+            autoComplete="tel"
             value={phone}
             onChange={(event) => setPhone(event.target.value)}
             placeholder="07XX XXX XXX"
             disabled={phase === "sending" || phase === "waiting"}
-            className="w-full rounded-lg border border-[#e3ebe6] px-2.5 py-1.5 text-xs text-[#0c1a14] placeholder:text-[#8a9a92] disabled:opacity-60"
+            className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-soft)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] md:text-sm"
           />
-        </>
+        </div>
       )}
 
       {message && (
         <p
-          className={`text-[11px] leading-relaxed ${
-            phase === "failed" ? "text-rose-700" : "text-[#5a6b62]"
+          className={`text-xs leading-relaxed ${
+            phase === "failed" ? "font-medium text-[var(--status-danger)]" : "text-[var(--text-secondary)]"
           }`}
-          role="status"
+          role={phase === "failed" ? "alert" : "status"}
+          aria-live={phase === "failed" ? "assertive" : "polite"}
         >
           {message}
         </p>
       )}
 
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {(phase === "idle" || (phase === "failed" && !notConfigured)) && (
           <button
             type="button"
             onClick={() => void initiatePayment(phase === "failed")}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0d6e5a] px-3 py-2 text-xs font-semibold text-white hover:bg-[#084c3f]"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2"
           >
             {phase === "failed" ? (
               <>
-                <RotateCcw className="h-3 w-3" /> Retry M-Pesa Prompt
+                <RotateCcw className="h-4 w-4" aria-hidden="true" /> Retry M-Pesa Prompt
               </>
             ) : (
               <>
-                <Smartphone className="h-3 w-3" /> Send M-Pesa Prompt
+                <Smartphone className="h-4 w-4" aria-hidden="true" /> Send M-Pesa Prompt
               </>
             )}
           </button>
         )}
 
         {notConfigured && (
-          <p className="rounded-lg bg-amber-50 p-2 text-xs font-medium text-amber-800 border border-amber-200 w-full">
+          <p className="w-full rounded-xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] p-3 text-xs font-medium text-[var(--text-primary)]">
             Online payment is not yet connected for this pharmacy. You can pay with cash or card upon collection.
           </p>
         )}
 
         {phase === "sending" && (
-          <div className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#e6f4ef] px-3 py-1.5 text-[11px] font-semibold text-[#0d6e5a]">
-            <Loader2 className="h-3 w-3 animate-spin" />
+          <div className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--brand-soft)] px-4 py-2.5 text-xs font-semibold text-[var(--brand-primary)]">
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
             Sending M-Pesa prompt…
           </div>
         )}
 
         {(phase === "waiting" || phase === "uncertain") && (
-          <div className="flex w-full items-center justify-between gap-2 rounded-lg bg-[#f0faf6] px-2.5 py-1.5 text-[11px] text-[#0d6e5a]">
-            <span className="flex items-center gap-1.5 font-medium">
-              {phase === "waiting" ? <Loader2 className="h-3 w-3 animate-spin text-[#0d6e5a]" /> : null}
+          <div className="flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--brand-soft)] px-3.5 py-2.5 text-xs text-[var(--brand-primary)]">
+            <span className="flex items-center gap-2 font-semibold">
+              {phase === "waiting" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
               {phase === "waiting" ? "Check phone for M-Pesa PIN prompt…" : "Payment outcome awaiting confirmation"}
             </span>
             {paymentId && (
               <button
                 type="button"
                 onClick={() => void pollStatus(paymentId, phone.trim())}
-                className="font-semibold underline hover:text-[#084c3f]"
+                className="min-h-11 rounded-lg px-2 font-semibold underline underline-offset-2 hover:text-[var(--brand-primary-hover)]"
               >
                 Check status
               </button>
@@ -386,7 +398,7 @@ export function MpesaStkPanel({
       </div>
 
       {staffMode && (
-        <p className="text-[10px] text-[#8a9a92]">
+        <p className="text-xs text-[var(--text-tertiary)]">
           The customer only needs to enter their M-Pesa PIN on their phone. Funds settle directly into your pharmacy shortcode.
         </p>
       )}

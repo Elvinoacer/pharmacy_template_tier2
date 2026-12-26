@@ -24,14 +24,15 @@ const sections = [
 ] as const;
 
 const sectionClass =
-  "liquid-glass care-glass scroll-mt-28 rounded-2xl border !border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--care-glass)] p-4 backdrop-blur-xl shadow-sm sm:rounded-3xl sm:p-6";
+  "scroll-mt-28 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-7";
 const headingClass =
-  "text-base font-semibold leading-snug text-[var(--foreground)] sm:text-lg";
-const bodyClass = "mt-2 text-[13px] leading-6 text-[var(--muted)] sm:text-sm sm:leading-7";
+  "text-lg font-semibold leading-snug text-[var(--text-primary)]";
+const bodyClass =
+  "mt-2.5 max-w-[68ch] text-[15px] leading-[1.65] text-[var(--text-secondary)]";
 
 export default function PrivacyPage() {
   return (
-    <div className="afyvia-route-surface afyvia-artwork-surface min-h-screen bg-transparent overflow-x-hidden text-[var(--foreground)] transition-colors duration-300">
+    <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <PageHero
         eyebrow="Legal"
         title="Privacy Policy"
@@ -39,31 +40,38 @@ export default function PrivacyPage() {
         crumbs={[{ label: "Privacy Policy" }]}
       />
 
-      <section className="px-3 pb-16 sm:px-6 sm:pb-20">
-        <div className="mx-auto w-full max-w-4xl">
-          <div className="liquid-glass care-glass mb-5 rounded-2xl border !border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--care-glass)] p-4 backdrop-blur-xl shadow-sm sm:mb-7 sm:p-5">
-            <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
+      <section className="px-4 pb-16 sm:px-6 sm:pb-20">
+        <div className="mx-auto w-full max-w-[72ch] space-y-6">
+          <div className="rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-6">
+            <div className="flex items-start gap-3.5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-[var(--foreground)]">Your privacy across Afyvia</p>
-                <p className="mt-1 text-xs leading-5 text-[var(--muted)] sm:text-sm sm:leading-6">
-                  This policy explains what information may be processed, why it is used, how it is protected, and the choices available to you.
+                <p className="text-base font-semibold text-[var(--text-primary)]">
+                  Your privacy across Afyvia
                 </p>
-                <p className="mt-2 text-[11px] font-medium text-[var(--muted-2)]">Last updated: September 5, 2026</p>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  This policy explains what information may be processed, why it
+                  is used, how it is protected, and the choices available to you.
+                </p>
+                <p className="mt-2 text-xs font-medium text-[var(--text-tertiary)]">
+                  Last updated: September 5, 2026
+                </p>
               </div>
             </div>
           </div>
 
-          <nav aria-label="Privacy policy sections" className="mb-5 sm:mb-7">
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--muted-2)]">Jump to a section</p>
-            <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          <nav aria-label="Privacy policy sections">
+            <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">
+              Jump to a section
+            </p>
+            <div className="flex flex-wrap gap-2">
               {sections.map(([id, label], index) => (
                 <a
                   key={id}
                   href={`#${id}`}
-                  className="glass inline-flex min-h-9 shrink-0 items-center rounded-full border !border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] px-3 text-[11px] font-semibold text-[var(--muted)] transition hover:border-[var(--brand)] hover:bg-[var(--brand-tint)] hover:text-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:text-xs"
+                  className="afyvia-focus-ring inline-flex min-h-10 items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)]"
                 >
                   {index + 1}. {label}
                 </a>
@@ -71,7 +79,7 @@ export default function PrivacyPage() {
             </div>
           </nav>
 
-          <div className="space-y-3 sm:space-y-4">
+          <div className="space-y-4">
             <section id="responsibility" className={sectionClass}>
               <h2 className={headingClass}>1. Who is responsible for your information</h2>
               <p className={bodyClass}>
@@ -84,7 +92,7 @@ export default function PrivacyPage() {
 
             <section id="information" className={sectionClass}>
               <h2 className={headingClass}>2. Information we may process</h2>
-              <ul className="mt-3 space-y-2 text-[13px] leading-6 text-[var(--muted)] sm:text-sm sm:leading-7">
+              <ul className="mt-3 max-w-[68ch] space-y-2.5 text-[15px] leading-[1.6] text-[var(--text-secondary)]">
                 {[
                   "Account, identity and contact details, including name, email and phone.",
                   "Pharmacy relationships, caregiver relationships and account preferences.",
@@ -97,7 +105,10 @@ export default function PrivacyPage() {
                   "Technical information needed for security and service operation, such as IP address, browser/device information and logs.",
                 ].map((item) => (
                   <li key={item} className="flex min-w-0 items-start gap-2.5">
-                    <span className="mt-[0.65rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand)]" aria-hidden="true" />
+                    <span
+                      className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand-primary)]"
+                      aria-hidden="true"
+                    />
                     <span className="min-w-0">{item}</span>
                   </li>
                 ))}
@@ -120,7 +131,8 @@ export default function PrivacyPage() {
                 Prescription, adherence, screening, vaccination, symptom and related records may be sensitive health
                 information. Access is restricted by account, pharmacy and role permissions. Optional symptom images
                 are stored in private object storage and are served through short-lived application-authorised access.
-                Do not use the website or AI assistant as an emergency service. In Kenya call {platform.emergency} or {platform.emergencyAlt} when urgent emergency help is required.
+                Do not use the website or AI assistant as an emergency service. In Kenya call {platform.emergency} or{" "}
+                {platform.emergencyAlt} when urgent emergency help is required.
               </p>
             </section>
 
@@ -186,17 +198,21 @@ export default function PrivacyPage() {
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <h2 className={headingClass}>11. Contact</h2>
-                  <p className={bodyClass}>Privacy questions or rights requests can be sent directly to our privacy contact.</p>
+                  <p className={bodyClass}>
+                    Privacy questions or rights requests can be sent directly to our privacy contact.
+                  </p>
                 </div>
                 <a
                   href={`mailto:${platform.email}`}
-                  className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-[var(--background)] transition-colors hover:bg-[var(--brand-deep)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 sm:w-auto"
+                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--brand-primary)] px-5 text-sm font-semibold text-[var(--brand-on-primary)] transition-colors hover:bg-[var(--brand-primary-hover)] sm:w-auto"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   Email privacy team
                 </a>
               </div>
-              <p className="mt-3 break-all text-xs text-[var(--muted-2)]">{platform.email}</p>
+              <p className="mt-3 break-all text-xs text-[var(--text-tertiary)]">
+                {platform.email}
+              </p>
             </section>
           </div>
         </div>

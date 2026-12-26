@@ -180,12 +180,12 @@ export default function SearchPanel({
           setTouched(true);
           commitSearch(query);
         }}
-        className="liquid-glass care-glass rounded-2xl border !border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card-elev)] p-3 shadow-sm backdrop-blur-xl sm:rounded-3xl sm:p-4"
+        className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 shadow-[var(--elev-1)] sm:p-4"
       >
         <div className="flex min-w-0 flex-col gap-2.5 sm:flex-row sm:items-center">
           <div className="relative min-w-0 flex-1">
             <svg
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)]"
               width="18"
               height="18"
               viewBox="0 0 24 24"
@@ -200,6 +200,8 @@ export default function SearchPanel({
             <input
               ref={inputRef}
               type="search"
+              inputMode="search"
+              enterKeyHint="search"
               name="q"
               value={query}
               onChange={(e) => {
@@ -214,16 +216,16 @@ export default function SearchPanel({
                 }
               }}
               placeholder="Search medicines, brands (Panadol, Brufen), services…"
-              className="min-h-12 w-full min-w-0 rounded-xl border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card)] py-3 pl-10 pr-16 text-base text-[var(--foreground)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--brand)] focus:bg-[var(--card)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--brand)_16%,transparent)] sm:text-sm"
+              className="min-h-12 w-full min-w-0 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] py-3 pl-10 pr-12 text-base text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] sm:text-sm"
               aria-label={base ? "Search this pharmacy" : "Search medicines, services, and vaccines"}
             />
-            <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-[color-mix(in_srgb,var(--foreground)_30%,var(--card))] bg-[var(--card)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--muted)] sm:block" aria-hidden>
+            <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-1.5 py-0.5 font-mono text-xs font-semibold text-[var(--text-tertiary)] sm:block" aria-hidden>
               /
             </kbd>
           </div>
           <button
             type="submit"
-            className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] sm:w-auto"
+            className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)] sm:w-auto"
           >
             Search
           </button>
@@ -234,24 +236,24 @@ export default function SearchPanel({
         <div className="mt-4 sm:mt-5">
           {recent.length > 0 && (
             <div className="mb-3">
-              <p className="text-xs leading-5 text-[var(--muted)]">Your recent searches</p>
+              <p className="text-xs leading-5 text-[var(--text-secondary)]">Your recent searches</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {recent.map((entry) => (
                   <span
                     key={entry}
-                    className="group inline-flex min-h-11 items-center overflow-hidden rounded-full border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card-elev)]"
+                    className="group inline-flex min-h-11 items-center overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
                   >
                     <button
                       type="button"
                       onClick={() => applySuggestion(entry)}
-                      className="min-h-11 px-3.5 text-xs font-semibold text-[var(--foreground)] transition hover:bg-[var(--brand-tint)]"
+                      className="min-h-11 px-3.5 text-xs font-semibold text-[var(--text-primary)] transition hover:bg-[var(--brand-soft)]"
                     >
                       {entry}
                     </button>
                     <button
                       type="button"
                       onClick={() => setRecent(forgetRecentSearch(entry))}
-                      className="flex h-full min-h-11 w-7 items-center justify-center text-xs text-[var(--muted)] transition hover:bg-[var(--brand-tint)] hover:text-[var(--foreground)]"
+                      className="flex h-full min-h-11 min-w-11 items-center justify-center text-sm text-[var(--text-secondary)] transition hover:bg-[var(--brand-soft)] hover:text-[var(--text-primary)]"
                       aria-label={`Remove ${entry} from recent searches`}
                     >
                       ×
@@ -268,38 +270,38 @@ export default function SearchPanel({
                       /* ignore */
                     }
                   }}
-                  className="min-h-11 px-1 text-xs font-semibold text-[var(--muted)] underline-offset-2 hover:text-[var(--brand)] hover:underline"
+                  className="min-h-11 px-2 text-xs font-semibold text-[var(--text-secondary)] underline-offset-2 hover:text-[var(--brand-primary)] hover:underline"
                 >
                   Clear all
                 </button>
               </div>
             </div>
           )}
-          <p className="text-xs leading-5 text-[var(--muted)]">Popular searches</p>
+          <p className="text-xs leading-5 text-[var(--text-secondary)]">Popular searches</p>
           <div className="mt-2 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {suggestions.map((suggestion) => (
               <button
                 key={suggestion}
                 type="button"
                 onClick={() => applySuggestion(suggestion)}
-                className="min-h-11 shrink-0 rounded-full border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card-elev)] px-3.5 text-xs font-semibold capitalize text-[var(--foreground)] backdrop-blur-md transition hover:border-[var(--brand)] hover:bg-[var(--brand-tint)]"
+                className="min-h-11 shrink-0 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-xs font-semibold capitalize text-[var(--text-primary)] transition hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
               >
                 {suggestion}
               </button>
             ))}
           </div>
-          <p className="mt-3 text-xs leading-5 text-[var(--muted)]">
-            Brand names work too — try <span className="font-semibold text-[var(--foreground)]">Panadol</span> or{" "}
-            <span className="font-semibold text-[var(--foreground)]">Brufen</span>. Misspellings are forgiven.
+          <p className="mt-3 text-xs leading-5 text-[var(--text-secondary)]">
+            Brand names work too — try <span className="font-semibold text-[var(--text-primary)]">Panadol</span> or{" "}
+            <span className="font-semibold text-[var(--text-primary)]">Brufen</span>. Misspellings are forgiven.
           </p>
         </div>
       )}
 
       {query.trim() && (
-        <div className="mt-5 flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card-elev)] px-3.5 py-3 sm:mt-6 sm:px-4">
-          <p className="min-w-0 text-sm text-[var(--muted)]" role="status" aria-live="polite">
+        <div className="mt-5 flex min-w-0 items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-3 sm:mt-6 sm:px-4">
+          <p className="min-w-0 text-sm text-[var(--text-secondary)]" role="status" aria-live="polite">
             {total === 0 ? "No results for" : `${total} result${total === 1 ? "" : "s"} for`}{" "}
-            <span className="break-words font-semibold text-[var(--foreground)]">“{query}”</span>
+            <span className="break-words font-semibold text-[var(--text-primary)]">“{query}”</span>
           </p>
           <button
             type="button"
@@ -307,7 +309,7 @@ export default function SearchPanel({
               setQuery("");
               setTouched(true);
             }}
-            className="inline-flex min-h-11 shrink-0 items-center px-2 text-xs font-semibold text-[var(--brand)] hover:underline"
+            className="inline-flex min-h-11 shrink-0 items-center px-2 text-xs font-semibold text-[var(--brand-primary)] hover:underline"
           >
             Clear
           </button>
@@ -530,11 +532,11 @@ function ResultCard({
   return (
     <Link
       href={href}
-      className="liquid-glass care-glass group block min-w-0 rounded-2xl border !border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card-elev)] p-4 shadow-sm backdrop-blur-xl transition hover:border-[var(--brand)] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:p-5"
+      className="afyvia-hover-card group block min-w-0 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] transition hover:border-[var(--brand-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] sm:p-5"
     >
       <div className="flex min-w-0 items-start justify-between gap-3">
         {imageKind && (
-          <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[var(--card)] sm:h-20 sm:w-20">
+          <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] sm:h-20 sm:w-20">
             <Image
               unoptimized
               src={imageUrl || (imageKind === "medicine" ? "/images/care/medicine-still-life.png" : "/images/care/editorial-pharmacy.png")}
@@ -546,15 +548,15 @@ function ResultCard({
           </span>
         )}
         <div className="min-w-0 flex-1">
-          {meta && <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand)]">{meta}</p>}
+          {meta && <p className="text-xs font-semibold uppercase tracking-wider text-[var(--brand-primary)]">{meta}</p>}
           <p
-            className={`${meta ? "mt-1" : ""} break-words text-[15px] font-semibold leading-5 text-[var(--foreground)] sm:text-base`}
+            className={`${meta ? "mt-1" : ""} break-words text-[15px] font-semibold leading-5 text-[var(--text-primary)] sm:text-base`}
             style={{ fontFamily: "var(--font-display), serif" }}
           >
             {highlight ? (
               <>
                 {highlight.before}
-                <mark className="rounded bg-[var(--brand-soft)] px-0.5 text-[var(--brand-deep)]">{highlight.match}</mark>
+                <mark className="rounded bg-[var(--brand-soft)] px-0.5 text-[var(--brand-primary)]">{highlight.match}</mark>
                 {highlight.after}
               </>
             ) : (
@@ -562,17 +564,17 @@ function ResultCard({
             )}
           </p>
           {body && (
-            <p className="mt-1.5 line-clamp-2 text-[13px] leading-5 text-[var(--muted)] sm:text-sm sm:leading-relaxed">
+            <p className="mt-1.5 line-clamp-2 text-[13px] leading-5 text-[var(--text-secondary)] sm:text-sm sm:leading-relaxed">
               {body}
             </p>
           )}
           {qualityLabel && (
-            <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
-              matched by {qualityLabel}
+            <p className="mt-1 text-xs font-medium text-[var(--text-tertiary)]">
+              Matched by {qualityLabel}
             </p>
           )}
         </div>
-        <span className="mt-1 shrink-0 text-lg leading-none text-[var(--muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--brand)]" aria-hidden>
+        <span className="mt-1 shrink-0 text-lg leading-none text-[var(--text-tertiary)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--brand-primary)]" aria-hidden>
           →
         </span>
       </div>

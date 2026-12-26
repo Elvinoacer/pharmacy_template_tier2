@@ -148,7 +148,7 @@ export function PrescriptionUploadModal() {
                   <h3 id={`${fieldPrefix}-title`} className="text-sm font-bold text-[#0c1a14] dark:text-white">
                     {done ? "Prescription received" : "Upload New Prescription"}
                   </h3>
-                  <p className="text-[11px] text-[#6b7c72] dark:text-[#8a9a90]">
+                  <p className="text-xs text-[#6b7c72] dark:text-[#8a9a90]">
                     {done
                       ? "Choose a next step below"
                       : "Our pharmacy team will review and verify it"}
@@ -193,7 +193,7 @@ export function PrescriptionUploadModal() {
                     required={!attachmentUrls.trim()}
                   />
                   {attachmentUrls.trim() && !medicineName.trim() && (
-                    <p className="mt-1 text-[11px] text-[#6b7c72] dark:text-[#8a9a90]">
+                    <p className="mt-1 text-xs text-[#6b7c72] dark:text-[#8a9a90]">
                       Names are optional if the photo is attached — the pharmacist can confirm them.
                     </p>
                   )}
@@ -255,7 +255,7 @@ export function PrescriptionUploadModal() {
                           className="sr-only"
                         />
                       </label>
-                      <p className="mt-1 text-[11px] text-[#6b7c72] dark:text-[#8a9a90]">
+                      <p className="mt-1 text-xs text-[#6b7c72] dark:text-[#8a9a90]">
                         Take a photo with your camera or select an image or PDF (up to 5 MB).
                       </p>
                     </div>

@@ -88,5 +88,24 @@ export function priorityLabel(priority: Priority): string {
 }
 
 export function formatStatus(status: string): string {
-  return status.replace(/_/g, " ");
+  switch (status) {
+    case "submitted":
+      return "Awaiting review";
+    case "under_review":
+      return "In review";
+    case "needs_info":
+      return "Needs info";
+    case "approved":
+      return "Approved (setup)";
+    case "active":
+      return "Live";
+    case "suspended":
+      return "Paused";
+    case "rejected":
+      return "Declined";
+    case "draft":
+      return "Draft";
+    default:
+      return status.replace(/_/g, " ");
+  }
 }

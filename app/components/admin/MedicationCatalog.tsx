@@ -129,56 +129,56 @@ function MedThumb({
 
   return (
     <div
-      className={`${dim} flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500/15 to-teal-500/10 ring-1 ring-[var(--admin-border-2)]`}
+      className={`${dim} flex shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-tertiary)]`}
       aria-hidden
     >
-      <Pill className="h-4 w-4 admin-soft" />
+      <Pill className="h-4 w-4" />
     </div>
   );
 }
 
 function StatusBadges({ m }: { m: CatalogMed }) {
   return (
-    <div className="flex flex-wrap items-center gap-1">
+    <div className="flex flex-wrap items-center gap-1.5">
       {m.overTheCounter ? (
-        <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
-          <Boxes className="h-2.5 w-2.5" /> OTC
+        <span className="inline-flex items-center gap-1 rounded-md bg-[var(--status-success-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--status-success)]">
+          <Boxes className="h-3 w-3 shrink-0" /> Over the counter
         </span>
       ) : m.prescriptionRequired ? (
-        <span className="inline-flex items-center gap-0.5 rounded-md bg-violet-500/10 px-1.5 py-0.5 text-sm font-semibold text-violet-700 dark:text-violet-300">
-          <FileText className="h-2.5 w-2.5" /> Rx
+        <span className="inline-flex items-center gap-1 rounded-md bg-[var(--status-warning-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--status-warning)]">
+          <FileText className="h-3 w-3 shrink-0" /> Rx required
         </span>
       ) : null}
       {m.controlledDrug && (
         <span
-          className="inline-flex items-center gap-0.5 rounded-md bg-rose-500/10 px-1.5 py-0.5 text-sm font-semibold text-rose-700 dark:text-rose-300"
+          className="inline-flex items-center gap-1 rounded-md bg-[var(--status-danger-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--status-danger)]"
           title={m.controlledDrugSchedule || "Controlled"}
         >
-          <Shield className="h-2.5 w-2.5" />
+          <Shield className="h-3 w-3 shrink-0" />
           {m.controlledDrugSchedule ? m.controlledDrugSchedule.replace("schedule_", "S") : "CD"}
         </span>
       )}
       {m.publicListing && (
-        <span className="inline-flex items-center gap-0.5 rounded-md bg-blue-500/10 px-1.5 py-0.5 text-sm font-semibold text-blue-700 dark:text-blue-300">
-          <Tag className="h-2.5 w-2.5" /> Public
+        <span className="inline-flex items-center gap-1 rounded-md bg-[var(--status-info-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--status-info)]">
+          <Tag className="h-3 w-3 shrink-0" /> Public
         </span>
       )}
       {m.requiresRefrigeration && (
-        <span className="inline-flex items-center gap-0.5 rounded-md bg-sky-500/10 px-1.5 py-0.5 text-sm font-semibold text-sky-700 dark:text-sky-300">
-          <Snowflake className="h-2.5 w-2.5" /> Cold
+        <span className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--text-secondary)]">
+          <Snowflake className="h-3 w-3 shrink-0" /> Cold
         </span>
       )}
       {!m.active && (
-        <span className="inline-flex items-center rounded-md bg-slate-500/10 px-1.5 py-0.5 text-sm font-semibold text-slate-700 dark:text-slate-300">
+        <span className="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--text-secondary)]">
           Inactive
         </span>
       )}
       {m.enrichmentStatus !== "complete" && m.enrichmentScore < 70 && (
         <span
-          className="inline-flex items-center gap-0.5 rounded-md bg-amber-500/10 px-1.5 py-0.5 text-sm font-semibold text-amber-700 dark:text-amber-300"
-          title={`Enrichment ${m.enrichmentScore}% · ${m.enrichmentStatus}`}
+          className="inline-flex items-center gap-1 rounded-md bg-[var(--status-warning-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--status-warning)] tabular-nums"
+          title={`Completeness ${m.enrichmentScore}% · ${m.enrichmentStatus}`}
         >
-          <AlertTriangle className="h-2.5 w-2.5" /> {m.enrichmentScore}%
+          <AlertTriangle className="h-3 w-3 shrink-0" /> {m.enrichmentScore}%
         </span>
       )}
     </div>

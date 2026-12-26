@@ -92,7 +92,7 @@ export default function RefillForm({
       ? `/refill/status?token=${encodeURIComponent(result.trackingToken)}`
       : null;
     return (
-      <div className="space-y-3">
+      <div className="space-y-4">
         <div className="flex justify-center">
           <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${submittedMeta.color}`}>
             <FileText className="h-3.5 w-3.5" aria-hidden="true" />
@@ -104,9 +104,9 @@ export default function RefillForm({
           message={`${result?.duplicate ? "We found the same recent request, so we did not create a duplicate. " : ""}Your request was sent securely to ${pharmacyName}. Reference: ${result?.reference || "—"}. Their team will review it and contact you about availability.`}
           actions={
             <>
-              {trackingHref && <Link href={trackingHref} className="btn-primary btn-primary-sm">Track this request</Link>}
-              <Link href={pharmacySlug ? `/pharmacies/${pharmacySlug}` : "/medicines"} className="btn-ghost btn-ghost-sm">About the pharmacy</Link>
-              <Link href={pharmacySlug ? `/p/${pharmacySlug}/delivery` : "/delivery"} className="btn-ghost btn-ghost-sm">Ask about delivery</Link>
+              {trackingHref && <Link href={trackingHref} className="btn-primary min-h-12 px-5">Track this request</Link>}
+              <Link href={pharmacySlug ? `/pharmacies/${pharmacySlug}` : "/medicines"} className="btn-ghost min-h-11 px-4">About the pharmacy</Link>
+              <Link href={pharmacySlug ? `/p/${pharmacySlug}/delivery` : "/delivery"} className="btn-ghost min-h-11 px-4">Ask about delivery</Link>
             </>
           }
         />
@@ -116,66 +116,94 @@ export default function RefillForm({
 
   return (
     <form ref={formRef} onSubmit={onSubmit} className="space-y-6">
-      <div className="flex items-start gap-3 rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--brand-soft)] p-4">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0d6e5a] text-white">
+      <div className="flex items-start gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--brand-soft)] p-4">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)]">
           <Pill className="h-5 w-5" aria-hidden="true" />
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <p className="text-sm font-bold text-[var(--foreground)]">Supplied by {pharmacyName}</p>
-            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-700/60 bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-900 dark:border-emerald-300/60 dark:bg-emerald-950/40 dark:text-emerald-100">
-              <CheckCircle2 className="h-3 w-3" aria-hidden="true" /> Connected by availability
+            <p className="text-sm font-bold text-[var(--text-primary)]">Supplied by {pharmacyName}</p>
+            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--status-success-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--status-success)]">
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> Connected by availability
             </span>
           </div>
-          <p className="mt-1 text-xs leading-5 text-[var(--muted)]">Your request will go directly to this pharmacy.</p>
+          <p className="mt-1 text-xs leading-5 text-[var(--text-secondary)]">Your request will go directly to this pharmacy.</p>
         </div>
       </div>
 
       <section>
         <div className="mb-4 flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--brand-soft)] text-[var(--brand-deep)]"><UserRound className="h-4 w-4" aria-hidden="true" /></div>
-          <div><h3 className="text-sm font-bold text-[var(--foreground)]">Your details</h3><p className="text-xs text-[var(--muted)]">How the pharmacy can reach you.</p></div>
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+            <UserRound className="h-4 w-4" aria-hidden="true" />
+          </div>
+          <div>
+            <h3 className="text-sm font-bold text-[var(--text-primary)]">Your details</h3>
+            <p className="text-xs text-[var(--text-secondary)]">How the pharmacy can reach you.</p>
+          </div>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <TextInput label="Full name" id="fullName" required autoComplete="name" placeholder="Your full name" />
-          <TextInput label="Phone number" id="phone" type="tel" required autoComplete="tel" placeholder="07XX XXX XXX" />
+          <TextInput label="Phone number" id="phone" type="tel" inputMode="tel" required autoComplete="tel" placeholder="07XX XXX XXX" />
         </div>
         <div className="mt-4">
           <TextInput label="Email" id="email" type="email" autoComplete="email" placeholder="you@example.com (optional)" />
         </div>
       </section>
 
-      <section className="border-t border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] pt-6">
-        <div className="mb-4 flex items-center justify-between">
+      <section className="border-t border-[var(--border-subtle)] pt-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--brand-soft)] text-[var(--brand-deep)]"><FileText className="h-4 w-4" aria-hidden="true" /></div>
-            <div><h3 className="text-sm font-bold text-[var(--foreground)]">Medication</h3><p className="text-xs text-[var(--muted)]">Review the medicines you need.</p></div>
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+              <FileText className="h-4 w-4" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">Medication</h3>
+              <p className="text-xs text-[var(--text-secondary)]">Review the medicines you need.</p>
+            </div>
           </div>
           {uploadedPhoto && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-700/40 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:border-emerald-300/40 dark:bg-emerald-950/40 dark:text-emerald-200">
-              <CheckCircle2 className="h-3 w-3" aria-hidden="true" /> Prescription photo attached
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--status-success-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--status-success)]">
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> Prescription photo attached
             </span>
           )}
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <TextArea label="Medicine name(s)" id="medicine" required maxLength={1500} defaultValue={initialMedicine} readOnly={Boolean(inventoryIds?.length)} rows={3} placeholder="One medicine and strength per line" />
+          <TextArea
+            label="Medicine name(s)"
+            id="medicine"
+            required
+            maxLength={1500}
+            defaultValue={initialMedicine}
+            readOnly={Boolean(inventoryIds?.length)}
+            rows={3}
+            placeholder="One medicine and strength per line"
+          />
           <TextInput label="Prescription number" id="rxNumber" placeholder="Optional" />
         </div>
         {uploadedPhoto && (
-          <div className="mt-3 flex items-center gap-3 rounded-xl border border-emerald-600/30 bg-emerald-50/50 p-2.5 dark:bg-emerald-950/20">
+          <div className="mt-3 flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--status-success-soft)] p-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={uploadedPhoto} alt="Prescription preview" className="h-12 w-12 rounded-lg object-cover border border-emerald-200" />
-            <p className="text-xs text-[var(--muted)]">
+            <img
+              src={uploadedPhoto}
+              alt="Prescription preview"
+              className="h-12 w-12 shrink-0 rounded-lg border border-[var(--border-subtle)] object-cover"
+            />
+            <p className="text-xs text-[var(--text-primary)]">
               Your prescription photo will be sent to the pharmacist for verification.
             </p>
           </div>
         )}
       </section>
 
-      <section className="border-t border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] pt-6">
+      <section className="border-t border-[var(--border-subtle)] pt-6">
         <div className="mb-4 flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--brand-soft)] text-[var(--brand-deep)]"><MapPin className="h-4 w-4" aria-hidden="true" /></div>
-          <div><h3 className="text-sm font-bold text-[var(--foreground)]">Collection</h3><p className="text-xs text-[var(--muted)]">When would you like to collect it? Earliest is today.</p></div>
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+            <MapPin className="h-4 w-4" aria-hidden="true" />
+          </div>
+          <div>
+            <h3 className="text-sm font-bold text-[var(--text-primary)]">Collection</h3>
+            <p className="text-xs text-[var(--text-secondary)]">When would you like to collect it? Earliest is today.</p>
+          </div>
         </div>
         <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Quick pickup choices">
           {([
@@ -187,10 +215,10 @@ export default function RefillForm({
               type="button"
               onClick={() => setPickupDate(chip.value)}
               aria-pressed={pickupChip === chip.label.toLowerCase()}
-              className={`min-h-11 rounded-full border px-3.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+              className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                 pickupDate === chip.value
-                  ? "border-[var(--brand)] bg-[var(--brand)] text-white"
-                  : "border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--brand)]"
+                  ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                  : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
               }`}
             >
               {chip.label}
@@ -211,7 +239,9 @@ export default function RefillForm({
         </div>
       </section>
 
-      <div className="absolute left-[-9999px]" aria-hidden="true"><input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" /></div>
+      <div className="absolute left-[-9999px]" aria-hidden="true">
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
 
       {status === "error" && (
         <UploadFeedback
@@ -237,17 +267,29 @@ export default function RefillForm({
         />
       )}
 
-      <div className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--card-elev)] p-4">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
         <div className="flex gap-3">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-deep)]" aria-hidden="true" />
-          <p className="text-xs leading-5 text-[var(--muted)]">Your details are sent to <span className="font-semibold text-[var(--foreground)]">{pharmacyName}</span> for review. This request is not a prescription or clinical approval.</p>
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+          <p className="text-xs leading-5 text-[var(--text-secondary)]">
+            Your details are sent to <span className="font-semibold text-[var(--text-primary)]">{pharmacyName}</span> for review under Kenya&apos;s Data Protection Act 2019. This request is not a prescription or clinical approval.
+          </p>
         </div>
       </div>
 
-      <button type="submit" className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#0d6e5a] px-5 text-sm font-bold text-white shadow-[0_8px_24px_rgba(13,110,90,0.18)] transition hover:bg-[#0b5f50] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-100 disabled:saturate-50" disabled={status === "submitting"}>
-        {status === "submitting" ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Sending request…</> : "Send medicine request"}
+      <button
+        type="submit"
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-5 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-1)] transition hover:bg-[var(--brand-primary-hover)] active:scale-[0.985] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] disabled:border disabled:border-[var(--border-control)]"
+        disabled={status === "submitting"}
+      >
+        {status === "submitting" ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Sending request…
+          </>
+        ) : (
+          "Send medicine request"
+        )}
       </button>
-      <p className="text-center text-xs text-[var(--muted)]">You can change your selected pharmacy before submitting.</p>
+      <p className="text-center text-xs text-[var(--text-tertiary)]">You can change your selected pharmacy before submitting.</p>
     </form>
   );
 }

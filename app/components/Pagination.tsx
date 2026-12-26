@@ -61,61 +61,41 @@ export function Pagination({
   for (let i = start; i <= end; i++) pages.push(i);
 
   const btnBase =
-    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-2.5 text-sm font-semibold transition active:scale-[0.98] focus:outline-none focus-visible:ring-2";
+    "clinical-num inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--radius-md)] px-3 text-sm font-semibold transition active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]";
 
   const btnIdle =
     variant === "admin"
-      ? "bg-[var(--admin-inset)] admin-muted hover:bg-[var(--admin-inset-2)] hover:text-[var(--admin-text)] focus-visible:ring-[var(--admin-accent)]"
-      : variant === "platform"
-        ? "border border-[#dce7e1] bg-white text-[#53645c] hover:border-teal-200 hover:bg-teal-50 hover:text-teal-800 focus-visible:ring-teal-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-teal-100/75 dark:hover:border-teal-300/25 dark:hover:bg-teal-300/10 dark:hover:text-white dark:focus-visible:ring-teal-300"
-        : "bg-[#f4f7f4] text-[#5a6b62] hover:bg-[#e6f4ef] hover:text-[#0d6e5a] focus-visible:ring-[#0d6e5a]";
+      ? "border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-control)] hover:bg-[var(--brand-soft)] hover:text-[var(--text-primary)]"
+      : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-control)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)]";
 
   const btnActive =
-    variant === "admin"
-      ? "bg-[var(--admin-accent)] text-[var(--admin-btn-fg)] focus-visible:ring-[var(--admin-accent)]"
-      : variant === "platform"
-        ? "bg-teal-700 text-white shadow-sm focus-visible:ring-teal-500 dark:bg-teal-200 dark:text-[#06110f] dark:focus-visible:ring-teal-200"
-        : "bg-[#0d6e5a] text-white focus-visible:ring-[#0d6e5a]";
+    "border border-transparent bg-[var(--brand-primary)] text-[var(--brand-on-primary)]";
 
   const btnDisabled =
-    variant === "admin"
-      ? "cursor-not-allowed bg-[var(--admin-inset)] opacity-40 admin-muted"
-      : variant === "platform"
-        ? "cursor-not-allowed border border-[#e5ece8] bg-[#f6f8f7] text-[#98a29d] opacity-70 dark:border-white/[0.06] dark:bg-white/[0.025] dark:text-teal-100/30"
-        : "cursor-not-allowed bg-[#f4f7f4] text-[#5a6b62] opacity-40";
+    "cursor-not-allowed border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-tertiary)] opacity-60";
 
-  const borderClass =
-    variant === "admin"
-      ? "border-[var(--admin-border)]"
-      : variant === "platform"
-        ? "border-[#dce7e1] dark:border-teal-200/15"
-        : "border-[#e3ebe6]";
-
-  const mutedClass =
-    variant === "admin"
-      ? "admin-muted"
-      : variant === "platform"
-        ? "text-[#6a7972] dark:text-teal-100/60"
-        : "text-[#5a6b62]";
+  const borderClass = "border-[var(--border-subtle)]";
+  const mutedClass = "text-[var(--text-secondary)]";
 
   return (
     <nav
       aria-label="Pagination"
-      className={`mt-5 flex flex-col gap-3 border-t pt-4 sm:flex-row sm:items-center sm:justify-between ${borderClass}`}
+      className={`mt-6 flex flex-col gap-3 border-t pt-4 sm:flex-row sm:items-center sm:justify-between ${borderClass}`}
     >
       <p className={`text-sm ${mutedClass}`}>
-        Showing <strong>{(current - 1) * pageSize + 1}</strong>–
-        <strong>{Math.min(current * pageSize, total)}</strong> of <strong>{total}</strong>
+        Showing <strong className="clinical-num text-[var(--text-primary)]">{(current - 1) * pageSize + 1}</strong>–
+        <strong className="clinical-num text-[var(--text-primary)]">{Math.min(current * pageSize, total)}</strong> of{" "}
+        <strong className="clinical-num text-[var(--text-primary)]">{total}</strong>
       </p>
 
       <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex flex-wrap items-center gap-2">
           {current > 1 ? (
             <Link href={buildUrl(current - 1)} className={`${btnBase} ${btnIdle}`}>
               ← Prev
             </Link>
           ) : (
-            <span className={`${btnBase} ${btnDisabled}`}>← Prev</span>
+            <span className={`${btnBase} ${btnDisabled}`} aria-disabled="true">← Prev</span>
           )}
 
           {start > 1 && (
@@ -123,7 +103,7 @@ export function Pagination({
               <Link href={buildUrl(1)} className={`${btnBase} ${btnIdle}`}>
                 1
               </Link>
-              {start > 2 && <span className="px-1 text-sm opacity-50">…</span>}
+              {start > 2 && <span className="px-1 text-sm text-[var(--text-tertiary)]">…</span>}
             </>
           )}
 
@@ -140,7 +120,7 @@ export function Pagination({
 
           {end < totalPages && (
             <>
-              {end < totalPages - 1 && <span className="px-1 text-sm opacity-50">…</span>}
+              {end < totalPages - 1 && <span className="px-1 text-sm text-[var(--text-tertiary)]">…</span>}
               <Link href={buildUrl(totalPages)} className={`${btnBase} ${btnIdle}`}>
                 {totalPages}
               </Link>
@@ -152,7 +132,7 @@ export function Pagination({
               Next →
             </Link>
           ) : (
-            <span className={`${btnBase} ${btnDisabled}`}>Next →</span>
+            <span className={`${btnBase} ${btnDisabled}`} aria-disabled="true">Next →</span>
           )}
         </div>
       </div>

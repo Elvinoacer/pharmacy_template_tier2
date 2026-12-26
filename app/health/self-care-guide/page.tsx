@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function SelfCareGuidePage() {
   return (
-    <div className={`${styles.surface} min-h-screen bg-transparent text-[var(--foreground)]`}>
+    <div className={`${styles.surface} min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]`}>
       <PageHero
         eyebrow="Clinical Triage & Self-Care"
         title="When is a Condition Appropriate for Self-Care?"
@@ -27,56 +27,71 @@ export default function SelfCareGuidePage() {
 
       <section className="px-4 pb-16 sm:px-6">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-10 grid gap-6 md:grid-cols-3">
-            <div className="liquid-glass care-glass rounded-3xl border border-emerald-500/30 bg-emerald-500/10 p-6 shadow-sm backdrop-blur-xl">
-              <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-700 text-xs font-bold text-white">1</span>
-                <h3 className="font-bold text-emerald-950 dark:text-emerald-100">Self-Care Appropriate</h3>
+          <div className="mb-10 grid gap-5 md:grid-cols-3">
+            <div className="rounded-2xl border border-[var(--status-success)] bg-[var(--status-success-soft)] p-6 shadow-[var(--elev-1)]">
+              <div className="flex items-center gap-2.5 text-[var(--status-success)]">
+                <span className="clinical-num flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--status-success)] text-xs font-bold text-[var(--brand-on-primary)]">1</span>
+                <h3 className="font-bold text-[var(--text-primary)]">Self-Care Appropriate</h3>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-emerald-900 dark:text-emerald-200/80">
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                 Mild, known, or transient symptoms with clear triggers. Safe to manage at home using over-the-counter (OTC) products, hydration, and rest for 3 to 7 days.
               </p>
             </div>
 
-            <div className="liquid-glass care-glass rounded-3xl border border-amber-500/30 bg-amber-500/10 p-6 shadow-sm backdrop-blur-xl">
-              <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-700 text-xs font-bold text-white">2</span>
-                <h3 className="font-bold text-amber-950 dark:text-amber-100">Pharmacist / GP Review</h3>
+            <div className="rounded-2xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] p-6 shadow-[var(--elev-1)]">
+              <div className="flex items-center gap-2.5 text-[var(--status-warning)]">
+                <span className="clinical-num flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--status-warning)] text-xs font-bold text-[var(--brand-on-primary)]">2</span>
+                <h3 className="font-bold text-[var(--text-primary)]">Pharmacist / GP Review</h3>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-amber-900 dark:text-amber-200/80">
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                 Symptoms persisting beyond expected timeframes, moderate discomfort, recurring episodes, or patients on multiple chronic prescription medicines.
               </p>
             </div>
 
-            <div className="liquid-glass care-glass rounded-3xl border border-rose-500/30 bg-rose-500/10 p-6 shadow-sm backdrop-blur-xl">
-              <div className="flex items-center gap-2 text-rose-800 dark:text-rose-300">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-rose-700 text-xs font-bold text-white">3</span>
-                <h3 className="font-bold text-rose-950 dark:text-rose-100">Emergency Red Flags</h3>
+            <div className="rounded-2xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] p-6 shadow-[var(--elev-1)]">
+              <div className="flex items-center gap-2.5 text-[var(--status-danger)]">
+                <span className="clinical-num flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--status-danger)] text-xs font-bold text-[var(--brand-on-primary)]">3</span>
+                <h3 className="font-bold text-[var(--text-primary)]">Emergency Red Flags</h3>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-rose-900 dark:text-rose-200/80">
-                Severe pain, breathing difficulty, chest tightness, blood in stool/vomit, sudden confusion, or infant fever under 3 months. Requires emergency medical care.
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                Severe pain, breathing difficulty, chest tightness, blood in stool/vomit, sudden confusion, or infant fever under 3 months. Call{" "}
+                <a href="tel:999" className="font-bold text-[var(--status-danger)] underline">999</a> or{" "}
+                <a href="tel:112" className="font-bold text-[var(--status-danger)] underline">112</a> immediately (Poison Info:{" "}
+                <a href="tel:0800723253" className="font-bold text-[var(--status-danger)] underline">0800 723 253</a>).
               </p>
             </div>
           </div>
 
           <SelfCareTriageClient />
 
-          <div className="mt-16 rounded-3xl border border-[var(--health-ui-border)] bg-[var(--card)] p-8 shadow-sm">
-            <h2 className="text-xl font-bold text-[var(--foreground)]" style={{ fontFamily: "var(--font-display), serif" }}>
+          <div className="mt-14 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)] sm:p-8">
+            <h2 className="text-xl font-bold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display), serif" }}>
               The 4 Golden Rules of Safe OTC Self-Care
             </h2>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-2xl bg-[var(--card-elev)] p-5"><span className="text-2xl">📋</span><h3 className="mt-3 font-semibold text-[var(--foreground)]">Always Check Labels</h3><p className="mt-1.5 text-xs leading-relaxed text-[var(--health-editorial-body)]">Check active ingredients to avoid accidental double-dosing (e.g. taking paracetamol cold sachets alongside paracetamol pain tablets).</p></div>
-              <div className="rounded-2xl bg-[var(--card-elev)] p-5"><span className="text-2xl">⏳</span><h3 className="mt-3 font-semibold text-[var(--foreground)]">Respect Time Limits</h3><p className="mt-1.5 text-xs leading-relaxed text-[var(--health-editorial-body)]">OTC products are meant for short-term relief. If symptoms do not improve within 3–7 days, stop and consult our pharmacist or doctor.</p></div>
-              <div className="rounded-2xl bg-[var(--card-elev)] p-5"><span className="text-2xl">⚖️</span><h3 className="mt-3 font-semibold text-[var(--foreground)]">Weight-Based Pediatric Dosing</h3><p className="mt-1.5 text-xs leading-relaxed text-[var(--health-editorial-body)]">Always dose children by weight, never by age alone. Use oral measuring syringes, never household tablespoons.</p></div>
-              <div className="rounded-2xl bg-[var(--card-elev)] p-5"><span className="text-2xl">💬</span><h3 className="mt-3 font-semibold text-[var(--foreground)]">Ask About Interactions</h3><p className="mt-1.5 text-xs leading-relaxed text-[var(--health-editorial-body)]">Certain OTC medicines interact with blood pressure, diabetes, and blood-thinning prescriptions. Tell us what you take.</p></div>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5">
+                <h3 className="font-semibold text-[var(--text-primary)]">Always Check Labels</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">Check active ingredients to avoid accidental double-dosing (e.g. taking paracetamol cold sachets alongside paracetamol pain tablets).</p>
+              </div>
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5">
+                <h3 className="font-semibold text-[var(--text-primary)]">Respect Time Limits</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">OTC products are meant for short-term relief. If symptoms do not improve within 3–7 days, stop and consult our pharmacist or doctor.</p>
+              </div>
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5">
+                <h3 className="font-semibold text-[var(--text-primary)]">Weight-Based Pediatric Dosing</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">Always dose children by weight, never by age alone. Use oral measuring syringes, never household tablespoons.</p>
+              </div>
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5">
+                <h3 className="font-semibold text-[var(--text-primary)]">Ask About Interactions</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">Certain OTC medicines interact with blood pressure, diabetes, and blood-thinning prescriptions. Tell us what you take.</p>
+              </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--health-ui-border)] pt-6">
-              <p className="text-xs text-[var(--health-editorial-body)]">Need personalised guidance? Our licensed pharmacists are available during open hours.</p>
-              <div className="flex gap-3">
-                <Link href="/medicines" className="btn-primary !py-2 !px-4 text-xs font-semibold">Browse OTC Catalog</Link>
-                <Link href="/how-do-you-feel" className="btn-ghost !py-2 !px-4 text-xs font-semibold">Try AI Symptom Check</Link>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6">
+              <p className="text-sm text-[var(--text-secondary)]">Need personalised guidance? Our licensed pharmacists are available during open hours.</p>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/medicines" className="btn-primary min-h-11 px-5 text-sm">Browse OTC Catalog</Link>
+                <Link href="/how-do-you-feel" className="btn-ghost min-h-11 px-5 text-sm">Try Symptom Check</Link>
               </div>
             </div>
           </div>

@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Afyvia Tier 1 Editorial Aurora & GPU-Composited UI Motion Keyframes
-   All animations animate only transform, opacity, or background-position.
+   Afyvia GPU-Composited UI Motion Keyframes (Aurora mesh retired)
+   All transitions stay <=280ms with strong ease-out curves and animate only
+   transform, opacity, or background-position for 60fps Android performance.
    ========================================================================== */
 
 .surface-editorial {
@@ -8,29 +9,10 @@
   isolation: isolate;
 }
 
-.afyvia-aurora-mesh {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 50% at 14% 12%, rgba(10, 107, 86, 0.11), transparent 70%),
-    radial-gradient(48% 44% at 86% 18%, rgba(184, 142, 26, 0.09), transparent 72%),
-    radial-gradient(54% 48% at 50% 92%, rgba(45, 212, 191, 0.08), transparent 74%);
-}
-
-:root[data-theme="dark"] .afyvia-aurora-mesh,
-:root.dark .afyvia-aurora-mesh {
-  background:
-    radial-gradient(60% 50% at 14% 12%, rgba(45, 212, 191, 0.13), transparent 70%),
-    radial-gradient(48% 44% at 86% 18%, rgba(230, 195, 92, 0.09), transparent 72%),
-    radial-gradient(54% 48% at 50% 92%, rgba(10, 107, 86, 0.16), transparent 74%);
-}
-
 @keyframes afyvia-fade-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;
@@ -52,7 +34,7 @@
 @keyframes afyvia-dialog-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 8px, 0) scale(0.98);
+    transform: translate3d(0, 6px, 0) scale(0.97);
   }
   to {
     opacity: 1;
@@ -62,7 +44,7 @@
 
 @keyframes afyvia-drawer-in-right {
   from {
-    opacity: 0.6;
+    opacity: 0.7;
     transform: translate3d(100%, 0, 0);
   }
   to {
@@ -73,7 +55,7 @@
 
 @keyframes afyvia-drawer-in-left {
   from {
-    opacity: 0.6;
+    opacity: 0.7;
     transform: translate3d(-100%, 0, 0);
   }
   to {
@@ -91,39 +73,24 @@
   }
 }
 
-@keyframes afyvia-pulse-ring {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(1.45);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.45);
-    opacity: 0;
-  }
-}
-
 .afyvia-animate-in {
-  animation: afyvia-fade-up var(--dur-base) var(--ease-editorial) both;
+  animation: afyvia-fade-up var(--dur-base) var(--ease-out-ui) both;
 }
 
 .afyvia-toast-enter {
-  animation: afyvia-toast-in 240ms var(--ease-spring) both;
+  animation: afyvia-toast-in 220ms var(--ease-out-ui) both;
 }
 
 .afyvia-dialog-enter {
-  animation: afyvia-dialog-in 220ms var(--ease-spring) both;
+  animation: afyvia-dialog-in 200ms var(--ease-out-ui) both;
 }
 
 .afyvia-drawer-enter-right {
-  animation: afyvia-drawer-in-right 260ms var(--ease-editorial) both;
+  animation: afyvia-drawer-in-right 260ms var(--ease-sheet) both;
 }
 
 .afyvia-drawer-enter-left {
-  animation: afyvia-drawer-in-left 260ms var(--ease-editorial) both;
+  animation: afyvia-drawer-in-left 260ms var(--ease-sheet) both;
 }
 
 .afyvia-shimmer {
@@ -134,5 +101,17 @@
     var(--bg-surface-subtle) 75%
   );
   background-size: 200% 100%;
-  animation: afyvia-shimmer 1.5s ease-in-out infinite;
+  animation: afyvia-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afyvia-animate-in,
+  .afyvia-toast-enter,
+  .afyvia-dialog-enter,
+  .afyvia-drawer-enter-right,
+  .afyvia-drawer-enter-left,
+  .afyvia-shimmer {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

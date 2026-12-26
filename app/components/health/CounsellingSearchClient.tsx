@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Link from "next/link";
-import { Search, Pill, Sparkles, Filter, ChevronRight, ShieldCheck, ArrowRight, BookOpen } from "lucide-react";
+import { Search, ChevronRight } from "lucide-react";
 import DigitalCounsellingCard from "./DigitalCounsellingCard";
 import type { MedicationCounsellingProfile } from "@/app/lib/medication-counselling";
 import {
@@ -42,7 +41,6 @@ export default function CounsellingSearchClient({
     });
   }, [allMedications, selectedCategory, query]);
 
-  // Active selected profile
   const activeProfile = useMemo<MedicationCounsellingProfile>(() => {
     if (CURATED_COUNSELLING_PROFILES[selectedMedSlug]) {
       return CURATED_COUNSELLING_PROFILES[selectedMedSlug];
@@ -60,27 +58,27 @@ export default function CounsellingSearchClient({
 
   return (
     <div className="space-y-8">
-      {/* Search & Filter Bar */}
-      <div className="rounded-3xl border border-[var(--health-ui-border)] bg-white p-5 sm:p-6 shadow-sm">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-6">
         <div className="grid gap-4 md:grid-cols-12">
-          {/* Search text input */}
           <div className="relative md:col-span-8">
-            <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-[var(--muted)]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" aria-hidden="true" />
             <input
-              type="text"
-              placeholder="Search medication name, active generic ingredient, or condition…"
+              type="search"
+              inputMode="search"
+              placeholder="Search medication name, generic ingredient, or condition…"
+              aria-label="Search medications for counselling"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full rounded-2xl border border-[var(--health-ui-border)] bg-[#fbfdfb] py-3 pl-10 pr-4 text-xs text-[#0c1a14] focus:border-teal-700 focus:outline-hidden"
+              className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] py-2.5 pl-10 pr-4 text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-soft)] md:text-sm"
             />
           </div>
 
-          {/* Category Dropdown */}
           <div className="md:col-span-4">
             <select
               value={selectedCategory}
+              aria-label="Filter by clinical category"
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="w-full rounded-2xl border border-[var(--health-ui-border)] bg-[#fbfdfb] py-3 px-3.5 text-xs font-semibold capitalize text-[#0c1a14] focus:border-teal-700 focus:outline-hidden"
+              className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-base font-medium capitalize text-[var(--text-primary)] focus:border-[var(--brand-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-soft)] md:text-sm"
             >
               {categories.map((cat) => (
                 <option key={cat} value={cat}>
@@ -91,20 +89,20 @@ export default function CounsellingSearchClient({
           </div>
         </div>
 
-        {/* Quick Click Badges for Top Medications */}
-        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--health-ui-border)] pt-4">
-          <span className="text-[11px] font-bold text-[var(--health-editorial-body)]">Featured Curated Guides:</span>
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-4">
+          <span className="text-xs font-semibold text-[var(--text-secondary)]">Featured Guides:</span>
           {Object.entries(CURATED_COUNSELLING_PROFILES).map(([slug, profile]) => {
             const isSelected = selectedMedSlug === slug;
             return (
               <button
                 key={slug}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => setSelectedMedSlug(slug)}
-                className={`rounded-full px-3.5 py-1 text-xs font-semibold transition ${
+                className={`min-h-11 rounded-full border px-3.5 text-xs font-semibold transition ${
                   isSelected
-                    ? "bg-teal-800 text-white shadow-xs font-bold"
-                    : "border border-[var(--health-ui-border)] bg-white text-[#2c3e35] hover:bg-teal-50"
+                    ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                    : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
                 }`}
               >
                 {profile.brandNames[0]} ({profile.genericName})
@@ -114,15 +112,13 @@ export default function CounsellingSearchClient({
         </div>
       </div>
 
-      {/* Medication Directory Grid + Live Interactive Leaflet */}
-      <div className="grid gap-8 lg:grid-cols-12">
-        {/* Left list of matching medications */}
-        <div className="lg:col-span-4 space-y-2">
-          <div className="flex items-center justify-between px-2">
-            <p className="text-xs font-bold text-[#0c1a14]">
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="space-y-3 lg:col-span-4">
+          <div className="flex items-center justify-between gap-2 px-1">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
               Select Medication ({filteredMeds.length})
             </p>
-            <span className="text-[11px] text-[var(--health-editorial-body)]">Click to view 12-pillar guide</span>
+            <span className="text-xs text-[var(--text-secondary)]">12-pillar guides</span>
           </div>
 
           <div className="max-h-[640px] space-y-2 overflow-y-auto pr-1">
@@ -132,49 +128,50 @@ export default function CounsellingSearchClient({
                 <button
                   key={med.slug}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedMedSlug(med.slug)}
-                  className={`w-full text-left rounded-2xl p-4 transition flex items-center justify-between border ${
+                  className={`flex min-h-16 w-full items-center justify-between rounded-xl border p-4 text-left transition ${
                     isSelected
-                      ? "border-teal-700 bg-teal-50/90 shadow-xs ring-1 ring-teal-700"
-                      : "border-[var(--health-ui-border)] bg-white hover:border-teal-300 hover:bg-[#f8faf9]"
+                      ? "border-[var(--brand-primary)] bg-[var(--brand-soft)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--brand-primary)]"
                   }`}
                 >
                   <div className="min-w-0 pr-2">
-                    <div className="flex items-center gap-1.5">
-                      <p className="truncate text-xs font-bold text-[#0c1a14]">{med.name}</p>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <p className="truncate text-sm font-semibold text-[var(--text-primary)]">{med.name}</p>
                       {med.hasCuratedGuide && (
-                        <span className="rounded-md bg-emerald-100 px-1.5 py-0.2 text-[9px] font-extrabold text-emerald-800">
+                        <span className="rounded-md bg-[var(--status-success-soft)] px-1.5 py-0.5 text-xs font-semibold text-[var(--status-success)]">
                           12-Pillar
                         </span>
                       )}
                     </div>
-                    <p className="mt-0.5 truncate text-[11px] text-[var(--health-editorial-body)]">
-                      Generic: <span className="font-semibold">{med.genericName}</span>
+                    <p className="mt-0.5 truncate text-xs text-[var(--text-secondary)]">
+                      Generic: <span className="font-medium text-[var(--text-primary)]">{med.genericName}</span>
                     </p>
-                    <span className="mt-1 inline-block rounded-full bg-[#eef5f1] px-2 py-0.5 text-[9px] font-semibold capitalize text-teal-800">
+                    <span className="mt-1 inline-block rounded-full bg-[var(--bg-surface-subtle)] px-2.5 py-0.5 text-xs font-medium capitalize text-[var(--text-secondary)]">
                       {med.category.replace(/-/g, " ")}
                     </span>
                   </div>
 
                   <ChevronRight
                     className={`h-4 w-4 shrink-0 transition ${
-                      isSelected ? "text-teal-800 translate-x-0.5" : "text-[var(--muted)]"
+                      isSelected ? "translate-x-0.5 text-[var(--brand-primary)]" : "text-[var(--text-tertiary)]"
                     }`}
+                    aria-hidden="true"
                   />
                 </button>
               );
             })}
 
             {filteredMeds.length === 0 && (
-              <div className="rounded-2xl border border-[var(--health-ui-border)] bg-white p-6 text-center text-xs text-[var(--health-editorial-body)]">
+              <div className="rounded-xl border border-dashed border-[var(--border-control)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-secondary)]">
                 No medication found matching &quot;{query}&quot;. Try a generic name or speak with our pharmacist.
               </div>
             )}
           </div>
         </div>
 
-        {/* Right Active 12-Pillar Leaflet */}
-        <div className="lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8">
           <DigitalCounsellingCard counselling={activeProfile} />
         </div>
       </div>

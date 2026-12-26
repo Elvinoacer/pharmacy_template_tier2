@@ -32,10 +32,9 @@
   margin-left: -45px;
   border: 1px solid color-mix(in srgb, var(--foreground) 48%, var(--card));
   background: var(--card-elev);
-  backdrop-filter: blur(28px);
   border-radius: 26px;
   padding: 36px;
-  box-shadow: 0 20px 60px #183c3215;
+  box-shadow: var(--elev-1);
 }
 .kicker {
   font-size: 9px;
@@ -151,10 +150,9 @@
 .panel {
   border: 1px solid color-mix(in srgb, var(--foreground) 48%, var(--card));
   background: var(--card-elev);
-  backdrop-filter: blur(22px);
   border-radius: 25px;
   padding: 30px;
-  box-shadow: 0 12px 36px #183c3208;
+  box-shadow: var(--elev-1);
 }
 .page h2 {
   font:

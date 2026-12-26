@@ -65,7 +65,7 @@ export function Drawer({
       role="presentation"
     >
       <div
-        className="fixed inset-0 bg-[var(--bg-overlay)] backdrop-blur-[4px]"
+        className="fixed inset-0 bg-[var(--bg-overlay)]"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -77,7 +77,8 @@ export function Drawer({
         aria-describedby={description ? descId : undefined}
         tabIndex={-1}
         className={cn(
-          "relative z-10 flex h-full w-full flex-col bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] shadow-[var(--elev-3)] outline-none",
+          "relative z-10 flex h-[100dvh] w-full flex-col bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] shadow-[var(--elev-3)] outline-none",
+          "pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]",
           side === "right"
             ? "afyvia-drawer-enter-right border-l border-[var(--border-subtle)]"
             : "afyvia-drawer-enter-left border-r border-[var(--border-subtle)]",
@@ -85,7 +86,7 @@ export function Drawer({
           className,
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] px-5 py-4 sm:px-6">
           <div className="min-w-0">
             <h2 id={titleId} className="text-base font-semibold tracking-tight">
               {title}
@@ -103,16 +104,16 @@ export function Drawer({
             type="button"
             onClick={onClose}
             aria-label="Close panel"
-            className="afyvia-focus-ring -mr-2 -mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--text-tertiary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)] cursor-pointer"
+            className="afyvia-focus-ring -mr-2 -mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)] [@media(hover:hover)]:hover:text-[var(--text-primary)] cursor-pointer"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
+        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">{children}</div>
 
         {footer && (
-          <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]/50 px-6 py-3.5">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-5 py-3.5 sm:px-6">
             {footer}
           </div>
         )}

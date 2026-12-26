@@ -875,7 +875,7 @@ export function PrescriptionReviewCockpit({
 
       {/* ── Doctor Clarification Modal ── */}
       {showClarifyModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#06120e]/65 p-4">
           <div className="w-full max-w-lg rounded-3xl border border-[var(--admin-border)] bg-[var(--admin-card)] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-[var(--admin-border)] pb-3">
               <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
@@ -977,7 +977,7 @@ export function PrescriptionReviewCockpit({
 
       {/* ── Professional Review Modal ── */}
       {showReviewModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#06120e]/65 p-4">
           <div className="w-full max-w-lg rounded-3xl border border-[var(--admin-border)] bg-[var(--admin-card)] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-[var(--admin-border)] pb-3">
               <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">

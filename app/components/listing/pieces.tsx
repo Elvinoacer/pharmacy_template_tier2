@@ -103,8 +103,8 @@ export function ResilientImage({
 
   if (allFailed) {
     return (
-      <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-emerald-500/15 via-teal-500/8 to-cyan-500/15 p-2 text-center">
-        <Sparkles className="h-6 w-6 text-[var(--brand)] opacity-60 animate-pulse" aria-hidden />
+      <span className="flex h-full w-full items-center justify-center bg-[var(--bg-surface-subtle)] p-2 text-center">
+        <Sparkles className="h-6 w-6 text-[var(--text-tertiary)]" aria-hidden />
       </span>
     );
   }

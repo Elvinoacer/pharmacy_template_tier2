@@ -26,26 +26,37 @@ export function StatCard({
 }) {
   const accentClass =
     accent === "accent"
-      ? "from-amber-400 to-amber-600"
+      ? "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]"
       : accent === "info"
-        ? "from-blue-400 to-blue-600"
+        ? "bg-[var(--status-info-soft)] text-[var(--status-info)]"
         : accent === "neutral"
-          ? "from-slate-400 to-slate-600"
-          : "from-[#0d6e5a] to-[#084c3f]";
+          ? "bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]"
+          : "bg-[var(--brand-soft)] text-[var(--brand-primary)]";
 
   return (
-    <div className="card-stat min-w-0 p-3.5 sm:p-4">
-      <div className="flex min-w-0 items-start justify-between gap-2.5 sm:gap-3">
+    <div className="card-stat min-w-0 p-4">
+      <div className="flex min-w-0 items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-[#5a6b62] sm:text-[11px]">{label}</p>
-          <p className="mt-1 text-xl font-bold tracking-tight text-[#0c1a14] sm:mt-1.5 sm:text-2xl">{value}</p>
-          {hint && <p className="mt-1 break-words text-[11px] leading-snug text-[#5a6b62] sm:text-xs">{hint}</p>}
+          <p className="truncate text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+            {label}
+          </p>
+          <p className="clinical-num mt-1.5 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            {value}
+          </p>
+          {hint && (
+            <p className="mt-1 break-words text-xs leading-snug text-[var(--text-tertiary)] sm:text-sm">
+              {hint}
+            </p>
+          )}
         </div>
         {icon && (
-          <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${accentClass} text-white shadow-md sm:h-10 sm:w-10`}>
+          <span
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${accentClass}`}
+            aria-hidden="true"
+          >
             {(() => {
               const Icon = icon;
-              return <Icon className="h-4.5 w-4.5 sm:h-5 sm:w-5" />;
+              return <Icon className="h-5 w-5" />;
             })()}
           </span>
         )}
@@ -72,8 +83,16 @@ export function Panel({
       {(title || action) && (
         <div className="mb-4 flex min-w-0 flex-col items-stretch gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
-            {title && <h2 className="break-words text-base font-semibold text-[#0c1a14]">{title}</h2>}
-            {description && <p className="mt-0.5 break-words text-xs leading-relaxed text-[#5a6b62]">{description}</p>}
+            {title && (
+              <h2 className="break-words text-base font-semibold text-[var(--text-primary)] sm:text-lg">
+                {title}
+              </h2>
+            )}
+            {description && (
+              <p className="mt-0.5 break-words text-sm leading-relaxed text-[var(--text-secondary)]">
+                {description}
+              </p>
+            )}
           </div>
           {action && <div className="min-w-0 shrink-0">{action}</div>}
         </div>
@@ -95,7 +114,7 @@ export function Badge({
   const Icon = icon;
   return (
     <span className={`badge ${className}`}>
-      {Icon && <Icon className="h-3 w-3" />}
+      {Icon && <Icon className="h-3.5 w-3.5" aria-hidden="true" />}
       {children}
     </span>
   );
@@ -113,12 +132,16 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex min-w-0 flex-col items-center justify-center rounded-2xl border border-dashed border-[#e3ebe6] px-4 py-8 text-center sm:px-6 sm:py-10">
-      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#e6f4ef] text-[#0d6e5a] sm:h-12 sm:w-12">
-        <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+    <div className="flex min-w-0 flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border-control)] bg-[var(--bg-surface-subtle)] px-4 py-8 text-center sm:px-6 sm:py-10">
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+        <Icon className="h-6 w-6" aria-hidden="true" />
       </span>
-      <p className="mt-3 break-words text-sm font-semibold text-[#0c1a14]">{title}</p>
-      {description && <p className="mt-1 max-w-sm break-words text-xs leading-relaxed text-[#5a6b62]">{description}</p>}
+      <p className="mt-3 break-words text-base font-semibold text-[var(--text-primary)]">{title}</p>
+      {description && (
+        <p className="mt-1 max-w-sm break-words text-sm leading-relaxed text-[var(--text-secondary)]">
+          {description}
+        </p>
+      )}
       {action && <div className="mt-4 w-full sm:w-auto">{action}</div>}
     </div>
   );

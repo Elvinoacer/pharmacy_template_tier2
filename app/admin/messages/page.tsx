@@ -103,12 +103,12 @@ export default async function AdminMessagesPage({
           {["email", "sms", "whatsapp", "portal"].map((ch) => {
             const Icon = CHANNEL_ICON[ch] || MessageSquare;
             return (
-              <div key={ch} className="admin-stat min-w-0 p-4 transition-transform hover:-translate-y-0.5 sm:p-4">
+              <div key={ch} className="admin-stat min-w-0 p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="break-words text-sm font-bold uppercase tracking-wide admin-muted">{ch}</p>
-                  <Icon className="h-3.5 w-3.5 shrink-0 admin-accent-text" />
+                  <p className="break-words text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]">{ch}</p>
+                  <Icon className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
                 </div>
-                <p className="mt-1 text-xl font-black admin-text sm:text-2xl">{byChannel[ch] || 0}</p>
+                <p className="mt-1 text-xl font-bold text-[var(--text-primary)] tabular-nums sm:text-2xl">{byChannel[ch] || 0}</p>
               </div>
             );
           })}
@@ -120,28 +120,28 @@ export default async function AdminMessagesPage({
           action={
             <Link
               href="/admin/customers"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--admin-accent-soft)] px-4 !text-sm font-semibold admin-accent-text transition hover:bg-[var(--admin-hover)]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-sm font-semibold text-[var(--brand-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-soft)]"
             >
-              <User className="h-3 w-3" /> Open CRM
+              <User className="h-4 w-4" /> Open CRM
             </Link>
           }
         >
           <form className="mb-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center">
             <div className="relative min-w-0">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 admin-soft" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" />
               <input
                 name="q"
                 defaultValue={sp.q || ""}
                 placeholder="Search customer, subject, or message…"
-                className="min-h-11 w-full rounded-xl border border-[var(--admin-border)] bg-[var(--admin-inset)] py-2 pl-9 pr-3 text-base admin-text placeholder:admin-soft focus:border-[var(--admin-accent)] focus:outline-none sm:text-sm"
+                className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] py-2 pl-10 pr-3 text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus-visible:border-[var(--brand-primary)] focus-visible:outline-none md:min-h-11 md:text-sm"
               />
             </div>
-            <button type="submit" className="btn-admin-sm min-h-11 w-full justify-center !text-sm sm:w-auto">
-              <Search className="h-3.5 w-3.5" /> Search
+            <button type="submit" className="btn-admin min-h-12 w-full justify-center md:min-h-11 sm:w-auto">
+              <Search className="h-4 w-4" /> Search
             </button>
             {sp.q && (
-              <Link href="/admin/messages" className="btn-admin-sm min-h-11 w-full justify-center !bg-[var(--admin-inset-2)] !text-sm sm:w-auto">
-                <X className="h-3.5 w-3.5" /> Clear
+              <Link href="/admin/messages" className="btn-admin-ghost min-h-12 w-full justify-center md:min-h-11 sm:w-auto">
+                <X className="h-4 w-4" /> Clear
               </Link>
             )}
           </form>
@@ -160,33 +160,33 @@ export default async function AdminMessagesPage({
                   <Link
                     key={c.id}
                     href={c.customerId ? `/admin/customers/${c.customerId}` : "/admin/messages"}
-                    className="group grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-inset)] p-3 transition-all hover:-translate-y-0.5 hover:border-[var(--admin-accent)] hover:bg-[var(--admin-hover)] active:scale-[0.995] sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:p-4"
+                    className="group grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 transition-[border-color,background-color] duration-150 afyvia-hover-card sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:p-4"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--admin-accent-soft)] admin-accent-text sm:h-11 sm:w-11">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)] sm:h-11 sm:w-11">
                       <Icon className="h-5 w-5" />
                     </span>
                     <div className="min-w-0">
-                      <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-2">
-                        <p className="max-w-full break-words text-base font-bold admin-text">
+                      <div className="flex min-w-0 flex-wrap items-center gap-2">
+                        <p className="max-w-full break-words text-sm font-semibold text-[var(--text-primary)] sm:text-base">
                           {c.customer?.fullName || "Unknown customer"}
                         </p>
-                        <span className={`shrink-0 rounded-full px-2 py-0.5 text-sm font-bold capitalize sm:text-sm ${STATUS_COLOR[c.status] || "bg-slate-500/15 text-slate-700 dark:text-slate-300"}`}>
+                        <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${STATUS_COLOR[c.status] || "bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]"}`}>
                           {c.status}
                         </span>
                       </div>
-                      <p className="mt-1 break-words text-base leading-6 admin-muted">
-                        {c.subject || c.messages[0]?.body?.slice(0, 100) || "No messages"}
+                      <p className="mt-1 line-clamp-2 break-words text-sm leading-5 text-[var(--text-secondary)]">
+                        {c.subject || c.messages[0]?.body?.slice(0, 120) || "No messages"}
                       </p>
-                      <div className="mt-2 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm uppercase tracking-wide admin-soft sm:text-sm">
-                        <span className="inline-flex items-center gap-1">
-                          <Clock className="h-2.5 w-2.5" /> {c.lastMessageAt ? formatDateTime(c.lastMessageAt) : "—"}
+                      <div className="mt-2 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--text-tertiary)]">
+                        <span className="inline-flex items-center gap-1 tabular-nums">
+                          <Clock className="h-3 w-3" /> {c.lastMessageAt ? formatDateTime(c.lastMessageAt) : "—"}
                         </span>
                         {c.assignedTo && (
-                          <span className="max-w-full break-all normal-case tracking-normal">Assigned to {c.assignedTo.email}</span>
+                          <span className="max-w-full break-all">Assigned to {c.assignedTo.email}</span>
                         )}
                       </div>
                     </div>
-                    <ArrowRight className="col-start-2 h-4 w-4 justify-self-end admin-soft transition group-hover:translate-x-0.5 group-hover:admin-accent-text sm:col-start-3 sm:row-start-1" />
+                    <ArrowRight className="col-start-2 h-4 w-4 justify-self-end text-[var(--text-tertiary)] transition [@media(hover:hover)]:group-hover:translate-x-0.5 [@media(hover:hover)]:group-hover:text-[var(--brand-primary)] sm:col-start-3 sm:row-start-1" />
                   </Link>
                 );
               })}

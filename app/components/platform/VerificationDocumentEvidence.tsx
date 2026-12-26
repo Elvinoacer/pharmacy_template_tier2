@@ -51,7 +51,7 @@ function StepUpDialog({ open, onClose }: { open: boolean; onClose: () => void })
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="document-step-up-title">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#06120e]/65 p-4" role="dialog" aria-modal="true" aria-labelledby="document-step-up-title">
       <div className="w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-[#111a17] shadow-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4">
           <div className="flex min-w-0 items-start gap-3">

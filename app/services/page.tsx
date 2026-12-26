@@ -28,7 +28,7 @@ export default async function ServicesPage({
   const services = data?.services || [];
 
   return (
-    <div className="afyvia-route-surface min-h-screen overflow-x-clip text-[var(--foreground)]">
+    <div className="afyvia-route-surface min-h-screen overflow-x-clip text-[var(--text-primary)]">
       <section className="px-4 pb-28 pt-[var(--public-header-offset)] sm:px-6">
         <div className="mx-auto max-w-7xl">
           <PageHead

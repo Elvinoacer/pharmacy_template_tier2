@@ -302,7 +302,7 @@ export function NewRefillModal({ onClose }: { onClose: () => void }) {
                     <p className="text-sm admin-soft font-mono">{selectedCustomer.phone || selectedCustomer.email}</p>
                   </div>
                 </div>
-                <span className="text-sm font-bold text-emerald-800 dark:text-emerald-300 bg-white/40 px-2 py-0.5 rounded-full">
+                <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-xs font-bold text-[var(--status-success)]">
                   Profile Linked
                 </span>
               </div>

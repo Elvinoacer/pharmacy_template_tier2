@@ -25,19 +25,19 @@ function ApprovalStepUpDialog({ onClose, onVerified }: { onClose: () => void; on
   }, [state.success, onVerified]);
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="approval-step-up-title">
-      <div className="w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-[#111a17] shadow-2xl">
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4">
+    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[#06120e]/75 p-4" role="dialog" aria-modal="true" aria-labelledby="approval-step-up-title">
+      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] shadow-[var(--elev-3)]">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] px-5 py-4">
           <div className="flex min-w-0 items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-emerald-300/20 bg-emerald-300/10 text-emerald-200">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--brand-primary)]/25 bg-[var(--brand-soft)] text-[var(--brand-primary)]">
               <ShieldCheck className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-emerald-200/65">Final trust decision</p>
-              <h2 id="approval-step-up-title" className="mt-1 text-lg font-semibold text-white">Verify identity to approve</h2>
+              <p className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--brand-primary)]">Final trust decision</p>
+              <h2 id="approval-step-up-title" className="mt-0.5 text-lg font-semibold text-[var(--text-primary)]">Verify identity to approve</h2>
             </div>
           </div>
-          <button type="button" onClick={onClose} disabled={pending} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white/55 transition hover:bg-white/10 hover:text-white disabled:opacity-40" aria-label="Close verification dialog">
+          <button type="button" onClick={onClose} disabled={pending} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[var(--text-secondary)] transition [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)] [@media(hover:hover)]:hover:text-[var(--text-primary)] disabled:opacity-40" aria-label="Close verification dialog">
             <X className="h-4 w-4" />
           </button>
         </div>

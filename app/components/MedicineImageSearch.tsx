@@ -210,35 +210,35 @@ export default function MedicineImageSearch({
         <button
           type="button"
           onClick={() => onOpenChange(true)}
-          className="group flex w-full items-center gap-3 rounded-2xl border border-dashed border-[#0d6e5a]/25 bg-gradient-to-r from-[#e6f4ef] via-white to-[#fbf4dd] px-4 py-3 text-left shadow-sm transition hover:border-[#0d6e5a]/45 hover:shadow-md"
+          className="group flex w-full items-center gap-3 rounded-2xl border border-dashed border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-3 text-left shadow-sm transition hover:border-[var(--brand-primary)] hover:shadow-md"
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0d6e5a] text-white shadow-sm transition group-hover:scale-105">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-sm transition group-hover:scale-105">
             <Camera size={20} aria-hidden />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="flex items-center gap-1.5 text-sm font-semibold text-[#0c1a14]">
-              <Sparkles size={14} className="text-[#c9a227]" aria-hidden />
+            <span className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]">
+              <Sparkles size={14} className="text-[var(--accent-warm)]" aria-hidden />
               Snap a pack — we’ll check our shelves
             </span>
-            <span className="mt-0.5 block text-xs text-[#5a6b62]">
+            <span className="mt-0.5 block text-xs text-[var(--text-secondary)]">
               Upload or take a photo of a medicine label. AI reads it, then we match real stock.
             </span>
           </span>
-          <span className="hidden shrink-0 rounded-full bg-[#0d6e5a] px-3 py-1.5 text-xs font-semibold text-white sm:inline">
+          <span className="hidden shrink-0 rounded-full bg-[var(--brand-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--brand-on-primary)] sm:inline">
             Try photo search
           </span>
         </button>
       )}
 
       {open && (
-        <div className="animate-fade-up overflow-hidden rounded-2xl border border-[#e3ebe6] bg-white shadow-sm">
-          <div className="flex items-start justify-between gap-3 border-b border-[#e3ebe6] bg-gradient-to-r from-[#e6f4ef] to-white px-4 py-3 sm:px-5">
+        <div className="animate-fade-up overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm">
+          <div className="flex items-start justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 py-3 sm:px-5">
             <div>
-              <p className="flex items-center gap-1.5 text-sm font-semibold text-[#0c1a14]">
-                <Sparkles size={16} className="text-[#c9a227]" aria-hidden />
+              <p className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]">
+                <Sparkles size={16} className="text-[var(--accent-warm)]" aria-hidden />
                 Photo medicine search
               </p>
-              <p className="mt-0.5 text-xs text-[#5a6b62]">
+              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
                 Same catalogue cards as below — just found by looking at your pack.
               </p>
             </div>
@@ -248,7 +248,7 @@ export default function MedicineImageSearch({
                 reset();
                 onOpenChange(false);
               }}
-              className="rounded-full p-1.5 text-[#5a6b62] transition hover:bg-[#e6f4ef] hover:text-[#0c1a14]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-secondary)] transition hover:bg-[var(--brand-soft)] hover:text-[var(--text-primary)]"
               aria-label="Close photo search"
             >
               <X size={18} />
@@ -284,30 +284,30 @@ export default function MedicineImageSearch({
                 onDrop={onDrop}
                 className={`flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-10 text-center transition ${
                   dragging
-                    ? "border-[#0d6e5a] bg-[#e6f4ef]"
-                    : "border-[#d5e3dc] bg-[#f8fbf9]"
+                    ? "border-[var(--brand-primary)] bg-[var(--brand-soft)]"
+                    : "border-[var(--border-control)] bg-[var(--bg-surface-subtle)]"
                 }`}
               >
-                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#0d6e5a] shadow-sm">
+                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[var(--brand-primary)] shadow-sm">
                   <ImagePlus size={28} aria-hidden />
                 </div>
-                <p className="text-sm font-semibold text-[#0c1a14]">
+                <p className="text-sm font-semibold text-[var(--text-primary)]">
                   Drop a pack photo here
                 </p>
-                <p className="mt-1 max-w-sm text-xs text-[#5a6b62]">
+                <p className="mt-1 max-w-sm text-xs text-[var(--text-secondary)]">
                   Front of box, blister, or bottle label works best. JPEG, PNG, or WebP · up to 5&nbsp;MB.
                 </p>
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
                   <label
                     htmlFor={inputId}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#0d6e5a] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#084c3f]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--brand-primary)] min-h-11 px-4 py-2 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)]"
                   >
                     <ImagePlus size={14} aria-hidden />
                     Choose photo
                   </label>
                   <label
                     htmlFor={cameraId}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0d6e5a]/30 bg-white px-4 py-2 text-xs font-semibold text-[#0d6e5a] transition hover:bg-[#e6f4ef]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] min-h-11 px-4 py-2 text-sm font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)]"
                   >
                     <Camera size={14} aria-hidden />
                     Use camera
@@ -316,7 +316,7 @@ export default function MedicineImageSearch({
               </div>
             ) : (
               <div className="grid gap-4 sm:grid-cols-[160px_1fr]">
-                <div className="relative mx-auto aspect-square w-40 overflow-hidden rounded-2xl border border-[#e3ebe6] bg-[#f4f7f4] sm:mx-0">
+                <div className="relative mx-auto aspect-square w-40 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] sm:mx-0">
                   {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview */}
                   <img
                     src={previewUrl}
@@ -324,9 +324,9 @@ export default function MedicineImageSearch({
                     className="h-full w-full object-cover"
                   />
                   {busy && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0c1a14]/55 p-3 text-center">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0c1914]/70 p-3 text-center">
                       <Loader2 className="mb-2 h-7 w-7 animate-spin text-white" />
-                      <p className="text-[11px] font-medium leading-snug text-white">
+                      <p className="text-xs font-medium leading-snug text-white">
                         {stageLine}
                       </p>
                     </div>
@@ -334,14 +334,14 @@ export default function MedicineImageSearch({
                 </div>
 
                 <div className="flex flex-col justify-center">
-                  <p className="text-sm font-semibold text-[#0c1a14]">
+                  <p className="text-sm font-semibold text-[var(--text-primary)]">
                     {phase === "preview" && "Looking sharp — ready when you are"}
                     {phase === "reading" && stageLine}
                     {phase === "shelves" && stageLine}
                     {phase === "done" && "Here’s what we found on our shelves"}
                     {phase === "error" && "Let’s try a different angle"}
                   </p>
-                  <p className="mt-1 text-xs text-[#5a6b62]">
+                  <p className="mt-1 text-xs text-[var(--text-secondary)]">
                     {file?.name} ·{" "}
                     {file ? `${(file.size / 1024).toFixed(0)} KB` : ""}
                   </p>
@@ -352,7 +352,7 @@ export default function MedicineImageSearch({
                         type="button"
                         onClick={runSearch}
                         disabled={busy}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0d6e5a] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#084c3f] disabled:opacity-60"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-primary)] min-h-11 px-4 py-2 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] disabled:opacity-60"
                       >
                         <Sparkles size={14} aria-hidden />
                         Analyse &amp; match stock
@@ -362,7 +362,7 @@ export default function MedicineImageSearch({
                       <button
                         type="button"
                         onClick={runSearch}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#0d6e5a]/30 bg-white px-4 py-2 text-xs font-semibold text-[#0d6e5a] transition hover:bg-[#e6f4ef]"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] min-h-11 px-4 py-2 text-sm font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)]"
                       >
                         <RefreshCw size={14} aria-hidden />
                         Search again
@@ -372,13 +372,13 @@ export default function MedicineImageSearch({
                       type="button"
                       onClick={reset}
                       disabled={busy}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#e3ebe6] bg-white px-4 py-2 text-xs font-semibold text-[#5a6b62] transition hover:bg-[#f4f7f4] disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] min-h-11 px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--bg-surface-subtle)] disabled:opacity-60"
                     >
                       Clear photo
                     </button>
                     <label
                       htmlFor={inputId}
-                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#e3ebe6] bg-white px-4 py-2 text-xs font-semibold text-[#5a6b62] transition hover:bg-[#f4f7f4] ${busy ? "pointer-events-none opacity-60" : ""}`}
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] min-h-11 px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--bg-surface-subtle)] ${busy ? "pointer-events-none opacity-60" : ""}`}
                     >
                       Swap photo
                     </label>
@@ -408,8 +408,8 @@ export default function MedicineImageSearch({
 
             {result && phase === "done" && (
               <div ref={resultsRef} className="mt-6 animate-fade-up">
-                <div className="mb-4 rounded-xl border border-[#0d6e5a]/15 bg-[#e6f4ef]/60 px-4 py-3">
-                  <p className="text-sm leading-relaxed text-[#0c1a14]">
+                <div className="mb-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--brand-soft)] px-4 py-3">
+                  <p className="text-sm leading-relaxed text-[var(--text-primary)]">
                     {result.summary}
                   </p>
                   {result.identified.length > 0 && (
@@ -417,7 +417,7 @@ export default function MedicineImageSearch({
                       {result.identified.map((id, i) => (
                         <span
                           key={`${id.name}-${i}`}
-                          className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#0d6e5a] shadow-sm"
+                          className="rounded-full bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--brand-primary)] shadow-sm"
                         >
                           {id.name}
                           {id.strength ? ` · ${id.strength}` : ""}
@@ -433,7 +433,7 @@ export default function MedicineImageSearch({
                 {result.matches.length > 0 ? (
                   <>
                     <h3
-                      className="mb-3 text-lg font-semibold text-[#0c1a14]"
+                      className="mb-3 text-lg font-semibold text-[var(--text-primary)]"
                       style={{ fontFamily: "var(--font-display), serif" }}
                     >
                       Matches from your photo ({result.matches.length})
@@ -441,17 +441,17 @@ export default function MedicineImageSearch({
                     <MedicineCatalogGrid items={result.matches} badges={badges} />
                   </>
                 ) : (
-                  <div className="rounded-2xl border border-[#e3ebe6] bg-[#f8fbf9] px-4 py-6 text-center">
-                    <p className="text-sm font-medium text-[#0c1a14]">
+                  <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 py-6 text-center">
+                    <p className="text-sm font-medium text-[var(--text-primary)]">
                       No public catalogue match just yet
                     </p>
-                    <p className="mt-1 text-xs text-[#5a6b62]">
+                    <p className="mt-1 text-xs text-[var(--text-secondary)]">
                       That doesn’t always mean we don’t have it — some items stay behind the counter.
                     </p>
                     <div className="mt-4 flex flex-wrap justify-center gap-2">
                       <Link
                         href={contactHref}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0d6e5a] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#084c3f]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-primary)] min-h-11 px-4 py-2 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)]"
                       >
                         Contact us
                       </Link>
@@ -459,20 +459,20 @@ export default function MedicineImageSearch({
                         href={platform.whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#0d6e5a]/30 bg-white px-4 py-2 text-xs font-semibold text-[#0d6e5a] transition hover:bg-[#e6f4ef]"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] min-h-11 px-4 py-2 text-sm font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)]"
                       >
                         <MessageCircle size={14} aria-hidden />
                         WhatsApp
                       </a>
                       <Link
                         href="/prescription"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#0d6e5a]/30 bg-white px-4 py-2 text-xs font-semibold text-[#0d6e5a] transition hover:bg-[#e6f4ef]"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] min-h-11 px-4 py-2 text-sm font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)]"
                       >
                         Upload a prescription
                       </Link>
                       <Link
                         href={refillHref}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#e3ebe6] bg-white px-4 py-2 text-xs font-semibold text-[#5a6b62] transition hover:bg-[#f4f7f4]"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] min-h-11 px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--bg-surface-subtle)]"
                       >
                         Request a refill
                       </Link>
@@ -481,7 +481,7 @@ export default function MedicineImageSearch({
                 )}
 
                 {result.tips.length > 0 && (
-                  <ul className="mt-4 list-disc space-y-1 pl-5 text-xs text-[#5a6b62]">
+                  <ul className="mt-4 list-disc space-y-1 pl-5 text-xs text-[var(--text-secondary)]">
                     {result.tips.map((t) => (
                       <li key={t}>{t}</li>
                     ))}

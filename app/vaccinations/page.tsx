@@ -24,9 +24,6 @@ export const dynamic = "force-dynamic";
 export default async function VaccinationsPage() {
   const pharmacy = await getResolvedPharmacyOrNull().catch(() => null);
 
-  // The platform-level hub must remain useful without tenant context. Use the
-  // shared clinical catalogue globally; a storefront may overlay its own
-  // operational vaccine rows, campaigns and public policy.
   const [vaccines, campaigns, policy] = pharmacy
     ? await Promise.all([
         listPublicVaccines().catch(() => []),
@@ -56,7 +53,7 @@ export default async function VaccinationsPage() {
   }));
 
   return (
-    <div className="min-h-screen bg-transparent text-[var(--foreground)]">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <PageHero
         eyebrow="Vaccination & preventive services"
         title="Immunisation, made accessible"
@@ -69,14 +66,14 @@ export default async function VaccinationsPage() {
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               href={pharmacy ? `/p/${pharmacy.slug}/vaccinations/book` : "/pharmacies"}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--brand-deep)] px-5 text-sm font-bold text-[var(--background)] shadow-md transition hover:scale-[1.02]"
+              className="btn-primary min-h-12 px-5 text-sm"
             >
-              <Syringe className="h-4 w-4" aria-hidden />
-              {pharmacy ? "Book a vaccine" : "Find a pharmacy to vaccinate"}
+              <Syringe className="h-4 w-4" aria-hidden="true" />
+              {pharmacy ? "Book a vaccination" : "Find a pharmacy to vaccinate"}
             </Link>
             <Link
               href={pharmacy ? `/p/${pharmacy.slug}/vaccinations/schedule` : "/vaccinations/schedule"}
-              className="inline-flex min-h-11 items-center rounded-full border border-[var(--line-2)] bg-[var(--glass-fill)] px-5 text-sm font-semibold text-[var(--brand-deep)] transition hover:bg-[var(--brand-soft)]"
+              className="btn-ghost min-h-12 px-5 text-sm"
             >
               See walk-in days
             </Link>

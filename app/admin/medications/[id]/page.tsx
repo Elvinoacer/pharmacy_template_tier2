@@ -164,10 +164,10 @@ export default async function EditMedicationPage({
 
   const stockState =
     inv.currentStock <= 0
-      ? { label: "Out of stock", tone: "text-rose-700 dark:text-rose-300", bg: "bg-rose-500/10" }
+      ? { label: "Out of stock", tone: "text-[var(--status-danger)]", bg: "bg-[var(--status-danger-soft)]" }
       : inv.currentStock <= inv.lowStockThreshold
-        ? { label: "Low stock", tone: "text-amber-700 dark:text-amber-300", bg: "bg-amber-500/10" }
-        : { label: "Healthy stock", tone: "text-emerald-700 dark:text-emerald-300", bg: "bg-emerald-500/10" };
+        ? { label: "Low stock", tone: "text-[var(--status-warning)]", bg: "bg-[var(--status-warning-soft)]" }
+        : { label: "In stock", tone: "text-[var(--status-success)]", bg: "bg-[var(--status-success-soft)]" };
 
   return (
     <AdminShell
@@ -176,60 +176,62 @@ export default async function EditMedicationPage({
       subtitle="Clinical record, catalogue settings and stock operations in one workspace."
     >
       <div className="mx-auto w-full min-w-0 max-w-5xl space-y-5 sm:space-y-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <Link
             href="/admin/medications"
-            className="group inline-flex min-h-11 w-fit items-center gap-2 rounded-xl border border-[var(--admin-border)] bg-[var(--admin-inset)] px-3 text-sm font-semibold admin-muted transition hover:border-[var(--admin-border-2)] hover:text-[var(--admin-text)]"
+            className="group inline-flex min-h-11 w-fit items-center gap-2 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-sm font-semibold text-[var(--text-secondary)] transition [@media(hover:hover)]:hover:border-[var(--brand-primary)] [@media(hover:hover)]:hover:text-[var(--text-primary)]"
           >
-            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+            <ArrowLeft className="h-4 w-4 transition-transform [@media(hover:hover)]:group-hover:-translate-x-0.5" />
             Back to catalogue
           </Link>
           <Link
             href="/admin/inventory"
-            className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl border border-[var(--admin-border)] bg-[var(--admin-card)] px-3 text-sm font-semibold admin-text transition hover:border-emerald-500/35"
+            className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-sm font-semibold text-[var(--text-primary)] transition [@media(hover:hover)]:hover:border-[var(--brand-primary)]"
           >
-            <Package className="h-4 w-4 admin-accent-text" />
+            <Package className="h-4 w-4 text-[var(--brand-primary)]" />
             Inventory health
           </Link>
         </div>
 
-        <section className="overflow-hidden rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-card)] shadow-sm">
-          <div className="border-b border-[var(--admin-border)] bg-[var(--admin-inset)] p-4 sm:p-5">
+        <section className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]">
+          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 sm:p-6">
             <div className="flex min-w-0 items-start gap-3 sm:items-center">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700 ring-1 ring-emerald-500/15 dark:text-emerald-300 sm:h-12 sm:w-12">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--brand-primary)]/20 bg-[var(--brand-soft)] text-[var(--brand-primary)] sm:h-12 sm:w-12">
                 <Pill className="h-5 w-5 sm:h-6 sm:w-6" />
               </div>
               <div className="min-w-0 flex-1">
-                <h2 className="break-words text-lg font-bold admin-text sm:text-xl">{med.name}</h2>
-                <p className="mt-1 text-sm admin-muted">
-                  {med.category.replace(/-/g, " ")} · Enrichment {med.enrichmentScore}% ({med.enrichmentStatus})
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="break-words text-lg font-bold text-[var(--text-primary)] sm:text-xl">{med.name}</h2>
+                  <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${stockState.bg} ${stockState.tone}`}>
+                    {stockState.label}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm capitalize text-[var(--text-secondary)]">
+                  {med.category.replace(/-/g, " ")} · Completeness <span className="tabular-nums font-semibold">{med.enrichmentScore}%</span>
                 </p>
               </div>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
-              <div className="rounded-xl border border-[var(--admin-border)] bg-[var(--admin-card)] p-3">
-                <p className="text-sm font-bold uppercase tracking-wide admin-soft">Stock</p>
-                <p className={`mt-1 text-lg font-black tabular-nums ${stockState.tone}`}>{inv.currentStock}</p>
-                <span className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-sm font-semibold ${stockState.bg} ${stockState.tone}`}>
-                  {stockState.label}
-                </span>
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]">Stock on hand</p>
+                <p className={`mt-1 text-lg font-bold tabular-nums ${stockState.tone}`}>{inv.currentStock}</p>
               </div>
-              <div className="rounded-xl border border-[var(--admin-border)] bg-[var(--admin-card)] p-3">
-                <p className="text-sm font-bold uppercase tracking-wide admin-soft">Price</p>
-                <p className="mt-1 text-lg font-black tabular-nums admin-text">KES {Number(inv.price ?? 0).toLocaleString()}</p>
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]">Selling price</p>
+                <p className="mt-1 text-lg font-bold tabular-nums text-[var(--text-primary)]">KES {Number(inv.price ?? 0).toLocaleString("en-KE")}</p>
               </div>
-              <div className="rounded-xl border border-[var(--admin-border)] bg-[var(--admin-card)] p-3">
-                <p className="text-sm font-bold uppercase tracking-wide admin-soft">Access</p>
-                <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold admin-text">
-                  <Boxes className="h-3.5 w-3.5 admin-accent-text" />
-                  {inv.overTheCounter ? "OTC" : inv.prescriptionRequired ? "Prescription" : "Standard"}
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]">Access rule</p>
+                <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]">
+                  <Boxes className="h-4 w-4 text-[var(--brand-primary)]" />
+                  {inv.overTheCounter ? "Over the counter" : inv.prescriptionRequired ? "Rx required" : "Standard"}
                 </p>
               </div>
-              <div className="rounded-xl border border-[var(--admin-border)] bg-[var(--admin-card)] p-3">
-                <p className="text-sm font-bold uppercase tracking-wide admin-soft">Visibility</p>
-                <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold admin-text">
-                  <Eye className="h-3.5 w-3.5 admin-accent-text" />
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]">Catalogue</p>
+                <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]">
+                  <Eye className="h-4 w-4 text-[var(--brand-primary)]" />
                   {inv.publicListing ? "Public" : "Private"}
                 </p>
               </div>

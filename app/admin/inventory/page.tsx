@@ -120,8 +120,20 @@ export default async function AdminInventoryPage() {
           {health.lowStock.length === 0 ? (
             <AdminEmptyState
               icon={Package}
-              title="All healthy"
-              description="No active items are below their low-stock threshold."
+              title={health.counts.totalActive === 0 ? "No active stock yet" : "All stock levels healthy"}
+              description={
+                health.counts.totalActive === 0
+                  ? "Add your first medicine or import from the shared library to start tracking low-stock alerts."
+                  : "No active items are below their low-stock threshold."
+              }
+              action={
+                health.counts.totalActive === 0 ? (
+                  <>
+                    <Link href="/admin/medications/new" className="btn-admin">Add stock batch</Link>
+                    <Link href="/admin/medications/add" className="btn-admin-ghost">Import from library</Link>
+                  </>
+                ) : undefined
+              }
             />
           ) : (
             <ul className="divide-y divide-[var(--admin-border)]">
@@ -130,18 +142,18 @@ export default async function AdminInventoryPage() {
                   <div className="min-w-0 flex-1">
                     <Link
                       href={`/admin/medications/${item.id}`}
-                      className="inline-flex min-h-11 items-center break-words text-sm font-semibold admin-text hover:underline"
+                      className="inline-flex min-h-11 items-center break-words text-sm font-semibold text-[var(--text-primary)] [@media(hover:hover)]:hover:underline"
                     >
                       {item.name}
                     </Link>
-                    <p className="mt-0.5 break-words text-sm leading-5 admin-soft">
+                    <p className="mt-0.5 break-words text-sm leading-5 text-[var(--text-tertiary)] tabular-nums">
                       {item.currentStock} left · alert ≤ {item.lowStockThreshold}
                       {item.supplier ? ` · ${item.supplier}` : ""}
                     </p>
                   </div>
                   <Link
                     href={`/admin/medications/${item.id}`}
-                    className="inline-flex min-h-11 w-full items-center justify-between gap-1 rounded-lg bg-[var(--admin-inset)] px-3 text-sm font-semibold admin-accent-text sm:w-auto sm:justify-start sm:bg-transparent sm:px-0"
+                    className="inline-flex min-h-11 w-full items-center justify-between gap-1 rounded-lg bg-[var(--bg-surface-subtle)] px-3 text-sm font-semibold text-[var(--brand-primary)] sm:w-auto sm:justify-start sm:bg-transparent sm:px-0"
                   >
                     Receive stock <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -155,8 +167,12 @@ export default async function AdminInventoryPage() {
           {health.outOfStock.length === 0 ? (
             <AdminEmptyState
               icon={Package}
-              title="Nothing out"
-              description="Every active SKU has at least one unit."
+              title={health.counts.totalActive === 0 ? "No medicines added yet" : "Nothing out of stock"}
+              description={
+                health.counts.totalActive === 0
+                  ? "Once medicines are stocked, any zero-balance item appears here."
+                  : "Every active SKU has at least one unit."
+              }
             />
           ) : (
             <ul className="divide-y divide-[var(--admin-border)]">
@@ -165,18 +181,18 @@ export default async function AdminInventoryPage() {
                   <div className="min-w-0 flex-1">
                     <Link
                       href={`/admin/medications/${item.id}`}
-                      className="inline-flex min-h-11 items-center break-words text-sm font-semibold text-rose-700 hover:underline dark:text-rose-300"
+                      className="inline-flex min-h-11 items-center break-words text-sm font-semibold text-[var(--status-danger)] [@media(hover:hover)]:hover:underline"
                     >
                       {item.name}
                     </Link>
-                    <p className="mt-0.5 break-words text-sm leading-5 admin-soft">
+                    <p className="mt-0.5 break-words text-sm leading-5 text-[var(--text-tertiary)] tabular-nums">
                       Threshold ≤ {item.lowStockThreshold}
                       {item.supplier ? ` · ${item.supplier}` : ""}
                     </p>
                   </div>
                   <Link
                     href={`/admin/medications/${item.id}`}
-                    className="inline-flex min-h-11 w-full items-center justify-between gap-1 rounded-lg bg-rose-500/10 px-3 text-sm font-semibold text-rose-700 dark:bg-rose-400/10 dark:text-rose-300 sm:w-auto sm:justify-start sm:bg-transparent sm:px-0 dark:sm:bg-transparent"
+                    className="inline-flex min-h-11 w-full items-center justify-between gap-1 rounded-lg bg-[var(--status-danger-soft)] px-3 text-sm font-semibold text-[var(--status-danger)] sm:w-auto sm:justify-start sm:bg-transparent sm:px-0"
                   >
                     Restock <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -197,6 +213,11 @@ export default async function AdminInventoryPage() {
               icon={CalendarClock}
               title="No expiry pressure"
               description="No active lots are expired or expiring in the next 60 days. Receive stock with batch and expiry to enable this view."
+              action={
+                <Link href="/admin/medications" className="btn-admin-ghost">
+                  Open catalogue to receive batch
+                </Link>
+              }
             />
           ) : (
             <>

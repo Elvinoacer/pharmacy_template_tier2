@@ -12,22 +12,9 @@
   max-width: 100%;
 }
 
-/* Ambient backlight glow */
+/* Ambient backlight glow retired for Clinical Daylight & Calm Slate */
 .ambientGlow {
-  position: absolute;
-  inset: 5% -4% -3%;
-  z-index: 0;
-  border-radius: 2rem;
-  background: radial-gradient(
-    circle at 50% 25%,
-    color-mix(in srgb, var(--brand) 32%, transparent),
-    color-mix(in srgb, var(--accent) 15%, transparent) 55%,
-    transparent 80%
-  );
-  filter: blur(28px);
-  pointer-events: none;
-  opacity: 0.55;
-  transition: opacity 300ms ease;
+  display: none;
 }
 
 /* ==========================================================================

@@ -173,12 +173,11 @@
 }
 
 .waitingDot {
-  width: .48rem;
-  height: .48rem;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
-  background: var(--brand);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 24%, transparent);
-  animation: handoff-pulse 1.5s ease-out infinite;
+  background: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-soft);
 }
 
 .handoffActions {
@@ -558,37 +557,37 @@
 }
 
 :global(html[data-theme="dark"]) .mobilePage {
-  --background: #07110e;
-  --foreground: #edf8f3;
-  --muted: #a7b8b0;
-  --card: #0f1c18;
-  --card-elev: #14251f;
-  --brand: #5ee0ba;
-  --brand-deep: #d8fff2;
-  --brand-soft: #12382d;
-  --line-2: rgba(167, 184, 176, .42);
+  --background: var(--bg-canvas);
+  --foreground: var(--text-primary);
+  --muted: var(--text-secondary);
+  --card: var(--bg-surface);
+  --card-elev: var(--bg-surface-elevated);
+  --brand: var(--brand-primary);
+  --brand-deep: var(--brand-primary-hover);
+  --brand-soft: var(--brand-soft);
+  --line-2: var(--border-control);
   color-scheme: dark;
 }
 
 :global(html[data-theme="dark"]) .mobileBrandIcon,
 :global(html[data-theme="dark"]) .mobileButton {
-  background: #0f766e;
-  color: #fff;
+  background: var(--brand-primary);
+  color: var(--brand-on-primary);
 }
 
 :global(html[data-theme="dark"]) .mobileButton {
-  border-color: #5ee0ba;
+  border-color: var(--brand-primary);
 }
 
 :global(html[data-theme="dark"]) .mobileButton:disabled {
-  border-color: #53776d;
-  background: #315d52;
-  color: #f8fffb;
+  border-color: var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  color: var(--text-tertiary);
 }
 
 :global(html[data-theme="dark"]) .handoffError,
 :global(html[data-theme="dark"]) .mobileError {
-  border-color: rgba(251, 113, 133, .55);
-  background: rgba(190, 24, 93, .18);
-  color: #fecdd3;
+  border-color: color-mix(in srgb, var(--status-danger) 45%, transparent);
+  background: var(--status-danger-soft);
+  color: var(--status-danger);
 }

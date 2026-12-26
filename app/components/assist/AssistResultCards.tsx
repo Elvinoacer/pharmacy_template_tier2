@@ -4,12 +4,6 @@ import Link from "next/link";
 import { ArrowRight, Loader2, Sparkles } from "lucide-react";
 import { getAssistIntent } from "@/app/lib/assist-catalog";
 
-/**
- * Shared "show, don't tell" result renderer for the quick-assist system.
- * Given an /api/assist response, renders the understood intent, a one-line
- * acknowledgement and direct action cards — NOT a chat wall of text.
- */
-
 export type AssistPayload = {
   source: "ai" | "rules";
   intent: { id: string; label: string; blurb: string };
@@ -30,24 +24,28 @@ export function isAssistPayload(value: unknown): value is AssistPayload {
   );
 }
 
-export function AssistSkeleton({ theme = "dark" }: { theme?: AssistTheme }) {
+export function AssistSkeleton({ theme = "adaptive" }: { theme?: AssistTheme }) {
   const bg =
     theme === "dark"
-      ? "bg-white/[0.06]"
+      ? "bg-[#1e2a27]"
       : theme === "light"
-        ? "bg-teal-900/[0.06]"
-        : "bg-[var(--card-elev)]";
+        ? "bg-[#eaf0ed]"
+        : "bg-[var(--bg-surface-subtle)]";
   const text =
-    theme === "dark" ? "text-slate-300" : theme === "light" ? "text-[#5a6b62]" : "text-[var(--muted)]";
+    theme === "dark"
+      ? "text-[#b3c2bc]"
+      : theme === "light"
+        ? "text-[#3c4f47]"
+        : "text-[var(--text-secondary)]";
 
   return (
     <div className="assist-enter space-y-2.5" aria-live="polite" aria-label="Thinking">
-      <div className={`flex items-center gap-2 text-[11px] font-medium ${text}`}>
-        <Loader2 className="h-3 w-3 animate-spin" />
+      <div className={`flex items-center gap-2 text-xs font-medium ${text}`}>
+        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
         Reading what you need…
       </div>
       {[0, 1].map((i) => (
-        <div key={i} className={`h-12 animate-pulse rounded-xl ${bg}`} />
+        <div key={i} className={`h-12 rounded-xl ${bg}`} />
       ))}
     </div>
   );
@@ -55,7 +53,7 @@ export function AssistSkeleton({ theme = "dark" }: { theme?: AssistTheme }) {
 
 export default function AssistResultCards({
   result,
-  theme = "dark",
+  theme = "adaptive",
   onFollowup,
 }: {
   result: AssistPayload;
@@ -67,49 +65,59 @@ export default function AssistResultCards({
 
   const shell =
     theme === "dark"
-      ? "border border-white/10 bg-white/[0.04]"
+      ? "border border-[#2d3e38] bg-[#16201e] hover:border-[#34d3bf]"
       : theme === "light"
-        ? "border border-teal-900/10 bg-white"
-        : "border border-[var(--line-2)] bg-[var(--card)]";
+        ? "border border-[#d1dad6] bg-white hover:border-[#0a6350]"
+        : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--brand-primary)]";
   const pill =
     theme === "dark"
-      ? "border-emerald-400/25 bg-emerald-500/10 text-emerald-200"
+      ? "border-[#28544b] bg-[#12322d] text-[#5eead4]"
       : theme === "light"
-        ? "border-teal-600/20 bg-teal-50 text-[#084c3f]"
-        : "border-[var(--line-2)] bg-[var(--brand-soft)] text-[var(--brand)]";
+        ? "border-[#b6d7ce] bg-[#e3f1ed] text-[#0a6350]"
+        : "border-[var(--border-subtle)] bg-[var(--brand-soft)] text-[var(--brand-primary)]";
   const messageText =
-    theme === "dark" ? "text-slate-200" : theme === "light" ? "text-[#28362e]" : "text-[var(--foreground)]";
-  const titleText =
-    theme === "dark" ? "text-white" : theme === "light" ? "text-[#0c1a14]" : "text-[var(--foreground)]";
+    theme === "dark"
+      ? "text-[#f1f6f4]"
+      : theme === "light"
+        ? "text-[#0c1914]"
+        : "text-[var(--text-primary)]";
+  const titleText = messageText;
   const descText =
-    theme === "dark" ? "text-slate-400" : theme === "light" ? "text-[#5a6b62]" : "text-[var(--muted)]";
+    theme === "dark"
+      ? "text-[#b3c2bc]"
+      : theme === "light"
+        ? "text-[#3c4f47]"
+        : "text-[var(--text-secondary)]";
   const chip =
     theme === "dark"
-      ? "border-white/10 bg-white/[0.05] text-slate-300 hover:border-emerald-400/30 hover:text-white"
+      ? "border-[#2d3e38] bg-[#182220] text-[#c8d6d0] hover:border-[#5eead4] hover:text-white"
       : theme === "light"
-        ? "border-teal-900/10 bg-[#f7fbf9] text-[#33534a] hover:border-teal-600/30 hover:text-[#084c3f]"
-        : "border-[var(--line-2)] bg-[var(--card-elev)] text-[var(--muted)] hover:border-[var(--brand)] hover:text-[var(--foreground)]";
+        ? "border-[#d1dad6] bg-[#eaf0ed] text-[#0c1914] hover:border-[#0a6350]"
+        : "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]";
   const footNote =
-    theme === "dark" ? "text-slate-500" : theme === "light" ? "text-[#5a6b62]/70" : "text-[var(--muted-2)]";
+    theme === "dark"
+      ? "text-[#9ab0a7]"
+      : theme === "light"
+        ? "text-[#51645c]"
+        : "text-[var(--text-tertiary)]";
   const primaryShell =
-    theme === "adaptive"
-      ? "border border-[var(--brand)] bg-[var(--brand)] hover:opacity-90"
-      : "border border-emerald-400/30 bg-gradient-to-br from-emerald-500/20 to-emerald-600/10 shadow-[0_4px_20px_rgba(16,185,129,0.15)] hover:border-emerald-300/50 hover:from-emerald-500/25";
-  const primaryTitle = theme === "adaptive" ? "text-white" : "text-white";
-  const primaryDesc = theme === "adaptive" ? "text-white/80" : "text-emerald-100/80";
-  const primaryArrow = theme === "adaptive" ? "text-white/80" : "text-emerald-200";
+    theme === "dark"
+      ? "border border-[#34d3bf] bg-[#34d3bf] text-[#061a16] hover:bg-[#5eead4]"
+      : theme === "light"
+        ? "border border-[#0a6350] bg-[#0a6350] text-white hover:bg-[#074d3e]"
+        : "border border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]";
 
   return (
     <div className="assist-enter min-w-0">
       <div className="flex min-w-0 flex-wrap items-center gap-2">
-        <span className={`inline-flex min-w-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${pill}`}>
-          <Icon className="h-3 w-3 shrink-0" aria-hidden />
+        <span className={`inline-flex min-w-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${pill}`}>
+          <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span className="truncate">{result.intent.label}</span>
         </span>
         {result.source === "ai" && (
-          <span className={`inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-wide ${footNote}`}>
-            <Sparkles className="h-2.5 w-2.5" aria-hidden />
-            AI-matched
+          <span className={`inline-flex items-center gap-1 text-xs font-medium ${footNote}`}>
+            <Sparkles className="h-3 w-3" aria-hidden="true" />
+            Smart match
           </span>
         )}
       </div>
@@ -122,50 +130,47 @@ export default function AssistResultCards({
             <Link
               key={`${action.href}-${action.label}`}
               href={action.href}
-              className={`group flex min-w-0 items-center justify-between gap-3 rounded-xl px-3.5 py-3 transition ${primaryShell}`}
+              className={`flex min-h-12 min-w-0 items-center justify-between gap-3 rounded-xl px-4 py-3 transition-colors ${primaryShell}`}
             >
               <span className="min-w-0 flex-1">
-                <span className={`block break-words text-sm font-semibold ${primaryTitle}`}>{action.label}</span>
+                <span className="block break-words text-sm font-semibold">{action.label}</span>
                 {action.description && (
-                  <span className={`mt-0.5 block line-clamp-2 text-[11px] leading-4 ${primaryDesc}`}>
+                  <span className="mt-0.5 block line-clamp-2 text-xs leading-4 opacity-90">
                     {action.description}
                   </span>
                 )}
               </span>
-              <ArrowRight className={`h-4 w-4 shrink-0 ${primaryArrow} transition-transform group-hover:translate-x-0.5`} aria-hidden />
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
           ) : (
             <Link
               key={`${action.href}-${action.label}`}
               href={action.href}
-              className={`group flex min-w-0 items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 transition ${shell}`}
+              className={`flex min-h-12 min-w-0 items-center justify-between gap-3 rounded-xl px-4 py-2.5 transition-colors ${shell}`}
             >
               <span className="min-w-0 flex-1">
-                <span className={`block break-words text-sm font-medium ${titleText}`}>{action.label}</span>
+                <span className={`block break-words text-sm font-semibold ${titleText}`}>{action.label}</span>
                 {action.description && (
-                  <span className={`mt-0.5 block line-clamp-2 text-[11px] leading-4 ${descText}`}>
+                  <span className={`mt-0.5 block line-clamp-2 text-xs leading-4 ${descText}`}>
                     {action.description}
                   </span>
                 )}
               </span>
-              <ArrowRight
-                className={`h-3.5 w-3.5 shrink-0 ${descText} transition-transform group-hover:translate-x-0.5`}
-                aria-hidden
-              />
+              <ArrowRight className={`h-4 w-4 shrink-0 ${descText}`} aria-hidden="true" />
             </Link>
           ),
         )}
       </div>
 
       {result.followups.length > 0 && (
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          <span className={`text-[10px] font-medium uppercase tracking-wide ${footNote}`}>Also try</span>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className={`text-xs font-medium ${footNote}`}>Also try</span>
           {result.followups.map((f) => (
             <button
               key={f}
               type="button"
               onClick={() => onFollowup?.(f)}
-              className={`max-w-full rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${chip}`}
+              className={`min-h-11 max-w-full rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${chip}`}
             >
               <span className="line-clamp-1">{f}</span>
             </button>
@@ -173,7 +178,7 @@ export default function AssistResultCards({
         </div>
       )}
 
-      <p className={`mt-3 text-[10px] leading-relaxed ${footNote}`}>
+      <p className={`mt-3 text-xs leading-relaxed ${footNote}`}>
         Guidance only — not medical advice. In an emergency call 999 or 112.
       </p>
     </div>

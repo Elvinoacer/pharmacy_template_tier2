@@ -59,17 +59,17 @@ export default function SearchAssistFallback({
   }, [query, askAssist]);
 
   return (
-    <div className="mt-6 min-w-0 rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card-elev)] p-4 shadow-sm sm:mt-8 sm:rounded-3xl sm:p-6">
+    <div className="mt-6 min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:mt-8 sm:p-6">
       <div className="flex min-w-0 items-start gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand)] text-white shadow-sm">
-          <Sparkles className="h-4 w-4" aria-hidden />
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)]">
+          <Sparkles className="h-4 w-4" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="break-words text-sm font-semibold leading-5 text-[var(--foreground)]">
-            No keyword match — let Afyvia interpret what you need
+          <p className="break-words text-sm font-semibold leading-snug text-[var(--text-primary)]">
+            No keyword match — let Afyvia suggest your next step
           </p>
-          <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
-            It can point you toward a refill, stock search, pharmacy service, or relevant health information.
+          <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+            It can point you toward a refill, stock search, pharmacy service, or health guide.
           </p>
         </div>
       </div>
@@ -80,12 +80,15 @@ export default function SearchAssistFallback({
           <AssistResultCards result={result} theme="adaptive" onFollowup={(q) => void askAssist(q)} />
         )}
         {!loading && !result && failed && (
-          <p className="rounded-xl border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card-elev)] px-3 py-2.5 text-xs font-medium leading-5 text-[var(--muted)]" role="alert">
+          <p
+            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3.5 py-3 text-xs font-medium leading-relaxed text-[var(--text-secondary)]"
+            role="alert"
+          >
             Quick assist is unavailable right now. Try the medicines catalogue or pharmacy directory instead.
           </p>
         )}
         {!loading && !result && !failed && (
-          <p className="text-xs text-[var(--muted)]">Reading your request…</p>
+          <p className="text-xs text-[var(--text-secondary)]">Reading your request…</p>
         )}
       </div>
 
@@ -103,12 +106,12 @@ export default function SearchAssistFallback({
             onChange={(e) => setRephrase(e.target.value)}
             placeholder="Describe what you need differently…"
             aria-label="Describe what you need"
-            className="min-h-12 min-w-0 flex-1 rounded-xl border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card)] px-3.5 py-3 text-base text-[var(--foreground)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--brand)] focus:bg-[var(--card)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--brand)_16%,transparent)] sm:text-sm"
+            className="min-h-12 min-w-0 flex-1 rounded-xl border border-[var(--border-control,var(--border-strong))] bg-[var(--bg-surface)] px-3.5 py-3 text-base text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--brand-primary)_20%,transparent)]"
           />
           <button
             type="submit"
             disabled={rephrase.trim().length < 2}
-            className="min-h-12 w-full shrink-0 rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-semibold text-white shadow-sm transition enabled:hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-100 disabled:border disabled:border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] disabled:bg-[color-mix(in_srgb,var(--foreground)_10%,var(--card))] disabled:text-[var(--foreground)] sm:w-auto"
+            className="min-h-12 w-full shrink-0 rounded-xl bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-[var(--brand-on-primary)] transition-colors enabled:hover:bg-[var(--brand-primary-hover)] disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
           >
             Try again
           </button>

@@ -127,18 +127,18 @@ function Section({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="rounded-2xl border border-[var(--admin-border-2)] bg-[var(--admin-card)] overflow-hidden">
+    <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex min-h-11 w-full items-center gap-2 px-4 py-3 text-left text-sm font-semibold admin-text hover:bg-[var(--admin-hover)]"
+        className="flex min-h-12 w-full items-center gap-2.5 bg-[var(--bg-surface-subtle)] px-4 py-3 text-left text-sm font-semibold text-[var(--text-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-soft)]"
       >
-        <Icon className="h-4 w-4 admin-accent-text" />
+        <Icon className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
         <span className="flex-1">{title}</span>
-        {open ? <ChevronDown className="h-4 w-4 admin-soft" /> : <ChevronRight className="h-4 w-4 admin-soft" />}
+        {open ? <ChevronDown className="h-4 w-4 text-[var(--text-tertiary)]" /> : <ChevronRight className="h-4 w-4 text-[var(--text-tertiary)]" />}
       </button>
-      {open && <div className="space-y-4 border-t border-[var(--admin-border-2)] p-4">{children}</div>}
+      {open && <div className="space-y-4 border-t border-[var(--border-subtle)] p-4 sm:p-5">{children}</div>}
     </div>
   );
 }
@@ -159,11 +159,15 @@ export default function MedicationForm({
   const [state, formAction, pending] = useActionState(action, {} as ActionState);
   const categoryOptions = categories?.length ? categories : FALLBACK_CATEGORIES;
 
+  const initialAccess: "otc" | "rx" =
+    defaults?.overTheCounter && !defaults?.prescriptionRequired
+      ? "otc"
+      : "rx";
+
   const [name, setName] = useState(defaults?.name || "");
   const [slug, setSlug] = useState(defaults?.slug || "");
   const [slugTouched, setSlugTouched] = useState(Boolean(defaults?.slug));
-  const [otc, setOtc] = useState(defaults?.overTheCounter ?? false);
-  const [rxRequired, setRxRequired] = useState(defaults?.prescriptionRequired ?? true);
+  const [accessRule, setAccessRule] = useState<"otc" | "rx">(initialAccess);
   const [controlledDrug, setControlledDrug] = useState(defaults?.controlledDrug ?? false);
   const [selectedIngredientIds, setSelectedIngredientIds] = useState<string[]>(
     defaults?.activeIngredientIds || [],
@@ -183,15 +187,6 @@ export default function MedicationForm({
     if (state?.success) toast.success(state.success);
     if (state?.error) toast.error(state.error);
   }, [state]);
-
-  function setOtcChecked(checked: boolean) {
-    setOtc(checked);
-    if (checked) setRxRequired(false);
-  }
-  function setRxChecked(checked: boolean) {
-    setRxRequired(checked);
-    if (checked) setOtc(false);
-  }
 
   const needsConfirmation = Boolean(state?.needsConfirmation);
 
@@ -565,24 +560,67 @@ export default function MedicationForm({
           </div>
         </div>
 
-        <div className="space-y-2 rounded-xl bg-[var(--admin-inset)] p-3">
-          <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm admin-muted hover:text-[var(--admin-text)]">
-            <input type="checkbox" name="overTheCounter" checked={otc} onChange={(e) => setOtcChecked(e.target.checked)} className="h-4 w-4 rounded border-[var(--admin-border-2)] bg-[var(--admin-inset)] admin-accent-text" />
-            <Boxes className="h-4 w-4" /> Available over the counter (no prescription needed)
-          </label>
-          <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm admin-muted hover:text-[var(--admin-text)]">
-            <input type="checkbox" name="prescriptionRequired" checked={rxRequired} onChange={(e) => setRxChecked(e.target.checked)} className="h-4 w-4 rounded border-[var(--admin-border-2)] bg-[var(--admin-inset)] admin-accent-text" />
-            <FileText className="h-4 w-4" /> Prescription required
-          </label>
-          <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm admin-muted hover:text-[var(--admin-text)]">
-            <input type="hidden" name="active" value="off" />
-            <input type="checkbox" name="active" value="on" defaultChecked={defaults?.active ?? true} className="h-4 w-4 rounded border-[var(--admin-border-2)] bg-[var(--admin-inset)] admin-accent-text" />
-            Active (visible in catalog)
-          </label>
-          <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm admin-muted hover:text-[var(--admin-text)]">
-            <input type="checkbox" name="requiresRefrigeration" defaultChecked={defaults?.requiresRefrigeration} className="h-4 w-4 rounded border-[var(--admin-border-2)] bg-[var(--admin-inset)] admin-accent-text" />
-            <Snowflake className="h-4 w-4" /> Requires refrigeration
-          </label>
+        <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+          <fieldset>
+            <legend className="text-xs font-bold uppercase tracking-[0.04em] text-[var(--text-secondary)]">
+              Dispensing access rule
+            </legend>
+            <p className="mt-0.5 text-xs text-[var(--text-tertiary)]">
+              Choose one — a medicine cannot be both over the counter and prescription-required.
+            </p>
+            <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <label
+                className={`flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition ${
+                  accessRule === "otc"
+                    ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--brand-primary)]"
+                    : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-secondary)] [@media(hover:hover)]:hover:border-[var(--brand-primary)]"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="accessRuleChoice"
+                  value="otc"
+                  checked={accessRule === "otc"}
+                  onChange={() => setAccessRule("otc")}
+                  className="h-4 w-4 accent-[var(--brand-primary)]"
+                />
+                <Boxes className="h-4 w-4 shrink-0" />
+                <span>Over the counter (no Rx)</span>
+              </label>
+              <label
+                className={`flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition ${
+                  accessRule === "rx"
+                    ? "border-[var(--status-warning)] bg-[var(--status-warning-soft)] text-[var(--status-warning)]"
+                    : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-secondary)] [@media(hover:hover)]:hover:border-[var(--status-warning)]"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="accessRuleChoice"
+                  value="rx"
+                  checked={accessRule === "rx"}
+                  onChange={() => setAccessRule("rx")}
+                  className="h-4 w-4 accent-[var(--brand-primary)]"
+                />
+                <FileText className="h-4 w-4 shrink-0" />
+                <span>Prescription required</span>
+              </label>
+            </div>
+            <input type="hidden" name="overTheCounter" value={accessRule === "otc" ? "on" : "off"} />
+            <input type="hidden" name="prescriptionRequired" value={accessRule === "rx" ? "on" : "off"} />
+          </fieldset>
+
+          <div className="grid gap-1 border-t border-[var(--border-subtle)] pt-3 sm:grid-cols-2">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-[var(--text-primary)]">
+              <input type="hidden" name="active" value="off" />
+              <input type="checkbox" name="active" value="on" defaultChecked={defaults?.active ?? true} className="h-4 w-4 rounded accent-[var(--brand-primary)]" />
+              Active (visible in catalog)
+            </label>
+            <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-[var(--text-primary)]">
+              <input type="checkbox" name="requiresRefrigeration" defaultChecked={defaults?.requiresRefrigeration} className="h-4 w-4 rounded accent-[var(--brand-primary)]" />
+              <Snowflake className="h-4 w-4 text-[var(--status-info)]" /> Requires refrigeration
+            </label>
+          </div>
         </div>
       </Section>
 

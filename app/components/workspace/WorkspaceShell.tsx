@@ -123,7 +123,7 @@ export function WorkspaceShell({
       >
       <NavigationProgressProvider>
         <div
-          className="afyvia-workspace-root min-h-screen shell-grid-admin admin-workspace [&_.afyvia-dock-item]:min-h-11 [&_.afyvia-dock-item]:min-w-11 [&_.afyvia-dock-label]:text-sm [&_.afyvia-sheet-link]:min-h-11 [&_.afyvia-sheet-link]:text-sm [&_.afyvia-mobile-sheet-close]:!h-11 [&_.afyvia-mobile-sheet-close]:!w-11 [&_.afyvia-mobile-sheet_button]:min-h-11 [&_.afyvia-mobile-sheet_button]:text-sm [&_.afyvia-mobile-sheet_a]:min-h-11 [&_.afyvia-mobile-sheet_a]:text-sm [&_.afyvia-mobile-sheet_select]:min-h-11 [&_.afyvia-mobile-sheet_select]:text-sm"
+          className="afyvia-workspace-root min-h-screen shell-grid-admin admin-workspace [&_.afyvia-dock-item]:min-h-12 [&_.afyvia-dock-item]:min-w-11 [&_.afyvia-dock-label]:text-[11px] sm:[&_.afyvia-dock-label]:text-xs [&_.afyvia-sheet-link]:min-h-12 [&_.afyvia-sheet-link]:text-sm [&_.afyvia-mobile-sheet-close]:!h-11 [&_.afyvia-mobile-sheet-close]:!w-11 [&_.afyvia-mobile-sheet_button]:min-h-11 [&_.afyvia-mobile-sheet_button]:text-sm [&_.afyvia-mobile-sheet_a]:min-h-11 [&_.afyvia-mobile-sheet_a]:text-sm [&_.afyvia-mobile-sheet_select]:min-h-12 [&_.afyvia-mobile-sheet_select]:text-base"
           data-role={role}
           data-theme={theme.hydrated ? theme.resolved : undefined}
           data-admin-theme={theme.hydrated ? theme.resolved : undefined}
@@ -134,7 +134,7 @@ export function WorkspaceShell({
           {/* Skip link for screen reader accessibility */}
           <a
             href="#workspace-main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-xl focus:bg-teal-700 focus:px-4 focus:py-2 focus:text-white"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-xl focus:bg-[var(--admin-accent)] focus:px-4 focus:py-2 focus:font-semibold focus:text-[var(--admin-btn-fg)]"
           >
             Skip to workspace content
           </a>
@@ -157,10 +157,10 @@ export function WorkspaceShell({
 
           {/* 2. Workspace Content Layout */}
           <div className="flex min-h-0 min-w-0 flex-1 flex-col pb-[calc(var(--afyvia-dock-height)_+_env(safe-area-inset-bottom)_+_1rem)] lg:pb-8">
-            {/* Universal Workspace Header */}
-            <header className="sticky top-0 z-20 flex min-h-16 items-center justify-between gap-2 border-b border-[var(--admin-border)] bg-[var(--admin-panel)]/95 px-4 backdrop-blur sm:gap-3 sm:px-6 lg:px-8">
-              {/* Mobile: keep location context without squeezing full breadcrumbs. */}
-              <div className="flex min-w-0 max-w-[132px] items-center sm:hidden">
+            {/* Universal Workspace Header (solid opaque surface, safe-area aware) */}
+            <header className="sticky top-0 z-20 flex min-h-16 items-center justify-between gap-2 border-b border-[var(--admin-border)] bg-[var(--admin-panel)] px-3 pt-[env(safe-area-inset-top)] sm:gap-3 sm:px-6 lg:px-8">
+              {/* Mobile: full flexible location label so nothing clips prematurely on 320px–430px */}
+              <div className="flex min-w-0 flex-1 items-center sm:hidden">
                 <Link
                   href={workspaceHomeHref}
                   aria-label={
@@ -168,11 +168,18 @@ export function WorkspaceShell({
                       ? `${workspaceLabel} workspace home`
                       : `Back to ${workspaceLabel} workspace home`
                   }
-                  className="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-xl px-2 text-sm font-semibold text-[var(--admin-accent-text)] hover:bg-[var(--admin-hover)]"
+                  title={role === "admin" ? defaultBrand.name : currentDest?.label || workspaceLabel}
+                  className="inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-xl px-2 text-sm font-semibold text-[var(--admin-accent-text)] transition-colors hover:bg-[var(--admin-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--admin-accent)]"
                 >
-                  {!isWorkspaceHome && <ArrowLeft size={18} aria-hidden="true" />}
-                  <span className="truncate" title={defaultBrand.name}>
-                    {role === "admin" ? defaultBrand.name : workspaceLabel}
+                  {!isWorkspaceHome && (
+                    <ArrowLeft size={18} className="shrink-0" aria-hidden="true" />
+                  )}
+                  <span className="truncate">
+                    {isWorkspaceHome
+                      ? role === "admin"
+                        ? defaultBrand.name
+                        : workspaceLabel
+                      : currentDest?.label || workspaceLabel}
                   </span>
                 </Link>
               </div>
@@ -180,13 +187,14 @@ export function WorkspaceShell({
               {/* Tablet/Desktop: full breadcrumb trail. */}
               <nav
                 aria-label="Breadcrumbs"
-                className="hidden min-w-0 items-center gap-2 sm:flex sm:max-w-[180px] lg:max-w-[300px]"
+                className="hidden min-w-0 items-center gap-1.5 sm:flex sm:max-w-[200px] lg:max-w-[320px]"
               >
                 <Link
                   href={workspaceHomeHref}
-                  className="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold uppercase tracking-wider text-[var(--admin-accent-text)] hover:underline"
+                  title={role === "admin" ? defaultBrand.name : workspaceLabel}
+                  className="inline-flex min-h-11 shrink-0 items-center rounded-lg px-1 text-xs font-bold uppercase tracking-wider text-[var(--admin-accent-text)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--admin-accent)]"
                 >
-                  <span className="max-w-[132px] truncate lg:max-w-[180px]" title={defaultBrand.name}>
+                  <span className="max-w-[128px] truncate lg:max-w-[176px]">
                     {role === "admin" ? defaultBrand.name : workspaceLabel}
                   </span>
                 </Link>
@@ -194,10 +202,14 @@ export function WorkspaceShell({
                 {currentGroup && (
                   <>
                     <ChevronRight
-                      size={16}
+                      size={15}
+                      aria-hidden="true"
                       className="shrink-0 text-[var(--admin-text-soft)]"
                     />
-                    <span className="hidden min-w-0 truncate text-sm font-medium text-[var(--admin-text-soft)] lg:inline">
+                    <span
+                      title={currentGroup.label}
+                      className="hidden min-w-0 truncate text-sm font-medium text-[var(--admin-text-muted)] lg:inline"
+                    >
                       {currentGroup.shortLabel}
                     </span>
                   </>
@@ -206,7 +218,8 @@ export function WorkspaceShell({
                 {currentDest && !isWorkspaceHome && (
                   <>
                     <ChevronRight
-                      size={16}
+                      size={15}
+                      aria-hidden="true"
                       className="shrink-0 text-[var(--admin-text-soft)]"
                     />
                     <span
@@ -220,14 +233,14 @@ export function WorkspaceShell({
                 )}
               </nav>
 
-              {/* Mobile = icon trigger; tablet = compact search; desktop = full command bar. */}
-              <div className="mx-auto flex min-w-11 flex-1 justify-center px-0 sm:max-w-[320px] sm:px-2 lg:max-w-xl">
+              {/* Mobile = icon trigger pinned cleanly with right actions; tablet = compact search; desktop = full command bar. */}
+              <div className="flex shrink-0 items-center justify-end sm:mx-auto sm:min-w-11 sm:flex-1 sm:max-w-[320px] sm:justify-center sm:px-2 lg:max-w-xl">
                 <CommandCenter
                   role={role}
                   user={user}
                   currentPath={pathname}
                   placeholder={commandPlaceholder}
-                  triggerClassName="workspace-command-trigger-responsive !h-11 !w-11 !min-h-11 !max-w-11 !justify-center !gap-0 !px-0 [&_.afyvia-command-bar-text]:hidden [&_.afyvia-command-bar-kbd]:hidden sm:!w-full sm:!max-w-[320px] sm:!justify-start sm:!gap-2 sm:!px-3 sm:[&_.afyvia-command-bar-text]:block lg:!max-w-[440px] lg:!gap-2.5 lg:!px-3.5 lg:[&_.afyvia-command-bar-kbd]:flex"
+                  triggerClassName="workspace-command-trigger-responsive !h-11 !w-11 !min-h-11 !max-w-11 !justify-center !gap-0 !px-0 [&_.afyvia-command-bar-text]:hidden [&_.afyvia-command-bar-kbd]:hidden sm:!w-full sm:!max-w-[320px] sm:!justify-start sm:!gap-2 sm:!px-3 sm:[&_.afyvia-command-bar-text]:block lg:!max-w-[440px] lg:!gap-2.5 lg:[&_.afyvia-command-bar-kbd]:flex"
                 />
               </div>
 
@@ -265,7 +278,7 @@ export function WorkspaceShell({
             <main
               id="workspace-main-content"
               tabIndex={-1}
-              className="workspace-main-scroll mx-auto min-h-0 w-full max-w-[1280px] flex-1 overflow-x-hidden overflow-y-auto px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8"
+              className="workspace-main-scroll mx-auto min-h-0 w-full max-w-[1280px] flex-1 overflow-x-clip overflow-y-auto px-3 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8"
             >
               {role === "admin" && (
                 <div className="hidden sm:block [&_a]:min-h-11 [&_a]:text-sm [&_button]:min-h-11 [&_button]:min-w-11 [&_button]:text-sm [&_p]:text-sm [&_span]:text-sm">
@@ -286,9 +299,9 @@ export function WorkspaceShell({
 
               {/* Page Title & Action Bar */}
               {(title || currentDest) && (
-                <div className="mb-5 flex min-w-0 flex-col gap-4 sm:mb-6 sm:flex-row sm:items-start sm:justify-between sm:gap-6 lg:mb-8">
+                <div className="mb-5 flex min-w-0 flex-col gap-3 sm:mb-6 sm:flex-row sm:items-start sm:justify-between sm:gap-6 lg:mb-8">
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-bold uppercase tracking-wider text-[var(--admin-accent-text)]">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[var(--admin-accent-text)]">
                       {currentGroup?.label || "Workspace"}
                     </p>
                     <h1 className="mt-1 break-words text-2xl font-bold tracking-tight text-[var(--admin-text)] sm:text-[1.75rem] lg:text-3xl">
@@ -301,7 +314,7 @@ export function WorkspaceShell({
                     )}
                   </div>
                   {actions && (
-                    <div className="flex w-full min-w-0 shrink-0 flex-col items-stretch gap-2 sm:w-auto sm:max-w-[48%] sm:flex-row sm:flex-wrap sm:items-center sm:justify-end lg:max-w-none [&_a]:min-h-11 [&_a]:max-w-full [&_button]:min-h-11 [&_button]:max-w-full">
+                    <div className="flex w-full min-w-0 shrink-0 flex-col items-stretch gap-2 sm:w-auto sm:max-w-[50%] sm:flex-row sm:flex-wrap sm:items-center sm:justify-end lg:max-w-none [&_a]:min-h-12 [&_a]:max-w-full sm:[&_a]:min-h-11 [&_button]:min-h-12 [&_button]:max-w-full sm:[&_button]:min-h-11">
                       {actions}
                     </div>
                   )}
@@ -408,12 +421,12 @@ function WorkspaceBellButton({
   return (
     <Link
       href={href}
-      className="relative inline-flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--admin-border)] bg-[var(--admin-card)] text-[var(--admin-text-muted)] transition hover:bg-[var(--admin-hover)] hover:text-[var(--admin-text)] lg:h-9 lg:w-9 lg:min-h-9 lg:min-w-9"
+      className="relative inline-flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--admin-border-2)] bg-[var(--admin-card)] text-[var(--admin-text-muted)] transition hover:bg-[var(--admin-hover)] hover:text-[var(--admin-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--admin-accent)] lg:h-9 lg:w-9 lg:min-h-9 lg:min-w-9"
       aria-label={`Notifications${unread ? ` · ${unread} unread` : ""}`}
     >
-      <Bell size={16} />
+      <Bell size={16} aria-hidden="true" />
       {unread > 0 && (
-        <span className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-rose-500 px-1 text-sm font-bold leading-none text-white shadow-sm">
+        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-[var(--admin-panel)] bg-[#be123c] px-1 text-[10px] font-bold leading-none text-white">
           {formatBadgeCount(unread)}
         </span>
       )}
@@ -459,26 +472,26 @@ function WorkspaceHeaderUserMenu({
       }}
     >
       <summary
-        className="flex h-11 min-h-11 items-center gap-2 rounded-xl border border-[var(--admin-border)] bg-[var(--admin-card)] px-2 text-sm font-semibold cursor-pointer select-none list-none lg:h-9 lg:min-h-9"
+        className="flex h-11 min-h-11 items-center gap-2 rounded-xl border border-[var(--admin-border-2)] bg-[var(--admin-card)] px-2 text-sm font-semibold cursor-pointer select-none list-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--admin-accent)] lg:h-9 lg:min-h-9"
         aria-label={`User account options for ${user.fullName || user.email}`}
       >
-        <span className="grid h-6 w-6 place-items-center rounded-lg bg-teal-700 text-sm font-bold text-white">
+        <span className="grid h-6 w-6 place-items-center rounded-lg bg-[var(--admin-accent)] text-xs font-bold text-[var(--admin-btn-fg)]">
           {initials}
         </span>
         <span className="hidden lg:inline max-w-[120px] truncate text-[var(--admin-text)]">
           {user.fullName || user.email}
         </span>
-        <ChevronDown size={13} className="text-[var(--admin-text-soft)]" />
+        <ChevronDown size={14} className="text-[var(--admin-text-soft)]" aria-hidden="true" />
       </summary>
 
-      <div className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-[var(--admin-border-2)] bg-[var(--admin-panel)] p-3 text-sm shadow-2xl">
+      <div className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-[var(--admin-border-2)] bg-[var(--admin-panel)] p-3 text-sm shadow-xl">
         <p className="font-semibold text-[var(--admin-text)] truncate">
           {user.fullName || "User"}
         </p>
-        <p className="mt-0.5 truncate text-sm text-[var(--admin-text-soft)]">
+        <p className="mt-0.5 truncate text-xs text-[var(--admin-text-soft)]">
           {user.email}
         </p>
-        <p className="mt-1 text-sm font-bold uppercase text-[var(--admin-accent-text)]">
+        <p className="mt-1 text-xs font-bold uppercase tracking-wide text-[var(--admin-accent-text)]">
           {user.role} · {brand.name}
         </p>
 
@@ -488,7 +501,7 @@ function WorkspaceHeaderUserMenu({
               href={`/p/${brand.slug}`}
               className="flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 text-[var(--admin-text-muted)] hover:bg-[var(--admin-hover)] hover:text-[var(--admin-text)]"
             >
-              <Store size={14} /> View pharmacy website
+              <Store size={14} aria-hidden="true" /> View pharmacy website
             </Link>
           )}
 
@@ -547,7 +560,7 @@ function WorkspaceHeaderUserMenu({
           <form action={logoutAction} className="pt-1">
             <button
               type="submit"
-              className="min-h-11 w-full rounded-lg px-2 py-2 text-left font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/20"
+              className="min-h-11 w-full rounded-lg px-2 py-2 text-left font-semibold text-[#b42318] hover:bg-[var(--admin-danger-soft)] dark:text-[#fca5a5]"
             >
               Sign out
             </button>
@@ -569,6 +582,9 @@ function WorkspaceUserRailControls({
   theme: { mode: ThemeMode; resolved: "light" | "dark"; cycle: () => void };
   brand: { name: string; slug?: string | null };
 }) {
+  void user;
+  void role;
+  void brand;
   return (
     <div className="flex flex-col items-center gap-2">
       <WorkspaceThemeToggle

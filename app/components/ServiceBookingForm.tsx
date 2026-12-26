@@ -36,9 +36,9 @@ type Props = {
 };
 
 const labelClass =
-  "mb-1.5 flex min-w-0 flex-wrap items-center gap-1.5 text-xs font-semibold text-[var(--foreground)]";
+  "mb-1.5 flex min-w-0 flex-wrap items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]";
 const fieldClass =
-  "w-full min-w-0 rounded-xl border border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--card-elev)] px-3.5 py-3 text-base text-[var(--foreground)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--brand)] focus:bg-[var(--card)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--brand)_28%,transparent)] disabled:cursor-not-allowed disabled:bg-[color-mix(in_srgb,var(--foreground)_7%,var(--card))] disabled:text-[var(--muted)] disabled:opacity-100 sm:text-sm";
+  "w-full min-w-0 min-h-12 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-base text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] md:text-sm";
 
 export function ServiceBookingForm({
   serviceId,
@@ -66,9 +66,6 @@ export function ServiceBookingForm({
     if (state?.error) toast.error(state.error);
   }, [state]);
 
-  // Soft-enable push once so the customer can get booking updates. Browser
-  // capability and Notification.permission are external state, so defer the
-  // synchronization until after paint instead of cascading state in the effect.
   useEffect(() => {
     if (askedRef.current) return;
     askedRef.current = true;
@@ -133,15 +130,15 @@ export function ServiceBookingForm({
     return (
       <div className="min-w-0 space-y-4">
         <div
-          className={`rounded-2xl border bg-[var(--card-elev)] p-4 text-center sm:p-6 ${
+          className={`rounded-2xl border p-5 text-center sm:p-6 ${
             state.requiresPayment
-              ? "border-amber-700/60 dark:border-amber-200/50"
-              : "border-emerald-700/60 dark:border-emerald-200/50"
+              ? "border-[var(--status-warning)] bg-[var(--status-warning-soft)]"
+              : "border-[var(--status-success)] bg-[var(--status-success-soft)]"
           }`}
         >
           <div
-            className={`mx-auto flex h-12 w-12 items-center justify-center rounded-full text-white ${
-              state.requiresPayment ? "bg-amber-700" : "bg-emerald-700"
+            className={`mx-auto flex h-12 w-12 items-center justify-center rounded-full text-[var(--brand-on-primary)] ${
+              state.requiresPayment ? "bg-[var(--status-warning)]" : "bg-[var(--status-success)]"
             }`}
           >
             {state.requiresPayment ? (
@@ -150,33 +147,33 @@ export function ServiceBookingForm({
               <Check className="h-6 w-6" aria-hidden="true" />
             )}
           </div>
-          <h3 className="mt-4 text-lg font-semibold text-[var(--foreground)]">
+          <h3 className="mt-4 text-lg font-semibold text-[var(--text-primary)]">
             {state.requiresPayment ? "Almost there — pay to confirm" : "Booking received"}
           </h3>
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{state.success}</p>
-          <p className="mt-3 break-all font-mono text-sm font-bold text-[var(--brand)]">
+          <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">{state.success}</p>
+          <p className="clinical-num mt-3 break-all text-sm font-bold text-[var(--brand-primary)]">
             Ref: {state.bookingId.slice(0, 8).toUpperCase()}
           </p>
           {state.amount != null && state.amount > 0 && (
-            <p className="mt-1 text-sm font-semibold text-[var(--foreground)]">
-              KES {state.amount.toLocaleString()}
+            <p className="clinical-num mt-1 text-sm font-semibold text-[var(--text-primary)]">
+              KES {state.amount.toLocaleString("en-KE")}
             </p>
           )}
         </div>
 
         {state.requiresPayment && state.orderId && (
-          <div className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--card)] p-4 sm:p-5">
-            <h4 className="flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">
-              <ShieldCheck className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" />
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5">
+            <h4 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+              <ShieldCheck className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" />
               Confirm with M-Pesa
             </h4>
-            <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
+            <p className="mt-1 text-xs leading-5 text-[var(--text-secondary)]">
               Complete payment to confirm your requested visit. Use the same phone you entered on the form.
             </p>
             <div className="mt-3 min-w-0">
               <MpesaPayButton
                 orderId={state.orderId}
-              accessToken={state.accessToken}
+                accessToken={state.accessToken}
                 defaultPhone={state.phone || defaultPhone}
                 guestMode
               />
@@ -185,21 +182,22 @@ export function ServiceBookingForm({
         )}
 
         {!state.requiresPayment && (
-          <p className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--brand-tint)] p-4 text-sm leading-6 text-[var(--muted)]">
-            {state.isPayableAfter ? "Payment is due at your visit. " : "No online payment is required. "}Our team will contact you on{" "}
-            <strong className="break-words text-[var(--foreground)]">{state.phone || defaultPhone}</strong> to finalise timing.
+          <p className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 text-sm leading-6 text-[var(--text-secondary)]">
+            {state.isPayableAfter ? "Payment is due at your visit. " : "No online payment is required. "}
+            Our team will contact you on{" "}
+            <strong className="break-words text-[var(--text-primary)]">{state.phone || defaultPhone}</strong> to finalise timing.
           </p>
         )}
 
         {pushStatus === "on" ? (
-          <p className="flex items-center justify-center gap-1.5 text-xs text-[var(--brand)]">
+          <p className="flex items-center justify-center gap-1.5 text-xs text-[var(--brand-primary)]">
             <Bell className="h-3.5 w-3.5" aria-hidden="true" /> Push updates enabled for this booking
           </p>
         ) : pushStatus !== "unsupported" && pushStatus !== "denied" ? (
           <button
             type="button"
             onClick={enablePush}
-            className="mx-auto flex min-h-10 items-center gap-1.5 text-xs font-semibold text-[var(--brand)] hover:underline"
+            className="mx-auto flex min-h-11 items-center gap-1.5 px-3 text-xs font-semibold text-[var(--brand-primary)] hover:underline"
           >
             <Bell className="h-3.5 w-3.5" aria-hidden="true" /> Enable push updates
           </button>
@@ -208,7 +206,13 @@ export function ServiceBookingForm({
     );
   }
 
-  if (paymentPolicy === "UNAVAILABLE") return <p role="status" className="text-sm leading-6">This service requires online payment, which is currently unavailable. Please contact the pharmacy to arrange your visit.</p>;
+  if (paymentPolicy === "UNAVAILABLE") {
+    return (
+      <p role="status" className="rounded-xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] p-4 text-sm leading-6 text-[var(--text-primary)]">
+        This service requires online payment, which is currently unavailable. Please contact the pharmacy to arrange your visit.
+      </p>
+    );
+  }
 
   return (
     <form action={formAction} className="min-w-0 space-y-4">
@@ -217,7 +221,7 @@ export function ServiceBookingForm({
 
       <div className="min-w-0">
         <label htmlFor={`${fieldPrefix}-name`} className={labelClass}>
-          <User className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden="true" /> Full name *
+          <User className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" /> Full name *
         </label>
         <input
           id={`${fieldPrefix}-name`}
@@ -232,20 +236,21 @@ export function ServiceBookingForm({
 
       <div className="min-w-0">
         <label htmlFor={`${fieldPrefix}-phone`} className={labelClass}>
-          <Phone className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden="true" /> Phone *{" "}
-          <span className="font-normal text-[var(--muted)]">(required for confirmation)</span>
+          <Phone className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" /> Phone *{" "}
+          <span className="text-xs font-normal text-[var(--text-secondary)]">(required for confirmation)</span>
         </label>
         <input
           id={`${fieldPrefix}-phone`}
           name="phone"
           type="tel"
+          inputMode="tel"
           required
           autoComplete="tel"
           defaultValue={defaultPhone}
           placeholder="+254 700 000 000"
           className={fieldClass}
         />
-        <p className="mt-1 text-[11px] leading-4 text-[var(--muted)]">
+        <p className="mt-1.5 text-xs leading-4 text-[var(--text-secondary)]">
           {requiresPayment
             ? "We’ll STK-push M-Pesa to this number to confirm your booking."
             : "We’ll call or WhatsApp this number about your visit."}
@@ -254,8 +259,8 @@ export function ServiceBookingForm({
 
       <div className="min-w-0">
         <label htmlFor={`${fieldPrefix}-email`} className={labelClass}>
-          <Mail className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden="true" /> Email{" "}
-          <span className="font-normal text-[var(--muted)]">(optional)</span>
+          <Mail className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" /> Email{" "}
+          <span className="text-xs font-normal text-[var(--text-secondary)]">(optional)</span>
         </label>
         <input
           id={`${fieldPrefix}-email`}
@@ -268,10 +273,10 @@ export function ServiceBookingForm({
         />
       </div>
 
-      <div className="grid min-w-0 gap-3 sm:grid-cols-2">
+      <div className="grid min-w-0 gap-4 sm:grid-cols-2">
         <div className="min-w-0">
           <label htmlFor={`${fieldPrefix}-date`} className={labelClass}>
-            <Calendar className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden="true" /> Preferred date
+            <Calendar className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" /> Preferred date
           </label>
           <input
             id={`${fieldPrefix}-date`}
@@ -282,7 +287,7 @@ export function ServiceBookingForm({
         </div>
         <div className="min-w-0">
           <label htmlFor={`${fieldPrefix}-time`} className={labelClass}>
-            <Clock className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden="true" /> Preferred time
+            <Clock className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" /> Preferred time
           </label>
           <input
             id={`${fieldPrefix}-time`}
@@ -296,8 +301,8 @@ export function ServiceBookingForm({
 
       <div className="min-w-0">
         <label htmlFor={`${fieldPrefix}-notes`} className={labelClass}>
-          <MessageSquare className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden="true" /> Notes{" "}
-          <span className="font-normal text-[var(--muted)]">(optional)</span>
+          <MessageSquare className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" /> Notes{" "}
+          <span className="text-xs font-normal text-[var(--text-secondary)]">(optional)</span>
         </label>
         <textarea
           id={`${fieldPrefix}-notes`}
@@ -308,11 +313,13 @@ export function ServiceBookingForm({
         />
       </div>
 
-      <div className="rounded-xl border border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--card-elev)] px-3.5 py-3 text-sm text-[var(--muted)]">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 py-3 text-sm text-[var(--text-secondary)]">
         {price != null && price > 0 ? (
           <>
-            <span className="font-semibold text-[var(--foreground)]">KES {price!.toLocaleString()}</span>
-            <span className="ml-1.5 text-xs leading-5">— {requiresPayment ? `payment confirms your ${serviceTitle} booking` : "pay at your visit; the pharmacy will confirm timing"}</span>
+            <span className="clinical-num font-bold text-[var(--text-primary)]">KES {price.toLocaleString("en-KE")}</span>
+            <span className="ml-1.5 text-xs leading-5">
+              — {requiresPayment ? `payment confirms your ${serviceTitle} booking` : "pay at your visit; the pharmacy will confirm timing"}
+            </span>
           </>
         ) : (
           <>No fixed fee listed — book freely and settle any charges in person if needed.</>
@@ -323,9 +330,9 @@ export function ServiceBookingForm({
         <button
           type="button"
           onClick={enablePush}
-          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[color-mix(in_srgb,var(--foreground)_60%,var(--card))] bg-[var(--card-elev)] px-3 py-2.5 text-xs font-semibold text-[var(--brand-deep)] transition hover:border-[var(--brand)] hover:bg-[var(--brand-tint)]"
+          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs font-semibold text-[var(--brand-primary)] transition hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
         >
-          <Bell className="h-3.5 w-3.5" aria-hidden="true" />
+          <Bell className="h-4 w-4" aria-hidden="true" />
           {pushStatus === "requesting"
             ? "Enabling notifications…"
             : pushStatus === "denied"
@@ -334,13 +341,13 @@ export function ServiceBookingForm({
         </button>
       )}
       {pushStatus === "on" && (
-        <p className="flex items-center gap-1.5 text-xs leading-5 text-[var(--brand)]">
+        <p className="flex items-center gap-1.5 text-xs leading-5 text-[var(--brand-primary)]">
           <Bell className="h-3.5 w-3.5" aria-hidden="true" /> Push updates on — we’ll notify you about this booking
         </p>
       )}
 
       {state?.error && (
-        <p className="rounded-xl border border-rose-700/60 bg-rose-500/10 px-3 py-2.5 text-sm leading-5 text-rose-700 dark:border-rose-200/50 dark:text-rose-200" role="alert">
+        <p className="rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm leading-5 text-[var(--text-primary)]" role="alert">
           {state.error}
         </p>
       )}
@@ -348,7 +355,7 @@ export function ServiceBookingForm({
       <button
         type="submit"
         disabled={pending}
-        className="btn-primary flex min-h-12 w-full items-center justify-center gap-2 !py-3 text-sm disabled:cursor-not-allowed disabled:opacity-100 disabled:saturate-50"
+        className="btn-primary min-h-12 w-full"
       >
         {pending ? (
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

@@ -26,7 +26,7 @@ export function Field({
   children,
 }: FieldProps) {
   return (
-    <div className={cn("flex flex-col gap-1.5", className)}>
+    <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
       <label
         htmlFor={htmlFor}
         className="text-xs font-semibold tracking-wide text-[var(--text-secondary)]"
@@ -51,11 +51,11 @@ export function Field({
 }
 
 const CONTROL_BASE = cn(
-  "afyvia-field-control afyvia-focus-ring w-full rounded-[var(--radius-md)]",
-  "border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5",
-  "text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)]",
+  "afyvia-field-control afyvia-focus-ring w-full min-w-0 rounded-[var(--radius-md)]",
+  "border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2.5",
+  "text-base md:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)]",
   "transition-[border-color,box-shadow,background-color] duration-150",
-  "hover:border-[var(--border-strong)] focus:border-[var(--brand-primary)]",
+  "focus:border-[var(--brand-primary)]",
   "disabled:cursor-not-allowed disabled:opacity-55",
 );
 
@@ -69,7 +69,7 @@ export function Input({ invalid, className, ...props }: InputProps) {
       aria-invalid={invalid || undefined}
       className={cn(
         CONTROL_BASE,
-        "min-h-11",
+        "min-h-12 md:min-h-11",
         invalid && "border-[var(--status-danger)] focus:border-[var(--status-danger)]",
         className,
       )}
@@ -88,7 +88,7 @@ export function Select({ invalid, className, children, ...props }: SelectProps) 
       aria-invalid={invalid || undefined}
       className={cn(
         CONTROL_BASE,
-        "min-h-11 cursor-pointer",
+        "min-h-12 md:min-h-11 cursor-pointer",
         invalid && "border-[var(--status-danger)] focus:border-[var(--status-danger)]",
         className,
       )}

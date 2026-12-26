@@ -180,7 +180,7 @@ export default function PortalRefillForm({
             <Store className="h-5 w-5 shrink-0" />
             <div>
               <p className="text-sm font-semibold">Store pickup</p>
-              <p className="text-[10px] text-[#5a6b62]">At any branch</p>
+              <p className="text-xs text-[#5a6b62]">At any branch</p>
             </div>
           </button>
           <button
@@ -195,7 +195,7 @@ export default function PortalRefillForm({
             <Truck className="h-5 w-5 shrink-0" />
             <div>
               <p className="text-sm font-semibold">Home delivery</p>
-              <p className="text-[10px] text-[#5a6b62]">To your address</p>
+              <p className="text-xs text-[#5a6b62]">To your address</p>
             </div>
           </button>
         </div>

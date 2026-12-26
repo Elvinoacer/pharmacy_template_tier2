@@ -220,8 +220,8 @@ export function EmailVerificationStep({
           ) : null}
 
           {/* Secondary Actions: Resend & Change email */}
-          <div className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--card-elev)] p-4">
-            <p className="text-xs font-semibold text-[var(--muted)] mb-3">
+          <div className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+            <p className="mb-3 text-xs font-medium text-[var(--text-secondary)]">
               Didn’t receive the email? Check your spam/junk folder or use the options below:
             </p>
 
@@ -230,12 +230,12 @@ export function EmailVerificationStep({
                 <button
                   type="submit"
                   disabled={cooldown > 0 || resendPending}
-                  className="btn-ghost text-xs inline-flex items-center gap-1.5 min-h-10 px-3.5 rounded-xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] disabled:opacity-100 disabled:cursor-not-allowed"
+                  className="btn-ghost inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-control)] px-3.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {resendPending ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                   ) : (
-                    <Send className="h-3.5 w-3.5" />
+                    <Send className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
                   {cooldown > 0 ? `Resend email in ${cooldown}s` : "Resend verification email"}
                 </button>
@@ -244,32 +244,33 @@ export function EmailVerificationStep({
               <button
                 type="button"
                 onClick={() => setShowChangeEmail(!showChangeEmail)}
-                className="btn-ghost text-xs inline-flex items-center gap-1.5 min-h-10 px-3.5 rounded-xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))]"
+                className="btn-ghost inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-control)] px-3.5 text-xs font-semibold"
               >
-                <Edit2 className="h-3.5 w-3.5" />
+                <Edit2 className="h-3.5 w-3.5" aria-hidden="true" />
                 {showChangeEmail ? "Cancel change" : "Change email address"}
               </button>
             </div>
 
             {showChangeEmail ? (
-              <form action={changeAction} className="mt-4 pt-3 border-t border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))]">
-                <label className="block text-xs font-semibold text-[var(--foreground)] mb-1">
+              <form action={changeAction} className="mt-4 border-t border-[var(--border-subtle)] pt-3">
+                <label htmlFor="onboard-change-email" className="mb-1.5 block text-xs font-semibold text-[var(--text-primary)]">
                   New work email address
                 </label>
-                <div className="flex gap-2">
+                <div className="flex flex-col gap-2 sm:flex-row">
                   <input
+                    id="onboard-change-email"
                     type="email"
                     name="newEmail"
                     value={newEmail}
                     onChange={(e) => setNewEmail(e.target.value)}
                     required
                     placeholder="new-email@pharmacy.co.ke"
-                    className="input-admin flex-1 min-h-10 text-sm"
+                    className="input-admin min-h-12 flex-1 text-base sm:text-sm"
                   />
                   <button
                     type="submit"
                     disabled={changePending || !newEmail.trim()}
-                    className="btn-primary min-h-10 px-4 text-xs font-semibold shrink-0"
+                    className="btn-primary min-h-12 shrink-0 px-4 text-xs font-semibold"
                   >
                     {changePending ? "Updating…" : "Update & send link"}
                   </button>

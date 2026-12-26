@@ -14,29 +14,34 @@ export default async function ResetPasswordPage({
   const token = sp.token || "";
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-transparent px-4 py-10 sm:py-14 afyvia-artwork-surface afyvia-route-surface">
+    <div className="flex min-h-[100dvh] items-center justify-center bg-[var(--bg-canvas)] px-4 py-8 text-[var(--text-primary)] sm:py-12">
       <AuthForm
         action={resetPasswordAction}
         title="Choose a new password"
         subtitle="Your reset link is single-use and expires after two hours."
         submitLabel="Update password"
-        artworkBackdrop
         hiddenFields={{ token }}
         highlights={[
           "Meet every password requirement in real time",
-          "Toggle visibility to avoid typos",
-          "You will sign in again with the new password",
+          "Toggle visibility to avoid typing mistakes",
+          "Sign in again once your new password is saved",
         ]}
         footer={
           <p>
-            <Link href="/login" className="rounded-sm font-semibold text-[var(--brand)] underline-offset-2 hover:text-[var(--brand-deep)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]">
+            <Link
+              href="/login"
+              className="inline-flex min-h-11 items-center rounded-sm px-2 font-semibold text-[var(--brand-primary)] underline-offset-2 hover:text-[var(--brand-primary-hover)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+            >
               Back to sign in
             </Link>
           </p>
         }
       >
         {!token && (
-          <p className="rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800 dark:border-rose-400/60 dark:bg-rose-950/70 dark:text-rose-100">
+          <p
+            role="alert"
+            className="rounded-[var(--radius-md)] border border-[color-mix(in_srgb,var(--status-danger)_35%,transparent)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm font-medium text-[var(--status-danger)]"
+          >
             Missing reset token. Use the link from your email.
           </p>
         )}

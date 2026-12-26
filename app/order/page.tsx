@@ -7,7 +7,7 @@ import { prisma } from "@/app/lib/db";
 import { platform } from "@/app/lib/data";
 import { formatPrice } from "@/app/lib/format";
 import { getSessionUser } from "@/app/lib/auth";
-import { ShoppingBag, ShieldCheck, Clock } from "lucide-react";
+import { ShoppingBag, ShieldCheck, Clock, BadgeCheck } from "lucide-react";
 import ChoosePharmacy from "@/app/components/ChoosePharmacy";
 import { loadStorefront } from "@/app/components/StorefrontGate";
 import { buildPublicInventoryWhere } from "@/app/lib/services/public-medication-visibility";
@@ -101,7 +101,7 @@ export default async function GuestOrderPage({
   }
 
   return (
-    <div className="min-h-screen bg-transparent text-[var(--foreground)]">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <PageHero
         eyebrow="OTC order"
         title="Reserve over-the-counter products"
@@ -110,20 +110,20 @@ export default async function GuestOrderPage({
       />
 
       <section className="px-4 pb-20 sm:px-6">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_0.9fr]">
-          <div className="liquid-glass care-glass rounded-3xl border border-[var(--public-flow-ui-border)] bg-[var(--care-glass)] p-6 shadow-sm backdrop-blur-xl sm:p-8">
+        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_0.85fr]">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-8">
             <div className="mb-6 flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
-                <ShoppingBag className="h-5 w-5" />
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                <ShoppingBag className="h-5 w-5" aria-hidden="true" />
               </span>
-              <div>
+              <div className="min-w-0">
                 <h2
-                  className="text-xl font-semibold text-[var(--foreground)]"
+                  className="text-xl font-semibold text-[var(--text-primary)]"
                   style={{ fontFamily: "var(--font-display), serif" }}
                 >
                   Place a guest order
                 </h2>
-                <p className="mt-1 text-sm text-[var(--muted)]">
+                <p className="mt-1 text-sm text-[var(--text-secondary)]">
                   OTC only — prescription medicines need a portal refill or in-store Rx.
                   {session?.customerId ? (
                     <>
@@ -131,7 +131,7 @@ export default async function GuestOrderPage({
                       You&apos;re signed in — orders also appear in{" "}
                       <Link
                         href={`/portal/orders/new${preselected ? `?medicationId=${preselected.id}` : ""}`}
-                        className="font-semibold text-[var(--brand)] underline"
+                        className="font-semibold text-[var(--brand-primary)] underline underline-offset-2"
                       >
                         your portal
                       </Link>
@@ -143,14 +143,14 @@ export default async function GuestOrderPage({
             </div>
 
             {preselected && (
-              <div className="mt-4 rounded-2xl border border-[var(--brand)] bg-[var(--brand-soft)]/50 p-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--brand)]">
+              <div className="mb-5 rounded-xl border border-[var(--brand-primary)] bg-[var(--brand-soft)] p-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--brand-primary)]">
                   Selected from catalogue
                 </p>
-                <p className="mt-1 font-semibold text-[var(--foreground)]">
+                <p className="mt-1 font-semibold text-[var(--text-primary)]">
                   {preselected.medicationMaster.name}
                 </p>
-                <p className="text-sm font-bold text-[var(--brand)]">
+                <p className="clinical-num mt-0.5 text-sm font-bold text-[var(--brand-primary)]">
                   {formatPrice(Number(preselected.price))}
                 </p>
               </div>
@@ -176,50 +176,63 @@ export default async function GuestOrderPage({
           </div>
 
           <aside className="space-y-5">
-            <div className="liquid-glass care-glass rounded-3xl border border-[var(--public-flow-ui-border)] bg-[var(--care-glass)] p-6 shadow-sm backdrop-blur-xl">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)]">
               <h3
-                className="flex items-center gap-2 text-lg font-semibold text-[var(--foreground)]"
+                className="flex items-center gap-2 text-lg font-semibold text-[var(--text-primary)]"
                 style={{ fontFamily: "var(--font-display), serif" }}
               >
-                <ShieldCheck className="h-5 w-5 text-teal-700 dark:text-teal-400" /> How it works
+                <ShieldCheck className="h-5 w-5 text-[var(--brand-primary)]" aria-hidden="true" /> How it works
               </h3>
-              <ol className="mt-4 space-y-3 text-sm text-[var(--muted)]">
+              <ol className="mt-4 space-y-3 text-sm text-[var(--text-secondary)]">
                 <li className="flex gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-teal-700/60 bg-teal-100 text-xs font-bold text-teal-900 dark:border-teal-300/60 dark:bg-teal-950/50 dark:text-teal-100">
+                  <span className="clinical-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-xs font-bold text-[var(--brand-primary)]">
                     1
                   </span>
-                  Choose an OTC product — we reserve live stock immediately.
+                  <span>Choose an OTC product — we reserve live stock immediately.</span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-800 dark:bg-teal-900/40 dark:text-teal-300">
+                  <span className="clinical-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-xs font-bold text-[var(--brand-primary)]">
                     2
                   </span>
-                  {capability.onlinePaymentsEnabled ? "Pay with M-Pesa on your phone (optional) or settle at collection." : "The pharmacy will confirm payment arrangements for collection or delivery."}
+                  <span>
+                    {capability.onlinePaymentsEnabled
+                      ? "Pay with M-Pesa on your phone (optional) or settle at collection."
+                      : "The pharmacy will confirm payment arrangements for collection or delivery."}
+                  </span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-800 dark:bg-teal-900/40 dark:text-teal-300">
+                  <span className="clinical-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-xs font-bold text-[var(--brand-primary)]">
                     3
                   </span>
-                  Staff dispatch when you pick up or when delivery leaves — no wasted trips.
+                  <span>Staff dispatch when you pick up or when delivery leaves — no wasted trips.</span>
                 </li>
               </ol>
+
+              <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--accent-warm-soft)] p-3.5 text-xs text-[var(--text-primary)]">
+                <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-warm-icon)]" aria-hidden="true" />
+                <span>
+                  <strong className="text-[var(--accent-warm)]">PPB premise verified by Afyvia.</strong>{" "}
+                  Orders are fulfilled directly by licensed pharmacy premises in Kenya.
+                </span>
+              </div>
             </div>
-            <div className="liquid-glass care-glass rounded-3xl border border-[var(--public-flow-ui-border)] bg-[var(--care-glass)] p-6 shadow-sm backdrop-blur-xl">
+
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)]">
               <h3
-                className="flex items-center gap-2 text-lg font-semibold text-[var(--foreground)]"
+                className="flex items-center gap-2 text-lg font-semibold text-[var(--text-primary)]"
                 style={{ fontFamily: "var(--font-display), serif" }}
               >
-                <Clock className="h-5 w-5 text-teal-700 dark:text-teal-400" /> Prefer the full portal?
+                <Clock className="h-5 w-5 text-[var(--brand-primary)]" aria-hidden="true" /> Prefer the full portal?
               </h3>
-              <p className="mt-2 text-sm text-[var(--muted)]">
+              <p className="mt-2 text-sm text-[var(--text-secondary)]">
                 Guest reservations do not require an account. Accounts add refill history, loyalty,
                 and dose reminders.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Link href="/login" className="btn-primary !py-2 text-sm">
+                <Link href="/login" className="btn-primary min-h-11 px-5 text-sm">
                   Sign in
                 </Link>
-                <Link href="/register" className="btn-ghost !py-2 text-sm">
+                <Link href="/register" className="btn-ghost min-h-11 px-5 text-sm">
                   Register
                 </Link>
               </div>

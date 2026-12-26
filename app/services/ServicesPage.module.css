@@ -1,12 +1,9 @@
 .page {
   position: relative;
-  min-height: 100vh;
-  overflow: hidden;
-  color: var(--foreground);
-  background:
-    radial-gradient(circle at 8% 8%, color-mix(in srgb, var(--brand-soft) 72%, transparent), transparent 28rem),
-    radial-gradient(circle at 92% 18%, color-mix(in srgb, var(--accent-soft) 54%, transparent), transparent 24rem),
-    var(--background);
+  min-height: 100dvh;
+  overflow-x: clip;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
 }
 
 .container {
@@ -20,17 +17,7 @@
   padding: 7.1rem 0 3.1rem;
 }
 
-.ambientOrb {
-  position: absolute;
-  z-index: -1;
-  width: 22rem;
-  height: 22rem;
-  border-radius: 999px;
-  filter: blur(64px);
-  pointer-events: none;
-  opacity: 0.4;
-  animation: calmDrift 14s ease-in-out infinite alternate;
-}
+.ambientOrb { display: none; }
 
 .ambientOrbOne {
   left: -10rem;
@@ -50,7 +37,7 @@
   align-items: center;
   gap: 0.45rem;
   margin-bottom: 1.2rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
@@ -79,8 +66,7 @@
   color: var(--brand-deep);
   background: color-mix(in srgb, var(--glass-fill) 90%, transparent);
   box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(14px);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -134,7 +120,7 @@
 
 .primaryCta {
   color: white;
-  background: linear-gradient(135deg, #0d6e5a, #084c3f);
+  background: var(--brand-primary); color: var(--brand-on-primary);
   box-shadow: 0 12px 28px rgba(8, 76, 63, 0.2);
 }
 
@@ -147,7 +133,6 @@
   color: var(--foreground);
   border: 1px solid var(--line-2);
   background: var(--glass-fill);
-  backdrop-filter: blur(12px);
 }
 
 .secondaryCta:hover {
@@ -205,7 +190,7 @@
 .sectionKicker,
 .featuredLabel {
   color: var(--brand);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 850;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -222,7 +207,7 @@
   padding: 0.38rem 0.55rem;
   background: var(--card-elev);
   color: var(--muted);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 .livePill > span {
@@ -242,7 +227,7 @@
   border: 1px solid var(--line);
   border-radius: 1rem;
   padding: 0.8rem;
-  background: color-mix(in srgb, var(--card-elev) 88%, transparent);
+  background: var(--bg-surface);
   transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
 }
 .navigatorStep:hover { transform: translateX(2px); border-color: color-mix(in srgb, var(--brand) 30%, var(--line)); background: var(--card-elev); }
@@ -254,14 +239,14 @@
   border-radius: 0.72rem;
   background: var(--brand-soft);
   color: var(--brand-deep);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 850;
 }
-.navigatorStep strong { display: block; font-size: 0.78rem; }
-.navigatorStep p { margin-top: 0.15rem; color: var(--muted); font-size: 0.68rem; line-height: 1.45; }
+.navigatorStep strong { display: block; font-size: 0.75rem; }
+.navigatorStep p { margin-top: 0.15rem; color: var(--muted); font-size: 0.75rem; line-height: 1.45; }
 
 .quickLinks { position: relative; margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
-.quickLinks > p { color: var(--muted-2); font-size: 0.58rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.quickLinks > p { color: var(--muted-2); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .quickLinks > div { display: grid; gap: 0.4rem; margin-top: 0.5rem; }
 .quickLinks a {
   display: flex;
@@ -293,14 +278,14 @@
 }
 .heroStats > div { min-width: 0; padding: 0.75rem 0.55rem; text-align: center; }
 .heroStats > div + div { border-left: 1px solid var(--line); }
-.heroStats strong { display: block; overflow: hidden; color: var(--foreground); font-size: 0.78rem; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
-.heroStats span { display: block; margin-top: 0.15rem; color: var(--muted-2); font-size: 0.55rem; font-weight: 700; }
+.heroStats strong { display: block; overflow: hidden; color: var(--foreground); font-size: 0.75rem; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
+.heroStats span { display: block; margin-top: 0.15rem; color: var(--muted-2); font-size: 0.75rem; font-weight: 700; }
 
 .catalogueSection { position: relative; padding: 1.2rem 0 4.5rem; scroll-margin-top: 6rem; }
 .sectionHeading { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.35rem; }
 .sectionHeading h2 { margin-top: 0.3rem; font-family: var(--font-display), serif; font-size: clamp(1.8rem, 6vw, 3rem); line-height: 1.05; letter-spacing: -0.04em; }
 .sectionHeading p:not(.sectionKicker) { max-width: 650px; margin-top: 0.65rem; color: var(--muted); font-size: 0.86rem; line-height: 1.65; }
-.sectionSignal { display: inline-flex; width: fit-content; align-items: center; gap: 0.5rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 0.75rem; color: var(--muted); background: var(--glass-fill); font-size: 0.68rem; box-shadow: var(--shadow-sm); }
+.sectionSignal { display: inline-flex; width: fit-content; align-items: center; gap: 0.5rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 0.75rem; color: var(--muted); background: var(--glass-fill); font-size: 0.75rem; box-shadow: var(--shadow-sm); }
 .sectionSignal svg { color: var(--brand); }
 .sectionSignal strong { color: var(--foreground); }
 
@@ -332,25 +317,25 @@
 .cardMedia { position: relative; height: 10rem; overflow: hidden; background: var(--card-elev); }
 .cardImage { object-fit: cover; transform: scale(1.001); transition: transform 650ms cubic-bezier(.2,.8,.2,1), filter 650ms ease; }
 .serviceCard:hover .cardImage { transform: scale(1.035); filter: saturate(1.05); }
-.cardFallback { display: grid; width: 100%; height: 100%; place-items: center; color: var(--brand); background: radial-gradient(circle at 30% 25%, var(--brand-soft), transparent 48%), var(--card-elev); }
+.cardFallback { display: grid; width: 100%; height: 100%; place-items: center; color: var(--brand-primary); background: var(--bg-surface-subtle); }
 .cardMediaShade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.08) 55%, rgba(0,0,0,0.52)); }
 .cardBadges { position: absolute; inset: 0.7rem 0.7rem auto; display: flex; min-width: 0; flex-wrap: wrap; gap: 0.4rem; }
 .bookableBadge,
-.priceBadge { display: inline-flex; min-height: 1.7rem; align-items: center; gap: 0.3rem; border-radius: 999px; padding: 0.32rem 0.58rem; color: white; background: rgba(5, 27, 21, 0.72); box-shadow: 0 4px 14px rgba(0,0,0,0.16); backdrop-filter: blur(10px); font-size: 0.58rem; font-weight: 850; }
-.bookableBadge { background: color-mix(in srgb, #0d6e5a 88%, transparent); }
-.imageAction { position: absolute; right: 0.72rem; bottom: 0.72rem; display: grid; width: 2.15rem; height: 2.15rem; place-items: center; border: 1px solid rgba(255,255,255,0.22); border-radius: 0.8rem; color: white; background: rgba(0,0,0,0.34); backdrop-filter: blur(10px); transition: transform 220ms ease, background-color 220ms ease; }
+.priceBadge { display: inline-flex; min-height: 1.7rem; align-items: center; gap: 0.3rem; border-radius: 999px; padding: 0.32rem 0.58rem; color: white; background: rgba(6, 18, 14, 0.85); box-shadow: 0 4px 14px rgba(0,0,0,0.16); font-size: 0.75rem; font-weight: 850; }
+.bookableBadge { background: var(--brand-primary); color: var(--brand-on-primary); }
+.imageAction { position: absolute; right: 0.72rem; bottom: 0.72rem; display: grid; width: 2.15rem; height: 2.15rem; place-items: center; border: 1px solid rgba(255,255,255,0.22); border-radius: 0.8rem; color: white; background: rgba(0,0,0,0.34); transition: transform 220ms ease, background-color 220ms ease; }
 .serviceCard:hover .imageAction { transform: rotate(5deg) translateY(-1px); background: rgba(13,110,90,0.86); }
 
 .cardContent { display: flex; min-width: 0; flex: 1; flex-direction: column; padding: 1rem; }
 .cardContent h3 { font-family: var(--font-display), serif; font-size: 1.2rem; line-height: 1.15; letter-spacing: -0.025em; color: var(--foreground); }
 .featuredLabel { margin-bottom: 0.35rem; }
-.cardDescription { margin-top: 0.55rem; color: var(--muted); font-size: 0.77rem; line-height: 1.55; }
+.cardDescription { margin-top: 0.55rem; color: var(--muted); font-size: 0.75rem; line-height: 1.55; }
 .cardMeta { display: flex; min-width: 0; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
-.cardMeta span { display: inline-flex; min-width: 0; align-items: center; gap: 0.32rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.52rem; color: var(--muted); background: var(--card-elev); font-size: 0.59rem; font-weight: 700; }
+.cardMeta span { display: inline-flex; min-width: 0; align-items: center; gap: 0.32rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.52rem; color: var(--muted); background: var(--card-elev); font-size: 0.75rem; font-weight: 700; }
 .cardMeta svg { color: var(--brand); }
 .cardFooter { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; margin-top: auto; padding-top: 1rem; }
-.openLabel { color: var(--brand-deep); font-size: 0.72rem; font-weight: 850; }
-.openButton { display: grid; width: 2.35rem; height: 2.35rem; flex-shrink: 0; place-items: center; border-radius: 0.85rem; color: white; background: linear-gradient(135deg, #0d6e5a, #084c3f); box-shadow: 0 7px 18px rgba(8, 76, 63, 0.18); transition: transform 220ms ease, box-shadow 220ms ease; }
+.openLabel { color: var(--brand-deep); font-size: 0.75rem; font-weight: 850; }
+.openButton { display: grid; width: 2.35rem; height: 2.35rem; flex-shrink: 0; place-items: center; border-radius: 0.85rem; color: white; background: var(--brand-primary); color: var(--brand-on-primary); box-shadow: 0 7px 18px rgba(8, 76, 63, 0.18); transition: transform 220ms ease, box-shadow 220ms ease; }
 .serviceCard:hover .openButton { transform: translate(1px, -1px); box-shadow: 0 9px 22px rgba(8, 76, 63, 0.24); }
 .openingDot { width: 0.52rem; height: 0.52rem; border: 2px solid rgba(255,255,255,0.42); border-top-color: white; border-radius: 999px; animation: spin 650ms linear infinite; }
 
@@ -358,12 +343,12 @@
 .guidanceIcon { display: grid; width: 2.6rem; height: 2.6rem; place-items: center; border-radius: 0.9rem; color: var(--brand-deep); background: var(--card); box-shadow: var(--shadow-sm); }
 .guidanceStrip strong { display: block; font-size: 0.82rem; }
 .guidanceStrip p { margin-top: 0.15rem; color: var(--muted); font-size: 0.7rem; line-height: 1.5; }
-.guidanceStrip > a { display: inline-flex; width: fit-content; min-height: 2.55rem; align-items: center; justify-content: center; gap: 0.4rem; border-radius: 0.85rem; padding: 0.55rem 0.8rem; color: white; background: #0d6e5a; font-size: 0.7rem; font-weight: 800; transition: transform 180ms ease, background-color 180ms ease; }
-.guidanceStrip > a:hover { transform: translateY(-1px); background: #084c3f; }
+.guidanceStrip > a { display: inline-flex; width: fit-content; min-height: 2.55rem; align-items: center; justify-content: center; gap: 0.4rem; border-radius: 0.85rem; padding: 0.55rem 0.8rem; color: white; background: var(--brand-primary); color: var(--brand-on-primary); font-size: 0.7rem; font-weight: 800; transition: transform 180ms ease, background-color 180ms ease; }
+.guidanceStrip > a:hover { transform: translateY(-1px); background: var(--brand-primary-hover); }
 
 .emptyState { display: flex; min-height: 20rem; align-items: center; justify-content: center; flex-direction: column; border: 1px dashed var(--line-2); border-radius: 1.6rem; padding: 2rem 1rem; text-align: center; background: var(--glass-fill); }
 .emptyIcon { display: grid; width: 3.4rem; height: 3.4rem; place-items: center; border-radius: 1.1rem; color: var(--brand); background: var(--brand-soft); }
-.emptyTitle { margin-top: 0.9rem; color: var(--foreground) !important; font-size: 1rem !important; font-weight: 800; }
+.emptyTitle { margin-top: 0.9rem; color: var(--text-primary); font-size: 1rem; font-weight: 800; }
 .emptyState > p:not(.emptyTitle) { max-width: 28rem; margin: 0.35rem auto 1rem; color: var(--muted); font-size: 0.8rem; line-height: 1.6; }
 
 .loadingPage { min-height: 100vh; padding: 7rem 1rem 4rem; background: var(--background); }

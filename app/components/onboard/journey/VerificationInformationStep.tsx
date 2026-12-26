@@ -19,8 +19,6 @@ import {
   Sparkles,
   UploadCloud,
   UserRound,
-  Volume2,
-  VolumeX,
   Zap,
 } from "lucide-react";
 import {
@@ -156,12 +154,6 @@ export function VerificationInformationStep({
     profile?.businessRegistrationNumber || "",
   );
   const [kraPin, setKraPin] = useState(pharmacy?.kraPin || "");
-  const [soundActive, setSoundActive] = useState(() => cinematicAudio.getActive());
-
-  function toggleSound() {
-    const next = cinematicAudio.toggle();
-    setSoundActive(next);
-  }
 
   const hasAtLeastOneDoc = Boolean(licenseDocumentUrl || businessDocumentUrl);
   const [subStep, setSubStep] = useState<1 | 2 | 3>(hasAtLeastOneDoc ? 2 : 1);
@@ -235,26 +227,15 @@ export function VerificationInformationStep({
   return (
     <div className={`${styles.form} ${polish.wizardShell}`} aria-busy={pending}>
       <div className={polish.topline}>
-        <div className="flex items-center gap-2">
-          <span className={polish.stepPill}>Step 4 · Verification Information</span>
-          <button
-            type="button"
-            onClick={toggleSound}
-            className={`${polish.soundToggleBtn} ${soundActive ? polish.soundToggleBtnActive : ""}`}
-            title="Toggle 3D cinema sound feedback"
-          >
-            {soundActive ? <Volume2 size={12} /> : <VolumeX size={12} />}
-            <span>{soundActive ? "Sound On" : "Muted"}</span>
-          </button>
-        </div>
+        <span className={polish.stepPill}>Step 3 of 5 · Verification Evidence</span>
         <span className={hasAtLeastOneDoc ? polish.savedPill : polish.securePill}>
           {hasAtLeastOneDoc ? (
             <>
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" aria-hidden /> Document on file
+              <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-success)]" aria-hidden="true" /> Document on file
             </>
           ) : (
             <>
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden /> 1 Document upload required
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> 1 document recommended
             </>
           )}
         </span>

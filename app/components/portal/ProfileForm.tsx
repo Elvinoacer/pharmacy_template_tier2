@@ -139,8 +139,8 @@ export default function ProfileForm({
         <Field label="Address line 2" name="addressLine2" defaultValue={profile.addressLine2} placeholder="Apt, suite, etc." />
         <div className="grid min-w-0 gap-4 sm:grid-cols-3">
           <Field label="City" name="city" defaultValue={profile.city} placeholder="Nairobi" />
-          <Field label="State / County" name="state" defaultValue={profile.state} placeholder="TX" />
-          <Field label="ZIP / Postal" name="zip" defaultValue={profile.zip} placeholder="78701" />
+          <Field label="County" name="state" defaultValue={profile.state} placeholder="Nairobi County" />
+          <Field label="Postal code" name="zip" defaultValue={profile.zip} placeholder="00100" />
         </div>
       </Section>
 
@@ -148,7 +148,7 @@ export default function ProfileForm({
         <div className="grid min-w-0 gap-4 sm:grid-cols-2">
           <label className="block min-w-0">
             <span className="label-premium">Preferred channel</span>
-            <select name="preferredCommunication" defaultValue={profile.preferredCommunication} className="input-premium min-h-11 w-full min-w-0">
+            <select name="preferredCommunication" defaultValue={profile.preferredCommunication} className="input-premium min-h-12 w-full min-w-0 md:min-h-11">
               <option value="email">Email</option>
               <option value="sms">SMS</option>
               <option value="whatsapp">WhatsApp</option>
@@ -161,14 +161,13 @@ export default function ProfileForm({
 
       <Section title="Emergency contact" description="Who we should reach if we can't reach you">
         <div className="grid min-w-0 gap-4 sm:grid-cols-2">
-          <Field label="Contact name" name="emergencyContactName" defaultValue={profile.emergencyContactName} placeholder="Maria Alvarez" />
-          <Field label="Contact phone" name="emergencyContactPhone" type="tel" defaultValue={profile.emergencyContactPhone} placeholder="+1 (555) 555-5555" />
+          <Field label="Contact name" name="emergencyContactName" defaultValue={profile.emergencyContactName} placeholder="e.g. Jane Wanjiku" />
+          <Field label="Contact phone" name="emergencyContactPhone" type="tel" defaultValue={profile.emergencyContactPhone} placeholder="+254 712 345 678" />
         </div>
       </Section>
 
-      <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
-        <button type="reset" className="btn-ghost min-h-11 w-full sm:w-auto">Reset</button>
-        <button type="submit" disabled={pending} className="btn-primary min-h-11 w-full disabled:opacity-60 sm:w-auto">
+      <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:items-center sm:justify-end">
+        <button type="submit" disabled={pending} className="btn-primary min-h-12 w-full disabled:opacity-60 sm:min-h-11 sm:w-auto">
           {pending ? (
             <>
               <span className="typing-dot" /> Saving…

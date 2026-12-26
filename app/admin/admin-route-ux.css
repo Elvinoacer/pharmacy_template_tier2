@@ -30,58 +30,39 @@
 
 /* Theme bridge for status utilities that were authored with light-mode text. */
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-emerald-700"] {
-  color: #6ee7b7;
+  color: #86efac;
 }
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-blue-700"] {
-  color: #93c5fd;
+  color: #bfdbfe;
 }
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-amber-700"],
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-amber-800"],
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-amber-900"] {
-  color: #fcd34d;
+  color: #fde68a;
 }
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-rose-600"],
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-rose-700"],
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-rose-800"] {
-  color: #fda4af;
+  color: #fecaca;
 }
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-slate-600"],
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class*="text-slate-700"] {
-  color: #cbd5e1;
+  color: var(--text-secondary, #b3c2bc);
 }
 html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] [class~="bg-white/80"] {
-  background: color-mix(in srgb, var(--admin-card) 88%, transparent);
+  background: var(--bg-surface, #121a18);
   border-color: var(--admin-border);
 }
 
-/* Subtle depth without making operational screens feel animated. */
+/* Subtle hover border feedback on desktop pointer devices; zero entrance stagger on operational queues. */
 @media (min-width: 768px) and (hover: hover) {
   .admin-route-ux[data-admin-ux-page] .admin-page-body :is(.admin-card, .admin-stat, li.rounded-xl, li.rounded-2xl) {
-    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    transition: border-color var(--dur-fast, 160ms) var(--ease-out-ui, ease-out);
   }
 
   .admin-route-ux[data-admin-ux-page] .admin-page-body :is(.admin-card, .admin-stat, li.rounded-xl, li.rounded-2xl):hover {
     border-color: var(--admin-border-2);
-    box-shadow: 0 10px 28px rgba(15, 35, 29, 0.08);
   }
-
-  html[data-theme="dark"] .admin-route-ux[data-admin-ux-page] .admin-page-body :is(.admin-card, .admin-stat, li.rounded-xl, li.rounded-2xl):hover {
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.26);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .admin-route-ux[data-admin-ux-page] .admin-page-body > * {
-    animation: admin-route-ux-enter 220ms cubic-bezier(.2, .8, .2, 1) both;
-  }
-
-  .admin-route-ux[data-admin-ux-page] .admin-page-body > *:nth-child(2) { animation-delay: 24ms; }
-  .admin-route-ux[data-admin-ux-page] .admin-page-body > *:nth-child(3) { animation-delay: 42ms; }
-}
-
-@keyframes admin-route-ux-enter {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ───────────────────────────── Shared tablet/mobile shell ───────────────────────────── */

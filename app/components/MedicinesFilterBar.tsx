@@ -49,23 +49,28 @@ export default function MedicinesFilterBar({
   }
 
   return (
-    <form className="flex flex-wrap items-center gap-2" action={medicinesHref} method="GET">
+    <form className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center" action={medicinesHref} method="GET">
       {Object.entries(preserveParams || {}).map(([key, value]) =>
         value ? <input key={key} type="hidden" name={key} value={value} /> : null,
       )}
-      <div className="relative min-w-[200px] flex-1">
+      <div className="relative min-w-0 flex-1 sm:min-w-[200px]">
         <input
           name="q"
+          type="search"
+          inputMode="search"
+          enterKeyHint="search"
           defaultValue={q || ""}
           placeholder="Search medicine, generic or brand…"
-          className="min-h-11 w-full rounded-full border border-[var(--line-2)] bg-[var(--card)] px-4 text-sm text-[var(--foreground)] shadow-sm outline-none transition placeholder:text-[var(--muted-2)] focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-soft)]"
+          aria-label="Search medicines"
+          className="min-h-12 w-full rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-base text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] md:min-h-11 md:text-sm"
         />
       </div>
       <select
         name="category"
+        aria-label="Filter by category"
         defaultValue={category || "all"}
         onChange={(e) => onCategoryChange(e.target.value)}
-        className="min-h-11 rounded-full border border-[var(--line-2)] bg-[var(--card)] py-2.5 pl-4 pr-8 text-sm capitalize text-[var(--foreground)] outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-soft)]"
+        className="min-h-12 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] py-2.5 pl-4 pr-8 text-base capitalize text-[var(--text-primary)] outline-none transition focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] md:min-h-11 md:text-sm"
       >
         <option value="all">All categories</option>
         {options.map((c) => (
@@ -76,7 +81,7 @@ export default function MedicinesFilterBar({
       </select>
       <button
         type="submit"
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--brand)] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:brightness-95 active:scale-[0.98]"
+        className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--brand-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] active:scale-[0.98] md:min-h-11"
       >
         Search
       </button>

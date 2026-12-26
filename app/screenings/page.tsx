@@ -3,8 +3,6 @@ import PageHero from "../components/PageHero";
 import CtaBanner from "../components/CtaBanner";
 import { HealthScreeningHub } from "../components/screening/HealthScreeningHub";
 import { platform } from "../lib/data";
-import ChoosePharmacy from "@/app/components/ChoosePharmacy";
-import { loadStorefront } from "@/app/components/StorefrontGate";
 
 export const metadata: Metadata = {
   title: "Health Screenings & Vitals",
@@ -16,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 export default async function HealthScreeningsPage() {
   return (
-    <div className="min-h-screen bg-transparent text-[var(--foreground)]">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <PageHero
         eyebrow="Clinical Care & Prevention"
         title="Health Screenings & Point-of-Care Testing"
@@ -27,7 +25,7 @@ export default async function HealthScreeningsPage() {
         ]}
       />
 
-      <section className="px-3 pb-14 sm:px-6 sm:pb-16">
+      <section className="px-4 pb-16 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <HealthScreeningHub />
         </div>

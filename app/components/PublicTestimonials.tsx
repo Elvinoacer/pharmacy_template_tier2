@@ -5,9 +5,6 @@ import { formatDateTime } from "@/app/lib/time";
 /**
  * Public testimonials — pulls feedback where staff have marked `isPublic=true`
  * AND responded. Renders up to 6 most recent on the public site.
- *
- * This is the "Appears on public" checkbox working end-to-end: staff check it
- * in /admin/feedback, the feedback is then shown here.
  */
 export async function PublicTestimonials({ limit = 6 }: { limit?: number }) {
   let items: Array<{
@@ -31,25 +28,26 @@ export async function PublicTestimonials({ limit = 6 }: { limit?: number }) {
       take: limit,
     });
   } catch {
-    // DB might not be migrated yet — render nothing rather than crash.
     return null;
   }
 
   if (items.length === 0) return null;
 
   return (
-    <section className="px-4 py-16 sm:px-6">
+    <section className="px-4 py-12 sm:px-6 md:py-16">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-8 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-700">Testimonials</p>
+        <div className="mb-8 max-w-xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+            Patient feedback
+          </p>
           <h2
-            className="mt-2 text-2xl font-semibold text-[#0c1a14] sm:text-3xl"
-            style={{ fontFamily: "var(--font-display), serif" }}
+            className="mt-2 text-[clamp(1.5rem,3vw,2.1rem)] font-semibold leading-tight text-[var(--text-primary)]"
+            style={{ fontFamily: "var(--font-display), Georgia, serif" }}
           >
             What our customers say
           </h2>
-          <p className="mt-2 text-sm text-[#5a6b62]">
-            Real feedback from real customers, shared with their permission.
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+            Real feedback from patients, shared with their permission.
           </p>
         </div>
 
@@ -57,33 +55,47 @@ export async function PublicTestimonials({ limit = 6 }: { limit?: number }) {
           {items.map((f) => (
             <figure
               key={f.id}
-              className="flex flex-col gap-3 rounded-2xl border border-[#e3ebe6] bg-white p-5 shadow-sm transition hover:shadow-md"
+              className="flex min-w-0 flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)]"
             >
-              {f.rating && (
-                <div className="flex items-center gap-0.5">
+              {f.rating != null && f.rating > 0 && (
+                <div
+                  className="flex items-center gap-0.5"
+                  aria-label={`Rated ${f.rating} out of 5`}
+                >
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={i}
-                      className={`h-3.5 w-3.5 ${i < f.rating! ? "fill-amber-400 text-amber-500" : "text-slate-300"}`}
+                      className={`h-4 w-4 ${
+                        i < f.rating!
+                          ? "fill-[var(--accent-warm-icon)] text-[var(--accent-warm-icon)]"
+                          : "text-[var(--border-strong)]"
+                      }`}
+                      aria-hidden="true"
                     />
                   ))}
                 </div>
               )}
               {f.title && (
-                <p className="text-sm font-semibold text-[#0c1a14]">{f.title}</p>
+                <p className="text-sm font-semibold text-[var(--text-primary)]">
+                  {f.title}
+                </p>
               )}
-              <blockquote className="flex-1 text-sm leading-relaxed text-[#5a6b62]">
+              <blockquote className="flex-1 text-sm leading-relaxed text-[var(--text-secondary)]">
                 &ldquo;{f.body}&rdquo;
               </blockquote>
               {f.staffResponse && (
-                <div className="rounded-xl bg-[#f0faf6] px-3 py-2 text-xs text-[#084c3f]">
+                <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--brand-soft)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--brand-primary)]">
                   <p className="font-semibold">Pharmacy response:</p>
-                  <p className="mt-0.5 line-clamp-3">{f.staffResponse}</p>
+                  <p className="mt-0.5 line-clamp-3 text-[var(--text-primary)]">
+                    {f.staffResponse}
+                  </p>
                 </div>
               )}
-              <figcaption className="flex items-center justify-between text-xs text-[#8a9a92]">
-                <span className="font-medium text-[#0c1a14]">{f.name || "Anonymous"}</span>
-                <time>{formatDateTime(f.createdAt)}</time>
+              <figcaption className="flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--text-tertiary)]">
+                <span className="truncate font-semibold text-[var(--text-primary)]">
+                  {f.name || "Anonymous"}
+                </span>
+                <time className="shrink-0">{formatDateTime(f.createdAt)}</time>
               </figcaption>
             </figure>
           ))}

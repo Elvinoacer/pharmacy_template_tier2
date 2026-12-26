@@ -3,12 +3,11 @@
 import { useActionState, useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Building2, CheckCircle2, Sparkles, UserRound, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, Building2, CheckCircle2, UserRound } from "lucide-react";
 import { createPharmacyDraftAction, type OnboardState } from "@/app/actions/onboard";
 import { slugifyPharmacyName } from "@/app/lib/slug";
 import PasswordField from "@/app/components/PasswordField";
 import type { PharmacyOnboardingSnapshot } from "@/app/lib/services/pharmacy-onboarding-journey";
-import { cinematicAudio } from "@/app/components/onboard/cinema/CinematicAudio";
 import styles from "@/app/components/onboard/OnboardSurface.module.css";
 import polish from "@/app/components/onboard/OnboardFormPolish.module.css";
 
@@ -83,17 +82,10 @@ export function AccountStep({ snapshot }: { snapshot: PharmacyOnboardingSnapshot
   }, [state.pharmacyId, state.success, router]);
 
   const [customizingSlug, setCustomizingSlug] = useState(false);
-  const [soundActive, setSoundActive] = useState(() => cinematicAudio.getActive());
-
-  function toggleSound() {
-    const next = cinematicAudio.toggle();
-    setSoundActive(next);
-  }
 
   const SUFFIX_CHIPS = ["Pharmacy", "Chemist", "Healthcare", "Pharmaceuticals", "Clinic Chemist"];
 
   function handleSuffixClick(suffix: string) {
-    cinematicAudio.playClick();
     if (!name.trim()) {
       setName(suffix);
       if (!existingPharmacy) setSlug(slugifyPharmacyName(suffix));
@@ -104,63 +96,25 @@ export function AccountStep({ snapshot }: { snapshot: PharmacyOnboardingSnapshot
     }
   }
 
-  // Dynamic encouragement calculation
-  const hasOwner = Boolean(user);
-  const nameFilled = Boolean(name.trim());
-  const percentDone = hasOwner ? (nameFilled ? 100 : 50) : (nameFilled ? 75 : 25);
-
-  let encouragement = "👋 Welcome to Afyvia! Let's get your pharmacy onto Kenya's trusted network.";
-  if (hasOwner && !nameFilled) {
-    encouragement = "✨ Signed in as owner! Now give your pharmacy its trading name.";
-  } else if (nameFilled) {
-    encouragement = `🚀 "${name}" is looking sharp! Live 3D simulation updated.`;
-  }
-
   return (
     <div className={`${styles.form} ${polish.wizardShell}`} aria-busy={pending}>
       <div className={polish.topline}>
-        <div className="flex items-center gap-2">
-          <span className={polish.stepPill}>Step 1 · Account & Pharmacy</span>
-          <button
-            type="button"
-            onClick={toggleSound}
-            className={`${polish.soundToggleBtn} ${soundActive ? polish.soundToggleBtnActive : ""}`}
-            title="Toggle 3D cinema sound feedback"
-          >
-            {soundActive ? <Volume2 size={12} /> : <VolumeX size={12} />}
-            <span>{soundActive ? "Sound On" : "Muted"}</span>
-          </button>
-        </div>
+        <span className={polish.stepPill}>Step 1 of 5 · Account &amp; Pharmacy</span>
         {existingPharmacy ? (
           <span className={polish.savedPill}>
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Draft started
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> Draft started
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-            <Sparkles className="h-3.5 w-3.5 text-emerald-500" /> Fast-Track Setup
-          </span>
+          <span className={polish.savedPill}>Takes about 2 minutes</span>
         )}
       </div>
 
       <header className={`${styles.formHead} ${polish.heading}`}>
-        <h2>Start your pharmacy journey</h2>
+        <h2>Create your pharmacy account</h2>
         <p>
-          Register your owner credentials and choose your pharmacy storefront name.
+          Register your owner login and enter the trading name patients know you by.
         </p>
       </header>
-
-      {/* Energetic Milestone Encouragement Banner */}
-      <div className={polish.energeticBanner} role="status">
-        <span className={polish.energeticIcon}>
-          <Sparkles className="h-4 w-4" aria-hidden />
-        </span>
-        <div className="flex-1 min-w-0 flex items-center justify-between gap-2">
-          <span className={polish.energeticText}>{encouragement}</span>
-          <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
-            {percentDone}% ready
-          </span>
-        </div>
-      </div>
 
       {state.error ? (
         <p className={`${styles.alert} ${styles.alertError} mb-4`} role="alert">
@@ -252,8 +206,8 @@ export function AccountStep({ snapshot }: { snapshot: PharmacyOnboardingSnapshot
             </Field>
 
             {/* Quick Suffix Chip Selectors */}
-            <div className="mt-2">
-              <span className="text-[11px] font-semibold text-[var(--muted)]">Quick add suffix:</span>
+            <div className="mt-3">
+              <span className="text-xs font-semibold text-[var(--text-secondary)]">Quick add suffix:</span>
               <div className={polish.chipGroup}>
                 {SUFFIX_CHIPS.map((suffix) => (
                   <button
@@ -269,20 +223,17 @@ export function AccountStep({ snapshot }: { snapshot: PharmacyOnboardingSnapshot
             </div>
 
             {/* Live Slug Preview & Customization */}
-            <div className="mt-4 p-3 rounded-xl bg-[var(--card)] border border-[color-mix(in_srgb,var(--foreground)_15%,var(--card-elev))] flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
-                <span className="text-xs font-mono text-[var(--muted)]">afyvia.com/p/</span>
-                <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 truncate">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--status-success)]" aria-hidden="true" />
+                <span className="font-mono text-xs text-[var(--text-secondary)]">/p/</span>
+                <span className="truncate font-mono text-xs font-bold text-[var(--brand-primary)]">
                   {slug || liveSlug || "your-pharmacy"}
                 </span>
               </div>
               <button
                 type="button"
-                onClick={() => {
-                  cinematicAudio.playClick();
-                  setCustomizingSlug(!customizingSlug);
-                }}
+                onClick={() => setCustomizingSlug(!customizingSlug)}
                 className={polish.prefillBtn}
               >
                 {customizingSlug ? "Hide custom URL" : "Customize URL"}

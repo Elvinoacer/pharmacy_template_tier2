@@ -3,26 +3,24 @@
 import { useActionState, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   ArrowRight,
+  Building2,
   Check,
   CheckCircle2,
   Eye,
   EyeOff,
-  Leaf,
   Lock,
   LogIn,
   Mail,
   Phone,
   ShieldCheck,
-  Sparkles,
   User,
   UserPlus,
-  Users,
-  Zap,
 } from "lucide-react";
 import type { AuthActionState } from "@/app/actions/auth";
 import { platform } from "@/app/lib/data";
-import { evaluatePassword, PASSWORD_RULES } from "@/app/lib/password";
+import { evaluatePassword } from "@/app/lib/password";
 import styles from "./UnifiedAuthSurface.module.css";
 
 export type AuthMode = "login" | "register";
@@ -37,70 +35,18 @@ type Props = {
   showDemoCredentials?: boolean;
 };
 
-/**
- * 3D-styled medical cross logo with emerald/lime sheen.
- */
-function MedicalCrossMark() {
+function BrandCrossIcon({ size = 20 }: { size?: number }) {
   return (
-    <span
-      aria-hidden
-      className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-lime-400/15 ring-1 ring-lime-300/35 shadow-[0_0_20px_rgba(163,230,53,0.25)]"
-    >
-      <span className="absolute h-[25px] w-[9px] rounded-[4px] bg-gradient-to-b from-lime-200 via-lime-400 to-lime-600 shadow-[0_0_18px_rgba(163,230,53,0.35)]" />
-      <span className="absolute h-[9px] w-[25px] rounded-[4px] bg-gradient-to-r from-lime-200 via-lime-400 to-lime-600 shadow-[0_0_18px_rgba(163,230,53,0.35)]" />
-    </span>
-  );
-}
-
-function Brand() {
-  return (
-    <Link href="/" className="inline-flex items-center gap-3.5 group">
-      <MedicalCrossMark />
-      <span className="leading-none">
-        <span
-          className="block text-[19px] font-semibold tracking-[-0.02em] text-white sm:text-[21px] transition-colors group-hover:text-lime-200"
-          style={{ fontFamily: "var(--font-display), Georgia, serif" }}
-        >
-          {platform.name}
-        </span>
-        <span className="mt-1.5 block text-[9px] font-semibold uppercase tracking-[0.22em] text-white/65 sm:text-[10px]">
-          Care. Connect. Convenience.
-        </span>
-      </span>
-    </Link>
-  );
-}
-
-/**
- * Glowing 3D Botanical Cross Plaque
- * Recreates the floating emerald glass plaque with sculpted leaf
- * seen above the moss pedestal in the official design mockup.
- */
-function BotanicalCrossPlaque() {
-  return (
-    <div className={styles.plaqueWrapper} aria-hidden="true">
-      <div className={styles.glowingCrossPlaque}>
-        <div className={styles.plaqueInnerGlow} />
-        {/* Glowing glass cross with inner leaf */}
-        <div className="relative flex h-20 w-20 items-center justify-center">
-          {/* Vertical beam */}
-          <span className="absolute h-16 w-5 rounded-md bg-gradient-to-b from-lime-200 via-lime-400/80 to-emerald-600/90 shadow-[0_0_24px_rgba(163,230,53,0.55)]" />
-          {/* Horizontal beam */}
-          <span className="absolute h-5 w-16 rounded-md bg-gradient-to-r from-lime-200 via-lime-400/80 to-emerald-600/90 shadow-[0_0_24px_rgba(163,230,53,0.55)]" />
-          {/* Center sculpted leaf */}
-          <Leaf
-            className="relative z-10 h-6 w-6 text-white drop-shadow-[0_2px_8px_rgba(20,83,45,0.8)]"
-            strokeWidth={2.4}
-          />
-        </div>
-      </div>
-    </div>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="9.5" y="3.5" width="5" height="17" rx="1.8" fill="currentColor" />
+      <rect x="3.5" y="9.5" width="17" height="5" rx="1.8" fill="currentColor" />
+    </svg>
   );
 }
 
 function GoogleMark() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
         fill="#4285F4"
@@ -121,6 +67,42 @@ function GoogleMark() {
   );
 }
 
+const LOGIN_BENEFITS = [
+  {
+    title: "PPB-licensed pharmacies",
+    desc: "Every partner pharmacy is verified against Kenya’s Pharmacy and Poisons Board register before listing.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "One account for every role",
+    desc: "Patients, caregivers, and pharmacy staff go straight to the workspace built for their tasks.",
+    icon: Building2,
+  },
+  {
+    title: "Protected health privacy",
+    desc: "Prescriptions and messages stay encrypted in line with Kenya’s Data Protection Act, 2019.",
+    icon: Lock,
+  },
+];
+
+const REGISTER_BENEFITS = [
+  {
+    title: "Compare real local stock",
+    desc: "Check KES prices, upload prescriptions, and arrange pickup or delivery across verified chemists.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Refills & family care",
+    desc: "Save repeat medications, coordinate caregiver reminders, and message pharmacists directly.",
+    icon: User,
+  },
+  {
+    title: "Private by default",
+    desc: "You control which licensed pharmacy receives your prescription and contact details.",
+    icon: Lock,
+  },
+];
+
 export default function UnifiedAuthSurface({
   initialMode = "login",
   next = "",
@@ -131,22 +113,18 @@ export default function UnifiedAuthSurface({
   showDemoCredentials = false,
 }: Props) {
   const [mode, setMode] = useState<AuthMode>(initialMode);
-  const [direction, setDirection] = useState<"forward" | "backward">("forward");
 
-  // Unique IDs for accessibility
   const tabLoginId = useId();
   const tabRegisterId = useId();
   const panelLoginId = useId();
   const panelRegisterId = useId();
 
-  // CSRF token bootstrap
   const [csrfToken, setCsrfToken] = useState("");
   const [csrfError, setCsrfError] = useState<string | null>(null);
 
-  // Shared form inputs (preserved across mode switches)
   const [email, setEmail] = useState("");
 
-  // Sign In specific state
+  // Sign in state
   const [loginPassword, setLoginPassword] = useState("");
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [loginState, runLoginAction, loginPending] = useActionState(
@@ -154,7 +132,7 @@ export default function UnifiedAuthSurface({
     {} as AuthActionState,
   );
 
-  // Create Account specific state
+  // Create account state
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [phone, setPhone] = useState("");
@@ -168,14 +146,11 @@ export default function UnifiedAuthSurface({
     {} as AuthActionState,
   );
 
-  // Demo credentials panel toggle
   const [showDemoDrawer, setShowDemoDrawer] = useState(false);
 
-  // Touch Swipe Gesture State for Mobile
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
 
-  // Password calculations for registration
   const pwCheck = useMemo(() => evaluatePassword(registerPassword), [registerPassword]);
   const confirmMismatch =
     registerConfirm.length > 0 && registerPassword.length > 0 && registerPassword !== registerConfirm;
@@ -185,7 +160,6 @@ export default function UnifiedAuthSurface({
     Boolean(csrfToken) && !registerPending && agreed && pwCheck.ok && !confirmMismatch;
   const canSubmitLogin = Boolean(csrfToken) && !loginPending;
 
-  // Bootstrap CSRF token on mount
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -213,63 +187,26 @@ export default function UnifiedAuthSurface({
     };
   }, []);
 
-  // Listen for browser Back/Forward navigation
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname;
-      if (path.includes("/register")) {
-        setDirection("forward");
-        setMode("register");
-      } else if (path.includes("/login")) {
-        setDirection("backward");
-        setMode("login");
-      }
+      if (path.includes("/register")) setMode("register");
+      else if (path.includes("/login")) setMode("login");
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  // Unified Mode Switcher with Directional Navigation & URL Sync
   const switchMode = useCallback(
     (newMode: AuthMode) => {
       if (newMode === mode) return;
-
-      const nextDirection = newMode === "register" ? "forward" : "backward";
-      setDirection(nextDirection);
-
-      const updateDOM = () => {
-        setMode(newMode);
-        // Dynamic title update
-        if (typeof document !== "undefined") {
-          document.title =
-            newMode === "register"
-              ? `Create account | ${platform.name}`
-              : `Sign in | ${platform.name}`;
-        }
-      };
-
-      // Modern View Transitions API with graceful fallback
-      const doc =
-        typeof document !== "undefined"
-          ? (document as Document & {
-              startViewTransition?: (options: { update: () => void; types?: string[] }) => void;
-            })
-          : null;
-
-      if (doc?.startViewTransition) {
-        try {
-          doc.startViewTransition({
-            update: updateDOM,
-            types: [nextDirection],
-          });
-        } catch {
-          updateDOM();
-        }
-      } else {
-        updateDOM();
+      setMode(newMode);
+      if (typeof document !== "undefined") {
+        document.title =
+          newMode === "register"
+            ? `Create account | ${platform.name}`
+            : `Sign in | ${platform.name}`;
       }
-
-      // Seamlessly update browser URL without full-page reload
       const targetPath =
         newMode === "register"
           ? next
@@ -278,7 +215,6 @@ export default function UnifiedAuthSurface({
           : next
             ? `/login?next=${encodeURIComponent(next)}`
             : "/login";
-
       if (typeof window !== "undefined") {
         window.history.replaceState({ mode: newMode }, "", targetPath);
       }
@@ -286,7 +222,6 @@ export default function UnifiedAuthSurface({
     [mode, next],
   );
 
-  // Keyboard navigation for tablist (WAI-ARIA tabs pattern)
   const handleTabKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
       e.preventDefault();
@@ -303,7 +238,6 @@ export default function UnifiedAuthSurface({
     }
   };
 
-  // Mobile Swipe Gesture Handlers
   const handleTouchStart = (e: React.TouchEvent) => {
     const touch = e.touches[0];
     touchStartX.current = touch.clientX;
@@ -315,231 +249,122 @@ export default function UnifiedAuthSurface({
     const touch = e.changedTouches[0];
     const diffX = touch.clientX - touchStartX.current;
     const diffY = touch.clientY - touchStartY.current;
-
-    // Only recognize horizontal swipes (prevent hijacking vertical scrolling)
-    if (Math.abs(diffX) > 60 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
-      if (diffX < 0 && mode === "login") {
-        // Swiped left -> Switch to Register
-        switchMode("register");
-      } else if (diffX > 0 && mode === "register") {
-        // Swiped right -> Switch to Login
-        switchMode("login");
-      }
+    if (Math.abs(diffX) > 64 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
+      if (diffX < 0 && mode === "login") switchMode("register");
+      else if (diffX > 0 && mode === "register") switchMode("login");
     }
     touchStartX.current = null;
     touchStartY.current = null;
   };
 
-  // Demo auto-fill helper
   const fillDemoAccount = (demoEmail: string) => {
     setEmail(demoEmail);
     setLoginPassword("Password123!");
     setShowDemoDrawer(false);
   };
 
+  const benefits = mode === "login" ? LOGIN_BENEFITS : REGISTER_BENEFITS;
+  const googleAuthHref = next
+    ? `/api/auth/google?next=${encodeURIComponent(next)}`
+    : "/api/auth/google";
+
   return (
     <div className={styles.authRoot}>
-      {/* High-Fidelity Zen/Botanical Background Layer */}
-      <div
-        className={`${styles.bgWrapper} ${direction === "forward" ? styles.bgShiftForward : styles.bgShiftBackward}`}
-        aria-hidden="true"
-      >
-        <picture className={styles.bgPicture}>
-          <source media="(min-width: 1024px)" srcSet="/register/reg-bg-pc.png" />
-          <img
-            src="/register/reg-bg-mobile.png"
-            alt=""
-            className={styles.bgImage}
-            fetchPriority="high"
-            decoding="async"
-          />
-        </picture>
-        <div className={styles.bgVeil} />
-        <div className={styles.ambientGlowPrimary} />
-        <div className={styles.ambientGlowAccent} />
-      </div>
-
-      {/* Main Glass Shell */}
       <main className={styles.mainContainer}>
         <div className={styles.contentGrid}>
-          {/* Left Column: Brand, Storytelling & Trust Indicators */}
-          <aside className={styles.storyColumn}>
-            <Brand />
-
-            <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-black/25 px-3.5 py-1.5 text-[10px] font-medium text-white/85 backdrop-blur-md sm:text-[11px]">
-                <Users className="h-3.5 w-3.5 text-lime-300" strokeWidth={2.2} />
-                Trusted by thousands of families
-              </span>
-              <div className="flex -space-x-2" aria-label="Trusted by thousands of families">
-                {["J", "A", "K", "M"].map((initial, index) => (
-                  <span
-                    key={initial}
-                    className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border-2 border-[#183521] text-[10px] font-bold text-[#13331b] shadow-sm ring-1 ring-white/10"
-                    style={{ background: ["#59e391", "#8fdd45", "#45d68a", "#a1e65c"][index] }}
-                    aria-hidden
-                  >
-                    {initial}
-                  </span>
-                ))}
-                <span className="flex h-7 sm:h-8 items-center justify-center rounded-full border-2 border-[#183521] bg-lime-400 px-2 sm:px-2.5 text-[10px] font-extrabold text-[#173216] shadow-sm">
-                  10K+
+          {/* Desktop Left Panel: Calm solid deep-forest editorial trust panel (no duplicate submit button) */}
+          <aside className={styles.storyColumn} aria-label={`${platform.name} trust and benefits`}>
+            <div>
+              <Link href="/" className={styles.brandLink}>
+                <span className={styles.brandMark}>
+                  <BrandCrossIcon size={20} />
                 </span>
+                <span>
+                  <span className={styles.brandName}>{platform.name}</span>
+                  <span className={styles.brandTagline}>Kenya Pharmacy Network</span>
+                </span>
+              </Link>
+
+              <p className={styles.trustEyebrow}>
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                PPB-licensed network
+              </p>
+
+              <div className={styles.storyHeroBlock}>
+                <h2 className={styles.storyTitle}>
+                  {mode === "login"
+                    ? "Reliable pharmacy care, ready when you return."
+                    : "Manage prescriptions and refills in one calm place."}
+                </h2>
+                <p className={styles.storySubtitle}>
+                  {mode === "login"
+                    ? "Access prescriptions, refill status, pharmacist messages, or your licensed pharmacy workspace."
+                    : "Create a free patient or caregiver account to find real local stock and order from verified Kenyan chemists."}
+                </p>
               </div>
-            </div>
 
-            {/* Dynamic Hero Copy depending on active mode */}
-            <div
-              key={mode}
-              className={`${styles.storyHeroBlock} ${direction === "forward" ? styles.slideForward : styles.slideBackward}`}
-            >
-              {mode === "login" ? (
-                <>
-                  <h2 className={styles.storyTitle}>
-                    Welcome back
-                    <br />
-                    to seamless{" "}
-                    <span className="relative inline-block text-lime-300">
-                      care
-                      <Leaf
-                        className={`${styles.leafAccent} absolute -right-7 -top-2.5 h-5 w-5 text-lime-300/90`}
-                        strokeWidth={2.3}
-                      />
-                    </span>
-                  </h2>
-                  <p className={styles.storySubtitle}>
-                    One sign-in for your prescriptions, consultations, or platform workspace.
-                    We’ll take you straight to the right place.
-                  </p>
-                </>
-              ) : (
-                <>
-                  <h2 className={styles.storyTitle}>
-                    Your health
-                    <br />
-                    is our{" "}
-                    <span className="relative inline-block text-lime-300">
-                      priority
-                      <Leaf
-                        className={`${styles.leafAccent} absolute -right-7 -top-2.5 h-5 w-5 text-lime-300/90`}
-                        strokeWidth={2.3}
-                      />
-                    </span>
-                  </h2>
-                  <p className={styles.storySubtitle}>
-                    Create your account and discover a smarter way to manage your health,
-                    prescriptions, and licensed pharmacy consultations.
-                  </p>
-                </>
-              )}
-            </div>
-
-            {/* Feature Glass Cards Grid */}
-            <div className={styles.featureCardsGrid}>
-              {mode === "login"
-                ? [
-                    {
-                      title: "Role-Aware Portal",
-                      desc: "Patients, caregivers, and staff each land directly in their workspace.",
-                      icon: ShieldCheck,
-                    },
-                    {
-                      title: "Prescriptions & Refills",
-                      desc: "Track orders, request refills, and chat with licensed pharmacists.",
-                      icon: Zap,
-                    },
-                    {
-                      title: "Protected Privacy",
-                      desc: "Strict adherence to Kenya Data Protection Act & HIPAA standards.",
-                      icon: Lock,
-                    },
-                  ].map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <div key={item.title} className={styles.featureCard}>
-                        <span className={styles.featureIconWrap}>
-                          <Icon className="h-5 w-5" strokeWidth={2.2} />
-                        </span>
+              <ul className={styles.featureList}>
+                {benefits.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <li key={item.title} className={styles.featureRow}>
+                      <span className={styles.featureIconWrap}>
+                        <Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
                         <h3 className={styles.featureTitle}>{item.title}</h3>
                         <p className={styles.featureDesc}>{item.desc}</p>
                       </div>
-                    );
-                  })
-                : [
-                    {
-                      title: "Secure & Private",
-                      desc: "Your medical data is encrypted and always protected.",
-                      icon: ShieldCheck,
-                    },
-                    {
-                      title: "Personalized Care",
-                      desc: "Medication schedules and counselling tailored just for you.",
-                      icon: User,
-                    },
-                    {
-                      title: "Fast & Easy",
-                      desc: "Instant onboarding, rapid checkout, and doorstep delivery.",
-                      icon: Zap,
-                    },
-                  ].map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <div key={item.title} className={styles.featureCard}>
-                        <span className={styles.featureIconWrap}>
-                          <Icon className="h-5 w-5" strokeWidth={2.2} />
-                        </span>
-                        <h3 className={styles.featureTitle}>{item.title}</h3>
-                        <p className={styles.featureDesc}>{item.desc}</p>
-                      </div>
-                    );
-                  })}
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
 
-            {/* Glowing 3D Botanical Cross Plaque */}
-            <BotanicalCrossPlaque />
-
-            {/* Desktop Compliance Footer */}
-            <div className={styles.trustFooter}>
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-lime-300/15 text-lime-300 ring-1 ring-lime-300/25">
-                  <ShieldCheck className="h-4 w-4" strokeWidth={2} />
-                </span>
-                <span className="max-w-[155px] leading-[1.45]">
-                  Your health information is safe with us.
-                </span>
+            <footer className={styles.trustFooter}>
+              <div className={styles.trustFooterRow}>
+                <Lock className="h-4 w-4 shrink-0 text-[#5eead4]" aria-hidden="true" />
+                <span>Encrypted under Kenya Data Protection Act, 2019</span>
               </div>
-              <span className="h-8 w-px bg-white/15" aria-hidden />
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.06] text-white/85 ring-1 ring-white/15">
-                  <Lock className="h-4 w-4" strokeWidth={1.9} />
-                </span>
-                <span className="leading-[1.45]">
-                  We comply with
-                  <br />
-                  HIPAA &amp; KDPA
-                </span>
-              </div>
-            </div>
+              <p>
+                Need help?{" "}
+                <a href={platform.phoneHref} className={styles.trustFooterLink}>
+                  {platform.phone}
+                </a>
+                {" · "}
+                <a href={`mailto:${platform.email}`} className={styles.trustFooterLink}>
+                  {platform.email}
+                </a>
+              </p>
+            </footer>
           </aside>
 
-          {/* Right Column: Unified Form Surface with Mode Switcher */}
+          {/* Right Form Column: Solid --bg-surface */}
           <section className={styles.authColumn}>
+            {/* Compact Mobile Header (<1024px) */}
+            <header className={styles.mobileHeader}>
+              <Link href="/" className={styles.mobileBrandLink}>
+                <span className={styles.mobileBrandMark}>
+                  <BrandCrossIcon size={18} />
+                </span>
+                <span className={styles.mobileBrandName}>{platform.name}</span>
+              </Link>
+              <Link href="/" className={styles.mobileBackLink}>
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Back</span>
+              </Link>
+            </header>
+
             <div
               className={styles.authCard}
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
-              {/* Trust Pill Header (as seen in reg_pc mockup) */}
-              <div className="mb-4 hidden sm:flex items-center gap-2 rounded-full border border-lime-300/20 bg-lime-400/10 px-3.5 py-1.5 text-[11px] font-medium text-lime-200">
-                <Sparkles className="h-3.5 w-3.5 text-lime-300" />
-                Join thousands of users who trust {platform.name}
-              </div>
-
-              {/* Seamless Segmented Mode Switcher */}
+              {/* Segmented Mode Switcher */}
               <div className={styles.segmentedWrapper}>
                 <div
                   role="tablist"
-                  aria-label="Authentication mode options"
+                  aria-label="Authentication mode"
                   onKeyDown={handleTabKeyDown}
                   className={styles.segmentedControl}
                 >
@@ -560,7 +385,7 @@ export default function UnifiedAuthSurface({
                     className={`${styles.segmentButton} ${mode === "login" ? styles.segmentActive : ""}`}
                     type="button"
                   >
-                    <LogIn className="h-4 w-4 shrink-0" strokeWidth={2.2} />
+                    <LogIn className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
                     <span>Sign in</span>
                   </button>
                   <button
@@ -573,96 +398,69 @@ export default function UnifiedAuthSurface({
                     className={`${styles.segmentButton} ${mode === "register" ? styles.segmentActive : ""}`}
                     type="button"
                   >
-                    <UserPlus className="h-4 w-4 shrink-0" strokeWidth={2.2} />
+                    <UserPlus className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
                     <span>Create account</span>
                   </button>
                 </div>
               </div>
 
-              {/* Status & Error Alerts */}
+              {/* Alerts */}
               {verified && mode === "login" && (
-                <div
-                  role="status"
-                  className="mb-4 flex items-start gap-3 rounded-xl border border-emerald-400/30 bg-emerald-500/15 p-3 text-xs text-emerald-100"
-                >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden />
+                <div role="status" className={`${styles.alertBase} ${styles.alertSuccess}`}>
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-emerald-200">Email verified successfully.</p>
-                    <p className="mt-0.5 text-[11px] text-emerald-100/80">
-                      Sign in below to continue to your workspace.
-                    </p>
+                    <p className="font-semibold">Email verified successfully.</p>
+                    <p className="mt-0.5 text-xs">Sign in below to continue to your workspace.</p>
                   </div>
                 </div>
               )}
 
               {csrfError && (
-                <div
-                  role="alert"
-                  className="mb-4 rounded-xl border border-rose-300/30 bg-rose-500/15 px-3.5 py-2.5 text-xs text-rose-100"
-                >
-                  {csrfError}
+                <div role="alert" className={`${styles.alertBase} ${styles.alertError}`}>
+                  <span>{csrfError}</span>
                 </div>
               )}
 
               {mode === "login" && (loginState?.error || initialError) && (
-                <div
-                  role="alert"
-                  className="mb-4 rounded-xl border border-rose-300/30 bg-rose-500/15 px-3.5 py-2.5 text-xs text-rose-100"
-                >
-                  {loginState?.error || initialError}
+                <div role="alert" className={`${styles.alertBase} ${styles.alertError}`}>
+                  <span>{loginState?.error || initialError}</span>
                 </div>
               )}
 
               {mode === "login" && loginState?.success && (
-                <div
-                  role="status"
-                  className="mb-4 rounded-xl border border-lime-300/30 bg-lime-400/15 px-3.5 py-2.5 text-xs text-lime-100"
-                >
-                  {loginState.success}
+                <div role="status" className={`${styles.alertBase} ${styles.alertSuccess}`}>
+                  <span>{loginState.success}</span>
                 </div>
               )}
 
               {mode === "register" && registerState?.error && (
-                <div
-                  role="alert"
-                  className="mb-4 rounded-xl border border-rose-300/30 bg-rose-500/15 px-3.5 py-2.5 text-xs text-rose-100"
-                >
-                  {registerState.error}
+                <div role="alert" className={`${styles.alertBase} ${styles.alertError}`}>
+                  <span>{registerState.error}</span>
                 </div>
               )}
 
               {mode === "register" && registerState?.success && (
-                <div
-                  role="status"
-                  className="mb-4 rounded-xl border border-lime-300/30 bg-lime-400/15 px-3.5 py-2.5 text-xs text-lime-100"
-                >
-                  {registerState.success}
+                <div role="status" className={`${styles.alertBase} ${styles.alertSuccess}`}>
+                  <span>{registerState.success}</span>
                 </div>
               )}
 
-              {/* ------------------------------------------------------------
-                 SIGN IN PANEL
-                 ------------------------------------------------------------ */}
+              {/* Sign In Panel */}
               {mode === "login" ? (
                 <div
                   id={panelLoginId}
                   role="tabpanel"
                   aria-labelledby={tabLoginId}
-                  className={`${styles.panelAnimated} ${direction === "forward" ? styles.slideForward : styles.slideBackward}`}
+                  className={styles.panelAnimated}
                 >
-                  <div className="mb-4">
-                    <h1
-                      className="text-[24px] font-semibold leading-tight tracking-[-0.025em] text-white sm:text-[28px]"
-                      style={{ fontFamily: "var(--font-display), Georgia, serif" }}
-                    >
-                      Welcome back
-                    </h1>
-                    <p className="mt-1 text-[13px] leading-relaxed text-white/70">
-                      Sign in to manage refills, orders, and pharmacy services.
+                  <div className="mb-5">
+                    <h1 className={styles.formHeading}>Welcome back</h1>
+                    <p className={styles.formSubheading}>
+                      Sign in to manage prescriptions, refills, and pharmacy services.
                     </p>
                   </div>
 
-                  <form action={runLoginAction} className="flex flex-col gap-3.5">
+                  <form action={runLoginAction} className="flex flex-col gap-4">
                     <input type="hidden" name="csrfToken" value={csrfToken} />
                     <input type="hidden" name="next" value={next} />
 
@@ -672,7 +470,7 @@ export default function UnifiedAuthSurface({
                       </label>
                       <div className={styles.inputWrapper}>
                         <span className={styles.inputIcon}>
-                          <Mail className="h-4 w-4" />
+                          <Mail className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <input
                           id="login-email"
@@ -690,20 +488,20 @@ export default function UnifiedAuthSurface({
                     </div>
 
                     <div className={styles.fieldGroup}>
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <label htmlFor="login-password" className={styles.fieldLabel}>
                           Password
                         </label>
                         <Link
                           href="/forgot-password"
-                          className="text-[11px] font-medium text-lime-300 hover:text-lime-200 hover:underline"
+                          className="inline-flex min-h-11 items-center rounded-sm text-xs font-semibold text-[var(--brand-primary)] underline-offset-2 hover:text-[var(--brand-primary-hover)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
                         >
                           Forgot password?
                         </Link>
                       </div>
                       <div className={styles.inputWrapper}>
                         <span className={styles.inputIcon}>
-                          <Lock className="h-4 w-4" />
+                          <Lock className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <input
                           id="login-password"
@@ -719,13 +517,14 @@ export default function UnifiedAuthSurface({
                         <button
                           type="button"
                           aria-label={showLoginPassword ? "Hide password" : "Show password"}
+                          aria-pressed={showLoginPassword}
                           onClick={() => setShowLoginPassword((v) => !v)}
                           className={styles.eyeButton}
                         >
                           {showLoginPassword ? (
-                            <EyeOff className="h-4 w-4" />
+                            <EyeOff className="h-4 w-4" aria-hidden="true" />
                           ) : (
-                            <Eye className="h-4 w-4" />
+                            <Eye className="h-4 w-4" aria-hidden="true" />
                           )}
                         </button>
                       </div>
@@ -734,7 +533,7 @@ export default function UnifiedAuthSurface({
                     <button
                       type="submit"
                       disabled={!canSubmitLogin}
-                      className={`group ${styles.submitButton} mt-1`}
+                      className={styles.submitButton}
                     >
                       <span>
                         {loginPending
@@ -743,91 +542,65 @@ export default function UnifiedAuthSurface({
                             ? "Preparing secure form…"
                             : "Sign in"}
                       </span>
-                      <ArrowRight
-                        className="h-5 w-5 transition-transform group-hover:translate-x-1"
-                        strokeWidth={2}
-                      />
+                      {!loginPending && csrfToken ? (
+                        <ArrowRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+                      ) : null}
                     </button>
 
-                    {/* Social SSO Buttons */}
-                    <div className="my-0.5 flex items-center gap-3 text-[11px] text-white/50">
-                      <span className="h-px flex-1 bg-white/12" />
-                      <span>or continue with</span>
-                      <span className="h-px flex-1 bg-white/12" />
+                    <div className={styles.dividerRow}>
+                      <span className={styles.dividerLine} aria-hidden="true" />
+                      <span>or</span>
+                      <span className={styles.dividerLine} aria-hidden="true" />
                     </div>
 
-                    <div className={styles.socialGrid}>
-                      <a
-                        href={
-                          next
-                            ? `/api/auth/google?next=${encodeURIComponent(next)}`
-                            : "/api/auth/google"
-                        }
-                        className={styles.socialButton}
-                      >
-                        <GoogleMark />
-                        <span>Continue with Google</span>
-                      </a>
-                    </div>
+                    <a href={googleAuthHref} className={styles.socialButton}>
+                      <GoogleMark />
+                      <span>Continue with Google</span>
+                    </a>
 
-                    {/* Seamless Footer Switcher Link */}
-                    <div className="pt-2 text-center text-[13px] text-white/70">
+                    <p className="pt-1 text-center text-sm text-[var(--text-secondary)]">
                       Don’t have an account?{" "}
                       <button
                         type="button"
                         onClick={() => switchMode("register")}
-                        className="font-semibold text-lime-300 hover:text-lime-200 hover:underline"
+                        className={styles.inlineActionLink}
                       >
                         Create one
                       </button>
-                    </div>
+                    </p>
 
-                    {/* Mobile Security Trust Bar */}
-                    <div className={styles.mobileTrustBar}>
-                      <span className={styles.mobileTrustItem}>
-                        <ShieldCheck className="h-3.5 w-3.5 text-lime-300" />
-                        256-bit Encrypted
-                      </span>
-                      <span className="h-3 w-px bg-white/20" />
-                      <span className={styles.mobileTrustItem}>
-                        <Lock className="h-3.5 w-3.5 text-lime-300" />
-                        HIPAA &amp; KDPA
-                      </span>
-                    </div>
-
-                    {/* Demo Credentials Drawer (For showcase / testing) */}
                     {showDemoCredentials && (
-                      <div className="mt-2 border-t border-white/10 pt-3">
+                      <div className="mt-1 border-t border-[var(--border-subtle)] pt-3">
                         <button
                           type="button"
                           onClick={() => setShowDemoDrawer((prev) => !prev)}
-                          className="flex w-full items-center justify-between rounded-lg bg-black/25 px-3 py-1.5 text-[11px] font-medium text-white/60 hover:text-white/85"
+                          className="flex min-h-11 w-full items-center justify-between rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                         >
-                          <span>Quick Demo Logins</span>
-                          <span className="text-[10px] text-lime-300">
-                            {showDemoDrawer ? "Hide ▲" : "Fill ▼"}
+                          <span>Demo accounts</span>
+                          <span className="text-[var(--brand-primary)]">
+                            {showDemoDrawer ? "Hide" : "Show"}
                           </span>
                         </button>
                         {showDemoDrawer && (
-                          <div className="mt-2 grid grid-cols-3 gap-1.5 text-[10px]">
+                          <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
                             <button
                               type="button"
                               onClick={() => fillDemoAccount("jane@example.com")}
-                              className="rounded-md bg-white/10 px-2 py-1.5 text-center text-white/85 hover:bg-lime-400/20 hover:text-lime-200"
+                              className="min-h-11 rounded-[var(--radius-sm)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
                             >
                               Patient
                             </button>
                             <button
                               type="button"
                               onClick={() => fillDemoAccount("manager@afyviapharmacy.com")}
-                              className="rounded-md bg-white/10 px-2 py-1.5 text-center text-white/85 hover:bg-lime-400/20 hover:text-lime-200"
+                              className="min-h-11 rounded-[var(--radius-sm)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
                             >
                               Manager
                             </button>
                             <button
                               type="button"
                               onClick={() => fillDemoAccount("platform@afyvia.health")}
-                              className="rounded-md bg-white/10 px-2 py-1.5 text-center text-white/85 hover:bg-lime-400/20 hover:text-lime-200"
+                              className="min-h-11 rounded-[var(--radius-sm)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
                             >
                               Super Admin
                             </button>
@@ -838,48 +611,40 @@ export default function UnifiedAuthSurface({
                   </form>
                 </div>
               ) : (
-                /* ------------------------------------------------------------
-                   CREATE ACCOUNT PANEL
-                   ------------------------------------------------------------ */
+                /* Create Account Panel */
                 <div
                   id={panelRegisterId}
                   role="tabpanel"
                   aria-labelledby={tabRegisterId}
-                  className={`${styles.panelAnimated} ${direction === "forward" ? styles.slideForward : styles.slideBackward}`}
+                  className={styles.panelAnimated}
                 >
-                  <div className="mb-4">
-                    <h1
-                      className="text-[24px] font-semibold leading-tight tracking-[-0.025em] text-white sm:text-[28px]"
-                      style={{ fontFamily: "var(--font-display), Georgia, serif" }}
-                    >
-                      Create your account
-                    </h1>
-                    <p className="mt-1 text-[13px] leading-relaxed text-white/70">
-                      Join {platform.name} and take control of your health.
+                  <div className="mb-5">
+                    <h1 className={styles.formHeading}>Create your account</h1>
+                    <p className={styles.formSubheading}>
+                      Join {platform.name} to track prescriptions and order from verified pharmacies.
                     </p>
                   </div>
 
-                  <form action={runRegisterAction} className="flex flex-col gap-3.5">
+                  <form action={runRegisterAction} className="flex flex-col gap-4">
                     <input type="hidden" name="csrfToken" value={csrfToken} />
                     <input type="hidden" name="next" value={next} />
                     <input type="hidden" name="fullName" value={fullName} />
                     <input type="hidden" name="dateOfBirth" value="" />
 
-                    {/* First & Last Name Grid */}
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div className={styles.fieldGroup}>
                         <label htmlFor="reg-first-name" className={styles.fieldLabel}>
                           First name
                         </label>
                         <div className={styles.inputWrapper}>
                           <span className={styles.inputIcon}>
-                            <User className="h-4 w-4" />
+                            <User className="h-4 w-4" aria-hidden="true" />
                           </span>
                           <input
                             id="reg-first-name"
                             name="firstName"
                             type="text"
-                            placeholder="John"
+                            placeholder="Jane"
                             value={firstName}
                             onChange={(e) => setFirstName(e.target.value)}
                             required
@@ -894,13 +659,13 @@ export default function UnifiedAuthSurface({
                         </label>
                         <div className={styles.inputWrapper}>
                           <span className={styles.inputIcon}>
-                            <User className="h-4 w-4" />
+                            <User className="h-4 w-4" aria-hidden="true" />
                           </span>
                           <input
                             id="reg-last-name"
                             name="lastName"
                             type="text"
-                            placeholder="Doe"
+                            placeholder="Mwangi"
                             value={lastName}
                             onChange={(e) => setLastName(e.target.value)}
                             required
@@ -911,14 +676,13 @@ export default function UnifiedAuthSurface({
                       </div>
                     </div>
 
-                    {/* Email address */}
                     <div className={styles.fieldGroup}>
                       <label htmlFor="reg-email" className={styles.fieldLabel}>
                         Email address
                       </label>
                       <div className={styles.inputWrapper}>
                         <span className={styles.inputIcon}>
-                          <Mail className="h-4 w-4" />
+                          <Mail className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <input
                           id="reg-email"
@@ -935,14 +699,14 @@ export default function UnifiedAuthSurface({
                       </div>
                     </div>
 
-                    {/* Phone number */}
                     <div className={styles.fieldGroup}>
                       <label htmlFor="reg-phone" className={styles.fieldLabel}>
-                        Phone number
+                        Phone number{" "}
+                        <span className="font-normal text-[var(--text-tertiary)]">(optional)</span>
                       </label>
                       <div className={styles.inputWrapper}>
                         <span className={styles.inputIcon}>
-                          <Phone className="h-4 w-4" />
+                          <Phone className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <input
                           id="reg-phone"
@@ -958,14 +722,13 @@ export default function UnifiedAuthSurface({
                       </div>
                     </div>
 
-                    {/* Password */}
                     <div className={styles.fieldGroup}>
                       <label htmlFor="reg-password" className={styles.fieldLabel}>
                         Password
                       </label>
                       <div className={styles.inputWrapper}>
                         <span className={styles.inputIcon}>
-                          <Lock className="h-4 w-4" />
+                          <Lock className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <input
                           id="reg-password"
@@ -980,36 +743,36 @@ export default function UnifiedAuthSurface({
                         <button
                           type="button"
                           aria-label={showRegisterPassword ? "Hide password" : "Show password"}
+                          aria-pressed={showRegisterPassword}
                           onClick={() => setShowRegisterPassword((v) => !v)}
                           className={styles.eyeButton}
                         >
                           {showRegisterPassword ? (
-                            <EyeOff className="h-4 w-4" />
+                            <EyeOff className="h-4 w-4" aria-hidden="true" />
                           ) : (
-                            <Eye className="h-4 w-4" />
+                            <Eye className="h-4 w-4" aria-hidden="true" />
                           )}
                         </button>
                       </div>
 
-                      {/* Password Strength Meter */}
-                      <div className="mt-2 flex items-center gap-1.5" aria-live="polite">
+                      <div className="mt-1.5 flex items-center gap-1.5" aria-live="polite">
                         {Array.from({ length: 5 }, (_, index) => (
                           <span
                             key={index}
-                            className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                            className={`h-1.5 flex-1 rounded-full transition-colors ${
                               index < filledSegments
                                 ? pwCheck.score < 0.4
-                                  ? "bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.5)]"
+                                  ? "bg-[var(--status-danger)]"
                                   : pwCheck.score < 0.8
-                                    ? "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.5)]"
-                                    : "bg-lime-400 shadow-[0_0_8px_rgba(163,230,53,0.5)]"
-                                : "bg-white/15"
+                                    ? "bg-[var(--status-warning)]"
+                                    : "bg-[var(--status-success)]"
+                                : "bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]"
                             }`}
                           />
                         ))}
-                        <span className="ml-2 shrink-0 text-[10px] font-semibold text-lime-300">
+                        <span className="ml-2 shrink-0 text-xs font-semibold text-[var(--text-secondary)]">
                           {registerPassword.length === 0
-                            ? "Enter password"
+                            ? "Strength"
                             : pwCheck.score < 0.4
                               ? "Weak"
                               : pwCheck.score < 0.8
@@ -1020,8 +783,7 @@ export default function UnifiedAuthSurface({
                         </span>
                       </div>
 
-                      {/* Password Requirements Checklist (matching mockup) */}
-                      <ul className="mt-2 space-y-1 text-[11px] text-white/70">
+                      <ul className="mt-1.5 space-y-1 text-xs text-[var(--text-secondary)]">
                         {[
                           {
                             id: "length",
@@ -1041,30 +803,31 @@ export default function UnifiedAuthSurface({
                         ].map((rule) => (
                           <li key={rule.id} className="flex items-center gap-2">
                             <span
-                              className={`flex h-4 w-4 items-center justify-center rounded-full transition-colors ${
+                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
                                 rule.met
-                                  ? "bg-lime-300 text-[#143310] shadow-[0_0_8px_rgba(163,230,53,0.4)]"
-                                  : "bg-white/12 text-white/20"
+                                  ? "border-[var(--status-success)] bg-[var(--status-success)] text-[var(--brand-on-primary)]"
+                                  : "border-[var(--border-control)] bg-[var(--bg-surface)]"
                               }`}
                             >
-                              {rule.met ? <Check className="h-2.5 w-2.5" strokeWidth={3} /> : null}
+                              {rule.met ? <Check className="h-2.5 w-2.5" strokeWidth={3} aria-hidden="true" /> : null}
                             </span>
-                            <span>{rule.label}</span>
+                            <span className={rule.met ? "text-[var(--text-primary)] font-medium" : ""}>
+                              {rule.label}
+                            </span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    {/* Confirm Password */}
                     <div className={styles.fieldGroup}>
                       <label htmlFor="reg-confirm" className={styles.fieldLabel}>
                         Confirm password
                       </label>
                       <div className={styles.inputWrapper}>
                         <span
-                          className={`${styles.inputIcon} ${confirmMismatch ? "text-rose-300" : ""}`}
+                          className={`${styles.inputIcon} ${confirmMismatch ? "text-[var(--status-danger)]" : ""}`}
                         >
-                          <Lock className="h-4 w-4" />
+                          <Lock className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <input
                           id="reg-confirm"
@@ -1074,61 +837,61 @@ export default function UnifiedAuthSurface({
                           value={registerConfirm}
                           onChange={(e) => setRegisterConfirm(e.target.value)}
                           autoComplete="new-password"
+                          aria-invalid={confirmMismatch}
                           className={`${styles.textInput} ${styles.passwordInput} ${
-                            confirmMismatch ? "border-rose-400/60 focus:border-rose-300" : ""
+                            confirmMismatch ? styles.textInputInvalid : ""
                           }`}
                         />
                         <button
                           type="button"
                           aria-label={showRegisterConfirm ? "Hide password" : "Show password"}
+                          aria-pressed={showRegisterConfirm}
                           onClick={() => setShowRegisterConfirm((v) => !v)}
                           className={styles.eyeButton}
                         >
                           {showRegisterConfirm ? (
-                            <EyeOff className="h-4 w-4" />
+                            <EyeOff className="h-4 w-4" aria-hidden="true" />
                           ) : (
-                            <Eye className="h-4 w-4" />
+                            <Eye className="h-4 w-4" aria-hidden="true" />
                           )}
                         </button>
                       </div>
                       {confirmMismatch && (
-                        <p className="mt-1 text-[11px] font-medium text-rose-200">
+                        <p className="text-xs font-medium text-[var(--status-danger)]" role="alert">
                           Passwords do not match.
                         </p>
                       )}
                     </div>
 
-                    {/* Terms Agreement Checkbox */}
-                    <label className="flex items-start gap-2.5 text-[11px] leading-[1.5] text-white/75 cursor-pointer select-none">
+                    <label className={styles.checkboxLabel}>
                       <input
                         type="checkbox"
                         checked={agreed}
                         onChange={(e) => setAgreed(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 shrink-0 appearance-none rounded border border-[#52705f] bg-white checked:border-[#14532d] checked:bg-[#14532d] focus:outline-none focus:ring-2 focus:ring-[#14532d] cursor-pointer transition-all dark:border-white/50 dark:bg-black/25 dark:checked:border-lime-300 dark:checked:bg-lime-400 dark:focus:ring-lime-300"
+                        className={styles.checkboxInput}
                       />
                       <span>
                         I agree to the{" "}
                         <Link
                           href="/terms"
-                          className="font-medium text-lime-300 hover:text-lime-200 hover:underline"
+                          className="font-semibold text-[var(--brand-primary)] underline-offset-2 hover:underline"
                         >
                           Terms of Service
                         </Link>{" "}
                         and{" "}
                         <Link
                           href="/privacy"
-                          className="font-medium text-lime-300 hover:text-lime-200 hover:underline"
+                          className="font-semibold text-[var(--brand-primary)] underline-offset-2 hover:underline"
                         >
                           Privacy Policy
                         </Link>
                       </span>
                     </label>
 
-                    {/* Submit Button */}
                     <button
                       type="submit"
                       disabled={!canSubmitRegister}
-                      className={`group ${styles.submitButton} mt-1`}
+                      className={styles.submitButton}
                     >
                       <span>
                         {registerPending
@@ -1137,60 +900,47 @@ export default function UnifiedAuthSurface({
                             ? "Preparing secure form…"
                             : "Create account"}
                       </span>
-                      <ArrowRight
-                        className="h-5 w-5 transition-transform group-hover:translate-x-1"
-                        strokeWidth={2}
-                      />
+                      {!registerPending && csrfToken ? (
+                        <ArrowRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+                      ) : null}
                     </button>
 
-                    {/* Social SSO Buttons */}
-                    <div className="my-0.5 flex items-center gap-3 text-[11px] text-white/50">
-                      <span className="h-px flex-1 bg-white/12" />
-                      <span>or sign up with</span>
-                      <span className="h-px flex-1 bg-white/12" />
+                    <div className={styles.dividerRow}>
+                      <span className={styles.dividerLine} aria-hidden="true" />
+                      <span>or</span>
+                      <span className={styles.dividerLine} aria-hidden="true" />
                     </div>
 
-                    <div className={styles.socialGrid}>
-                      <a
-                        href={
-                          next
-                            ? `/api/auth/google?next=${encodeURIComponent(next)}`
-                            : "/api/auth/google"
-                        }
-                        className={styles.socialButton}
-                      >
-                        <GoogleMark />
-                        <span>Continue with Google</span>
-                      </a>
-                    </div>
+                    <a href={googleAuthHref} className={styles.socialButton}>
+                      <GoogleMark />
+                      <span>Continue with Google</span>
+                    </a>
 
-                    {/* Footer Switcher Link */}
-                    <div className="pt-2 text-center text-[13px] text-white/70">
+                    <p className="pt-1 text-center text-sm text-[var(--text-secondary)]">
                       Already have an account?{" "}
                       <button
                         type="button"
                         onClick={() => switchMode("login")}
-                        className="font-semibold text-lime-300 hover:text-lime-200 hover:underline"
+                        className={styles.inlineActionLink}
                       >
                         Sign in
                       </button>
-                    </div>
-
-                    {/* Mobile Security Trust Bar */}
-                    <div className={styles.mobileTrustBar}>
-                      <span className={styles.mobileTrustItem}>
-                        <ShieldCheck className="h-3.5 w-3.5 text-lime-300" />
-                        256-bit Encrypted
-                      </span>
-                      <span className="h-3 w-px bg-white/20" />
-                      <span className={styles.mobileTrustItem}>
-                        <Lock className="h-3.5 w-3.5 text-lime-300" />
-                        HIPAA &amp; KDPA
-                      </span>
-                    </div>
+                    </p>
                   </form>
                 </div>
               )}
+
+              {/* Mobile Compliance Bar */}
+              <div className={styles.mobileTrustBar}>
+                <span className={styles.mobileTrustItem}>
+                  <ShieldCheck className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" />
+                  PPB-licensed network
+                </span>
+                <span className={styles.mobileTrustItem}>
+                  <Lock className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" />
+                  KDPA 2019 compliant
+                </span>
+              </div>
             </div>
           </section>
         </div>

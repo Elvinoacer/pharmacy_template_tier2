@@ -37,21 +37,21 @@ export default async function PlatformLayout({ children }: { children: React.Rea
 
   if (needsMfa) {
     return (
-      <main className="platform-security-shell shell-grid-admin min-h-dvh bg-[var(--admin-bg)] px-4 py-8 text-[var(--admin-text)] sm:py-10">
+      <main className="platform-security-shell shell-grid-admin min-h-dvh bg-[var(--bg-canvas)] px-4 py-8 text-[var(--text-primary)] sm:py-10">
         <div className="mx-auto w-full max-w-2xl">
           <Link
             href="/"
-            className="mb-7 inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-[var(--admin-text-muted)] transition hover:text-[var(--admin-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--admin-accent)] sm:mb-8"
+            className="mb-6 inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-[var(--text-secondary)] transition [@media(hover:hover)]:hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] sm:mb-8"
           >
-            ← Back to marketplace
+            ← Back to Afyvia
           </Link>
 
           <PlatformPage
             title={user.twoFactorEnabled ? "Verify your sign-in" : "Secure your admin account"}
             description="Complete this step to open platform administration."
           >
-            <div className="rounded-3xl border border-teal-200 bg-white p-4 shadow-sm dark:border-teal-200/20 dark:bg-white/[0.035] dark:shadow-none sm:p-5">
-              <p className="break-all text-sm font-medium text-teal-800 dark:text-teal-100">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-6">
+              <p className="break-all text-sm font-medium text-[var(--brand-primary)]">
                 {user.email}
               </p>
               <MfaEnrollForm
@@ -62,7 +62,7 @@ export default async function PlatformLayout({ children }: { children: React.Rea
           </PlatformPage>
 
           <form action={logoutAction} className="mt-8">
-            <button className="min-h-11 rounded-lg text-sm font-medium text-[var(--admin-text-muted)] underline underline-offset-4 transition hover:text-[var(--admin-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--admin-accent)]">
+            <button className="min-h-11 rounded-lg text-sm font-medium text-[var(--text-secondary)] underline underline-offset-4 transition [@media(hover:hover)]:hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]">
               Sign out
             </button>
           </form>

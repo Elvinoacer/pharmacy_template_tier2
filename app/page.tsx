@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Building2,
-  Check,
   FileUp,
   HeartPulse,
   MapPin,
@@ -17,10 +16,7 @@ import {
 } from "lucide-react";
 import { platform } from "@/app/lib/data";
 import CareFirstHero from "./components/landing/CareFirstHero";
-import TrustMarquee from "./components/landing/TrustMarquee";
 import Reveal from "./components/landing/Reveal";
-import SpotlightCard from "./components/landing/SpotlightCard";
-import { Badge } from "./components/ui";
 import styles from "./components/landing/LandingEditorial.module.css";
 
 export const metadata = {
@@ -29,48 +25,67 @@ export const metadata = {
   alternates: { canonical: "/" },
 };
 
+const TRUST_STRIP = [
+  {
+    icon: ShieldCheck,
+    title: "PPB-licensed pharmacies",
+    detail: "Premises reviewed before listing",
+  },
+  {
+    icon: MapPin,
+    title: "Live local stock",
+    detail: "Check nearby shelves first",
+  },
+  {
+    icon: Smartphone,
+    title: "Clear KES & M-Pesa",
+    detail: "Transparent prices before you travel",
+  },
+  {
+    icon: Truck,
+    title: "Pickup or delivery",
+    detail: "Collect or arrange doorstep drop-off",
+  },
+] as const;
+
 const CARE_PATHWAYS = [
   {
-    index: "01",
     href: "/prescription",
     kicker: "Have a prescription?",
     title: "Upload prescription",
     description:
-      "Snap a photo, review the medicine names, and see real stock nearby.",
+      "Snap a photo, confirm the medicine names, and see licensed pharmacies with stock nearby.",
     cta: "Upload photo",
     icon: FileUp,
     featured: true,
   },
   {
-    index: "02",
     href: "/refill",
-    kicker: "Keep your care going",
+    kicker: "Regular medication",
     title: "Request a refill",
     description:
-      "Start with the medicine you take regularly and check live availability.",
-    cta: "Check refill",
+      "Reorder medicines you take regularly and check live availability before visiting.",
+    cta: "Start refill",
     icon: RotateCw,
     featured: false,
   },
   {
-    index: "03",
     href: "/services",
     kicker: "Preventive care",
-    title: "Book screenings & vaccines",
+    title: "Screenings & vaccines",
     description:
-      "Blood pressure checks, vaccines, and everyday clinical services near you.",
+      "Blood pressure checks, vaccinations, and everyday clinical services near you.",
     cta: "Browse services",
     icon: HeartPulse,
     featured: false,
   },
   {
-    index: "04",
     href: "/how-do-you-feel",
     kicker: "Not sure what you need?",
-    title: "Check your symptoms",
+    title: "Symptom check-in",
     description:
       "Guided self-care triage with safe OTC suggestions and pharmacist escalation.",
-    cta: "Start check-in",
+    cta: "Check symptoms",
     icon: Stethoscope,
     featured: false,
   },
@@ -78,53 +93,47 @@ const CARE_PATHWAYS = [
 
 const HOW_IT_WORKS = [
   {
-    step: "01",
-    title: "Start with your need",
-    text: "Search a medicine by brand or generic name, upload a prescription photo, or pick a clinical service.",
+    step: "1",
+    title: "Search or upload your prescription",
+    text: "Look up a medicine by brand or generic name, upload a prescription photo, or pick a clinical service.",
   },
   {
-    step: "02",
-    title: "Compare real local stock and KES prices",
-    text: "See which licensed pharmacies actually carry what you need, with transparent pricing before you travel.",
+    step: "2",
+    title: "Compare stock and KES prices",
+    text: "See which licensed pharmacies near you carry what you need, with transparent prices before you travel.",
   },
   {
-    step: "03",
-    title: "Continue with confidence",
-    text: "Reserve for pickup, request doorstep delivery, or pay smoothly via M-Pesa with pharmacist guidance.",
+    step: "3",
+    title: "Reserve, pay with M-Pesa, or deliver",
+    text: "Arrange pickup or doorstep delivery with direct pharmacist support whenever you have questions.",
   },
 ] as const;
 
 const TRUST_PILLARS = [
   {
     icon: ShieldCheck,
-    eyebrow: "Clinical authenticity",
+    eyebrow: "Clinical trust",
     title: "PPB-Verified Pharmacies",
     description:
-      "Every partner pharmacy on the network is licensed and reviewed for authentic clinical dispensing.",
+      "Every partner pharmacy undergoes premise and licence review before appearing in patient search results.",
     accent: "brand",
   },
   {
     icon: MapPin,
-    eyebrow: "Real-time shelves",
-    title: "Live Local Availability",
+    eyebrow: "Local availability",
+    title: "Real Local Stock",
     description:
-      "No more calling five shops to ask if your prescription is in stock. Check real shelves near you.",
+      "Stop calling five shops to check availability. Compare real stock across licensed neighbourhood pharmacies.",
     accent: "brand",
   },
   {
     icon: Smartphone,
-    eyebrow: "Kenyan-first checkout",
+    eyebrow: "Kenya-first care",
     title: "Built for Kenyan Care",
     description:
-      "Clear KES pricing, seamless M-Pesa checkout, WhatsApp pharmacist handoffs, and refill reminders.",
+      "Clear KES pricing, M-Pesa checkout, WhatsApp pharmacist handoff, and handling aligned with Kenya's Data Protection Act 2019.",
     accent: "warm",
   },
-] as const;
-
-const PARTNER_CAPABILITIES = [
-  "Branded digital storefront",
-  "Refills & dispensing register",
-  "M-Pesa ready checkout",
 ] as const;
 
 export default function MarketplacePage() {
@@ -132,367 +141,342 @@ export default function MarketplacePage() {
     <>
       <CareFirstHero />
 
-      {/* Calm infinite trust ticker */}
-      <TrustMarquee />
+      {/* Calm static 4-item trust strip */}
+      <section
+        aria-label="Key patient guarantees"
+        className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-5 sm:px-6 lg:px-8"
+      >
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-4 md:grid-cols-4 md:gap-6">
+          {TRUST_STRIP.map((item) => {
+            const Icon = item.icon;
+            return (
+              <li
+                key={item.title}
+                className="flex min-w-0 items-start gap-2.5 sm:items-center sm:gap-3"
+              >
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[13px] font-semibold leading-snug text-[var(--text-primary)] sm:text-sm">
+                    {item.title}
+                  </p>
+                  <p className="mt-0.5 text-xs leading-snug text-[var(--text-tertiary)]">
+                    {item.detail}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
-      {/* Care pathways bento */}
-      <section className="px-4 pt-12 sm:px-6 sm:pt-16 md:pt-24 lg:px-8">
+      {/* Patient task pathways */}
+      <section className="px-4 py-12 sm:px-6 md:py-16 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-6xl">
-          <Reveal className="mx-auto max-w-2xl text-center">
+          <Reveal className="max-w-2xl">
             <p
-              className={`${styles.eyebrowRule} justify-center text-xs font-semibold uppercase tracking-[0.18em] text-[var(--brand-primary)]`}
+              className={`${styles.eyebrowRule} text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]`}
             >
-              What brings you today?
+              Patient services
             </p>
             <h2
-              className="mt-3 text-[1.8rem] font-semibold leading-[1.12] tracking-[-0.025em] text-[var(--text-primary)] sm:text-4xl"
+              className="mt-3 text-[clamp(1.5rem,3.2vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.022em] text-[var(--text-primary)]"
               style={{ fontFamily: "var(--font-display), Georgia, serif" }}
             >
-              Start with your need.{" "}
-              <em className="font-normal italic text-[var(--brand-primary)]">
-                Not a pharmacy.
-              </em>
+              What do you need today?
             </h2>
-            <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:mt-3">
-              Tell us what you need and we connect you directly to licensed
-              pharmacies that actually have it ready.
+            <p className="mt-2.5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
+              Choose a task below — we&apos;ll show licensed pharmacies near you
+              that can help.
             </p>
           </Reveal>
 
-          <div className="mt-7 grid gap-3.5 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-            {CARE_PATHWAYS.map((pathway, i) => {
+          <div className="mt-7 grid gap-4 sm:mt-9 sm:grid-cols-2 lg:grid-cols-4">
+            {CARE_PATHWAYS.map((pathway) => {
               const Icon = pathway.icon;
               return (
-                <Reveal key={pathway.href} delay={i * 90} className="h-full">
-                  <SpotlightCard className="h-full">
-                    <Link
-                      href={pathway.href}
-                      className={`${styles.pathwayCard} ${
-                        pathway.featured ? styles.pathwayCardFeatured : ""
-                      } ${styles.spotlightSurface} afyvia-focus-ring group flex h-full flex-col justify-between p-4 sm:p-5`}
+                <Link
+                  key={pathway.href}
+                  href={pathway.href}
+                  className={`${styles.pathwayCard} ${
+                    pathway.featured ? styles.pathwayCardFeatured : ""
+                  } afyvia-focus-ring group flex h-full min-w-0 flex-col justify-between p-5`}
+                >
+                  <div>
+                    <span
+                      className={`inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] ${
+                        pathway.featured
+                          ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                          : "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
+                      }`}
                     >
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className={`inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] transition-colors duration-200 sm:h-11 sm:w-11 ${
-                              pathway.featured
-                                ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-[var(--elev-1)]"
-                                : "bg-[var(--brand-soft)] text-[var(--brand-primary)] group-hover:bg-[var(--brand-primary)] group-hover:text-[var(--brand-on-primary)]"
-                            }`}
-                          >
-                            <Icon className="h-5 w-5" aria-hidden="true" />
-                          </span>
-                          <span className="clinical-num text-xs font-semibold text-[var(--text-tertiary)]">
-                            {pathway.index}
-                          </span>
-                        </div>
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
 
-                        <p className="mt-3.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-tertiary)] sm:mt-4">
-                          {pathway.kicker}
-                        </p>
-                        <h3 className="mt-1 text-base font-semibold tracking-tight text-[var(--text-primary)]">
-                          {pathway.title}
-                        </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:mt-2">
-                          {pathway.description}
-                        </p>
-                      </div>
+                    <p className="mt-4 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">
+                      {pathway.kicker}
+                    </p>
+                    <h3 className="mt-1 text-[17px] font-semibold leading-snug tracking-tight text-[var(--text-primary)]">
+                      {pathway.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {pathway.description}
+                    </p>
+                  </div>
 
-                      <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 sm:mt-5 sm:pt-3.5">
-                        <span className="text-sm font-semibold text-[var(--brand-primary)]">
-                          {pathway.cta}
-                        </span>
-                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:bg-[var(--brand-primary)] group-hover:text-[var(--brand-on-primary)]">
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </span>
-                      </div>
-                    </Link>
-                  </SpotlightCard>
-                </Reveal>
+                  <div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5">
+                    <span className="text-sm font-semibold text-[var(--brand-primary)]">
+                      {pathway.cta}
+                    </span>
+                    <ArrowUpRight
+                      className="h-4 w-4 text-[var(--brand-primary)]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </Link>
               );
             })}
           </div>
 
-          {/* Directory link strip */}
-          <Reveal delay={120} className="mt-5 sm:mt-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 p-4 text-xs text-[var(--text-secondary)] shadow-[var(--elev-1)] backdrop-blur-sm sm:px-5 sm:py-3.5">
-              <div className="flex items-center gap-2.5">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)]">
-                  <Pill className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <span className="font-medium text-[var(--text-primary)]">
-                  Looking for a specific neighbourhood pharmacy?
-                </span>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <Link
-                  href="/locations"
-                  className="afyvia-focus-ring inline-flex items-center gap-1 py-1.5 font-medium text-[var(--text-secondary)] hover:text-[var(--brand-primary)] sm:py-0"
-                >
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  Browse by town
-                </Link>
-                <Link
-                  href="/pharmacies"
-                  className="afyvia-focus-ring inline-flex items-center gap-1 py-1.5 font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline sm:py-0"
-                >
-                  Browse the verified directory
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </div>
+          {/* Directory bar */}
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:px-5">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                <Pill className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="text-sm font-medium text-[var(--text-primary)]">
+                Prefer to go straight to a pharmacy?
+              </span>
             </div>
-          </Reveal>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <Link
+                href="/locations"
+                className="afyvia-focus-ring inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--brand-primary)] sm:min-h-9"
+              >
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                Browse by town
+              </Link>
+              <Link
+                href="/pharmacies"
+                className="afyvia-focus-ring inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline sm:min-h-9"
+              >
+                View pharmacy directory
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Three quiet steps */}
-      <section className="px-4 py-12 sm:px-6 sm:py-16 md:py-24 lg:px-8">
+      {/* How it works — genuine sequential 1 · 2 · 3 steps */}
+      <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-12 sm:px-6 md:py-16 lg:px-8 lg:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-16">
-          <Reveal className="relative">
-            <div className="md:sticky md:top-32">
-              <div className={`${styles.editorialFrame} aspect-[4/3] bg-[#e6ece7] dark:bg-[#14231d]`}>
-                <Image
-                  src="/images/care/medicine-still-life.webp"
-                  alt="Medicine supplies in morning light"
-                  fill
-                  sizes="(max-width: 768px) 92vw, 560px"
-                  className="object-cover"
-                />
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06120e]/70 via-transparent to-transparent"
+          <figure className={`${styles.editorialFrame} min-w-0`}>
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--bg-surface-subtle)]">
+              <Image
+                src="/images/care/medicine-still-life.webp"
+                alt="Medicine supplies prepared neatly in morning light"
+                fill
+                sizes="(max-width: 768px) 92vw, 560px"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-xs sm:px-5 sm:text-sm">
+              <span className="inline-flex items-center gap-2 font-medium text-[var(--text-primary)]">
+                <Truck
+                  className="h-4 w-4 text-[var(--brand-primary)]"
                   aria-hidden="true"
                 />
+                Pickup or doorstep delivery
+              </span>
+              <span className="clinical-num rounded-full bg-[var(--brand-soft)] px-3 py-1 text-xs font-semibold text-[var(--brand-primary)]">
+                KES · M-Pesa
+              </span>
+            </figcaption>
+          </figure>
 
-                {/* Compact fulfillment assurance strip */}
-                <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-white/15 bg-[#071510]/82 px-3 py-2 text-[11px] text-white backdrop-blur-md sm:inset-x-3.5 sm:bottom-3.5 sm:px-3.5 sm:py-2.5 sm:text-xs">
-                  <span className="inline-flex items-center gap-1.5 font-medium">
-                    <Truck
-                      className="h-3.5 w-3.5 text-emerald-300"
-                      aria-hidden="true"
-                    />
-                    Pickup or doorstep delivery
-                  </span>
-                  <span className="clinical-num rounded-full bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200">
-                    KES · M-Pesa
-                  </span>
-                </div>
-              </div>
-            </div>
-          </Reveal>
+          <div className="min-w-0">
+            <p
+              className={`${styles.eyebrowRule} text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]`}
+            >
+              How it works
+            </p>
+            <h2
+              className="mt-3 text-[clamp(1.5rem,3.2vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.022em] text-[var(--text-primary)]"
+              style={{ fontFamily: "var(--font-display), Georgia, serif" }}
+            >
+              Three clear steps from search to medicine.
+            </h2>
 
-          <div>
-            <Reveal>
-              <p
-                className={`${styles.eyebrowRule} text-xs font-semibold uppercase tracking-[0.18em] text-[var(--brand-primary)]`}
-              >
-                Less searching. More living.
-              </p>
-              <h2
-                className="mt-3 text-[1.8rem] font-semibold leading-[1.1] tracking-[-0.028em] text-[var(--text-primary)] sm:text-4xl"
-                style={{ fontFamily: "var(--font-display), Georgia, serif" }}
-              >
-                Your next step,
-                <br />
-                <em className={styles.displayItalic}>made a little simpler.</em>
-              </h2>
-            </Reveal>
-
-            <ol className={`${styles.stepRail} mt-6 space-y-5 sm:mt-8 sm:space-y-6`}>
-              {HOW_IT_WORKS.map((item, i) => (
-                <Reveal as="li" key={item.step} delay={i * 110} className="relative flex gap-3.5 sm:gap-4">
-                  <span className="clinical-num relative z-10 mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-semibold text-[var(--brand-primary)] shadow-[var(--elev-1)]">
+            <ol className={`${styles.stepRail} mt-7 space-y-6`}>
+              {HOW_IT_WORKS.map((item) => (
+                <li key={item.step} className="relative flex gap-4">
+                  <span className="clinical-num relative z-10 mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] text-sm font-semibold text-[var(--brand-primary)]">
                     {item.step}
                   </span>
-                  <div className="pt-0.5">
-                    <h3 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
+                  <div className="min-w-0 pt-0.5">
+                    <h3 className="text-[17px] font-semibold tracking-tight text-[var(--text-primary)]">
                       {item.title}
                     </h3>
                     <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
                       {item.text}
                     </p>
                   </div>
-                </Reveal>
+                </li>
               ))}
             </ol>
 
-            <Reveal delay={160}>
-              <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-                <Link
-                  href="/medicines"
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-6 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-2)] hover:bg-[var(--brand-primary-hover)] sm:w-auto"
-                >
-                  Browse medicines and prices
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/pharmacies"
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] sm:w-auto"
-                >
-                  Explore pharmacies
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </Reveal>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link
+                href="/medicines"
+                className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-6 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-1)] transition-colors hover:bg-[var(--brand-primary-hover)] sm:w-auto"
+              >
+                Browse medicines
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/pharmacies"
+                className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] sm:w-auto"
+              >
+                Find a pharmacy
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Network proof & pharmacy partner band */}
-      <section className="border-t border-[var(--border-subtle)]/70 bg-[var(--bg-surface)]/45 px-4 py-12 sm:px-6 sm:py-16 md:py-24 lg:px-8">
+      {/* Trust pillars */}
+      <section className="border-t border-[var(--border-subtle)] px-4 py-12 sm:px-6 md:py-16 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-6xl">
-          <Reveal className="max-w-xl">
+          <div className="max-w-xl">
             <p
-              className={`${styles.eyebrowRule} text-xs font-semibold uppercase tracking-[0.18em] text-[var(--brand-primary)]`}
+              className={`${styles.eyebrowRule} text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]`}
             >
               Why patients trust Afyvia
             </p>
             <h2
-              className="mt-3 text-[1.65rem] font-semibold leading-tight tracking-[-0.025em] text-[var(--text-primary)] sm:text-3xl"
+              className="mt-3 text-[clamp(1.5rem,3.2vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.022em] text-[var(--text-primary)]"
               style={{ fontFamily: "var(--font-display), Georgia, serif" }}
             >
               Built around licensed care, never guesswork.
             </h2>
-          </Reveal>
+          </div>
 
-          <div className="mt-7 grid gap-3.5 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-            {TRUST_PILLARS.map((pillar, i) => {
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {TRUST_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               const isWarm = pillar.accent === "warm";
               return (
-                <Reveal key={pillar.title} delay={i * 100} className="h-full">
-                  <div className="flex h-full flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-[var(--elev-2)] sm:gap-3.5 sm:p-6">
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] sm:h-11 sm:w-11 ${
-                          isWarm
-                            ? "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]"
-                            : "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
-                        }`}
-                      >
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-tertiary)]">
-                        {pillar.eyebrow}
-                      </span>
-                    </div>
-
-                    <h3 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {pillar.description}
-                    </p>
+                <article
+                  key={pillar.title}
+                  className="flex h-full min-w-0 flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-6"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] ${
+                        isWarm
+                          ? "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]"
+                          : "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">
+                      {pillar.eyebrow}
+                    </span>
                   </div>
-                </Reveal>
+
+                  <h3 className="text-[17px] font-semibold tracking-tight text-[var(--text-primary)]">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {pillar.description}
+                  </p>
+                </article>
               );
             })}
           </div>
-
-          {/* Pharmacy owner camouflage banner */}
-          <Reveal delay={120} className="mt-7 sm:mt-8">
-            <div
-              className={`${styles.partnerBanner} relative flex flex-col items-start justify-between gap-6 p-5 sm:gap-8 sm:p-8 md:flex-row md:items-center`}
-            >
-              <div className="max-w-xl">
-                <Badge tone="warm">For Pharmacy Owners</Badge>
-                <h2
-                  className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl"
-                  style={{ fontFamily: "var(--font-display), Georgia, serif" }}
-                >
-                  Run a licensed pharmacy in Kenya?
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-emerald-50/80">
-                  Launch your branded digital storefront, manage refills and
-                  dispensing records, and connect directly with patients
-                  searching near you.
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-emerald-50/90">
-                  {PARTNER_CAPABILITIES.map((capability) => (
-                    <li
-                      key={capability}
-                      className="inline-flex items-center gap-1.5"
-                    >
-                      <Check
-                        className="h-3.5 w-3.5 text-[#e6c35c]"
-                        aria-hidden="true"
-                      />
-                      {capability}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
-                <Link
-                  href="/onboard"
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[#2dd4bf] px-5 text-sm font-semibold text-[#07110e] shadow-[0_8px_24px_rgba(45,212,191,0.35)] transition-colors hover:bg-[#5eead4] sm:w-auto"
-                >
-                  <Building2 className="h-4 w-4" aria-hidden="true" />
-                  Join Afyvia
-                </Link>
-                <Link
-                  href="/for-pharmacies"
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-white/25 bg-white/[0.06] px-4 text-sm font-semibold text-[#f3faf7] backdrop-blur-sm transition-colors hover:bg-white/[0.12] sm:w-auto"
-                >
-                  Learn more
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
-      {/* Closing call */}
-      <section className="px-4 py-10 sm:px-6 sm:py-16 md:py-24 lg:px-8">
-        <Reveal className="mx-auto max-w-6xl">
-          <div
-            className={`${styles.closingBand} relative overflow-hidden px-5 py-11 text-center sm:px-10 md:py-20`}
-          >
-            <span
-              className={styles.ghostWord}
-              aria-hidden="true"
-            >
-              afyvia
+      {/* Demoted B2B pharmacy partner strip (calm subtle surface) */}
+      <section
+        aria-label="For pharmacy owners"
+        className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 py-10 sm:px-6 lg:px-8"
+      >
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+          <div className="flex min-w-0 items-start gap-3.5">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--brand-primary)]">
+              <Building2 className="h-5 w-5" aria-hidden="true" />
             </span>
+            <div className="min-w-0 max-w-xl">
+              <h2 className="text-base font-semibold text-[var(--text-primary)]">
+                Run a licensed pharmacy in Kenya?
+              </h2>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
+                Launch your verified storefront, manage patient refills, and
+                accept M-Pesa orders online.
+              </p>
+            </div>
+          </div>
 
-            <div className="relative z-10 mx-auto max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e6c35c]">
-                Built for Kenya. Calm by design.
+          <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
+            <Link
+              href="/for-pharmacies"
+              className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] sm:w-auto"
+            >
+              Explore Afyvia for pharmacies
+            </Link>
+            <Link
+              href="/onboard"
+              className="afyvia-focus-ring inline-flex min-h-11 items-center justify-center gap-1 px-2 text-sm font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline sm:min-h-12"
+            >
+              Start application
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Closing patient band — solid deep forest */}
+      <section className="px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+        <div className="mx-auto max-w-6xl">
+          <div className={`${styles.closingBand} px-6 py-12 text-center sm:px-10 md:py-16`}>
+            <div className="mx-auto max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#ecc968]">
+                Kenya&apos;s connected pharmacy network
               </p>
               <h2
-                className="mt-4 text-3xl font-semibold leading-[1.06] tracking-[-0.028em] text-[#f3faf7] sm:text-5xl"
+                className="mt-3 text-[clamp(1.65rem,3.6vw,2.6rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-[#f1f6f4]"
                 style={{ fontFamily: "var(--font-display), Georgia, serif" }}
               >
-                Your health,
-                <br />
-                <em className="font-normal italic text-[#2dd4bf]">
-                  quietly handled.
-                </em>
+                Ready to check availability near you?
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-emerald-50/75 sm:text-base">
-                One calm search connects you to licensed pharmacies with real
-                stock and clear prices — reserve, collect, or have it delivered.
+              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#c4d9d1] sm:text-base">
+                Search real stock and transparent KES prices across licensed
+                pharmacies, then reserve for pickup or doorstep delivery.
               </p>
-              <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3.5">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
                 <Link
                   href="/medicines"
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#2dd4bf] px-6 text-sm font-semibold text-[#07110e] shadow-[0_8px_24px_rgba(45,212,191,0.35)] transition-colors hover:bg-[#5eead4] sm:w-auto"
+                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#34d3bf] px-6 text-sm font-semibold text-[#061a16] transition-colors hover:bg-[#5eead4] sm:w-auto"
                 >
-                  Browse medicines & prices
+                  Browse medicines
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/pharmacies"
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/[0.06] px-5 text-sm font-semibold text-[#f3faf7] backdrop-blur-sm transition-colors hover:bg-white/[0.12] sm:w-auto"
+                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[#5f857b] bg-transparent px-5 text-sm font-semibold text-[#f1f6f4] transition-colors hover:bg-white/10 sm:w-auto"
                 >
-                  Find a pharmacy near you
+                  Find a pharmacy
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
           </div>
-        </Reveal>
+        </div>
       </section>
     </>
   );

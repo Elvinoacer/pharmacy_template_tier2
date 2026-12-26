@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { ArrowRight, Bot, MapPin, Search, X } from "lucide-react";
+import { ArrowRight, Bot, Loader2, MapPin, Search, X } from "lucide-react";
 import { useTenantSlug } from "@/app/components/TenantLink";
 import styles from "./QuickPageAssist.module.css";
 
@@ -64,6 +64,7 @@ export default function QuickPageAssist() {
   const inputId = useId();
 
   const [open, setOpen] = useState(false);
+  const [footerNear, setFooterNear] = useState(false);
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<AssistResult | null>(null);
@@ -74,6 +75,18 @@ export default function QuickPageAssist() {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+
+  // Hide the FAB when the footer is visible so it never overlaps footer links or emergency numbers.
+  useEffect(() => {
+    const footer = document.getElementById("site-footer");
+    if (!footer || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setFooterNear(Boolean(entry?.isIntersecting)),
+      { rootMargin: "0px 0px 48px 0px", threshold: 0 },
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   const close = useCallback(() => {
     abortRef.current?.abort();
@@ -192,251 +205,282 @@ export default function QuickPageAssist() {
         onClick={() => (open ? close() : openPanel())}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={open ? "Close Afyvia assistant" : "Open Afyvia AI assistant"}
-        title={open ? "Close Afyvia AI assistant" : "Ask Afyvia AI assistant"}
+        aria-hidden={footerNear && !open ? true : undefined}
+        tabIndex={footerNear && !open ? -1 : undefined}
+        aria-label={open ? "Close Afyvia assistant" : "Open Afyvia assistant"}
+        title={open ? "Close Afyvia assistant" : "Ask Afyvia"}
         data-state={open ? "open" : loading ? "thinking" : "idle"}
+        data-hidden={footerNear && !open ? "true" : "false"}
         className={styles.robotLauncher}
       >
-        <span className={styles.launcherIcon} aria-hidden="true"><Bot size={22} strokeWidth={1.7} /></span>
+        <span className={styles.launcherIcon} aria-hidden="true">
+          <Bot size={18} strokeWidth={2} />
+        </span>
         <span className={styles.launcherLabel}>Ask Afyvia</span>
       </button>
 
-      {open && createPortal(
-        <div
-          className={`${styles.modalBackdrop} fixed inset-0 z-[150] flex items-end justify-center p-2 sm:items-center sm:p-6`}
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) close();
-          }}
-        >
-          <section
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            aria-describedby={descriptionId}
-            className={`${styles.assistDialog} relative flex max-h-[88dvh] w-full max-w-[36rem] flex-col overflow-hidden sm:max-h-[78dvh]`}
-            onMouseDown={(e) => e.stopPropagation()}
+      {open &&
+        createPortal(
+          <div
+            className={`${styles.modalBackdrop} fixed inset-0 z-[150] flex items-end justify-center p-2 sm:items-center sm:p-6`}
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) close();
+            }}
           >
-            <div className="pointer-events-none absolute -left-20 -top-24 h-52 w-52 rounded-full bg-[var(--brand-soft)] opacity-70 blur-3xl" />
-            <div className="pointer-events-none absolute -right-20 top-10 h-44 w-44 rounded-full bg-[var(--brand-tint)] opacity-60 blur-3xl" />
-            <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[var(--brand)] to-transparent opacity-50" />
-
-            {/* Deliberately not a semantic <header>: landing-page theme rules target
-                every descendant header and previously overrode this modal in light mode. */}
-            <div className={`${styles.dialogHeader} relative shrink-0 px-4 py-3.5 sm:px-6 sm:py-5`}>
-              <div className="flex items-start justify-between gap-3 sm:gap-4">
-                <div className="flex min-w-0 items-start gap-3 sm:gap-3.5">
-                  <div className={`${styles.dialogAvatar} relative mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center sm:h-11 sm:w-11`}>
-                    <Bot className="h-6 w-6" aria-hidden="true" />
-                    <span className="absolute -bottom-1 -right-1 h-2.5 w-2.5 rounded-full border-2 border-[var(--card)] bg-[var(--success)]" />
-                  </div>
-                  <div className="min-w-0 pt-0.5">
-                    <p className="truncate text-[9px] font-bold uppercase tracking-[0.18em] text-[var(--brand)] sm:text-[10px] sm:tracking-[0.2em]">
-                      Afyvia care assistant
-                    </p>
-                    <h2 id={titleId} className="mt-1 text-[1.2rem] font-semibold leading-tight tracking-[-0.025em] text-[var(--foreground)] sm:text-2xl">
-                      A little guidance. A clearer next step.
-                    </h2>
-                  </div>
-                </div>
-                <button
-                  ref={closeButtonRef}
-                  type="button"
-                  onClick={close}
-                  aria-label="Close page help"
-                  className={`${styles.closeButton} flex h-10 w-10 shrink-0 items-center justify-center text-[var(--muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:h-11 sm:w-11`}
-                >
-                  <X className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            <div className={`${styles.dialogBody} relative min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-6`}>
-              <p id={descriptionId} className="max-w-2xl text-[13px] leading-5 text-[var(--muted)] sm:text-[15px] sm:leading-6">
-                Ask naturally. I can find medicines and pharmacies in the public network, or take you to the right place in Afyvia.
-              </p>
-
-              <form
-                className="mt-4"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void ask(query);
-                }}
-              >
-                <label htmlFor={inputId} className="sr-only">What do you need?</label>
-                <div className={styles.searchForm}>
-                  <div className="relative min-w-0">
-                    <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--brand)]" aria-hidden="true" />
-                    <input
-                      ref={inputRef}
-                      id={inputId}
-                      type="search"
-                      value={query}
-                      onChange={(e) => {
-                        setQuery(e.target.value);
-                        setResult(null);
-                        setError(null);
-                      }}
-                      placeholder="Medicine or pharmacy…"
-                      autoComplete="off"
-                      className={`${styles.searchInput} min-h-12 w-full py-3 pl-10 pr-3 text-[var(--foreground)] outline-none placeholder:text-[var(--muted-2)] sm:text-sm`}
-                    />
+            <section
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={titleId}
+              aria-describedby={descriptionId}
+              className={`${styles.assistDialog} relative flex max-h-[88dvh] w-full max-w-[36rem] flex-col overflow-hidden sm:max-h-[78dvh]`}
+              onMouseDown={(e) => e.stopPropagation()}
+            >
+              {/* Deliberately not a semantic <header>: avoids header-scoped CSS leaks. */}
+              <div className={`${styles.dialogHeader} relative shrink-0 px-4 py-4 sm:px-6 sm:py-5`}>
+                <div className="flex items-start justify-between gap-3 sm:gap-4">
+                  <div className="flex min-w-0 items-start gap-3">
+                    <div className={`${styles.dialogAvatar} mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center sm:h-11 sm:w-11`}>
+                      <Bot className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+                        Afyvia help
+                      </p>
+                      <h2
+                        id={titleId}
+                        className="mt-1 text-xl font-semibold leading-tight tracking-[-0.02em] text-[var(--text-primary)] sm:text-2xl"
+                      >
+                        Find what you need faster.
+                      </h2>
+                    </div>
                   </div>
                   <button
-                    type="submit"
-                    disabled={loading || query.trim().length < 2}
-                    className={`${styles.searchButton} min-h-12 w-full px-5 text-sm font-semibold text-[var(--background)] disabled:cursor-not-allowed disabled:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--card)] sm:w-auto sm:min-w-24`}
+                    ref={closeButtonRef}
+                    type="button"
+                    onClick={close}
+                    aria-label="Close page help"
+                    className={`${styles.closeButton} flex h-11 w-11 shrink-0 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]`}
                   >
-                    {loading ? "Searching…" : "Search"}
+                    <X className="h-5 w-5" aria-hidden="true" />
                   </button>
                 </div>
-              </form>
+              </div>
 
-              {!result && !loading && (
-                <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-                  {suggestions.map((suggestion) => (
+              <div className={`${styles.dialogBody} relative min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5`}>
+                <p id={descriptionId} className="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+                  Type a medicine name, pharmacy, or care question. I will point you directly to live stock or the right page.
+                </p>
+
+                <form
+                  className="mt-4"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void ask(query);
+                  }}
+                >
+                  <label htmlFor={inputId} className="sr-only">
+                    What do you need?
+                  </label>
+                  <div className={styles.searchForm}>
+                    <div className="relative min-w-0">
+                      <Search
+                        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--brand-primary)]"
+                        aria-hidden="true"
+                      />
+                      <input
+                        ref={inputRef}
+                        id={inputId}
+                        type="search"
+                        value={query}
+                        onChange={(e) => {
+                          setQuery(e.target.value);
+                          setResult(null);
+                          setError(null);
+                        }}
+                        placeholder="Medicine or pharmacy…"
+                        autoComplete="off"
+                        className={`${styles.searchInput} min-h-12 w-full py-3 pl-10 pr-3 outline-none placeholder:text-[var(--text-tertiary)]`}
+                      />
+                    </div>
                     <button
-                      key={suggestion}
-                      type="button"
-                      onClick={() => void ask(suggestion)}
-                      className="min-h-10 rounded-xl border border-[var(--line-2)] bg-[var(--card-elev)] px-2.5 py-2 text-center text-[11px] font-medium leading-tight text-[var(--foreground)] transition hover:border-[var(--brand)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-deep)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:rounded-full sm:px-3 sm:text-xs"
+                      type="submit"
+                      disabled={loading || query.trim().length < 2}
+                      className={`${styles.searchButton} min-h-12 w-full px-5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 sm:w-auto sm:min-w-24`}
                     >
-                      {suggestion}
+                      {loading ? "Searching…" : "Search"}
                     </button>
-                  ))}
-                </div>
-              )}
+                  </div>
+                </form>
 
-              {loading && (
-                <div className="mt-5 flex items-center gap-2 text-sm text-[var(--muted)]" aria-live="polite">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--success)]" />
-                  Looking across the Afyvia network…
-                </div>
-              )}
+                {!result && !loading && (
+                  <div className="mt-4 grid grid-cols-1 gap-2 min-[340px]:grid-cols-2 sm:flex sm:flex-wrap">
+                    {suggestions.map((suggestion) => (
+                      <button
+                        key={suggestion}
+                        type="button"
+                        onClick={() => void ask(suggestion)}
+                        className="min-h-11 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-center text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] sm:rounded-full"
+                      >
+                        {suggestion}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
-              {error && (
-                <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-3 text-sm text-[var(--foreground)]" role="alert">
-                  {error}
-                </div>
-              )}
+                {loading && (
+                  <div className="mt-5 flex items-center gap-2 text-sm text-[var(--text-secondary)]" aria-live="polite">
+                    <Loader2 className="h-4 w-4 animate-spin text-[var(--brand-primary)]" aria-hidden="true" />
+                    <span>Checking the Afyvia network…</span>
+                  </div>
+                )}
 
-              {!loading && result && (
-                <div className="mt-5 space-y-3" aria-live="polite">
-                  <p className="text-sm leading-6 text-[var(--foreground)]">{result.message}</p>
+                {error && (
+                  <div
+                    className="mt-4 rounded-xl border border-[var(--status-warning,#924d05)] bg-[var(--status-warning-soft,#fdf2e2)] px-3.5 py-3 text-sm text-[var(--text-primary)]"
+                    role="alert"
+                  >
+                    {error}
+                  </div>
+                )}
 
-                  {hasMedicineResults && (
-                    <div className="space-y-2.5">
-                      {result.live.medicines.slice(0, 3).map((medicine) => (
-                        <article
-                          key={`${medicine.slug}-${medicine.strength ?? ""}`}
-                          className="rounded-2xl border border-[var(--line)] bg-[var(--card-elev)] p-3.5 shadow-sm sm:p-4"
-                        >
-                          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-                            <div className="min-w-0">
-                              <p className="text-sm font-semibold text-[var(--foreground)]">{medicine.name}</p>
-                              <p className="mt-0.5 text-xs text-[var(--muted)]">
-                                {[medicine.strength, medicine.brandName || medicine.genericName].filter(Boolean).join(" · ")}
-                              </p>
+                {!loading && result && (
+                  <div className="mt-5 space-y-3" aria-live="polite">
+                    <p className="text-sm leading-relaxed text-[var(--text-primary)]">{result.message}</p>
+
+                    {hasMedicineResults && (
+                      <div className="space-y-2.5">
+                        {result.live.medicines.slice(0, 3).map((medicine) => (
+                          <article
+                            key={`${medicine.slug}-${medicine.strength ?? ""}`}
+                            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 sm:p-4"
+                          >
+                            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                              <div className="min-w-0">
+                                <p className="text-sm font-semibold text-[var(--text-primary)]">{medicine.name}</p>
+                                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                                  {[medicine.strength, medicine.brandName || medicine.genericName].filter(Boolean).join(" · ")}
+                                </p>
+                              </div>
+                              <span className="w-fit shrink-0 rounded-full bg-[var(--brand-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--brand-primary)]">
+                                {availabilityLabel(medicine.availability)}
+                              </span>
                             </div>
-                            <span className="w-fit shrink-0 rounded-full border border-[var(--line-2)] bg-[var(--brand-soft)] px-2 py-1 text-[10px] font-semibold text-[var(--brand-deep)]">
-                              {availabilityLabel(medicine.availability)}
+                            {medicine.pharmacies.length > 0 && (
+                              <div className="mt-3 grid gap-2 sm:flex sm:flex-wrap">
+                                {medicine.pharmacies.slice(0, 3).map((pharmacy) => (
+                                  <Link
+                                    key={pharmacy.slug}
+                                    href={pharmacy.href}
+                                    onClick={close}
+                                    className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] sm:inline-flex sm:w-auto sm:rounded-full"
+                                  >
+                                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                                    <span className="min-w-0 font-semibold">{pharmacy.name}</span>
+                                    <span className="min-w-0 truncate text-[var(--text-secondary)]">· {pharmacy.location}</span>
+                                  </Link>
+                                ))}
+                                {medicine.pharmacies.length > 3 && (
+                                  <span className="inline-flex items-center px-1 text-xs text-[var(--text-tertiary)]">
+                                    +{medicine.pharmacies.length - 3} more
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                          </article>
+                        ))}
+                      </div>
+                    )}
+
+                    {!hasMedicineResults && hasPharmacyResults && (
+                      <div className="space-y-2.5">
+                        {result.live.pharmacies.slice(0, 4).map((pharmacy) => (
+                          <Link
+                            key={pharmacy.slug}
+                            href={pharmacy.href}
+                            onClick={close}
+                            className="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
+                          >
+                            <span className="min-w-0">
+                              <span className="block truncate text-sm font-semibold text-[var(--text-primary)]">
+                                {pharmacy.name}
+                              </span>
+                              <span className="mt-0.5 flex min-w-0 items-center gap-1 text-xs text-[var(--text-secondary)]">
+                                <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                <span className="truncate">
+                                  {pharmacy.location}
+                                  {pharmacy.stocksQuery ? " · matches your search" : ""}
+                                </span>
+                              </span>
                             </span>
-                          </div>
-                          {medicine.pharmacies.length > 0 && (
-                            <div className="mt-3 grid gap-2 sm:flex sm:flex-wrap">
-                              {medicine.pharmacies.slice(0, 3).map((pharmacy) => (
-                                <Link
-                                  key={pharmacy.slug}
-                                  href={pharmacy.href}
-                                  onClick={close}
-                                  className="flex min-h-10 min-w-0 items-center gap-1.5 rounded-xl border border-[var(--line-2)] bg-[var(--brand-soft)] px-2.5 text-xs text-[var(--foreground)] transition hover:border-[var(--brand)] hover:bg-[var(--brand-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:inline-flex sm:w-auto sm:rounded-full"
-                                >
-                                  <MapPin className="h-3 w-3 shrink-0 text-[var(--brand)]" aria-hidden="true" />
-                                  <span className="min-w-0 font-medium">{pharmacy.name}</span>
-                                  <span className="min-w-0 truncate text-[var(--muted)]">· {pharmacy.location}</span>
-                                </Link>
-                              ))}
-                              {medicine.pharmacies.length > 3 && (
-                                <span className="inline-flex items-center px-1 text-[11px] text-[var(--muted-2)]">+{medicine.pharmacies.length - 3} more</span>
-                              )}
-                            </div>
-                          )}
-                        </article>
-                      ))}
-                    </div>
-                  )}
+                            <ArrowRight className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                          </Link>
+                        ))}
+                      </div>
+                    )}
 
-                  {!hasMedicineResults && hasPharmacyResults && (
-                    <div className="space-y-2.5">
-                      {result.live.pharmacies.slice(0, 4).map((pharmacy) => (
-                        <Link
-                          key={pharmacy.slug}
-                          href={pharmacy.href}
-                          onClick={close}
-                          className="group flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--card-elev)] px-3.5 py-3 transition hover:border-[var(--brand)] hover:bg-[var(--brand-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:gap-4 sm:px-4 sm:py-3.5"
-                        >
-                          <span className="min-w-0">
-                            <span className="block truncate text-sm font-semibold text-[var(--foreground)]">{pharmacy.name}</span>
-                            <span className="mt-0.5 flex min-w-0 items-center gap-1 text-xs text-[var(--muted)]">
-                              <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-                              <span className="truncate">{pharmacy.location}{pharmacy.stocksQuery ? " · matches your search" : ""}</span>
+                    {!hasMedicineResults && !hasPharmacyResults && result.actions.length > 0 && (
+                      <div className="space-y-2.5">
+                        {result.actions.slice(0, 2).map((action) => (
+                          <Link
+                            key={action.href}
+                            href={action.href}
+                            onClick={close}
+                            className="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--brand-soft)] px-4 py-3 transition-colors hover:border-[var(--brand-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
+                          >
+                            <span className="min-w-0">
+                              <span className="block text-sm font-semibold text-[var(--text-primary)]">
+                                {action.label}
+                              </span>
+                              <span className="mt-0.5 block text-xs text-[var(--text-secondary)]">
+                                {action.description}
+                              </span>
                             </span>
-                          </span>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
-                        </Link>
-                      ))}
-                    </div>
-                  )}
+                            <ArrowRight className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                          </Link>
+                        ))}
+                      </div>
+                    )}
 
-                  {!hasMedicineResults && !hasPharmacyResults && result.actions.length > 0 && (
-                    <div className="space-y-2.5">
-                      {result.actions.slice(0, 2).map((action) => (
-                        <Link
-                          key={action.href}
-                          href={action.href}
-                          onClick={close}
-                          className="group flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-[var(--line-2)] bg-[var(--brand-soft)] px-3.5 py-3 transition hover:border-[var(--brand)] hover:bg-[var(--brand-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:gap-4 sm:px-4 sm:py-3.5"
-                        >
-                          <span className="min-w-0">
-                            <span className="block text-sm font-semibold text-[var(--foreground)]">{action.label}</span>
-                            <span className="mt-0.5 block text-xs text-[var(--muted)]">{action.description}</span>
-                          </span>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
-                        </Link>
-                      ))}
-                    </div>
-                  )}
+                    {(hasMedicineResults || hasPharmacyResults) && result.actions[0] && (
+                      <Link
+                        href={result.actions[0].href}
+                        onClick={close}
+                        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--brand-primary)] transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
+                      >
+                        {result.actions[0].label}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    )}
+                  </div>
+                )}
+              </div>
 
-                  {(hasMedicineResults || hasPharmacyResults) && result.actions[0] && (
-                    <Link
-                      href={result.actions[0].href}
-                      onClick={close}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-deep)] transition hover:text-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
-                    >
-                      {result.actions[0].label}
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {/* Also avoid a semantic <footer> so site-footer theme rules can never leak in. */}
-            <div className={`${styles.dialogFooter} relative shrink-0 px-4 py-2.5 sm:px-6 sm:py-3`}>
-              <p className="flex items-center justify-center gap-1.5 text-[10px] text-[var(--muted-2)] sm:justify-start">
-                <span className="hidden sm:inline">
-                  <kbd className="rounded border border-[var(--line-2)] bg-[var(--background)] px-1.5 py-0.5 text-[var(--muted)]">?</kbd>
-                  <span className="ml-1.5">to open help ·</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" aria-hidden="true" />
-                  Find care across Afyvia
-                </span>
-              </p>
-            </div>
-          </section>
-        </div>, document.body
-      )}
+              {/* Avoid semantic <footer> so site-footer theme rules cannot leak in. */}
+              <div className={`${styles.dialogFooter} relative shrink-0 px-4 py-2.5 sm:px-6 sm:py-3`}>
+                <p className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-[var(--text-secondary)] sm:justify-between">
+                  <span className="hidden sm:inline">
+                    <kbd className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[var(--text-primary)]">
+                      ?
+                    </kbd>
+                    <span className="ml-1.5">to open help</span>
+                  </span>
+                  <span>
+                    Emergency? Call{" "}
+                    <a href="tel:999" className="clinical-num font-semibold text-[var(--status-danger)] underline underline-offset-2">
+                      999
+                    </a>{" "}
+                    or{" "}
+                    <a href="tel:112" className="clinical-num font-semibold text-[var(--status-danger)] underline underline-offset-2">
+                      112
+                    </a>
+                  </span>
+                </p>
+              </div>
+            </section>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

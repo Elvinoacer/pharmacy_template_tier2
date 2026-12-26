@@ -226,7 +226,7 @@ export function PortalScreeningsView({
               <Activity className="h-8 w-8 text-gray-400 mx-auto" />
               <p className="mt-2 font-bold text-sm text-[#0c1a14]">No health screenings recorded yet</p>
               <p className="text-sm text-gray-500 mt-1">Find a participating pharmacy offering blood pressure, glucose, or BMI screening.</p>
-              <Link href="/services? q=health%20screening" className="min-h-11 min-w-11 btn-primary mt-4 inline-flex text-sm">Find a screening service</Link>
+              <Link href="/services?q=health%20screening" className="min-h-12 min-w-11 btn-primary mt-4 inline-flex items-center justify-center text-sm sm:min-h-11">Find a screening service</Link>
             </div>
           ) : (
             filteredScreenings.map((rec) => (

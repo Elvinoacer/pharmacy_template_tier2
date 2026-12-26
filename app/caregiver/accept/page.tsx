@@ -52,19 +52,19 @@ export default async function CaregiverAcceptPage({
   const state = await getInviteState(token);
 
   return (
-    <main className="afyvia-artwork-surface afyvia-route-surface min-h-screen bg-transparent px-4 py-16">
-      <section className="liquid-glass care-glass mx-auto max-w-lg rounded-3xl border border-[var(--care-border)] bg-[var(--care-glass)] p-8 shadow-xl backdrop-blur-xl">
+    <main className="min-h-dvh bg-[var(--bg-canvas)] px-4 py-12 sm:py-16">
+      <section className="mx-auto max-w-lg rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)] sm:p-8">
         {state.kind === "valid" ? (
           <div className="text-center">
-            <CheckCircle2 className="mx-auto h-12 w-12 text-[var(--brand)]" />
-            <h1 className="mt-4 text-2xl font-bold text-[var(--foreground)]">Caregiver invitation</h1>
-            <p className="mt-3 text-sm text-[var(--muted)]">
+            <CheckCircle2 className="mx-auto h-12 w-12 text-[var(--brand-primary)]" aria-hidden />
+            <h1 className="mt-4 text-2xl font-bold text-[var(--text-primary)]">Caregiver invitation</h1>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
               Hi {state.caregiverName}, you&apos;ve been invited to help manage refills and pickup
-              reminders for <strong className="text-[var(--foreground)]">{state.patientName}</strong>.
+              reminders for <strong className="text-[var(--text-primary)]">{state.patientName}</strong>.
             </p>
-            <div className="mt-5 rounded-2xl border border-[var(--care-border)] bg-[var(--card)] p-4 text-left text-sm text-[var(--foreground)]">
-              <p className="font-semibold text-[var(--foreground)]">Invite email</p>
-              <p className="mt-1 text-[var(--muted)]">{state.email}</p>
+            <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 text-left text-sm">
+              <p className="font-semibold text-[var(--text-primary)]">Invite email</p>
+              <p className="mt-1 break-all text-[var(--text-secondary)]">{state.email}</p>
             </div>
             <div className="mt-6 text-left">
               <CaregiverAcceptForm
@@ -77,18 +77,18 @@ export default async function CaregiverAcceptPage({
         ) : (
           <div className="text-center">
             {state.kind === "expired" ? (
-              <Clock className="mx-auto h-12 w-12 text-amber-600" />
+              <Clock className="mx-auto h-12 w-12 text-[var(--status-warning)]" aria-hidden />
             ) : (
-              <AlertCircle className="mx-auto h-12 w-12 text-rose-600" />
+              <AlertCircle className="mx-auto h-12 w-12 text-[var(--status-danger)]" aria-hidden />
             )}
-            <h1 className="mt-4 text-2xl font-bold text-[var(--foreground)]">
+            <h1 className="mt-4 text-2xl font-bold text-[var(--text-primary)]">
               {state.kind === "expired"
                 ? "Invite expired"
                 : state.kind === "used"
                   ? "Invite already accepted"
                   : "Invalid invite link"}
             </h1>
-            <p className="mt-3 text-sm text-[var(--muted)]">
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
               {state.kind === "expired"
                 ? `This caregiver invitation for ${state.email} has expired. Ask the patient to send a new invite from their portal.`
                 : state.kind === "used"
@@ -97,7 +97,7 @@ export default async function CaregiverAcceptPage({
             </p>
             <Link
               href="/login"
-              className="mt-6 inline-flex rounded-full bg-[var(--brand)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 active:scale-95"
+              className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--brand-primary)] px-6 py-2.5 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)]"
             >
               Go to sign in
             </Link>

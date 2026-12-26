@@ -14,8 +14,19 @@ export interface StepperProps {
 }
 
 export function Stepper({ steps, currentStep, className }: StepperProps) {
+  const safeIndex = Math.min(Math.max(currentStep, 0), Math.max(steps.length - 1, 0));
+  const activeStep = steps[safeIndex];
+
   return (
-    <nav aria-label="Progress" className={cn("w-full", className)}>
+    <nav aria-label="Progress" className={cn("w-full min-w-0", className)}>
+      {activeStep && (
+        <p className="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-[var(--text-secondary)] sm:hidden">
+          <span className="truncate text-[var(--text-primary)]">{activeStep.label}</span>
+          <span className="clinical-num shrink-0 text-[var(--text-tertiary)]">
+            Step {safeIndex + 1} of {steps.length}
+          </span>
+        </p>
+      )}
       <ol className="flex items-center gap-2 sm:gap-3">
         {steps.map((step, index) => {
           const isComplete = index < currentStep;
@@ -24,23 +35,23 @@ export function Stepper({ steps, currentStep, className }: StepperProps) {
             <li
               key={step.id}
               aria-current={isCurrent ? "step" : undefined}
-              className="flex flex-1 items-center gap-2 sm:gap-3"
+              className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3"
             >
-              <div className="flex items-center gap-2.5">
+              <div className="flex min-w-0 items-center gap-2.5">
                 <span
                   className={cn(
-                    "clinical-num inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-colors",
+                    "clinical-num inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-colors",
                     isComplete &&
                       "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]",
                     isCurrent &&
                       "border-2 border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--brand-primary)]",
                     !isComplete &&
                       !isCurrent &&
-                      "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-tertiary)]",
+                      "border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-tertiary)]",
                   )}
                 >
                   {isComplete ? (
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Check className="h-4 w-4" aria-hidden="true" />
                   ) : (
                     index + 1
                   )}
@@ -70,7 +81,7 @@ export function Stepper({ steps, currentStep, className }: StepperProps) {
                     "h-px flex-1 transition-colors",
                     isComplete
                       ? "bg-[var(--brand-primary)]"
-                      : "bg-[var(--border-subtle)]",
+                      : "bg-[var(--border-strong)]",
                   )}
                 />
               )}

@@ -1,6 +1,5 @@
 import type { HTMLAttributes } from "react";
 import { cn } from "@/app/lib/cn";
-import { INTERACTIVE_CARD_CLASS } from "@/app/lib/motion";
 
 export type CardVariant = "default" | "subtle" | "elevated" | "interactive";
 
@@ -16,10 +15,8 @@ const VARIANT_STYLES: Record<CardVariant, string> = {
     "bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]",
   elevated:
     "bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] shadow-[var(--elev-2)]",
-  interactive: cn(
-    "bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-[var(--elev-1)]",
-    INTERACTIVE_CARD_CLASS,
-  ),
+  interactive:
+    "bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-[var(--elev-1)] afyvia-hover-card",
 };
 
 export function Card({
@@ -33,7 +30,7 @@ export function Card({
       className={cn(
         "rounded-[var(--radius-lg)] text-[var(--text-primary)]",
         VARIANT_STYLES[variant],
-        padded && "p-5",
+        padded && "p-4 sm:p-5 lg:p-6",
         className,
       )}
       {...props}
@@ -74,7 +71,7 @@ export function CardDescription({
 }: HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn("text-sm text-[var(--text-secondary)]", className)}
+      className={cn("text-sm leading-relaxed text-[var(--text-secondary)]", className)}
       {...props}
     />
   );
@@ -84,7 +81,7 @@ export function CardContent({
   className,
   ...props
 }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("", className)} {...props} />;
+  return <div className={cn("min-w-0", className)} {...props} />;
 }
 
 export function CardFooter({

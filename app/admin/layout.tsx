@@ -37,17 +37,17 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   if (user.twoFactorEnabled && !user.mfaVerifiedAt) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4 bg-slate-50 dark:bg-zinc-950">
-        <div className="w-full max-w-md rounded-3xl border border-teal-200/60 bg-white p-6 shadow-xl dark:border-teal-500/20 dark:bg-zinc-900">
+      <div className="flex min-h-dvh items-center justify-center bg-[var(--bg-canvas)] p-4 text-[var(--text-primary)]">
+        <div className="w-full max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-2)] sm:p-6">
           <div className="mb-4">
-            <span className="inline-flex rounded-full bg-teal-100 dark:bg-teal-900/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-teal-800 dark:text-teal-200">
-              Two-Factor Authentication
+            <span className="inline-flex rounded-full bg-[var(--brand-soft)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--brand-primary)]">
+              Two-factor authentication
             </span>
-            <h1 className="mt-2 text-xl font-bold text-gray-900 dark:text-white">Verify Your Sign-In</h1>
-            <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">
+            <h1 className="mt-2.5 text-xl font-bold text-[var(--text-primary)]">Verify your sign-in</h1>
+            <p className="mt-1 text-sm leading-5 text-[var(--text-secondary)]">
               Staff access to this pharmacy workspace requires two-factor authentication.
             </p>
-            <p className="mt-1 break-all text-xs font-medium text-teal-700 dark:text-teal-300">{user.email}</p>
+            <p className="mt-1.5 break-all text-xs font-medium text-[var(--brand-primary)]">{user.email}</p>
           </div>
           <MfaEnrollForm
             startAction={startMfaEnrollmentAction}
@@ -128,7 +128,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <>
       {impersonatedName && (
         <div
-          className="flex flex-col items-stretch justify-between gap-3 border-b border-amber-300/30 bg-amber-300/10 px-4 py-3 text-sm text-amber-100 sm:flex-row sm:items-center"
+          className="flex flex-col items-stretch justify-between gap-3 border-b border-[var(--status-warning)]/30 bg-[var(--status-warning-soft)] px-4 py-3 text-sm text-[var(--status-warning)] sm:flex-row sm:items-center"
           role="status"
         >
           <p className="flex min-w-0 items-start gap-2 sm:items-center">
@@ -141,14 +141,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap">
             <Link
               href="/platform/pharmacies"
-              className="inline-flex min-h-11 items-center px-2 text-sm underline hover:text-white"
+              className="inline-flex min-h-11 items-center px-2 text-sm font-semibold underline underline-offset-4 [@media(hover:hover)]:hover:opacity-80"
             >
               Tenant console
             </Link>
             <form action={exitImpersonationAction}>
               <button
                 type="submit"
-                className="inline-flex min-h-11 items-center rounded-full bg-amber-300/20 px-4 py-2 text-sm font-semibold hover:bg-amber-300/30"
+                className="inline-flex min-h-11 items-center rounded-full border border-[var(--status-warning)]/35 bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--status-warning)] [@media(hover:hover)]:hover:opacity-90"
               >
                 Exit support view
               </button>

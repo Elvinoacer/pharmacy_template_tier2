@@ -15,37 +15,17 @@ import {
   Pill,
   Home,
   ChevronRight,
-  Filter,
   Check,
   HelpCircle,
   Stethoscope,
-  PhoneCall,
-  Share2,
   Copy,
+  PhoneCall,
 } from "lucide-react";
 import {
   SELF_CARE_CONDITIONS_DATA,
   OTC_CATEGORIES_GUIDANCE,
   type SelfCareCondition,
 } from "@/app/lib/otc-guidance";
-import { pharmacy } from "@/app/lib/data";
-
-const CATEGORY_EMOJIS: Record<string, string> = {
-  "pain-relief": "🧠",
-  "cold-flu": "🫁",
-  "allergy-treatments": "🌿",
-  "digestive-health": "🫄",
-  "first-aid": "🩹",
-  "topical-treatments": "🧴",
-  "skin-care": "✨",
-  antiseptics: "🧪",
-  "wound-care": "🩹",
-  "oral-care": "👄",
-  "feminine-hygiene": "🌸",
-  "baby-care": "👶",
-  "medical-consumables": "🩺",
-  "nutritional-products": "⚡",
-};
 
 export default function SelfCareTriageClient() {
   const contactHref = useTenantHref("/contact");
@@ -57,7 +37,6 @@ export default function SelfCareTriageClient() {
   );
   const [copied, setCopied] = useState(false);
 
-  // Quick Screener Quiz state
   const [quizSeverity, setQuizSeverity] = useState<"mild" | "moderate" | "severe">("mild");
   const [quizDuration, setQuizDuration] = useState<"short" | "medium" | "long">("short");
   const [quizRedFlags, setQuizRedFlags] = useState<boolean>(false);
@@ -100,16 +79,16 @@ export default function SelfCareTriageClient() {
     ? OTC_CATEGORIES_GUIDANCE[activeCondition.categorySlug]
     : null;
 
-  // Compute Quick Quiz Triage Outcome
   const quizOutcome = useMemo(() => {
     if (quizRedFlags || quizSeverity === "severe") {
       return {
         tier: 3,
-        badge: "🔴 Emergency / Urgent Care",
+        badge: "Emergency / Urgent Care",
         title: "Seek Immediate Medical Attention",
-        bg: "border-rose-300 bg-gradient-to-br from-rose-50 via-white to-rose-50/40 text-rose-950",
-        btnColor: "bg-rose-600 hover:bg-rose-700 text-white",
-        desc: "Your symptoms indicate potential red-flag warning signs or severe intensity. Do not attempt home self-care. Please proceed to an emergency department or urgent care facility immediately.",
+        wrap: "border-[var(--status-danger)] bg-[var(--status-danger-soft)]",
+        accent: "text-[var(--status-danger)]",
+        btn: "bg-[var(--status-danger-solid)] text-white hover:opacity-90",
+        desc: "Your symptoms indicate potential red-flag warning signs or severe intensity. Do not attempt home self-care. Call 999 or 112, or proceed to an emergency department immediately.",
         actionUrl: "/contact",
         actionText: "Emergency Contacts & Directions",
       };
@@ -117,21 +96,23 @@ export default function SelfCareTriageClient() {
     if (quizDuration === "long" || quizSeverity === "moderate" || quizSpecialPop) {
       return {
         tier: 2,
-        badge: "🟡 Pharmacist / GP Review",
+        badge: "Pharmacist / GP Review",
         title: "Consult a Pharmacist or Doctor",
-        bg: "border-amber-300 bg-gradient-to-br from-amber-50 via-white to-amber-50/40 text-amber-950",
-        btnColor: "bg-amber-700 hover:bg-amber-800 text-white",
-        desc: "Symptoms lasting over 7 days, moderate discomfort, or patients with underlying conditions/pregnancy should be evaluated by a healthcare professional before starting or continuing OTC treatments.",
+        wrap: "border-[var(--status-warning)] bg-[var(--status-warning-soft)]",
+        accent: "text-[var(--status-warning)]",
+        btn: "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]",
+        desc: "Symptoms lasting over 7 days, moderate discomfort, or patients with underlying conditions or pregnancy should be evaluated by a healthcare professional before starting or continuing OTC treatments.",
         actionUrl: "/contact",
         actionText: "Talk to a Pharmacist",
       };
     }
     return {
       tier: 1,
-      badge: "🟢 Safe for OTC Self-Care",
+      badge: "Safe for OTC Self-Care",
       title: "Appropriate for Home Self-Care",
-      bg: "border-emerald-300 bg-gradient-to-br from-emerald-50 via-white to-emerald-50/40 text-emerald-950",
-      btnColor: "bg-teal-800 hover:bg-teal-900 text-white",
+      wrap: "border-[var(--status-success)] bg-[var(--status-success-soft)]",
+      accent: "text-[var(--status-success)]",
+      btn: "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]",
       desc: "Mild, short-term symptoms without red flags are suitable for home self-care with non-prescription OTC products, rest, and hydration. Re-evaluate if not improved within 3–7 days.",
       actionUrl: "/medicines",
       actionText: "Browse Recommended OTC Medicines",
@@ -140,11 +121,12 @@ export default function SelfCareTriageClient() {
 
   const copySummary = () => {
     if (!activeCondition) return;
-    const text = `Afyvia Pharmacy Self-Care Guidance for ${activeCondition.conditionName}:\n\n` +
-      `🟢 Self-Care Appropriate: ${activeCondition.selfCareSigns.join(", ")}\n` +
-      `💊 Recommended OTC: ${activeCondition.recommendedOtcTypes.join(", ")}\n` +
-      `🟡 Consult Pharmacist if: ${activeCondition.pharmacistConsultTriggers.join(", ")}\n` +
-      `🔴 Seek Immediate Care (Red Flags): ${activeCondition.emergencyRedFlags.join(", ")}\n` +
+    const text =
+      `Afyvia Pharmacy Self-Care Guidance for ${activeCondition.conditionName}:\n\n` +
+      `Self-Care Appropriate: ${activeCondition.selfCareSigns.join(", ")}\n` +
+      `Recommended OTC: ${activeCondition.recommendedOtcTypes.join(", ")}\n` +
+      `Consult Pharmacist if: ${activeCondition.pharmacistConsultTriggers.join(", ")}\n` +
+      `Seek Immediate Care (Red Flags): ${activeCondition.emergencyRedFlags.join(", ")}\n` +
       `Expected Recovery: ${activeCondition.expectedRecovery}`;
     navigator.clipboard.writeText(text);
     setCopied(true);
@@ -153,206 +135,176 @@ export default function SelfCareTriageClient() {
 
   return (
     <div className="space-y-8">
-      {/* Top Switcher: Interactive Quiz vs. Condition Explorer */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-3xl border border-[#d2dfd8] bg-white p-2.5 shadow-sm">
-        <div className="flex w-full sm:w-auto items-center p-1 bg-[#f0faf6] rounded-2xl border border-[#0d6e5a]/15">
+      <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 shadow-[var(--elev-1)] sm:flex-row sm:items-center">
+        <div className="grid w-full grid-cols-1 gap-1.5 rounded-xl bg-[var(--bg-surface-subtle)] p-1 sm:flex sm:w-auto" role="tablist">
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "matrix"}
             onClick={() => setActiveTab("matrix")}
-            className={`flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
+            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-xs font-semibold transition ${
               activeTab === "matrix"
-                ? "bg-teal-800 text-white shadow-sm"
-                : "text-[#084c3f] hover:text-teal-900"
+                ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                : "text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
             }`}
           >
-            <Stethoscope className="h-3.5 w-3.5" /> Condition & Symptom Library
+            <Stethoscope className="h-4 w-4" aria-hidden="true" /> Condition &amp; Symptom Library
           </button>
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "quiz"}
             onClick={() => setActiveTab("quiz")}
-            className={`flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
+            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-xs font-semibold transition ${
               activeTab === "quiz"
-                ? "bg-teal-800 text-white shadow-sm"
-                : "text-[#084c3f] hover:text-teal-900"
+                ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                : "text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
             }`}
           >
-            <HelpCircle className="h-3.5 w-3.5" /> 30-Second Self-Care Quiz
+            <HelpCircle className="h-4 w-4" aria-hidden="true" /> 30-Second Self-Care Quiz
           </button>
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-[#5a6b62] px-3">
-          <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Licensed Pharmacist Clinical Protocols</span>
-        </div>
+        <span className="px-2 text-xs font-medium text-[var(--text-secondary)]">
+          Pharmacist-reviewed clinical protocols
+        </span>
       </div>
 
-      {/* VIEW A: 30-Second Interactive Self-Care Quiz */}
       {activeTab === "quiz" && (
-        <div className="rounded-3xl border border-[#0d6e5a]/20 bg-white p-6 md:p-8 shadow-sm space-y-8">
+        <div className="space-y-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-8">
           <div>
-            <span className="rounded-full bg-teal-100 px-3 py-1 text-xs font-bold text-teal-800">
+            <span className="inline-flex rounded-full bg-[var(--brand-soft)] px-3 py-1 text-xs font-semibold text-[var(--brand-primary)]">
               Interactive Triage Screener
             </span>
             <h2
-              className="mt-2 text-2xl font-bold text-[#0c1a14] md:text-3xl"
+              className="mt-2 text-2xl font-bold text-[var(--text-primary)] md:text-3xl"
               style={{ fontFamily: "var(--font-display), serif" }}
             >
               Is Your Symptom Safe for Home Self-Care?
             </h2>
-            <p className="mt-1 text-sm text-[#5a6b62]">
+            <p className="mt-1 max-w-[68ch] text-sm text-[var(--text-secondary)]">
               Answer 4 quick clinical questions to determine whether you should use OTC medicine or seek professional care.
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2">
-            {/* Questions Left */}
-            <div className="space-y-6">
-              {/* Question 1: Severity */}
-              <div className="rounded-2xl bg-[#f8faf9] p-4 border border-[#e3ebe6]">
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0c1a14]">
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="space-y-5">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
                   1. How severe is your symptom / pain?
-                </label>
-                <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => setQuizSeverity("mild")}
-                    className={`rounded-xl p-3 text-center font-semibold transition border ${
-                      quizSeverity === "mild"
-                        ? "border-emerald-600 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-600/20"
-                        : "border-[#d2dfd8] bg-white text-[#5a6b62] hover:bg-slate-50"
-                    }`}
-                  >
-                    🟢 Mild
-                    <span className="block mt-0.5 text-[10px] font-normal text-[#8a9a92]">Tolerable / minor</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setQuizSeverity("moderate")}
-                    className={`rounded-xl p-3 text-center font-semibold transition border ${
-                      quizSeverity === "moderate"
-                        ? "border-amber-500 bg-amber-50 text-amber-950 ring-2 ring-amber-500/20"
-                        : "border-[#d2dfd8] bg-white text-[#5a6b62] hover:bg-slate-50"
-                    }`}
-                  >
-                    🟡 Moderate
-                    <span className="block mt-0.5 text-[10px] font-normal text-[#8a9a92]">Disrupts daily tasks</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setQuizSeverity("severe")}
-                    className={`rounded-xl p-3 text-center font-semibold transition border ${
-                      quizSeverity === "severe"
-                        ? "border-rose-600 bg-rose-50 text-rose-950 ring-2 ring-rose-600/20"
-                        : "border-[#d2dfd8] bg-white text-[#5a6b62] hover:bg-slate-50"
-                    }`}
-                  >
-                    🔴 Severe
-                    <span className="block mt-0.5 text-[10px] font-normal text-[#8a9a92]">Unbearable / extreme</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Question 2: Duration */}
-              <div className="rounded-2xl bg-[#f8faf9] p-4 border border-[#e3ebe6]">
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0c1a14]">
-                  2. How long have you experienced these symptoms?
-                </label>
-                <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => setQuizDuration("short")}
-                    className={`rounded-xl p-3 text-center font-semibold transition border ${
-                      quizDuration === "short"
-                        ? "border-teal-700 bg-teal-50 text-teal-950 ring-2 ring-teal-700/20"
-                        : "border-[#d2dfd8] bg-white text-[#5a6b62] hover:bg-slate-50"
-                    }`}
-                  >
-                    ⏱️ &lt; 3 Days
-                    <span className="block mt-0.5 text-[10px] font-normal text-[#8a9a92]">Recent onset</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setQuizDuration("medium")}
-                    className={`rounded-xl p-3 text-center font-semibold transition border ${
-                      quizDuration === "medium"
-                        ? "border-teal-700 bg-teal-50 text-teal-950 ring-2 ring-teal-700/20"
-                        : "border-[#d2dfd8] bg-white text-[#5a6b62] hover:bg-slate-50"
-                    }`}
-                  >
-                    ⏳ 3–7 Days
-                    <span className="block mt-0.5 text-[10px] font-normal text-[#8a9a92]">Standard OTC limit</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setQuizDuration("long")}
-                    className={`rounded-xl p-3 text-center font-semibold transition border ${
-                      quizDuration === "long"
-                        ? "border-amber-600 bg-amber-50 text-amber-950 ring-2 ring-amber-600/20"
-                        : "border-[#d2dfd8] bg-white text-[#5a6b62] hover:bg-slate-50"
-                    }`}
-                  >
-                    ⚠️ &gt; 7 Days
-                    <span className="block mt-0.5 text-[10px] font-normal text-[#8a9a92]">Prolonged symptom</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Question 3: Red Flags */}
-              <div className="rounded-2xl bg-[#f8faf9] p-4 border border-[#e3ebe6]">
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0c1a14]">
-                  3. Are you experiencing any &ldquo;Red Flag&rdquo; symptoms?
-                </label>
-                <p className="mt-1 text-[11px] text-[#5a6b62]">
-                  (e.g., chest pressure, trouble breathing, blood in stool/vomit, sudden worst headache, or infant &lt;3 months with fever)
                 </p>
-                <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+                <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {([
+                    { id: "mild", label: "Mild", hint: "Tolerable / minor" },
+                    { id: "moderate", label: "Moderate", hint: "Disrupts tasks" },
+                    { id: "severe", label: "Severe", hint: "Extreme pain" },
+                  ] as const).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      aria-pressed={quizSeverity === opt.id}
+                      onClick={() => setQuizSeverity(opt.id)}
+                      className={`min-h-14 rounded-xl border p-3 text-center text-xs font-semibold transition ${
+                        quizSeverity === opt.id
+                          ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--text-primary)]"
+                          : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--brand-primary)]"
+                      }`}
+                    >
+                      <span className="block text-[var(--text-primary)]">{opt.label}</span>
+                      <span className="mt-0.5 block font-normal text-[var(--text-tertiary)]">{opt.hint}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                  2. How long have you experienced these symptoms?
+                </p>
+                <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {([
+                    { id: "short", label: "< 3 Days", hint: "Recent onset" },
+                    { id: "medium", label: "3–7 Days", hint: "OTC limit" },
+                    { id: "long", label: "> 7 Days", hint: "Prolonged" },
+                  ] as const).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      aria-pressed={quizDuration === opt.id}
+                      onClick={() => setQuizDuration(opt.id)}
+                      className={`min-h-14 rounded-xl border p-3 text-center text-xs font-semibold transition ${
+                        quizDuration === opt.id
+                          ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--text-primary)]"
+                          : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--brand-primary)]"
+                      }`}
+                    >
+                      <span className="block text-[var(--text-primary)]">{opt.label}</span>
+                      <span className="mt-0.5 block font-normal text-[var(--text-tertiary)]">{opt.hint}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                  3. Are you experiencing any red-flag symptoms?
+                </p>
+                <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                  Chest pressure, trouble breathing, blood in stool/vomit, sudden worst headache, or infant &lt;3 months with fever.
+                </p>
+                <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <button
                     type="button"
+                    aria-pressed={!quizRedFlags}
                     onClick={() => setQuizRedFlags(false)}
-                    className={`rounded-xl p-3 text-center font-semibold transition border ${
+                    className={`min-h-12 rounded-xl border p-3 text-xs font-semibold transition ${
                       !quizRedFlags
-                        ? "border-emerald-600 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-600/20"
-                        : "border-[#d2dfd8] bg-white text-[#5a6b62] hover:bg-slate-50"
+                        ? "border-[var(--status-success)] bg-[var(--status-success-soft)] text-[var(--status-success)]"
+                        : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
                     }`}
                   >
-                    ✅ No Red Flags
+                    No Red Flags
                   </button>
                   <button
                     type="button"
+                    aria-pressed={quizRedFlags}
                     onClick={() => setQuizRedFlags(true)}
-                    className={`rounded-xl p-3 text-center font-semibold transition border ${
+                    className={`min-h-12 rounded-xl border p-3 text-xs font-semibold transition ${
                       quizRedFlags
-                        ? "border-rose-600 bg-rose-50 text-rose-950 ring-2 ring-rose-600/20"
-                        : "border-[#d2dfd8] bg-white text-[#5a6b62] hover:bg-slate-50"
+                        ? "border-[var(--status-danger)] bg-[var(--status-danger-soft)] text-[var(--status-danger)]"
+                        : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
                     }`}
                   >
-                    🚨 Yes, Has Red Flags
+                    Yes, Has Red Flags
                   </button>
                 </div>
               </div>
 
-              {/* Question 4: Special Populations */}
-              <div className="rounded-2xl bg-[#f8faf9] p-4 border border-[#e3ebe6]">
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0c1a14]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
                   4. Patient Profile
-                </label>
-                <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+                </p>
+                <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <button
                     type="button"
+                    aria-pressed={!quizSpecialPop}
                     onClick={() => setQuizSpecialPop(false)}
-                    className={`rounded-xl p-3 text-center font-semibold transition border ${
+                    className={`min-h-12 rounded-xl border p-3 text-xs font-semibold transition ${
                       !quizSpecialPop
-                        ? "border-teal-700 bg-teal-50 text-teal-950 ring-2 ring-teal-700/20"
-                        : "border-[#d2dfd8] bg-white text-[#5a6b62] hover:bg-slate-50"
+                        ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--text-primary)]"
+                        : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
                     }`}
                   >
                     Healthy Adult / Older Child
                   </button>
                   <button
                     type="button"
+                    aria-pressed={quizSpecialPop}
                     onClick={() => setQuizSpecialPop(true)}
-                    className={`rounded-xl p-3 text-center font-semibold transition border ${
+                    className={`min-h-12 rounded-xl border p-3 text-xs font-semibold transition ${
                       quizSpecialPop
-                        ? "border-amber-600 bg-amber-50 text-amber-950 ring-2 ring-amber-600/20"
-                        : "border-[#d2dfd8] bg-white text-[#5a6b62] hover:bg-slate-50"
+                        ? "border-[var(--status-warning)] bg-[var(--status-warning-soft)] text-[var(--status-warning)]"
+                        : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
                     }`}
                   >
                     Pregnant / Infant / Chronic Illness
@@ -361,55 +313,52 @@ export default function SelfCareTriageClient() {
               </div>
             </div>
 
-            {/* Live Triage Outcome Right */}
-            <div
-              className={`flex flex-col justify-between rounded-3xl border-2 p-6 shadow-md transition-all duration-300 md:p-8 ${quizOutcome.bg}`}
-            >
+            <div className={`flex flex-col justify-between rounded-2xl border p-6 ${quizOutcome.wrap}`} role="status" aria-live="polite">
               <div>
-                <span className="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider bg-white shadow-xs border">
+                <span className={`inline-block rounded-full border border-current bg-[var(--bg-surface)] px-3 py-1 text-xs font-bold uppercase tracking-wider ${quizOutcome.accent}`}>
                   {quizOutcome.badge}
                 </span>
                 <h3
-                  className="mt-3 text-2xl font-bold"
+                  className="mt-3 text-2xl font-bold text-[var(--text-primary)]"
                   style={{ fontFamily: "var(--font-display), serif" }}
                 >
                   {quizOutcome.title}
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed">
-                  {quizOutcome.desc}
-                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-primary)]">{quizOutcome.desc}</p>
 
-                <div className="mt-6 space-y-3 rounded-2xl bg-white/90 p-4 border text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[#5a6b62]">Severity:</span>
-                    <strong className="capitalize">{quizSeverity}</strong>
+                <div className="mt-6 space-y-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[var(--text-secondary)]">Severity:</span>
+                    <strong className="capitalize text-[var(--text-primary)]">{quizSeverity}</strong>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-[#5a6b62]">Duration:</span>
-                    <strong>{quizDuration === "short" ? "< 3 Days" : quizDuration === "medium" ? "3–7 Days" : "> 7 Days"}</strong>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[var(--text-secondary)]">Duration:</span>
+                    <strong className="text-[var(--text-primary)]">
+                      {quizDuration === "short" ? "< 3 Days" : quizDuration === "medium" ? "3–7 Days" : "> 7 Days"}
+                    </strong>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-[#5a6b62]">Red Flags:</span>
-                    <strong className={quizRedFlags ? "text-rose-600" : "text-emerald-700"}>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[var(--text-secondary)]">Red Flags:</span>
+                    <strong className={quizRedFlags ? "text-[var(--status-danger)]" : "text-[var(--status-success)]"}>
                       {quizRedFlags ? "Present" : "None detected"}
                     </strong>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-black/10 flex flex-col sm:flex-row gap-3">
+              <div className="mt-6 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-5 sm:flex-row">
                 <Link
                   href={quizOutcome.actionUrl}
-                  className={`flex-1 py-3 px-4 rounded-2xl text-xs font-bold text-center shadow-sm transition ${quizOutcome.btnColor}`}
+                  className={`inline-flex min-h-12 flex-1 items-center justify-center rounded-xl px-4 text-xs font-bold transition ${quizOutcome.btn}`}
                 >
                   {quizOutcome.actionText} →
                 </Link>
                 <button
                   type="button"
                   onClick={() => setActiveTab("matrix")}
-                  className="btn-ghost !py-3 !px-4 text-xs font-semibold"
+                  className="btn-ghost min-h-12 px-4 text-xs"
                 >
-                  Explore Condition Library
+                  Condition Library
                 </button>
               </div>
             </div>
@@ -417,102 +366,95 @@ export default function SelfCareTriageClient() {
         </div>
       )}
 
-      {/* VIEW B: Condition & Symptom Library */}
       {activeTab === "matrix" && (
-        <div className="space-y-8">
-          {/* Search & Filter Bar */}
-          <div className="rounded-3xl border border-[#0d6e5a]/15 bg-gradient-to-b from-white to-[#f4f9f6] p-6 shadow-sm">
-            <div className="flex flex-col gap-4">
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#5a6b62]" />
-                <input
-                  type="text"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Search symptom or condition (e.g., headache, fever, dry cough, acid reflux, rash, burn, diarrhea, colic)..."
-                  className="w-full rounded-2xl border border-[#d2dfd8] bg-white py-3.5 pl-12 pr-4 text-sm text-[#0c1a14] placeholder:text-[var(--muted)] shadow-inner focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
-                />
-              </div>
+        <div className="space-y-6">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-5">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" aria-hidden="true" />
+              <input
+                type="search"
+                inputMode="search"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                aria-label="Search symptom or condition"
+                placeholder="Search symptom or condition (headache, fever, cough, acid reflux, rash…)"
+                className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] py-2.5 pl-10 pr-4 text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-soft)] md:text-sm"
+              />
+            </div>
 
-              {/* Category Pills */}
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                type="button"
+                aria-pressed={selectedCategory === "all"}
+                onClick={() => setSelectedCategory("all")}
+                className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition ${
+                  selectedCategory === "all"
+                    ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                    : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
+                }`}
+              >
+                All ({SELF_CARE_CONDITIONS_DATA.length})
+              </button>
+              {categories.map((c) => (
                 <button
-                  onClick={() => setSelectedCategory("all")}
-                  className={`rounded-full px-3.5 py-1.5 font-semibold transition shrink-0 ${
-                    selectedCategory === "all"
-                      ? "bg-teal-800 text-white shadow-sm"
-                      : "border border-[#d2dfd8] bg-white text-[#5a6b62] hover:bg-[#eef5f1]"
+                  key={c.slug}
+                  type="button"
+                  aria-pressed={selectedCategory === c.slug}
+                  onClick={() => setSelectedCategory(c.slug)}
+                  className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition ${
+                    selectedCategory === c.slug
+                      ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                      : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
                   }`}
                 >
-                  ✨ All ({SELF_CARE_CONDITIONS_DATA.length})
+                  {c.name}
                 </button>
-                {categories.map((c) => {
-                  const emoji = CATEGORY_EMOJIS[c.slug] || "💊";
-                  return (
-                    <button
-                      key={c.slug}
-                      onClick={() => setSelectedCategory(c.slug)}
-                      className={`rounded-full px-3.5 py-1.5 font-semibold transition shrink-0 flex items-center gap-1.5 ${
-                        selectedCategory === c.slug
-                          ? "bg-teal-800 text-white shadow-sm"
-                          : "border border-[#d2dfd8] bg-white text-[#5a6b62] hover:bg-[#eef5f1]"
-                      }`}
-                    >
-                      <span>{emoji}</span>
-                      <span>{c.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
+              ))}
             </div>
           </div>
 
-          {/* Main Grid: Condition Selector (Left) + 3-Tier Clinical Triage Matrix (Right) */}
-          <div className="grid gap-8 lg:grid-cols-12">
-            {/* Left Column: Condition List */}
+          <div className="grid gap-6 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-4">
               <div className="flex items-center justify-between px-1">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-[#5a6b62]">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                   Select Condition ({filteredConditions.length})
                 </h2>
-                <span className="text-[11px] text-[#8a9a92]">Click to inspect</span>
+                <span className="text-xs text-[var(--text-tertiary)]">Tap to inspect</span>
               </div>
 
               {filteredConditions.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[#d2dfd8] bg-white p-8 text-center text-sm text-[#5a6b62]">
-                  No conditions match &ldquo;{searchTerm}&rdquo;. Try clearing your search or explore the quiz above.
+                <div className="rounded-xl border border-dashed border-[var(--border-control)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-secondary)]">
+                  No conditions match &ldquo;{searchTerm}&rdquo;. Try clearing your search or use the quiz above.
                 </div>
               ) : (
-                <div className="space-y-2.5 max-h-[720px] overflow-y-auto pr-1">
+                <div className="max-h-[720px] space-y-2.5 overflow-y-auto pr-1">
                   {filteredConditions.map((cond) => {
                     const isActive = activeCondition?.id === cond.id;
-                    const emoji = CATEGORY_EMOJIS[cond.categorySlug] || "💊";
                     return (
                       <button
                         key={cond.id}
+                        type="button"
+                        aria-pressed={isActive}
                         onClick={() => setActiveConditionId(cond.id)}
-                        className={`w-full rounded-2xl p-4 text-left transition ${
+                        className={`w-full rounded-xl border p-4 text-left transition ${
                           isActive
-                            ? "border-2 border-teal-700 bg-teal-50/70 shadow-md ring-2 ring-teal-700/10"
-                            : "border border-[#e3ebe6] bg-white hover:border-teal-300 hover:bg-[#fbfdfc] shadow-xs"
+                            ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] shadow-[var(--elev-1)]"
+                            : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--brand-primary)]"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <div>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[#0d6e5a]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#084c3f]">
-                              {emoji} {cond.categoryName}
+                          <div className="min-w-0">
+                            <span className="inline-flex rounded-full bg-[var(--bg-surface-subtle)] px-2.5 py-0.5 text-xs font-semibold text-[var(--brand-primary)]">
+                              {cond.categoryName}
                             </span>
-                            <h3 className="mt-1.5 font-bold text-[#0c1a14] text-sm">
-                              {cond.conditionName}
-                            </h3>
-                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#5a6b62]">
+                            <h3 className="mt-1.5 text-sm font-bold text-[var(--text-primary)]">{cond.conditionName}</h3>
+                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                               {cond.description}
                             </p>
                           </div>
                           <ChevronRight
-                            className={`h-5 w-5 shrink-0 mt-1 transition ${
-                              isActive ? "text-teal-700 translate-x-1" : "text-[var(--muted)]"
-                            }`}
+                            className={`mt-1 h-4 w-4 shrink-0 ${isActive ? "text-[var(--brand-primary)]" : "text-[var(--text-tertiary)]"}`}
+                            aria-hidden="true"
                           />
                         </div>
                       </button>
@@ -521,247 +463,206 @@ export default function SelfCareTriageClient() {
                 </div>
               )}
 
-              {/* Quick AI Check-In Banner */}
-              <div className="rounded-3xl border border-purple-200 bg-gradient-to-br from-purple-50 via-white to-purple-50/40 p-5 shadow-sm">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)]">
                 <div className="flex items-start gap-3">
-                  <div className="rounded-xl bg-purple-600 p-2.5 text-white shadow-sm">
-                    <Sparkles className="h-5 w-5" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                    <Sparkles className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-purple-950 text-sm">
-                      Need custom symptom analysis?
-                    </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-purple-800">
-                      Use our interactive AI triage check-in to describe what you feel and get step-by-step guidance.
+                    <h4 className="text-sm font-bold text-[var(--text-primary)]">Need custom symptom guidance?</h4>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      Use our guided check-in to describe what you feel and get step-by-step next steps.
                     </p>
                     <Link
-                      href={`/how-do-you-feel${
-                        activeCondition
-                          ? `?starter=${encodeURIComponent(activeCondition.conditionName)}`
-                          : ""
-                      }`}
-                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-purple-900 hover:underline"
+                      href={`/how-do-you-feel${activeCondition ? `?starter=${encodeURIComponent(activeCondition.conditionName)}` : ""}`}
+                      className="mt-2 inline-flex min-h-11 items-center text-xs font-semibold text-[var(--brand-primary)] hover:underline"
                     >
-                      Start AI Symptom Check →
+                      Start Symptom Check →
                     </Link>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: 3-Tier Clinical Evaluation Matrix */}
             {activeCondition && (
-              <div className="space-y-6 lg:col-span-8">
-                {/* Condition Header Card with Copy / Share */}
-                <div className="rounded-3xl border border-[#e3ebe6] bg-white p-6 shadow-sm md:p-8">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-5 lg:col-span-8">
+                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-8">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <span className="rounded-full bg-teal-100 px-3 py-1 text-xs font-bold text-teal-800">
+                      <span className="inline-flex rounded-full bg-[var(--brand-soft)] px-3 py-1 text-xs font-semibold text-[var(--brand-primary)]">
                         {activeCondition.categoryName}
                       </span>
-                      <h1
-                        className="mt-2 text-2xl font-bold text-[#0c1a14] md:text-3xl"
+                      <h2
+                        className="mt-2 text-2xl font-bold text-[var(--text-primary)] md:text-3xl"
                         style={{ fontFamily: "var(--font-display), serif" }}
                       >
                         {activeCondition.conditionName}
-                      </h1>
+                      </h2>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <div className="flex items-center gap-1.5 rounded-2xl bg-[#f0faf6] px-3.5 py-2 text-xs font-semibold text-[#084c3f] border border-[#0d6e5a]/15">
-                        <Clock className="h-3.5 w-3.5 text-teal-700" />
-                        <span>Recovery: {activeCondition.expectedRecovery}</span>
-                      </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 text-xs font-semibold text-[var(--text-primary)]">
+                        <Clock className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" />
+                        Recovery: {activeCondition.expectedRecovery}
+                      </span>
                       <button
+                        type="button"
                         onClick={copySummary}
-                        className="flex items-center gap-1 rounded-2xl border border-[#d2dfd8] bg-white px-3 py-2 text-xs font-semibold text-[#5a6b62] hover:bg-[#eef5f1] transition"
-                        title="Copy care summary"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
                       >
-                        {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
-                        <span>{copied ? "Copied!" : "Copy"}</span>
+                        {copied ? <Check className="h-3.5 w-3.5 text-[var(--status-success)]" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+                        {copied ? "Copied" : "Copy"}
                       </button>
                     </div>
                   </div>
-
-                  <p className="mt-3 text-sm leading-relaxed text-[#5a6b62]">
+                  <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--text-secondary)]">
                     {activeCondition.description}
                   </p>
                 </div>
 
-                {/* 3-Tier Triage Level Cards */}
-                <div className="grid gap-5">
-                  {/* Level 1: 🟢 Appropriate for Self-Care */}
-                  <div className="rounded-3xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/80 via-white to-emerald-50/30 p-6 shadow-sm">
-                    <div className="flex items-center gap-3">
-                      <div className="rounded-2xl bg-emerald-700 p-2.5 text-white shadow-md">
-                        <CheckCircle2 className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
-                          Tier 1 · At-Home Care
-                        </span>
-                        <h3 className="text-lg font-bold text-emerald-950">
-                          Appropriate for Self-Care
-                        </h3>
-                      </div>
+                {/* Tier 1 */}
+                <div className="rounded-2xl border border-[var(--status-success)] bg-[var(--status-success-soft)] p-5 sm:p-6">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--status-success)] text-[var(--brand-on-primary)]">
+                      <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                     </div>
-
-                    <div className="mt-5 grid gap-5 md:grid-cols-2">
-                      <div>
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#0c1a14]">
-                          Indications for Self-Care:
-                        </h4>
-                        <ul className="mt-2.5 space-y-2">
-                          {activeCondition.selfCareSigns.map((sign, idx) => (
-                            <li key={idx} className="flex items-start gap-2 text-xs text-[#2c3e35]">
-                              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
-                              <span>{sign}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div>
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#0c1a14]">
-                          Recommended OTC Non-Prescription Classes:
-                        </h4>
-                        <ul className="mt-2.5 space-y-2">
-                          {activeCondition.recommendedOtcTypes.map((rec, idx) => (
-                            <li key={idx} className="flex items-start gap-2 text-xs text-[#2c3e35]">
-                              <Pill className="h-3.5 w-3.5 shrink-0 text-emerald-700 mt-0.5" />
-                              <span className="font-semibold text-emerald-950">{rec}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-[var(--status-success)]">
+                        Tier 1 · At-Home Care
+                      </span>
+                      <h3 className="text-lg font-bold text-[var(--text-primary)]">Appropriate for Self-Care</h3>
                     </div>
-
-                    {activeCondition.homeMeasures.length > 0 && (
-                      <div className="mt-4 rounded-2xl border border-emerald-200/70 bg-white/80 p-3.5">
-                        <div className="flex items-start gap-2 text-xs text-[#2c3e35]">
-                          <Home className="h-4 w-4 shrink-0 text-emerald-700 mt-0.5" />
-                          <div>
-                            <strong className="text-emerald-950">Supportive Non-Drug Measures: </strong>
-                            {activeCondition.homeMeasures.join(" · ")}
-                          </div>
-                        </div>
-                      </div>
-                    )}
                   </div>
 
-                  {/* Level 2: 🟡 Consult a Pharmacist or GP Soon */}
-                  <div className="rounded-3xl border-2 border-amber-200 bg-gradient-to-br from-amber-50/70 via-white to-amber-50/30 p-6 shadow-sm">
-                    <div className="flex items-center gap-3">
-                      <div className="rounded-2xl bg-amber-700 p-2.5 text-white shadow-md">
-                        <AlertTriangle className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
-                          Tier 2 · Professional Review
-                        </span>
-                        <h3 className="text-lg font-bold text-amber-950">
-                          When to Consult a Pharmacist or GP
-                        </h3>
-                      </div>
+                  <div className="mt-5 grid gap-4 md:grid-cols-2">
+                    <div>
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">Indications for Self-Care</h4>
+                      <ul className="mt-2.5 space-y-2">
+                        {activeCondition.selfCareSigns.map((sign, idx) => (
+                          <li key={idx} className="flex items-start gap-2 text-sm text-[var(--text-primary)]">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-success)]" />
+                            <span>{sign}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-
-                    <div className="mt-4">
-                      <p className="text-xs text-amber-900">
-                        Schedule a consultation or speak with our clinical staff if you observe any of the following:
-                      </p>
-                      <ul className="mt-3 grid gap-2 md:grid-cols-2">
-                        {activeCondition.pharmacistConsultTriggers.map((trig, idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-start gap-2 rounded-xl bg-white/90 p-2.5 text-xs text-amber-950 border border-amber-200/50"
-                          >
-                            <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
-                            <span>{trig}</span>
+                    <div>
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">Recommended OTC Classes</h4>
+                      <ul className="mt-2.5 space-y-2">
+                        {activeCondition.recommendedOtcTypes.map((rec, idx) => (
+                          <li key={idx} className="flex items-start gap-2 text-sm font-medium text-[var(--text-primary)]">
+                            <Pill className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-success)]" aria-hidden="true" />
+                            <span>{rec}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
                   </div>
 
-                  {/* Level 3: 🔴 Immediate Medical / Emergency Attention */}
-                  <div className="rounded-3xl border-2 border-rose-300 bg-gradient-to-br from-rose-50/90 via-white to-rose-50/40 p-6 shadow-sm">
-                    <div className="flex items-center gap-3">
-                      <div className="rounded-2xl bg-rose-700 p-2.5 text-white shadow-md">
-                        <AlertOctagon className="h-5 w-5" />
-                      </div>
+                  {activeCondition.homeMeasures.length > 0 && (
+                    <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-sm text-[var(--text-primary)]">
+                      <Home className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-success)]" aria-hidden="true" />
                       <div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-rose-800">
-                          Tier 3 · Urgent / Emergency Care
-                        </span>
-                        <h3 className="text-lg font-bold text-rose-950">
-                          When to Seek Immediate Medical Attention (Red Flags)
-                        </h3>
+                        <strong>Supportive Home Measures: </strong>
+                        {activeCondition.homeMeasures.join(" · ")}
                       </div>
                     </div>
+                  )}
+                </div>
 
-                    <div className="mt-4">
-                      <p className="text-xs font-semibold text-rose-900">
-                        DO NOT attempt home self-care. Seek urgent clinical care or hospital emergency services if:
-                      </p>
-                      <ul className="mt-3 grid gap-2 md:grid-cols-2">
-                        {activeCondition.emergencyRedFlags.map((flag, idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-start gap-2 rounded-xl bg-white/90 p-2.5 text-xs font-semibold text-rose-950 border border-rose-200/80"
-                          >
-                            <ShieldAlert className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
-                            <span>{flag}</span>
-                          </li>
-                        ))}
-                      </ul>
+                {/* Tier 2 */}
+                <div className="rounded-2xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] p-5 sm:p-6">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--status-warning)] text-[var(--brand-on-primary)]">
+                      <AlertTriangle className="h-5 w-5" aria-hidden="true" />
                     </div>
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-[var(--status-warning)]">
+                        Tier 2 · Professional Review
+                      </span>
+                      <h3 className="text-lg font-bold text-[var(--text-primary)]">When to Consult a Pharmacist or GP</h3>
+                    </div>
+                  </div>
+                  <ul className="mt-4 grid gap-2 md:grid-cols-2">
+                    {activeCondition.pharmacistConsultTriggers.map((trig, idx) => (
+                      <li key={idx} className="flex items-start gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-sm text-[var(--text-primary)]">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-warning)]" />
+                        <span>{trig}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Tier 3 */}
+                <div className="rounded-2xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] p-5 sm:p-6">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--status-danger-solid)] text-white">
+                      <AlertOctagon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-[var(--status-danger)]">
+                        Tier 3 · Urgent / Emergency Care
+                      </span>
+                      <h3 className="text-lg font-bold text-[var(--text-primary)]">Red Flags — Seek Immediate Care</h3>
+                    </div>
+                  </div>
+                  <p className="mt-3 text-sm font-medium text-[var(--text-primary)]">
+                    DO NOT attempt home self-care. Call{" "}
+                    <a href="tel:999" className="font-bold text-[var(--status-danger)] underline">999</a> or{" "}
+                    <a href="tel:112" className="font-bold text-[var(--status-danger)] underline">112</a> (Poison Info:{" "}
+                    <a href="tel:0800723253" className="font-bold text-[var(--status-danger)] underline">0800 723 253</a>) if you notice:
+                  </p>
+                  <ul className="mt-3 grid gap-2 md:grid-cols-2">
+                    {activeCondition.emergencyRedFlags.map((flag, idx) => (
+                      <li key={idx} className="flex items-start gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-sm font-medium text-[var(--text-primary)]">
+                        <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-danger)]" aria-hidden="true" />
+                        <span>{flag}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <a href="tel:999" className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--status-danger-solid)] px-4 text-xs font-bold text-white">
+                      <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" /> Call 999
+                    </a>
+                    <a href="tel:112" className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--status-danger)] bg-[var(--bg-surface)] px-4 text-xs font-bold text-[var(--status-danger)]">
+                      <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" /> Call 112
+                    </a>
                   </div>
                 </div>
 
-                {/* Pharmacist Tips & Direct OTC Shopping Hub */}
                 {activeCategoryGuidance && (
-                  <div className="rounded-3xl border border-[#d2dfd8] bg-white p-6 shadow-sm">
-                    <h3
-                      className="text-base font-bold text-[#0c1a14]"
-                      style={{ fontFamily: "var(--font-display), serif" }}
-                    >
-                      Pharmacist Clinical Tips for {activeCondition.categoryName}
+                  <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-6">
+                    <h3 className="text-base font-bold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display), serif" }}>
+                      Pharmacist Tips for {activeCondition.categoryName}
                     </h3>
-                    <ul className="mt-3 space-y-2 text-xs text-[#5a6b62]">
+                    <ul className="mt-3 space-y-2 text-sm text-[var(--text-secondary)]">
                       {activeCategoryGuidance.pharmacistTips.map((tip, idx) => (
                         <li key={idx} className="flex items-start gap-2">
-                          <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand-primary)]" />
                           <span>{tip}</span>
                         </li>
                       ))}
                     </ul>
 
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#e3ebe6] pt-4">
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-4">
                       <div>
-                        <span className="text-xs text-[#8a9a92]">Featured Brands:</span>
+                        <span className="text-xs font-medium text-[var(--text-tertiary)]">Featured Brands</span>
                         <div className="mt-1 flex flex-wrap gap-1.5">
                           {activeCategoryGuidance.featuredBrands.map((b) => (
                             <span
                               key={b}
-                              className="rounded-full bg-[#f4f7f4] px-2.5 py-0.5 text-[11px] font-semibold text-[#0c1a14]"
+                              className="rounded-full bg-[var(--bg-surface-subtle)] px-3 py-1 text-xs font-medium text-[var(--text-primary)]"
                             >
                               {b}
                             </span>
                           ))}
                         </div>
                       </div>
-
                       <div className="flex flex-wrap gap-2">
-                        <Link
-                          href={`/medicines/${activeCondition.categorySlug}`}
-                          className="btn-primary !py-2 !px-4 text-xs font-semibold"
-                        >
-                          Shop {activeCondition.categoryName} OTC Products <ArrowRight className="inline ml-1 h-3.5 w-3.5" />
+                        <Link href={`/medicines/${activeCondition.categorySlug}`} className="btn-primary min-h-11 px-4 text-xs">
+                          Shop {activeCondition.categoryName} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </Link>
-                        <Link
-                          href={contactHref}
-                          className="btn-ghost !py-2 !px-4 text-xs font-semibold"
-                        >
+                        <Link href={contactHref} className="btn-ghost min-h-11 px-4 text-xs">
                           Ask a Pharmacist
                         </Link>
                       </div>

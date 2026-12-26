@@ -38,17 +38,14 @@
   border-color: color-mix(in srgb, var(--brand) 14%, var(--glass-edge));
   background:
     linear-gradient(135deg, color-mix(in srgb, var(--glass-fill) 95%, var(--brand-soft) 5%), var(--glass-fill));
-  box-shadow:
-    0 28px 80px color-mix(in srgb, var(--foreground) 8%, transparent),
-    inset 0 1px 0 color-mix(in srgb, white 36%, transparent);
+  box-shadow: var(--elev-1);
 }
 
 .eyebrow {
   border: 1px solid var(--line-2);
   color: var(--brand-deep);
-  background: color-mix(in srgb, var(--card) 72%, transparent);
+  background: var(--bg-surface);
   box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(14px);
 }
 
 .headlineAccent {
@@ -60,21 +57,21 @@
 
 .primaryCta {
   color: white;
-  background: linear-gradient(135deg, #0d6e5a, #084c3f);
-  box-shadow: 0 12px 30px rgba(8, 76, 63, 0.22);
+  background: var(--brand-primary); color: var(--brand-on-primary);
+  box-shadow: var(--elev-1);
   transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
 }
 
 .primaryCta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 38px rgba(8, 76, 63, 0.28);
+  box-shadow: var(--elev-2);
   filter: saturate(1.06);
 }
 
 .secondaryCta {
   color: var(--brand-deep);
   border: 1px solid var(--line-2);
-  background: color-mix(in srgb, var(--card) 82%, transparent);
+  background: var(--bg-surface);
   transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
@@ -92,8 +89,7 @@
   padding: 0.75rem;
   border-radius: 1rem;
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--card) 70%, transparent);
-  backdrop-filter: blur(14px);
+  background: var(--bg-surface);
   transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
@@ -178,11 +174,10 @@
   padding: 0.38rem 0.58rem;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--card) 78%, transparent);
+  background: var(--bg-surface);
   font-size: 0.58rem;
   font-weight: 800;
   color: var(--muted);
-  backdrop-filter: blur(12px);
 }
 
 .liveDot {
@@ -240,7 +235,7 @@
   align-items: center;
   justify-content: center;
   color: white;
-  background: linear-gradient(135deg, #0d6e5a, #084c3f);
+  background: var(--brand-primary); color: var(--brand-on-primary);
   box-shadow:
     0 0 0 8px color-mix(in srgb, var(--brand) 11%, transparent),
     0 14px 28px rgba(8, 76, 63, 0.24);
@@ -288,8 +283,7 @@
   padding: 0.78rem;
   border-radius: 1rem;
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--card) 78%, transparent);
-  backdrop-filter: blur(14px);
+  background: var(--bg-surface);
   transition: transform 180ms ease, border-color 180ms ease;
 }
 
@@ -338,7 +332,6 @@
   border-radius: 1.35rem;
   background: color-mix(in srgb, var(--glass-fill) 90%, transparent);
   box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(16px);
 }
 
 .journeyStep {
@@ -410,7 +403,7 @@
   border: 1px dashed var(--line-2);
   border-radius: 1rem;
   color: var(--muted);
-  background: color-mix(in srgb, var(--card) 58%, transparent);
+  background: var(--bg-surface);
   font-size: 0.68rem;
   line-height: 1.55;
 }
@@ -493,7 +486,6 @@
     top: 5.75rem;
     z-index: 30;
     box-shadow: 0 14px 42px color-mix(in srgb, var(--foreground) 9%, transparent);
-    backdrop-filter: blur(20px) saturate(1.2);
   }
 }
 

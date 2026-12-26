@@ -1,5 +1,5 @@
 import { withPlatformBypass } from "@/app/lib/tenant-context";
-import { formatDate, formatDateTime } from "@/app/lib/time";
+import { formatDate } from "@/app/lib/time";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireOnboarded } from "@/app/lib/require-onboarded";
@@ -13,18 +13,10 @@ import { computeRefillScheduleMetrics } from "@/app/lib/services/refills";
 import {
   Plus,
   Pill,
-  Clock,
-  MapPin,
   XCircle,
-  Calendar,
-  AlertTriangle,
-  CheckCircle2,
-  Package,
   Truck,
-  CreditCard,
-  ChevronRight,
-  Sparkles,
-  ExternalLink,
+  Store,
+  Check,
 } from "lucide-react";
 
 export const metadata = { title: "My Refills" };
@@ -34,414 +26,449 @@ export default async function PortalRefillsPage() {
   if (!user?.customerId) redirect("/login");
   await requireOnboarded();
   return withPlatformBypass(async () => {
-
-  const [refills, activePrescriptions] = await Promise.all([
-    prisma.refillRequest.findMany({
-      where: { customerId: user.customerId },
-      include: {
-        prescriptionFill: {
-          include: {
-            order: {
-              include: { payments: true },
+    const [refills, activePrescriptions] = await Promise.all([
+      prisma.refillRequest.findMany({
+        where: { customerId: user.customerId },
+        include: {
+          prescriptionFill: {
+            include: {
+              order: {
+                include: { payments: true },
+              },
             },
           },
         },
-      },
-      orderBy: { createdAt: "desc" },
-    }),
-    prisma.prescription.findMany({
-      where: { customerId: user.customerId!, status: "active" },
-      orderBy: [{ nextRefillDue: "asc" }, { createdAt: "desc" }],
-    }),
-  ]);
+        orderBy: { createdAt: "desc" },
+      }),
+      prisma.prescription.findMany({
+        where: { customerId: user.customerId!, status: "active" },
+        orderBy: [{ nextRefillDue: "asc" }, { createdAt: "desc" }],
+      }),
+    ]);
 
-  const active = refills.filter((r) => !["collected", "cancelled"].includes(r.status));
-  const past = refills.filter((r) => ["collected", "cancelled"].includes(r.status));
+    const active = refills.filter((r) => !["collected", "cancelled"].includes(r.status));
+    const past = refills.filter((r) => ["collected", "cancelled"].includes(r.status));
 
-  // Compute schedules for active prescriptions
-  const schedules = activePrescriptions.map((rx) => {
-    const metrics = computeRefillScheduleMetrics(rx);
-    const hasOpenRequest = active.some(
-      (r) => r.prescriptionId === rx.id || r.medicineName.toLowerCase() === rx.medicineName.toLowerCase(),
-    );
-    return {
-      ...rx,
-      metrics,
-      hasOpenRequest,
-    };
-  });
+    const schedules = activePrescriptions.map((rx) => {
+      const metrics = computeRefillScheduleMetrics(rx);
+      const hasOpenRequest = active.some(
+        (r) => r.prescriptionId === rx.id || r.medicineName.toLowerCase() === rx.medicineName.toLowerCase(),
+      );
+      return {
+        ...rx,
+        metrics,
+        hasOpenRequest,
+      };
+    });
 
-  const STEPS = [
-    { id: "submitted", label: "Request Received" },
-    { id: "under_review", label: "Pharmacist Review" },
-    { id: "approved", label: "Safety Verified" },
-    { id: "preparing", label: "Packaging & FEFO Batching" },
-    { id: "ready_for_pickup", label: "Ready / Dispatched" },
-  ];
+    const STEPS = [
+      { id: "submitted", label: "Received" },
+      { id: "under_review", label: "In review" },
+      { id: "approved", label: "Approved" },
+      { id: "preparing", label: "Preparing" },
+      { id: "ready_for_pickup", label: "Ready" },
+    ];
 
-  function getStepIndex(status: string) {
-    if (status === "submitted") return 0;
-    if (status === "under_review") return 1;
-    if (status === "approved") return 2;
-    if (status === "preparing") return 3;
-    if (status === "ready_for_pickup") return 4;
-    return 4;
-  }
+    function getStepIndex(status: string) {
+      if (status === "submitted") return 0;
+      if (status === "under_review") return 1;
+      if (status === "approved") return 2;
+      if (status === "preparing") return 3;
+      return 4;
+    }
 
-  return (
-    <PortalShell
-      user={user}
-      title="Medication Refills"
-      subtitle="Track your refill schedules, request renewals, and manage pickup or home delivery."
-      actions={
-        <Link href="/portal/refills/new" className="btn-primary min-h-11">
-          <Plus className="h-4 w-4" /> Request a refill
-        </Link>
-      }
-    >
-      {/* ── Section 1: Upcoming Refill Schedules ── */}
-      <Panel
-        title="Active Medication Refill Schedules"
-        description="Live tracking of your maintenance days supply and automatic next refill countdowns."
-        className="mb-6"
+    return (
+      <PortalShell
+        user={user}
+        title="Medication refills"
+        subtitle="Track upcoming due dates, active requests, and pickup or delivery."
+        actions={
+          <Link href="/portal/refills/new" className="btn-primary min-h-12 sm:min-h-11">
+            <Plus className="h-4 w-4" aria-hidden /> Request a refill
+          </Link>
+        }
       >
-        {schedules.length === 0 ? (
-          <p className="py-4 text-center text-sm text-[#5a6b62]">
-            You have no active maintenance prescriptions on file.
-          </p>
-        ) : (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {schedules.map((rx) => {
-              const { metrics } = rx;
-              const isDue = metrics.daysRemaining <= 5 && metrics.daysRemaining >= 0;
-              const isOverdue = metrics.daysRemaining < 0;
-              const totalDays = rx.daysSupply || 30;
-              const supplyPercent = Math.max(0, Math.min(100, Math.round((metrics.daysRemaining / totalDays) * 100)));
+        {/* Active Refill Schedules */}
+        <Panel
+          title="Upcoming refills"
+          description="Your active prescriptions and estimated supply remaining."
+          className="mb-6"
+        >
+          {schedules.length === 0 ? (
+            <EmptyState
+              icon={Pill}
+              title="No active prescriptions on file"
+              description="Once your pharmacy adds a prescription, upcoming refill dates appear here."
+              action={
+                <Link href="/prescription" className="btn-primary min-h-11 text-sm">
+                  Upload prescription
+                </Link>
+              }
+            />
+          ) : (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {schedules.map((rx) => {
+                const { metrics } = rx;
+                const isDue = !rx.hasOpenRequest && metrics.daysRemaining <= 5 && metrics.daysRemaining >= 0;
+                const isOverdue = !rx.hasOpenRequest && metrics.daysRemaining < 0;
+                const totalDays = rx.daysSupply || 30;
+                const supplyPercent = Math.max(0, Math.min(100, Math.round((metrics.daysRemaining / totalDays) * 100)));
 
-              return (
-                <div
-                  key={rx.id}
-                  className={`rounded-2xl border p-4 space-y-3 transition ${
-                    isOverdue
-                      ? "border-rose-300 bg-rose-50/50 shadow-sm"
-                      : isDue
-                      ? "border-amber-300 bg-amber-50/50 shadow-sm"
-                      : "border-[#e3ebe6] bg-white hover:border-[#0d6e5a]/30"
-                  }`}
-                >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h4 className="break-words text-base font-bold text-[#0c1a14]">{rx.medicineName}</h4>
-                      <p className="text-sm text-[#5a6b62]">{rx.dosage || "Standard regimen"}</p>
-                    </div>
-                    <span
-                      className={`text-sm font-bold px-2 py-1 rounded-full ${
-                        (rx.refillsRemaining ?? 0) > 0 ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
-                      }`}
-                    >
-                      {rx.refillsRemaining ?? 0} Refill{(rx.refillsRemaining ?? 0) === 1 ? "" : "s"} Left
-                    </span>
-                  </div>
+                const cardBorder = rx.hasOpenRequest
+                  ? "border-[var(--brand-primary)]/40 bg-[var(--brand-soft)]/35"
+                  : isOverdue
+                    ? "border-[var(--status-danger)]/40 bg-[var(--status-danger-soft)]/45"
+                    : isDue
+                      ? "border-[var(--status-warning)]/40 bg-[var(--status-warning-soft)]/45"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-surface)]";
 
-                  {/* Visual Supply Meter */}
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-[#5a6b62]">Supply Remaining:</span>
-                      <strong className={isOverdue ? "text-rose-700" : isDue ? "text-amber-700" : "text-[#0d6e5a]"}>
-                        {metrics.daysRemaining > 0
-                          ? `${metrics.daysRemaining} days left`
-                          : rx.hasOpenRequest
-                            ? "Refill in progress"
-                            : metrics.statusLabel}
-                      </strong>
-                    </div>
-                    <div className="h-2 w-full rounded-full bg-gray-100 overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all ${
-                          isOverdue ? "bg-rose-500" : isDue ? "bg-amber-500" : "bg-[#0d6e5a]"
-                        }`}
-                        style={{ width: `${isOverdue ? 100 : supplyPercent}%` }}
-                      />
-                    </div>
-                  </div>
+                const statusText = rx.hasOpenRequest
+                  ? "Refill in progress"
+                  : metrics.daysRemaining > 0
+                    ? `${metrics.daysRemaining} days left`
+                    : metrics.statusLabel;
 
-                  <div className="space-y-1 text-sm text-[#5a6b62] pt-1">
-                    <div className="flex justify-between">
-                      <span>Next Due Date:</span>
-                      <strong className={isOverdue ? "text-rose-700" : isDue ? "text-amber-700" : "text-[#0c1a14]"}>
-                        {formatDate(metrics.projectedDueDate)}
-                      </strong>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Rx Number:</span>
-                      <span className="font-mono text-[#0c1a14]">{rx.rxReference || "On File"}</span>
-                    </div>
-                  </div>
+                const statusTone = rx.hasOpenRequest
+                  ? "text-[var(--brand-primary)]"
+                  : isOverdue
+                    ? "text-[var(--status-danger)]"
+                    : isDue
+                      ? "text-[var(--status-warning)]"
+                      : "text-[var(--brand-primary)]";
 
-                  <div className="pt-2 border-t border-black/5 flex items-center justify-between">
-                    {rx.hasOpenRequest ? (
-                      <Link
-                        href="#active-requests"
-                        className="inline-flex items-center justify-center gap-1 text-sm font-semibold text-emerald-700 bg-emerald-50 px-3 py-2 rounded-lg w-full hover:bg-emerald-100 transition"
-                      >
-                        <Sparkles className="h-3 w-3" /> Refill in progress — track status
-                      </Link>
-                    ) : (
-                      <Link
-                        href={`/portal/refills/new?prescriptionId=${rx.id}&medicine=${encodeURIComponent(rx.medicineName)}&rx=${encodeURIComponent(rx.rxReference || "")}`}
-                        className="btn-primary min-h-11 w-full justify-center !px-4 !py-2 text-center text-sm"
-                      >
-                        {isOverdue ? "Request this refill now" : "Request This Refill"}
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </Panel>
-
-      {/* ── Section 2: Active Requests in Progress ── */}
-      <div id="active-requests" className="scroll-mt-24">
-      <Panel
-        title="Active Refill Requests in Progress"
-        description={`${active.length} request${active.length === 1 ? "" : "s"} currently being prepared.`}
-        className="mb-6"
-      >
-        {active.length === 0 ? (
-          <EmptyState
-            icon={Pill}
-            title="No active refills in queue"
-            description="When you submit a refill, you can track every preparation stage right here."
-            action={
-              <Link href="/portal/refills/new" className="btn-primary min-h-11 !py-2 text-sm">
-                <Plus className="h-4 w-4" /> Request a refill
-              </Link>
-            }
-          />
-        ) : (
-          <div className="space-y-4">
-            {active.map((r) => {
-              const meta = refillStatusMeta(r.status);
-              const currentStepIdx = getStepIndex(r.status);
-              const order = r.prescriptionFill?.order;
-
-              return (
-                <div
-                  key={r.id}
-                  className="rounded-2xl border border-[#e3ebe6] bg-white p-5 space-y-4 shadow-sm"
-                >
-                  {/* Top Bar */}
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e6f4ef] text-[#0d6e5a]">
-                        <Pill className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <h4 className="break-words text-base font-extrabold text-[#0c1a14]">{r.medicineName}</h4>
-                        <p className="flex flex-wrap items-center gap-2 text-sm text-[#5a6b62]">
-                          <span>Submitted {formatDate(r.createdAt)}</span>
-                          <span>•</span>
-                          <span className="capitalize">{r.pickupPreference === "delivery" ? "🚚 Home Delivery" : "🏢 Branch Pickup"}</span>
-                          {r.rxReference && (
-                            <>
-                              <span>•</span>
-                              <span className="font-mono">Rx {r.rxReference}</span>
-                            </>
-                          )}
+                return (
+                  <article key={rx.id} className={`flex flex-col gap-3 rounded-2xl border p-4 ${cardBorder}`}>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <h3 className="break-words text-base font-bold text-[var(--text-primary)]">
+                          {rx.medicineName}
+                        </h3>
+                        <p className="text-sm text-[var(--text-secondary)]">
+                          {rx.dosage || "Standard regimen"}
                         </p>
                       </div>
+                      <span
+                        className={`clinical-num shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                          (rx.refillsRemaining ?? 0) > 0
+                            ? "bg-[var(--status-success-soft)] text-[var(--status-success)]"
+                            : "bg-[var(--status-danger-soft)] text-[var(--status-danger)]"
+                        }`}
+                      >
+                        {rx.refillsRemaining ?? 0} left
+                      </span>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <Badge className={meta.color}>{meta.label}</Badge>
-                      {r.status === "submitted" && (
-                        <form action={cancelRefillAction}>
-                          <input type="hidden" name="id" value={r.id} />
-                          <button
-                            type="submit"
-                            className="btn-icon min-h-11 min-w-11 text-rose-600 hover:bg-rose-50"
-                            title="Cancel this refill request"
-                            aria-label="Cancel"
-                          >
-                            <XCircle className="h-4 w-4" />
-                          </button>
-                        </form>
+                    {/* Supply meter */}
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-sm">
+                        <span className="text-[var(--text-secondary)]">Supply status</span>
+                        <strong className={statusTone}>{statusText}</strong>
+                      </div>
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
+                        <div
+                          className={`h-full rounded-full ${
+                            rx.hasOpenRequest
+                              ? "bg-[var(--brand-primary)]"
+                              : isOverdue
+                                ? "bg-[var(--status-danger)]"
+                                : isDue
+                                  ? "bg-[var(--status-warning)]"
+                                  : "bg-[var(--brand-primary)]"
+                          }`}
+                          style={{ width: `${isOverdue ? 100 : supplyPercent}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <dl className="space-y-1 text-sm text-[var(--text-secondary)]">
+                      {!rx.hasOpenRequest && (
+                        <div className="flex justify-between gap-2">
+                          <dt>Next due</dt>
+                          <dd className={`clinical-num font-semibold ${isOverdue ? "text-[var(--status-danger)]" : isDue ? "text-[var(--status-warning)]" : "text-[var(--text-primary)]"}`}>
+                            {formatDate(metrics.projectedDueDate)}
+                          </dd>
+                        </div>
+                      )}
+                      <div className="flex justify-between gap-2">
+                        <dt>Rx number</dt>
+                        <dd className="clinical-num font-medium text-[var(--text-primary)]">
+                          {rx.rxReference || "On file"}
+                        </dd>
+                      </div>
+                    </dl>
+
+                    <div className="mt-auto border-t border-[var(--border-subtle)] pt-3">
+                      {rx.hasOpenRequest ? (
+                        <Link
+                          href="#active-requests"
+                          className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[var(--brand-primary)]/30 bg-[var(--brand-soft)] px-3 py-2 text-sm font-semibold text-[var(--brand-primary)] transition hover:opacity-90"
+                        >
+                          Track refill status
+                        </Link>
+                      ) : (
+                        <Link
+                          href={`/portal/refills/new?prescriptionId=${rx.id}&medicine=${encodeURIComponent(rx.medicineName)}&rx=${encodeURIComponent(rx.rxReference || "")}`}
+                          className="btn-primary min-h-12 w-full justify-center text-sm sm:min-h-11"
+                        >
+                          {isOverdue ? "Request refill now" : "Request refill"}
+                        </Link>
                       )}
                     </div>
-                  </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </Panel>
 
-                  {/* Visual Stepper Tracker */}
-                  <div className="pt-2">
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-5 sm:gap-2">
-                      {STEPS.map((step, idx) => {
-                        const isDone = idx < currentStepIdx;
-                        const isCurrent = idx === currentStepIdx;
+        {/* Active Requests in Progress */}
+        <div id="active-requests" className="scroll-mt-24">
+          <Panel
+            title="Active refill requests"
+            description={`${active.length} request${active.length === 1 ? "" : "s"} in progress.`}
+            className="mb-6"
+          >
+            {active.length === 0 ? (
+              <EmptyState
+                icon={Pill}
+                title="No active refills in queue"
+                description="When you submit a refill, you can follow every step right here."
+                action={
+                  <Link href="/portal/refills/new" className="btn-primary min-h-11 text-sm">
+                    <Plus className="h-4 w-4" aria-hidden /> Request a refill
+                  </Link>
+                }
+              />
+            ) : (
+              <div className="space-y-4">
+                {active.map((r) => {
+                  const meta = refillStatusMeta(r.status);
+                  const currentStepIdx = getStepIndex(r.status);
+                  const order = r.prescriptionFill?.order;
+                  const isDelivery = r.pickupPreference === "delivery";
 
-                        return (
-                          <div key={step.id} className="flex min-w-0 items-center gap-3 rounded-xl border border-[#e3ebe6] bg-[#fafbfa] p-3 text-left sm:block sm:space-y-2 sm:border-0 sm:bg-transparent sm:p-0 sm:text-center">
-                            <div className="relative flex items-center justify-center">
-                              <div
-                                className={`flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full text-sm sm:text-sm font-bold transition ${
-                                  isDone
-                                    ? "bg-[#0d6e5a] text-white"
-                                    : isCurrent
-                                    ? "bg-[#0d6e5a] text-white ring-4 ring-[#0d6e5a]/20 animate-pulse"
-                                    : "bg-gray-100 text-gray-400"
-                                }`}
-                              >
-                                {isDone ? "✓" : idx + 1}
-                              </div>
-                            </div>
-                            <p
-                              className={`text-sm sm:text-sm font-semibold leading-tight ${
-                                isCurrent
-                                  ? "text-[#0d6e5a] font-bold"
-                                  : isDone
-                                  ? "text-[#0c1a14]"
-                                  : "text-gray-400"
-                              }`}
-                            >
-                              {step.label}
+                  return (
+                    <article
+                      key={r.id}
+                      className="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5"
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="flex min-w-0 items-start gap-3">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                            <Pill className="h-5 w-5" aria-hidden />
+                          </div>
+                          <div className="min-w-0">
+                            <h3 className="break-words text-base font-bold text-[var(--text-primary)]">
+                              {r.medicineName}
+                            </h3>
+                            <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--text-secondary)]">
+                              <span>Submitted {formatDate(r.createdAt)}</span>
+                              <span aria-hidden>·</span>
+                              <span className="inline-flex items-center gap-1">
+                                {isDelivery ? (
+                                  <Truck className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                                ) : (
+                                  <Store className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                                )}
+                                {isDelivery ? "Home delivery" : "Branch pickup"}
+                              </span>
+                              {r.rxReference && (
+                                <>
+                                  <span aria-hidden>·</span>
+                                  <span className="clinical-num">Rx {r.rxReference}</span>
+                                </>
+                              )}
                             </p>
                           </div>
-                        );
-                      })}
-                    </div>
-                  </div>
+                        </div>
 
-                  {/* Order & Payment Banner if generated */}
-                  {order && (
-                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#f0f9f6] border border-[#d0ece3] p-3 text-sm">
-                      <div>
-                        <strong className="text-[#0c1a14] block">Refill Order Generated</strong>
-                        <span className="text-[#5a6b62]">Total: Kes {Number(order.total).toLocaleString()}</span>
+                        <div className="flex items-center gap-2">
+                          <Badge className={`${meta.color} px-3 py-1 text-xs font-semibold`}>
+                            {meta.label}
+                          </Badge>
+                          {r.status === "submitted" && (
+                            <form action={cancelRefillAction}>
+                              <input type="hidden" name="id" value={r.id} />
+                              <button
+                                type="submit"
+                                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] text-[var(--status-danger)] transition hover:bg-[var(--status-danger-soft)]"
+                                title="Cancel this refill request"
+                                aria-label="Cancel refill request"
+                              >
+                                <XCircle className="h-4 w-4" aria-hidden />
+                              </button>
+                            </form>
+                          )}
+                        </div>
                       </div>
-                      <div className="flex items-center gap-2">
-                        {order.amountPaid >= order.total ? (
-                          <span className="text-emerald-700 font-bold bg-emerald-100 px-2 py-1 rounded-md">
-                            Paid in Full
-                          </span>
-                        ) : (
-                          <Link
-                            href={`/portal/orders`}
-                            className="btn-primary min-h-11 !px-4 !py-2 text-sm"
-                          >
-                            Pay via M-Pesa
-                          </Link>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </Panel>
-      </div>
 
-      {/* ── Section 3: Past Refill History ── */}
-      <Panel
-        title="Refill History & Dispense Receipts"
-        description={`${past.length} fulfilled or past refill request${past.length === 1 ? "" : "s"}.`}
-      >
-        {past.length === 0 ? (
-          <p className="py-6 text-center text-sm text-[#5a6b62]">No past refill history records found.</p>
-        ) : (
-          <>
-          <div className="hidden overflow-x-auto lg:block">
-            <table className="table-premium">
-              <thead>
-                <tr>
-                  <th>Medicine</th>
-                  <th>Submitted</th>
-                  <th>Completed / Dispensed</th>
-                  <th>Fulfillment</th>
-                  <th>Receipt / Order</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
+                      {/* Stepper tracker — calm static state indicators */}
+                      <ol className="grid grid-cols-1 gap-2 sm:grid-cols-5">
+                        {STEPS.map((step, idx) => {
+                          const isDone = idx < currentStepIdx;
+                          const isCurrent = idx === currentStepIdx;
+                          return (
+                            <li
+                              key={step.id}
+                              className="flex min-w-0 items-center gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-2 sm:flex-col sm:border-0 sm:bg-transparent sm:p-0 sm:text-center"
+                            >
+                              <span
+                                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                                  isDone || isCurrent
+                                    ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                                    : "border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-tertiary)]"
+                                } ${isCurrent ? "ring-4 ring-[var(--brand-soft)]" : ""}`}
+                                aria-current={isCurrent ? "step" : undefined}
+                              >
+                                {isDone ? <Check className="h-3.5 w-3.5" aria-hidden /> : idx + 1}
+                              </span>
+                              <span
+                                className={`text-xs font-semibold leading-tight sm:text-sm ${
+                                  isCurrent
+                                    ? "text-[var(--brand-primary)]"
+                                    : isDone
+                                      ? "text-[var(--text-primary)]"
+                                      : "text-[var(--text-tertiary)]"
+                                }`}
+                              >
+                                {step.label}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ol>
+
+                      {order && (
+                        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3.5 text-sm">
+                          <div>
+                            <strong className="block text-[var(--text-primary)]">Refill order ready for payment</strong>
+                            <span className="clinical-num text-[var(--text-secondary)]">
+                              Total: KES {Number(order.total).toLocaleString()}
+                            </span>
+                          </div>
+                          {order.amountPaid >= order.total ? (
+                            <span className="rounded-full bg-[var(--status-success-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-success)]">
+                              Paid in full
+                            </span>
+                          ) : (
+                            <Link href="/portal/orders" className="btn-primary min-h-11 text-sm">
+                              Pay with M-Pesa
+                            </Link>
+                          )}
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </Panel>
+        </div>
+
+        {/* Past Refill History */}
+        <Panel
+          title="Refill history"
+          description={`${past.length} completed or cancelled request${past.length === 1 ? "" : "s"}.`}
+        >
+          {past.length === 0 ? (
+            <p className="py-6 text-center text-sm text-[var(--text-secondary)]">
+              No past refill history yet.
+            </p>
+          ) : (
+            <>
+              <div className="afyvia-scroll-x hidden lg:block">
+                <table className="table-premium">
+                  <thead>
+                    <tr>
+                      <th className="afyvia-sticky-col">Medicine</th>
+                      <th>Submitted</th>
+                      <th>Updated</th>
+                      <th>Fulfillment</th>
+                      <th>Order total</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {past.map((r) => {
+                      const meta = refillStatusMeta(r.status);
+                      const order = r.prescriptionFill?.order;
+                      return (
+                        <tr key={r.id}>
+                          <td className="afyvia-sticky-col">
+                            <p className="font-semibold text-[var(--text-primary)]">{r.medicineName}</p>
+                            <p className="clinical-num text-xs text-[var(--text-tertiary)]">
+                              {r.rxReference || "—"}
+                            </p>
+                          </td>
+                          <td className="text-[var(--text-secondary)]">{formatDate(r.createdAt)}</td>
+                          <td className="text-[var(--text-secondary)]">{formatDate(r.statusUpdatedAt)}</td>
+                          <td className="text-[var(--text-secondary)]">
+                            {r.pickupPreference === "delivery" ? "Delivery" : "Pickup"}
+                          </td>
+                          <td>
+                            {order ? (
+                              <span className="clinical-num text-sm font-semibold text-[var(--brand-primary)]">
+                                KES {Number(order.total).toLocaleString()}
+                              </span>
+                            ) : (
+                              <span className="text-sm text-[var(--text-tertiary)]">—</span>
+                            )}
+                          </td>
+                          <td>
+                            <Badge className={`${meta.color} text-xs font-semibold`}>{meta.label}</Badge>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mobile card list */}
+              <ul className="grid gap-3 lg:hidden" aria-label="Refill history">
                 {past.map((r) => {
                   const meta = refillStatusMeta(r.status);
                   const order = r.prescriptionFill?.order;
-
                   return (
-                    <tr key={r.id}>
-                      <td>
-                        <p className="font-semibold text-[#0c1a14]">{r.medicineName}</p>
-                        <p className="text-sm text-[#5a6b62]">{r.rxReference || "—"}</p>
-                      </td>
-                      <td className="text-[#5a6b62]">{formatDate(r.createdAt)}</td>
-                      <td className="text-[#5a6b62]">{formatDate(r.statusUpdatedAt)}</td>
-                      <td className="capitalize text-[#5a6b62]">
-                        {r.pickupPreference === "delivery" ? "Delivery" : "Pickup"}
-                      </td>
-                      <td>
-                        {order ? (
-                          <span className="font-bold text-sm text-[#0d6e5a]">
-                            Kes {Number(order.total).toLocaleString()}
-                          </span>
-                        ) : (
-                          <span className="text-sm text-[#5a6b62]">—</span>
-                        )}
-                      </td>
-                      <td>
-                        <Badge className={meta.color}>{meta.label}</Badge>
-                      </td>
-                    </tr>
+                    <li
+                      key={r.id}
+                      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="break-words font-semibold text-[var(--text-primary)]">{r.medicineName}</p>
+                          <p className="clinical-num text-xs text-[var(--text-tertiary)]">{r.rxReference || "—"}</p>
+                        </div>
+                        <Badge className={`${meta.color} shrink-0 text-xs font-semibold`}>{meta.label}</Badge>
+                      </div>
+                      <dl className="mt-3 grid grid-cols-2 gap-3 text-sm text-[var(--text-secondary)]">
+                        <div>
+                          <dt className="text-xs font-semibold text-[var(--text-tertiary)]">Submitted</dt>
+                          <dd>{formatDate(r.createdAt)}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs font-semibold text-[var(--text-tertiary)]">Updated</dt>
+                          <dd>{formatDate(r.statusUpdatedAt)}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs font-semibold text-[var(--text-tertiary)]">Fulfillment</dt>
+                          <dd>{r.pickupPreference === "delivery" ? "Delivery" : "Pickup"}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs font-semibold text-[var(--text-tertiary)]">Receipt</dt>
+                          <dd className="clinical-num">
+                            {order ? `KES ${Number(order.total).toLocaleString()}` : "—"}
+                          </dd>
+                        </div>
+                      </dl>
+                    </li>
                   );
                 })}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Mobile: card layout instead of a 6-column table */}
-          <ul className="grid gap-3 lg:hidden" aria-label="Refill history">
-            {past.map((r) => {
-              const meta = refillStatusMeta(r.status);
-              const order = r.prescriptionFill?.order;
-              return (
-                <li key={r.id} className="rounded-2xl border border-[#e3ebe6] bg-white p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="font-semibold text-[#0c1a14]">{r.medicineName}</p>
-                      <p className="text-sm text-[#5a6b62]">{r.rxReference || "—"}</p>
-                    </div>
-                    <Badge className={meta.color}>{meta.label}</Badge>
-                  </div>
-                  <dl className="mt-4 grid grid-cols-1 gap-3 text-sm text-[#5a6b62] sm:grid-cols-2">
-                    <div>
-                      <dt className="font-semibold text-[#3d4f46]">Submitted</dt>
-                      <dd>{formatDate(r.createdAt)}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-semibold text-[#3d4f46]">Dispensed</dt>
-                      <dd>{formatDate(r.statusUpdatedAt)}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-semibold text-[#3d4f46]">Fulfillment</dt>
-                      <dd className="capitalize">
-                        {r.pickupPreference === "delivery" ? "Delivery" : "Pickup"}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="font-semibold text-[#3d4f46]">Receipt</dt>
-                      <dd>
-                        {order ? `Kes ${Number(order.total).toLocaleString()}` : "—"}
-                      </dd>
-                    </div>
-                  </dl>
-                </li>
-              );
-            })}
-          </ul>
-          </>
-        )}
-      </Panel>
-    </PortalShell>
-  );
+              </ul>
+            </>
+          )}
+        </Panel>
+      </PortalShell>
+    );
   });
 }

@@ -106,12 +106,14 @@ export default async function PortalLoyaltyPage() {
           {tierMeta.next && (
             <div>
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span className="font-medium text-[var(--foreground)]">{balance} pts</span>
-                <span className="text-[var(--muted)]">{tierMeta.min} pts → {tierMeta.next}</span>
+                <span className="clinical-num font-semibold text-[var(--text-primary)]">{balance} pts</span>
+                <span className="clinical-num text-[var(--text-secondary)]">
+                  {tierMeta.min} pts to {tierMeta.next}
+                </span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-[var(--card-elev)]">
+              <div className="h-2.5 overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#0d6e5a] to-[#2dd4bf] transition-all"
+                  className="h-full rounded-full bg-[var(--brand-primary)] transition-[width]"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
@@ -121,10 +123,10 @@ export default async function PortalLoyaltyPage() {
 
         {/* Referral code */}
         <Panel title="Referral code" description="Share with family — you both earn after their first refill">
-          <div className="rounded-2xl border border-dashed border-[var(--line-2)] bg-[var(--brand-tint)] p-4 sm:p-5">
-            <p className="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">Your code</p>
+          <div className="rounded-2xl border border-dashed border-[var(--border-control)] bg-[var(--brand-soft)]/50 p-4 sm:p-5">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">Your code</p>
             <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-              <p className="min-w-0 break-all font-mono text-xl font-bold tracking-wider text-[var(--brand-deep)] sm:text-3xl">
+              <p className="clinical-num min-w-0 break-all text-xl font-bold tracking-wider text-[var(--brand-primary)] sm:text-2xl">
                 {account?.referralCode || "—"}
               </p>
               {account?.referralCode && (
@@ -133,8 +135,8 @@ export default async function PortalLoyaltyPage() {
                 </div>
               )}
             </div>
-            <p className="mt-3 text-base leading-relaxed text-[var(--muted)]">
-              Earn <strong className="text-[var(--brand-deep)]">+50 points</strong> for every friend who completes
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Earn <strong className="text-[var(--brand-primary)]">+50 points</strong> for every friend who completes
               their first refill using your code.
             </p>
           </div>

@@ -75,21 +75,23 @@ export default async function CaregiverPatientsPage() {
               <ArrowRight className="h-4 w-4 text-[#0d6e5a]" />
             </div>
 
-            <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
-              <div className="rounded-xl bg-[#f4f7f4] px-3 py-3 text-center">
-                <Pill className="mx-auto h-3.5 w-3.5 text-[#0d6e5a]" />
-                <p className="mt-1 text-sm font-bold text-[#0c1a14]">{prescriptionCount}</p>
-                <p className="text-sm text-[#5a6b62]">active meds</p>
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              <div className="rounded-xl bg-[var(--bg-surface-subtle)] px-2 py-3 text-center">
+                <Pill className="mx-auto h-4 w-4 text-[var(--brand-primary)]" aria-hidden />
+                <p className="clinical-num mt-1 text-base font-bold text-[var(--text-primary)]">{prescriptionCount}</p>
+                <p className="text-xs text-[var(--text-secondary)]">Active meds</p>
               </div>
-              <div className="rounded-xl bg-[#f4f7f4] px-3 py-3 text-center">
-                <Bell className="mx-auto h-3.5 w-3.5 text-[#0d6e5a]" />
-                <p className="mt-1 text-sm font-bold text-[#0c1a14]">{openRefillCount}</p>
-                <p className="text-sm text-[#5a6b62]">open refills</p>
+              <div className="rounded-xl bg-[var(--bg-surface-subtle)] px-2 py-3 text-center">
+                <Bell className="mx-auto h-4 w-4 text-[var(--brand-primary)]" aria-hidden />
+                <p className="clinical-num mt-1 text-base font-bold text-[var(--text-primary)]">{openRefillCount}</p>
+                <p className="text-xs text-[var(--text-secondary)]">Open refills</p>
               </div>
-              <div className="rounded-xl bg-[#f4f7f4] px-3 py-3 text-center">
-                <Activity className="mx-auto h-3.5 w-3.5 text-[#0d6e5a]" />
-                <p className="mt-1 text-sm font-bold text-[#0c1a14]">{stats.adherenceRate}%</p>
-                <p className="text-sm text-[#5a6b62]">14-day adherence</p>
+              <div className="rounded-xl bg-[var(--bg-surface-subtle)] px-2 py-3 text-center">
+                <Activity className="mx-auto h-4 w-4 text-[var(--brand-primary)]" aria-hidden />
+                <p className="clinical-num mt-1 text-base font-bold text-[var(--text-primary)]">
+                  {stats.adherenceRate !== null ? `${stats.adherenceRate}%` : "No data"}
+                </p>
+                <p className="text-xs text-[var(--text-secondary)]">14d adherence</p>
               </div>
             </div>
           </Link>

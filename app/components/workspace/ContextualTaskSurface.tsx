@@ -3,11 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  ChevronDown,
-  Sparkles,
-  Zap,
-} from "lucide-react";
+import { ChevronDown, Compass } from "lucide-react";
 import type { SessionUser } from "@/app/lib/types";
 import {
   type WorkspaceRole,
@@ -31,7 +27,7 @@ export function ContextualTaskSurface({
 
   const actions: ContextualAction[] = getContextualActions(pathname, role, user);
 
-  // Close menu on click outside
+  // Close menu on click outside or Escape
   useEffect(() => {
     if (!menuOpen) return;
     const handleClickOutside = (e: MouseEvent) => {
@@ -39,8 +35,17 @@ export function ContextualTaskSurface({
         setMenuOpen(false);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [menuOpen]);
 
   // If no contextual actions apply to this path, don't render anything
@@ -55,12 +60,12 @@ export function ContextualTaskSurface({
       aria-label="Contextual task surface"
       className="afyvia-contextual-surface"
     >
-      <div className="flex items-center gap-1.5 shrink-0 text-xs font-semibold text-[var(--admin-accent-text)] pr-2 border-r border-[var(--admin-border)]">
-        <Zap size={14} className="text-[var(--admin-accent)]" />
-        <span className="hidden sm:inline">Tasks:</span>
+      <div className="flex shrink-0 items-center gap-1.5 border-r border-[var(--admin-border)] pr-2 text-xs font-semibold text-[var(--admin-accent-text)]">
+        <Compass size={15} className="shrink-0 text-[var(--admin-accent)]" aria-hidden="true" />
+        <span className="hidden sm:inline">Tasks</span>
       </div>
 
-      <div className="flex items-center gap-2 overflow-x-auto scrollbar-none py-0.5">
+      <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {primaryActions.map((action) => (
           <Link
             key={action.id}
@@ -75,51 +80,54 @@ export function ContextualTaskSurface({
             <span>{action.label}</span>
           </Link>
         ))}
-
-        {/* Progressive disclosure dropdown for secondary actions */}
-        {secondaryActions.length > 0 && (
-          <div ref={menuRef} className="relative inline-block">
-            <button
-              type="button"
-              onClick={() => setMenuOpen((prev) => !prev)}
-              aria-expanded={menuOpen}
-              aria-haspopup="true"
-              className="afyvia-context-chip subtle"
-            >
-              <span>More</span>
-              <ChevronDown
-                size={13}
-                className={`transition-transform duration-150 ${menuOpen ? "rotate-180" : ""}`}
-              />
-            </button>
-
-            {menuOpen && (
-              <div className="afyvia-context-dropdown" role="menu">
-                {secondaryActions.map((action) => (
-                  <Link
-                    key={action.id}
-                    href={action.href}
-                    role="menuitem"
-                    onClick={() => {
-                      startNavigation(action.href, action.label);
-                      setMenuOpen(false);
-                    }}
-                    className="afyvia-context-dropdown-item"
-                  >
-                    <WorkspaceIcon name={action.icon} size={15} />
-                    <div>
-                      <p className="font-semibold text-xs leading-none">{action.label}</p>
-                      <p className="text-[11px] text-[var(--admin-text-muted)] mt-0.5">
-                        {action.description}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
       </div>
+
+      {/* Rendered outside the overflow-x-auto row so the dropdown is never clipped */}
+      {secondaryActions.length > 0 && (
+        <div ref={menuRef} className="relative inline-block shrink-0">
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-haspopup="menu"
+            className="afyvia-context-chip subtle"
+          >
+            <span>More</span>
+            <ChevronDown
+              size={14}
+              aria-hidden="true"
+              className={`transition-transform duration-150 ${menuOpen ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          {menuOpen && (
+            <div className="afyvia-context-dropdown" role="menu">
+              {secondaryActions.map((action) => (
+                <Link
+                  key={action.id}
+                  href={action.href}
+                  role="menuitem"
+                  onClick={() => {
+                    startNavigation(action.href, action.label);
+                    setMenuOpen(false);
+                  }}
+                  className="afyvia-context-dropdown-item"
+                >
+                  <WorkspaceIcon name={action.icon} size={16} className="mt-0.5 shrink-0 text-[var(--admin-accent-text)]" />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-semibold leading-snug text-[var(--admin-text)]">
+                      {action.label}
+                    </p>
+                    <p className="mt-0.5 text-xs leading-snug text-[var(--admin-text-muted)]">
+                      {action.description}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </nav>
   );
 }

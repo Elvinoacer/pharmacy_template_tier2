@@ -1,6 +1,4 @@
-"use client";
-
-import { useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 interface SpotlightCardProps {
   children: ReactNode;
@@ -8,28 +6,12 @@ interface SpotlightCardProps {
 }
 
 /**
- * Pointer-tracked radial highlight. The card surface stays calm until a
- * cursor arrives, then a soft brand-tinted spotlight follows it. The
- * `--spot-x` / `--spot-y` custom properties cascade to any descendant
- * surface that consumes them (see `.spotlightSurface`).
+ * Safe pass-through wrapper kept for import compatibility.
+ * Cursor-tracking radial spotlight glow was retired in favor of calm solid cards.
  */
 export default function SpotlightCard({
   children,
   className = "",
 }: SpotlightCardProps) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
-    el.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
-  };
-
-  return (
-    <div ref={ref} className={className} onPointerMove={handlePointerMove}>
-      {children}
-    </div>
-  );
+  return <div className={className}>{children}</div>;
 }

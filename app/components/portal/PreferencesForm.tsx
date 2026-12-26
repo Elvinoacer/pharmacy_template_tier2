@@ -108,7 +108,7 @@ export default function PreferencesForm({
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="break-words text-sm font-semibold text-[#0c1a14] dark:text-slate-100">{r.label}</p>
-                  <p className="mt-0.5 break-words text-[11px] leading-snug text-[#5a6b62] dark:text-slate-400 sm:text-xs">{r.hint}</p>
+                  <p className="mt-0.5 break-words text-xs leading-snug text-[#5a6b62] dark:text-slate-400 sm:text-xs">{r.hint}</p>
                 </div>
                 <span className="relative inline-flex h-6 w-11 shrink-0 items-center">
                   <input

@@ -37,7 +37,7 @@ export function RedeemCouponForm({
       <input type="hidden" name="couponId" value={couponId} />
       <PendingSubmitButton
         disabled={!canRedeem || redeemed}
-        className="inline-flex items-center gap-1.5 rounded-full bg-[#0d6e5a] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#084c3f] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+        className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)]"
         pendingChildren={
           <>
             <Loader2 className="h-3.5 w-3.5 animate-spin" /> Redeeming…
@@ -56,10 +56,10 @@ export function RedeemCouponForm({
           `Need ${pointsShort} more`
         )}
       </PendingSubmitButton>
-      {state?.success && <p className="text-[10px] font-medium text-emerald-700">{state.success}</p>}
+      {state?.success && <p className="text-xs font-medium text-[var(--status-success)]">{state.success}</p>}
       {state?.error && (
-        <p className="inline-flex items-center gap-1 text-[10px] font-medium text-rose-700">
-          <AlertCircle className="h-3 w-3" /> {state.error}
+        <p className="inline-flex items-center gap-1 text-xs font-medium text-[var(--status-danger)]">
+          <AlertCircle className="h-3.5 w-3.5 shrink-0" /> {state.error}
         </p>
       )}
     </form>

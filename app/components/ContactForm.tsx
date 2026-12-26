@@ -13,7 +13,9 @@ export default function ContactForm({
 } = {}) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [selectedSlug, setSelectedSlug] = useState<string>(pharmacySlug || (pharmacies[0]?.slug ?? ""));
+  const [selectedSlug, setSelectedSlug] = useState<string>(
+    pharmacySlug || (pharmacies[0]?.slug ?? ""),
+  );
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -43,7 +45,9 @@ export default function ContactForm({
       form.reset();
     } catch (err) {
       setStatus("error");
-      setErrorMessage(err instanceof Error && err.message !== "Failed" ? err.message : null);
+      setErrorMessage(
+        err instanceof Error && err.message !== "Failed" ? err.message : null,
+      );
     }
   }
 
@@ -54,10 +58,16 @@ export default function ContactForm({
         message="Thank you for contacting the pharmacy. A team member will respond within one business day. For urgent medication needs, please call us directly."
         actions={
           <>
-            <TenantLink href="/" className="btn-primary w-full justify-center !py-2.5 text-sm sm:w-auto">
+            <TenantLink
+              href="/"
+              className="btn-primary min-h-12 w-full justify-center text-sm sm:w-auto"
+            >
               Back to home
             </TenantLink>
-            <TenantLink href="/faq" className="btn-ghost w-full justify-center !py-2.5 text-sm sm:w-auto">
+            <TenantLink
+              href="/faq"
+              className="btn-ghost min-h-12 w-full justify-center text-sm sm:w-auto"
+            >
               Browse FAQ
             </TenantLink>
           </>
@@ -70,7 +80,7 @@ export default function ContactForm({
     <form onSubmit={onSubmit} className="min-w-0 space-y-4" noValidate={false}>
       {!pharmacySlug && pharmacies.length > 0 && (
         <SelectInput
-          label="Pharmacy branch *"
+          label="Pharmacy branch"
           id="pharmacySlug"
           name="pharmacySlug"
           required
@@ -78,7 +88,7 @@ export default function ContactForm({
           onChange={(e) => setSelectedSlug(e.target.value)}
         >
           <option value="" disabled>
-            Select a pharmacy branch to contact *
+            Select a pharmacy branch to contact
           </option>
           {pharmacies.map((p) => (
             <option key={p.slug} value={p.slug}>
@@ -88,11 +98,18 @@ export default function ContactForm({
         </SelectInput>
       )}
       <div className="grid min-w-0 gap-4 sm:grid-cols-2">
-        <TextInput label="Full name" id="name" required autoComplete="name" placeholder="Jane Doe" />
+        <TextInput
+          label="Full name"
+          id="name"
+          required
+          autoComplete="name"
+          placeholder="Jane Doe"
+        />
         <TextInput
           label="Phone"
           id="phone"
           type="tel"
+          inputMode="tel"
           required
           autoComplete="tel"
           placeholder="+254 700 000 000"
@@ -124,12 +141,15 @@ export default function ContactForm({
         placeholder="How can we help?"
       />
       {/* Honeypot spam protection */}
-      <div className="absolute left-[-9999px]" aria-hidden>
+      <div className="absolute left-[-9999px]" aria-hidden="true">
         <label htmlFor="company">Company</label>
         <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       {status === "error" && (
-        <p className="rounded-xl border border-[var(--line-2)] bg-[var(--card-elev)] px-3.5 py-3 text-sm leading-5 text-rose-700 dark:text-rose-300" role="alert">
+        <p
+          className="rounded-[var(--radius-md)] border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm leading-relaxed text-[var(--status-danger)]"
+          role="alert"
+        >
           {errorMessage || "Something went wrong. Please try again or call us directly."}
         </p>
       )}

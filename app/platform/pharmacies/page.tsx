@@ -74,60 +74,57 @@ export default async function PharmaciesAdminPage({
     <div className="min-w-0 space-y-5 sm:space-y-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-200/70">
-            Tenant operations
+          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+            Pharmacy directory
           </p>
-          <h1
-            className="mt-1 text-2xl font-semibold tracking-tight text-[#14211b] dark:text-white sm:text-4xl"
-            style={{ fontFamily: "var(--font-display), serif" }}
-          >
-            {seededOnly ? "Seeded directory" : status === "review" ? "Applications to review" : "Pharmacies"}
+          <h1 className="mt-1 text-[clamp(1.375rem,2.6vw,2rem)] font-bold tracking-[-0.025em] leading-[1.2] text-[var(--text-primary)]">
+            {seededOnly ? "Unclaimed directory listings" : status === "review" ? "Applications awaiting review" : "Pharmacies"}
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#68776e] dark:text-teal-100/65">
+          <p className="mt-1.5 max-w-2xl text-sm leading-6 text-[var(--text-secondary)]">
             {seededOnly
-              ? "Public-facing pharmacy records added from the Kenya directory seed. Remove them individually when real owners claim or replace them."
-              : "Review submitted applications, check the evidence, and decide."}
+              ? "Starter pharmacy listings added for the Kenya directory. Remove or update them as real owners claim their stores."
+              : "Review submitted pharmacy applications, verify licence evidence, and manage live pharmacies."}
           </p>
         </div>
-        <div className="flex shrink-0 items-baseline gap-1 rounded-2xl border border-[#dce7e1] bg-white px-3.5 py-2.5 shadow-sm dark:border-white/10 dark:bg-white/[0.035] dark:shadow-none">
-          <span className="text-xl font-semibold tabular-nums text-[#17231d] dark:text-white">{total}</span>
-          <span className="text-xs text-[#718078] dark:text-teal-100/55">matching</span>
+        <div className="flex shrink-0 items-baseline gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 shadow-[var(--elev-1)]">
+          <span className="text-xl font-bold tabular-nums text-[var(--text-primary)]">{total}</span>
+          <span className="text-xs text-[var(--text-tertiary)]">matching</span>
         </div>
       </header>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sky-200 bg-sky-50/70 px-4 py-3 text-sm dark:border-sky-400/25 dark:bg-sky-400/[0.07]">
-        <p className="text-sky-900 dark:text-sky-100">
-          {seededOnly ? "Seeded records are labelled privately here and look like normal listings on the public directory." : "Need to review the directory starter records? Open the seeded directory."}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--status-info)]/25 bg-[var(--status-info-soft)] px-4 py-3 text-sm text-[var(--status-info)]">
+        <p>
+          {seededOnly ? "Unclaimed listings appear normally in the public directory until replaced by verified owners." : "Need to manage unclaimed starter listings? Open the pharmacy directory view."}
         </p>
         <Link
           href={seededOnly ? "/platform/pharmacies" : "/platform/pharmacies?seeded=1"}
-          className="shrink-0 font-semibold text-sky-800 underline-offset-4 hover:underline dark:text-sky-200"
+          className="inline-flex min-h-11 shrink-0 items-center font-semibold underline underline-offset-4 [@media(hover:hover)]:hover:opacity-80"
         >
-          {seededOnly ? "Back to applications" : "View seeded directory"}
+          {seededOnly ? "Back to applications" : "Browse pharmacy directory"}
         </Link>
       </div>
 
       <form
         method="GET"
-        className="grid gap-2.5 rounded-2xl border border-[#dce7e1] bg-white p-3 shadow-sm dark:border-white/10 dark:bg-white/[0.035] dark:shadow-none sm:grid-cols-[minmax(0,1fr)_14rem_auto] sm:items-center"
+        className="grid gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 shadow-[var(--elev-1)] sm:grid-cols-[minmax(0,1fr)_14rem_auto] sm:items-center sm:p-4"
       >
         {seededOnly && <input type="hidden" name="seeded" value="1" />}
         <div className="relative min-w-0">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7b8981] dark:text-teal-100/40" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" />
           <input
             type="search"
             name="q"
             defaultValue={q}
-            placeholder="Search name, slug, city, county, email…"
+            placeholder="Search name, town, county, or email…"
             aria-label="Search pharmacies"
-            className="h-11 w-full rounded-xl border border-[#cfdcd4] bg-[#fbfdfb] pl-10 pr-4 text-sm text-[#17231d] outline-none transition placeholder:text-[#8d9992] focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 dark:border-white/15 dark:bg-black/25 dark:text-white dark:placeholder:text-teal-100/35 dark:focus:border-teal-300/50 dark:focus:ring-teal-300/10"
+            className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] pl-10 pr-4 text-base text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-tertiary)] focus-visible:border-[var(--brand-primary)] focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]/20 md:min-h-11 md:text-sm"
           />
         </div>
         <select
           name="status"
           defaultValue={status}
           aria-label="Filter by status"
-          className="h-11 w-full rounded-xl border border-[#cfdcd4] bg-[#fbfdfb] px-3 text-sm text-[#26352d] outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 dark:border-white/15 dark:bg-[#071512] dark:text-white dark:focus:border-teal-300/50 dark:focus:ring-teal-300/10"
+          className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-base text-[var(--text-primary)] outline-none transition focus-visible:border-[var(--brand-primary)] focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]/20 md:min-h-11 md:text-sm"
         >
           {STATUS_TABS.map((tab) => (
             <option key={tab.value} value={tab.value}>
@@ -137,18 +134,18 @@ export default async function PharmaciesAdminPage({
         </select>
         <button
           type="submit"
-          className="inline-flex h-11 items-center justify-center rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:bg-teal-300 dark:text-teal-950 dark:hover:bg-teal-200 dark:focus-visible:ring-teal-300 dark:focus-visible:ring-offset-[#06110f]"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--brand-primary)] px-5 text-sm font-semibold text-[var(--brand-on-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-primary-hover)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] md:min-h-11"
         >
           Apply filters
         </button>
       </form>
 
-      <div className="flex items-center justify-between gap-3 text-xs text-[#74837a] dark:text-teal-100/50">
-        <p>{total ? `Showing ${start}–${end} of ${total}` : "No matching tenants"}</p>
+      <div className="flex items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
+        <p className="tabular-nums">{total ? `Showing ${start}–${end} of ${total}` : "No matching pharmacies"}</p>
         {(q || status || seededOnly) && (
           <Link
             href="/platform/pharmacies"
-            className="font-semibold text-teal-700 underline-offset-4 hover:underline dark:text-teal-200"
+            className="inline-flex min-h-11 items-center font-semibold text-[var(--brand-primary)] underline-offset-4 [@media(hover:hover)]:hover:underline"
           >
             Clear filters
           </Link>

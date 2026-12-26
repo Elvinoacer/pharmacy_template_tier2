@@ -48,13 +48,13 @@ export function InviteCaregiverForm({
       <button
         type="submit"
         disabled={remaining > 0 || pending}
-        className="inline-flex items-center gap-1 rounded-full bg-[#e6f4ef] px-2 py-0.5 text-[10px] font-semibold text-[#0d6e5a] transition hover:bg-[#d5efe6] disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+        className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[var(--brand-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--brand-primary)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)]"
         title="Send invite email so they can set up their caregiver account"
       >
         {pending ? (
-          <><Loader2 className="h-2.5 w-2.5 animate-spin" /> Sending…</>
+          <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> Sending…</>
         ) : (
-          <><Send className="h-2.5 w-2.5" /> {remaining > 0 ? `Resend in ${remaining}s` : "Send invite link"}</>
+          <><Send className="h-3.5 w-3.5" aria-hidden /> {remaining > 0 ? `Resend in ${remaining}s` : "Send invite link"}</>
         )}
       </button>
     </form>

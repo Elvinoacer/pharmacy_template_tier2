@@ -21,8 +21,8 @@ export function MpesaPayButton({
 
   if (done) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1.5 text-[10px] font-semibold text-emerald-800">
-        Paid ✓
+      <span className="inline-flex min-h-9 items-center gap-1 rounded-full bg-[var(--status-success-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-success)]">
+        Paid
       </span>
     );
   }
@@ -32,9 +32,9 @@ export function MpesaPayButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0d6e5a] px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm transition hover:bg-[#084c3f]"
+        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] sm:min-h-11 sm:w-auto"
       >
-        <Smartphone className="h-3.5 w-3.5 text-emerald-200" />
+        <Smartphone className="h-4 w-4 shrink-0" aria-hidden />
         <span>Pay with M-Pesa</span>
       </button>
     );

@@ -15,6 +15,7 @@ import { MedicationCatalog, type CatalogMed } from "@/app/components/admin/Medic
 import {
   AlertTriangle,
   Boxes,
+  ChevronDown,
   FileText,
   Package,
   Pill,
@@ -22,7 +23,6 @@ import {
   Search,
   Tag,
   TrendingUp,
-  Zap,
   X,
 } from "lucide-react";
 
@@ -313,31 +313,41 @@ export default async function AdminMedicationsPage({
       title="Medicine catalogue"
       subtitle={`${stats.total} in inventory · ${stats.active} active · stock, access and public listing at a glance`}
       actions={
-        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:justify-end">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap sm:justify-end">
           <Link
             href="/admin/medications/new"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 sm:order-last sm:rounded-full sm:px-4"
+            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-1)] transition [@media(hover:hover)]:hover:bg-[var(--brand-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] sm:flex-none"
           >
-            <Zap className="h-4 w-4" /> Quick add
+            <Plus className="h-4 w-4" /> Add medicine
           </Link>
           <Link
             href="/admin/medications/add"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--admin-inset)] px-3 text-sm font-semibold admin-muted transition hover:text-[var(--admin-text)] sm:rounded-full sm:px-4"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-sm font-semibold text-[var(--text-primary)] transition [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)]"
           >
-            <Plus className="h-4 w-4" /> More ways
+            Import / Library
           </Link>
-          <Link href="/admin/inventory" className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[var(--admin-inset)] px-3 text-sm font-semibold admin-muted transition hover:text-[var(--admin-text)] sm:rounded-full">
-            <Package className="h-3.5 w-3.5" /> Inventory
-          </Link>
-          <Link href="/admin/medications/incomplete" className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[var(--admin-inset)] px-3 text-sm font-semibold admin-muted transition hover:text-[var(--admin-text)] sm:rounded-full">
-            <AlertTriangle className="h-3.5 w-3.5" /> Incomplete
-          </Link>
-          <Link href="/admin/medications/metrics" className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[var(--admin-inset)] px-3 text-sm font-semibold admin-muted transition hover:text-[var(--admin-text)] sm:rounded-full">
-            <TrendingUp className="h-3.5 w-3.5" /> Metrics
-          </Link>
-          <Link href="/admin/medications/categories" className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[var(--admin-inset)] px-3 text-sm font-semibold admin-muted transition hover:text-[var(--admin-text)] sm:rounded-full">
-            <Tag className="h-3.5 w-3.5" /> Categories
-          </Link>
+          <details className="relative">
+            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center justify-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm font-semibold text-[var(--text-secondary)] transition [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)] [&::-webkit-details-marker]:hidden">
+              More <ChevronDown className="h-4 w-4" aria-hidden />
+            </summary>
+            <div className="absolute right-0 top-[calc(100%+6px)] z-30 w-52 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] p-1.5 shadow-[var(--elev-3)]">
+              <Link href="/admin/medications/scan" className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium text-[var(--text-primary)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)]">
+                <Search className="h-4 w-4 text-[var(--text-tertiary)]" /> Barcode scan
+              </Link>
+              <Link href="/admin/inventory" className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium text-[var(--text-primary)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)]">
+                <Package className="h-4 w-4 text-[var(--text-tertiary)]" /> Inventory health
+              </Link>
+              <Link href="/admin/medications/categories" className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium text-[var(--text-primary)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)]">
+                <Tag className="h-4 w-4 text-[var(--text-tertiary)]" /> Categories
+              </Link>
+              <Link href="/admin/medications/incomplete" className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium text-[var(--text-primary)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)]">
+                <AlertTriangle className="h-4 w-4 text-[var(--text-tertiary)]" /> Incomplete records
+              </Link>
+              <Link href="/admin/medications/metrics" className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium text-[var(--text-primary)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)]">
+                <TrendingUp className="h-4 w-4 text-[var(--text-tertiary)]" /> Catalog metrics
+              </Link>
+            </div>
+          </details>
         </div>
       }
     >

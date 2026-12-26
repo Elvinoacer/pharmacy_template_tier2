@@ -1,8 +1,17 @@
 /* ==========================================================================
-   Afyvia Base Polish — Focus Rings, Tabular Numerals, Touch Targets, Motion
+   Afyvia Base Polish — Overflow Guard, Focus Rings, Tabular Numerals,
+   16px Mobile Input Floor, Touch Targets & Reduced-Motion Safety
    ========================================================================== */
 
-/* Crisp clinical numerals for KES prices, stock counts, dosages, and KPIs */
+/* Prevent horizontal overflow without breaking position: sticky headers */
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+/* Crisp clinical numerals for KES prices, stock counts, dosages, PPB IDs & KPIs */
 .clinical-num {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   font-variant-numeric: tabular-nums;
@@ -14,22 +23,36 @@
   outline-offset: 2px;
 }
 
-/* Tactile micro-compression for interactive controls (16ms first-frame feel) */
+/* Tactile micro-compression for interactive controls */
 .afyvia-tactile {
   transition:
-    transform var(--dur-fast) var(--ease-spring),
-    background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+    transform var(--dur-instant) var(--ease-out-ui),
+    background-color var(--dur-fast) var(--ease-out-ui),
+    border-color var(--dur-fast) var(--ease-out-ui),
+    color var(--dur-fast) var(--ease-out-ui),
+    box-shadow var(--dur-fast) var(--ease-out-ui);
 }
 
 .afyvia-tactile:active:not(:disabled) {
   transform: scale(0.975);
 }
 
-/* Prevent iOS/Android auto-zoom on form fields across landing, footer, and UI primitives */
+/* Android-first / WCAG 2.2 touch-target helpers (44px floor, 48px primary) */
+.afyvia-touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.afyvia-touch-primary {
+  min-height: 48px;
+}
+
+/* Enforce 16px floor on ALL text-entry/select controls below 768px to prevent
+   unwanted iOS Safari & Android browser viewport zoom on focus. */
 @media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+  textarea,
+  select,
   #care-medicine,
   #site-footer input[type="email"],
   input.afyvia-field-control,
@@ -40,23 +63,53 @@
   }
 }
 
-/* Subtle horizontal scroll container for dense clinical data tables */
+/* Gate hover lift transitions behind pointer capability so touch taps never stick */
+@media (hover: hover) {
+  .afyvia-hover-card {
+    transition:
+      transform var(--dur-fast) var(--ease-out-ui),
+      border-color var(--dur-fast) var(--ease-out-ui),
+      box-shadow var(--dur-fast) var(--ease-out-ui);
+  }
+
+  .afyvia-hover-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--elev-2);
+    transform: translateY(-1px);
+  }
+}
+
+/* Subtle horizontal scroll container for genuine comparison/analytics tables */
 .afyvia-scroll-x {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
 
-/* Respect user reduced-motion preference globally */
+/* Sticky identifying left column inside horizontal scroll tables */
+.afyvia-sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background-color: var(--bg-surface);
+  box-shadow: 1px 0 0 var(--border-subtle);
+}
+
+/* Respect user reduced-motion preference cleanly */
 @media (prefers-reduced-motion: reduce) {
   .afyvia-tactile,
+  .afyvia-hover-card,
   .afyvia-animate-in,
   .afyvia-toast-enter,
-  .afyvia-shimmer,
-  .afyvia-aurora-mesh {
+  .afyvia-dialog-enter,
+  .afyvia-drawer-enter-right,
+  .afyvia-drawer-enter-left,
+  .afyvia-shimmer {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transform: none !important;
   }
 }

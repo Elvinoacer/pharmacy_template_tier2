@@ -36,98 +36,112 @@ export default async function CaregiverAdherencePage() {
 
   // Aggregate command center metrics
   const totalPatients = patientStats.length;
-  const avgAdherence = totalPatients > 0
-    ? Math.round(patientStats.reduce((acc, p) => acc + p.stats.adherenceRate, 0) / totalPatients)
-    : 100;
+  const ratedPatients = patientStats.filter((p) => p.stats.adherenceRate !== null);
+  const avgAdherence = ratedPatients.length > 0
+    ? Math.round(ratedPatients.reduce((acc, p) => acc + (p.stats.adherenceRate ?? 0), 0) / ratedPatients.length)
+    : null;
   const totalMissedCount = patientStats.reduce((acc, p) => acc + p.stats.missedCount, 0);
-  const patientsAtRisk = patientStats.filter((p) => p.stats.adherenceRate < 75 || p.stats.missedCount > 0);
+  const patientsAtRisk = patientStats.filter(
+    (p) => (p.stats.adherenceRate !== null && p.stats.adherenceRate < 75) || p.stats.missedCount > 0,
+  );
 
   return (
     <CaregiverShell
       user={user}
-      title="Adherence & Activity Operations"
-      subtitle="Real-time 14-day adherence tracking, missed dose alerts, and caregiver action center."
+      title="Adherence tracking"
+      subtitle="14-day medication adherence, missed doses, and patients needing follow-up."
     >
       {patientStats.length === 0 ? (
-        <div className="rounded-3xl border border-[#e3ebe6] bg-white p-6 text-center shadow-sm sm:p-10 lg:p-12">
-          <Activity className="mx-auto h-12 w-12 text-[#8a9a92]" />
-          <h3 className="mt-4 text-lg font-bold text-[#0c1a14]">No linked patients yet</h3>
-          <p className="mt-1 text-sm text-[#5a6b62]">
-            Accept a caregiver invitation from your patient to start monitoring their daily dosage adherence.
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center shadow-[var(--elev-1)] sm:p-10">
+          <Activity className="mx-auto h-10 w-10 text-[var(--text-tertiary)]" aria-hidden />
+          <h3 className="mt-4 text-lg font-bold text-[var(--text-primary)]">No linked patients yet</h3>
+          <p className="mx-auto mt-1 max-w-md text-sm text-[var(--text-secondary)]">
+            Accept a caregiver invitation from a patient to start tracking their daily medication adherence.
           </p>
         </div>
       ) : (
-        <div className="space-y-5 sm:space-y-6 lg:space-y-8">
-          {/* Top Operational Command Stats */}
-          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-            <div className="rounded-2xl border border-white/60 bg-gradient-to-br from-white to-[#f4f7f4] p-4 shadow-sm sm:p-5">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-bold uppercase tracking-wider text-[#5a6b62]">Supported Patients</span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0d6e5a]/10 text-[#0d6e5a]">
-                  <UserCheck className="h-5 w-5" />
+        <div className="space-y-5 sm:space-y-6">
+          {/* Top Summary Stats */}
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Patients</span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                  <UserCheck className="h-5 w-5" aria-hidden />
                 </span>
               </div>
-              <p className="mt-3 text-3xl font-extrabold text-[#0c1a14]">{totalPatients}</p>
-              <p className="mt-1 text-sm text-[#5a6b62]">Linked active patient accounts</p>
+              <p className="clinical-num mt-3 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">{totalPatients}</p>
+              <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">Active patient accounts</p>
             </div>
 
-            <div className="rounded-2xl border border-white/60 bg-gradient-to-br from-white to-emerald-50/40 p-4 shadow-sm sm:p-5">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-bold uppercase tracking-wider text-[#5a6b62]">Avg Adherence Rate</span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-                  <TrendingUp className="h-5 w-5" />
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Avg adherence</span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--status-success-soft)] text-[var(--status-success)]">
+                  <TrendingUp className="h-5 w-5" aria-hidden />
                 </span>
               </div>
-              <p className={`mt-3 text-3xl font-extrabold ${avgAdherence >= 85 ? "text-emerald-700" : avgAdherence >= 70 ? "text-amber-700" : "text-rose-700"}`}>
-                {avgAdherence}%
+              <p
+                className={`clinical-num mt-3 text-2xl font-bold sm:text-3xl ${
+                  avgAdherence === null
+                    ? "text-[var(--text-primary)]"
+                    : avgAdherence >= 85
+                      ? "text-[var(--status-success)]"
+                      : avgAdherence >= 70
+                        ? "text-[var(--status-warning)]"
+                        : "text-[var(--status-danger)]"
+                }`}
+              >
+                {avgAdherence !== null ? `${avgAdherence}%` : "No data"}
               </p>
-              <p className="mt-1 text-sm text-[#5a6b62]">14-day calculated patient compliance</p>
+              <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">14-day average</p>
             </div>
 
-            <div className="rounded-2xl border border-white/60 bg-gradient-to-br from-white to-rose-50/50 p-4 shadow-sm sm:p-5">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-bold uppercase tracking-wider text-rose-800">Missed Doses Watchlist</span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-100 text-rose-700">
-                  <ShieldAlert className="h-5 w-5" />
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--status-danger)]">Missed doses</span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--status-danger-soft)] text-[var(--status-danger)]">
+                  <ShieldAlert className="h-5 w-5" aria-hidden />
                 </span>
               </div>
-              <p className="mt-3 text-3xl font-extrabold text-rose-700">{totalMissedCount}</p>
-              <p className="mt-1 text-sm text-rose-700">Total missed doses in last 14 days</p>
+              <p className="clinical-num mt-3 text-2xl font-bold text-[var(--status-danger)] sm:text-3xl">{totalMissedCount}</p>
+              <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">In the last 14 days</p>
             </div>
 
-            <div className="rounded-2xl border border-white/60 bg-gradient-to-br from-white to-amber-50/50 p-4 shadow-sm sm:p-5">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-bold uppercase tracking-wider text-amber-800">Patients at Risk</span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
-                  <AlertTriangle className="h-5 w-5" />
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--status-warning)]">Need follow-up</span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--status-warning-soft)] text-[var(--status-warning)]">
+                  <AlertTriangle className="h-5 w-5" aria-hidden />
                 </span>
               </div>
-              <p className="mt-3 text-3xl font-extrabold text-amber-700">{patientsAtRisk.length}</p>
-              <p className="mt-1 text-sm text-amber-700">Require caregiver follow-up action</p>
+              <p className="clinical-num mt-3 text-2xl font-bold text-[var(--status-warning)] sm:text-3xl">{patientsAtRisk.length}</p>
+              <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">Patients with missed doses</p>
             </div>
           </div>
 
           {/* Patients At Risk Action Watchlist */}
           {patientsAtRisk.length > 0 && (
-            <div className="overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-r from-rose-500/10 via-rose-50 to-amber-50 p-4 shadow-sm sm:p-5 lg:p-6">
-              <div className="flex items-center gap-2 text-rose-800 mb-3">
-                <AlertTriangle className="h-5 w-5 text-rose-600" />
-                <h3 className="font-bold text-base">Action Required: Patients Needing Attention</h3>
+            <div className="rounded-2xl border border-[var(--status-danger)]/35 bg-[var(--status-danger-soft)] p-4 sm:p-5">
+              <div className="mb-3 flex items-center gap-2 text-[var(--status-danger)]">
+                <AlertTriangle className="h-5 w-5 shrink-0" aria-hidden />
+                <h3 className="text-base font-bold">Patients needing attention</h3>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {patientsAtRisk.map(({ link, stats }) => (
-                  <div key={link.id} className="flex flex-col items-stretch gap-3 rounded-2xl border border-rose-100 bg-white/90 p-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                      <h4 className="font-bold text-sm text-[#0c1a14]">{link.customer.fullName}</h4>
-                      <p className="text-sm text-rose-700 font-semibold mt-0.5">
-                        Adherence Rate: {stats.adherenceRate}% · {stats.missedCount} Missed Doses
+                  <div key={link.id} className="flex flex-col items-stretch gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-bold text-[var(--text-primary)]">{link.customer.fullName}</h4>
+                      <p className="clinical-num mt-0.5 text-sm font-semibold text-[var(--status-danger)]">
+                        {stats.adherenceRate !== null ? `${stats.adherenceRate}% adherence · ` : ""}
+                        {stats.missedCount} missed
                       </p>
                     </div>
                     <Link
                       href={`/caregiver/patients/${link.customerId}`}
-                      className="inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-rose-700 sm:w-auto"
+                      className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--status-danger-solid)] px-4 py-2 text-sm font-semibold text-white transition hover:opacity-95 sm:w-auto"
                     >
-                      Take Action <ArrowRight className="h-3.5 w-3.5" />
+                      Review <ArrowRight className="h-4 w-4" aria-hidden />
                     </Link>
                   </div>
                 ))}
@@ -138,20 +152,20 @@ export default async function CaregiverAdherencePage() {
           {/* Per Patient Dashboard Cards */}
           <div className="space-y-6">
             {patientStats.map(({ link, stats, perRx, recentLogs }) => (
-              <section key={link.id} className="rounded-3xl border border-[#e3ebe6] bg-white p-4 shadow-sm transition hover:shadow-md sm:p-5 lg:p-6">
+              <section key={link.id} className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-5 lg:p-6">
                 {/* Header */}
-                <div className="mb-5 flex flex-col items-stretch justify-between gap-4 border-b border-[#e3ebe6] pb-4 sm:flex-row sm:items-start">
+                <div className="mb-5 flex flex-col items-stretch justify-between gap-4 border-b border-[var(--border-subtle)] pb-4 sm:flex-row sm:items-start">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-xl font-extrabold text-[#0c1a14]">{link.customer.fullName}</h2>
-                      <span className="rounded-full bg-[#e6f4ef] px-3 py-0.5 text-sm font-bold text-[#0d6e5a]">
+                      <h2 className="text-xl font-bold text-[var(--text-primary)]">{link.customer.fullName}</h2>
+                      <span className="rounded-full bg-[var(--brand-soft)] px-3 py-0.5 text-xs font-semibold text-[var(--brand-primary)]">
                         {link.relationship || "Caregiver"}
                       </span>
                     </div>
-                    <p className="mt-1 text-sm text-[#5a6b62]">
+                    <p className="mt-1 text-sm text-[var(--text-secondary)]">
                       {link.canLogAdherence
-                        ? "✓ Granted Adherence Permission — You can confirm doses on behalf of patient"
-                        : "🔒 Read-only view (patient has not granted logging permission)"}
+                        ? "Adherence logging enabled — you can confirm doses for this patient."
+                        : "Read-only view (patient has not enabled dose logging)."}
                     </p>
                   </div>
 

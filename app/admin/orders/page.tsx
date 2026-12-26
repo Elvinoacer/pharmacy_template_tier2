@@ -253,37 +253,37 @@ export default async function AdminOrdersPage({
       <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="admin-stat p-4">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold uppercase tracking-wide admin-muted">Total revenue ({period})</p>
-            <DollarSign className="h-3.5 w-3.5 admin-accent-text" />
+            <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]">Total revenue ({period})</p>
+            <DollarSign className="h-4 w-4 text-[var(--brand-primary)]" />
           </div>
-          <p className="mt-1 text-2xl font-bold admin-text">KES {totalRevenue.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+          <p className="mt-1.5 text-2xl font-bold text-[var(--text-primary)] tabular-nums">KES {totalRevenue.toLocaleString("en-KE", { maximumFractionDigits: 0 })}</p>
         </div>
         <div className="admin-stat p-4">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold uppercase tracking-wide admin-muted">Orders</p>
-            <ShoppingCart className="h-3.5 w-3.5 admin-accent-text" />
+            <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]">Orders</p>
+            <ShoppingCart className="h-4 w-4 text-[var(--brand-primary)]" />
           </div>
-          <p className="mt-1 text-2xl font-bold admin-text">{orderCount}</p>
+          <p className="mt-1.5 text-2xl font-bold text-[var(--text-primary)] tabular-nums">{orderCount}</p>
         </div>
         <div className="admin-stat p-4">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold uppercase tracking-wide admin-muted">Avg order value</p>
-            <TrendingUp className="h-3.5 w-3.5 admin-accent-text" />
+            <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]">Avg order value</p>
+            <TrendingUp className="h-4 w-4 text-[var(--brand-primary)]" />
           </div>
-          <p className="mt-1 text-2xl font-bold admin-text">KES {avgOrderValue.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+          <p className="mt-1.5 text-2xl font-bold text-[var(--text-primary)] tabular-nums">KES {avgOrderValue.toLocaleString("en-KE", { maximumFractionDigits: 0 })}</p>
         </div>
         <div className="admin-stat p-4">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold uppercase tracking-wide admin-muted">Waived</p>
-            <AlertTriangle className="h-3.5 w-3.5 text-amber-700" />
+            <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]">Waived</p>
+            <AlertTriangle className="h-4 w-4 text-[var(--status-warning)]" />
           </div>
-          <p className="mt-1 text-2xl font-bold text-amber-700">{waivedOrders}</p>
+          <p className="mt-1.5 text-2xl font-bold text-[var(--status-warning)] tabular-nums">{waivedOrders}</p>
         </div>
       </div>
 
       {dayKeys.length > 1 && (
-        <div className="mb-6 rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-card)] p-4">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-wide admin-muted">Daily revenue</p>
+        <div className="mb-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)]">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]">Daily revenue</p>
           <div className="flex h-20 items-end gap-1">
             {dayKeys.slice(-30).map((d) => {
               const v = byDay[d];
@@ -291,14 +291,14 @@ export default async function AdminOrdersPage({
               return (
                 <div
                   key={d}
-                  className="flex-1 rounded-t bg-gradient-to-t from-[#0d6e5a] to-[#2dd4bf]"
+                  className="flex-1 rounded-t bg-[var(--brand-primary)]"
                   style={{ height: `${h}px` }}
-                  title={`${d}: KES ${v.toLocaleString()}`}
+                  title={`${d}: KES ${v.toLocaleString("en-KE")}`}
                 />
               );
             })}
           </div>
-          <p className="mt-2 text-sm admin-soft">{dayKeys.length} days with sales</p>
+          <p className="mt-2 text-xs text-[var(--text-tertiary)] tabular-nums">{dayKeys.length} days with sales</p>
         </div>
       )}
 

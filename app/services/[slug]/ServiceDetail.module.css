@@ -5,12 +5,10 @@
 .relatedCard { composes: liquid from "../../components/care/LiquidGlass.module.css"; }
 .talkCard { composes: liquid from "../../components/care/LiquidGlass.module.css"; }
 .page {
-  min-height: 100vh;
-  overflow-x: hidden;
-  background:
-    radial-gradient(circle at 12% 6%, color-mix(in srgb, var(--brand-soft) 64%, transparent), transparent 26rem),
-    radial-gradient(circle at 92% 28%, color-mix(in srgb, var(--accent-soft) 30%, transparent), transparent 22rem);
-  color: var(--foreground);
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
 }
 
 .hero {
@@ -68,14 +66,13 @@
   border: 1px solid var(--service-ui-border, color-mix(in srgb, var(--foreground) 60%, var(--card)));
   border-radius: 999px;
   padding: .35rem .7rem;
-  background: color-mix(in srgb, var(--card) 86%, transparent);
+  background: var(--bg-surface);
   color: var(--brand-deep);
   font-size: .62rem;
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
   box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(14px);
 }
 
 .title {
@@ -145,8 +142,8 @@
 }
 
 .primaryAction {
-  background: linear-gradient(135deg, #0d6e5a, #084c3f);
-  color: #fff;
+  background: var(--brand-primary);
+  color: var(--brand-on-primary);
   box-shadow: 0 10px 28px rgba(8, 76, 63, .2);
 }
 
@@ -203,11 +200,10 @@
   border: 1px solid rgba(255,255,255,.26);
   border-radius: 999px;
   padding: .42rem .7rem;
-  background: rgba(3, 18, 13, .68);
+  background: rgba(6, 18, 14, 0.86);
   color: #fff;
   font-size: .66rem;
   font-weight: 800;
-  backdrop-filter: blur(12px);
 }
 
 .bodySection {
@@ -331,9 +327,9 @@
 .priceValue {
   display: block;
   margin-top: .45rem;
-  color: var(--foreground) !important;
+  color: var(--text-primary);
   font-family: var(--font-display), serif;
-  font-size: 1.35rem !important;
+  font-size: 1.35rem;
   font-weight: 700;
 }
 

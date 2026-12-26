@@ -31,79 +31,6 @@
 
 .surface :global(.shell-header) > :global(.ml-auto) {
   min-width: 0;
-}
-
-.surface :global(.sidebar-drawer) {
-  max-width: min(92vw, 22rem);
-}
-
-/* Remaining legacy palette utilities used by dashboard, calendar, caregivers,
-   counselling and feedback that are not covered by the base portal surface. */
-:global(html[data-theme="dark"]) .surface :global([class~="bg-[#fafbfa]"]),
-:global(html[data-theme="dark"]) .surface :global([class~="bg-[#eef5f2]"]),
-:global(html[data-theme="dark"]) .surface :global([class~="bg-[#d5efe6]"]) {
-  background-color: var(--card-elev) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="border-[#f0f4f2]"]),
-:global(html[data-theme="dark"]) .surface :global([class~="border-[#ccd7d1]"]),
-:global(html[data-theme="dark"]) .surface :global([class~="border-black/5"]) {
-  border-color: var(--line) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="text-[#3d4f46]"]),
-:global(html[data-theme="dark"]) .surface :global(.text-slate-700) {
-  color: #cbd5e1 !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global(.bg-blue-50),
-:global(html[data-theme="dark"]) .surface :global(.bg-blue-100) {
-  background-color: rgba(59, 130, 246, 0.13) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global(.bg-purple-50),
-:global(html[data-theme="dark"]) .surface :global(.bg-purple-100) {
-  background-color: rgba(168, 85, 247, 0.13) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global(.bg-slate-50),
-:global(html[data-theme="dark"]) .surface :global(.bg-slate-100) {
-  background-color: rgba(148, 163, 184, 0.1) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global(.text-blue-700),
-:global(html[data-theme="dark"]) .surface :global(.text-blue-800),
-:global(html[data-theme="dark"]) .surface :global(.text-blue-900) {
-  color: #bfdbfe !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global(.text-purple-700),
-:global(html[data-theme="dark"]) .surface :global(.text-purple-800),
-:global(html[data-theme="dark"]) .surface :global(.text-purple-900) {
-  color: #e9d5ff !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global(.text-emerald-900) {
-  color: #d1fae5 !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global(.text-rose-900) {
-  color: #ffe4e6 !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global(.text-slate-300),
-:global(html[data-theme="dark"]) .surface :global(.text-slate-500) {
-  color: #94a3b8 !important;
-}
-
-/* Mobile-first surface constraints. */
-.surface {
-  overflow-x: hidden;
-}
-
-/* Keep header controls reachable on narrow Android/iPhone screens rather
-   than allowing switchers or notification controls to clip. */
-.surface :global(.shell-header) > :global(.ml-auto) {
   max-width: calc(100vw - 64px);
   overflow-x: auto;
   overscroll-behavior-inline: contain;
@@ -114,32 +41,39 @@
   display: none;
 }
 
-/* 16px prevents mobile browsers from zooming form controls on focus. */
-.surface :global(input),
-.surface :global(select),
-.surface :global(textarea) {
-  font-size: 16px !important;
+.surface :global(.sidebar-drawer) {
+  max-width: min(92vw, 22rem);
 }
 
-.surface :global([class~="p-10"]) {
-  padding: 24px !important;
+/* 16px floor on mobile prevents iOS/Android auto-zoom when focusing inputs. */
+@media (max-width: 767px) {
+  .surface :global(input:not([type="checkbox"]):not([type="radio"])),
+  .surface :global(select),
+  .surface :global(textarea) {
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .surface :global([class~="p-10"]) {
+    padding: 20px;
+  }
 }
 
-/* Medication calendar controls should shrink with the viewport instead of
-   forcing a horizontal page overflow. */
+/* Allow medication calendar controls to shrink cleanly down to 320px instead
+   of forcing horizontal page overflow via rigid min-widths. */
 .surface :global([class*="min-w-[140px]"]) {
-  min-width: 112px !important;
+  min-width: 0;
 }
 
 .surface :global(.grid-cols-7) {
-  gap: 4px !important;
+  gap: 4px;
 }
 
 .surface :global(.grid-cols-7) > * {
   min-width: 0;
 }
 
-/* User menu and other fixed-width popovers remain inside the viewport. */
+/* Popovers and menus remain bounded inside narrow viewports. */
 .surface :global(.w-64) {
   max-width: calc(100vw - 24px);
 }
@@ -155,20 +89,9 @@
   }
 }
 
-/* Hover-only caregiver actions must remain available on touch devices. */
+/* Hover-only caregiver actions must remain visible on touch devices. */
 @media (hover: none) and (pointer: coarse) {
   .surface :global(.group-hover\:opacity-100) {
-    opacity: 1 !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .surface *,
-  .surface *::before,
-  .surface *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    opacity: 1;
   }
 }

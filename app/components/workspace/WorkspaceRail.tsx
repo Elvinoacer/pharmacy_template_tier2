@@ -6,11 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   X,
   Pin,
-  PinOff,
   ChevronRight,
-  ExternalLink,
-  Plus,
-  Home,
   Store,
   PanelLeftClose,
   PanelLeftOpen,
@@ -18,7 +14,6 @@ import {
 import type { SessionUser } from "@/app/lib/types";
 import {
   type WorkspaceRole,
-  type WorkspaceGroup,
   type NavigationDestination,
   getWorkspaceGroups,
   getDestinationsForGroup,
@@ -323,6 +318,7 @@ export function WorkspaceRail({
                   <li key={dest.id} className="relative group">
                     <Link
                       href={dest.href}
+                      title={dest.description ? `${dest.label} — ${dest.description}` : dest.label}
                       onClick={() => {
                         startNavigation(dest.href, dest.label);
                         if (!pinnedPanel) setActiveFlyout(null);
@@ -359,7 +355,7 @@ export function WorkspaceRail({
                       }
                       title={isPinned ? "Unpin" : "Pin"}
                     >
-                      <Pin size={13} />
+                      <Pin size={13} aria-hidden="true" />
                     </button>
                   </li>
                 );
@@ -367,7 +363,7 @@ export function WorkspaceRail({
             </ul>
 
             {flyoutDestinations.length === 0 && (
-              <p className="p-4 text-xs text-[var(--admin-text-muted)] text-center">
+              <p className="p-4 text-center text-sm text-[var(--admin-text-muted)]">
                 No destinations available with your current permissions.
               </p>
             )}

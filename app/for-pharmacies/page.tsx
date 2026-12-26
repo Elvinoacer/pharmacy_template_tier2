@@ -6,329 +6,492 @@ import {
   Lock,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Store,
   WalletCards,
 } from "lucide-react";
 import PharmacyDemo from "@/app/components/onboard/PharmacyDemo";
 import PharmacyRoiCalculator from "@/app/components/onboard/PharmacyRoiCalculator";
-import styles from "@/app/components/onboard/OnboardSurface.module.css";
 
 export const metadata = {
   title: "Pharmacy platform in Kenya — online storefront, medicines & services",
   alternates: { canonical: "/for-pharmacies" },
-  openGraph: { title: "Afyvia for pharmacies in Kenya", description: "Publish your pharmacy storefront, medicines and services, and receive customer requests on Afyvia.", url: "/for-pharmacies" },
+  openGraph: {
+    title: "Afyvia for pharmacies in Kenya",
+    description:
+      "Publish your pharmacy storefront, medicines and services, and receive customer requests on Afyvia.",
+    url: "/for-pharmacies",
+  },
   description:
     "Your online storefront, refill requests and patient follow-up. KES 100 verification, then launch free. Premium is KES 500/month only when you need more.",
 };
 
+const OUTCOMES = [
+  {
+    title: "Get found nearby",
+    detail: "Your own storefront link at afyvia.gtss.software/p/your-slug",
+  },
+  {
+    title: "One clean queue",
+    detail: "Refills, prescriptions, and walk-in requests in one workspace",
+  },
+  {
+    title: "Retain chronic patients",
+    detail: "Timely WhatsApp reminders before regular medication runs out",
+  },
+] as const;
+
+const COMPARISON_ROWS = [
+  {
+    requirement: "Upfront development cost",
+    agency: "KES 60,000 – KES 120,000",
+    afyvia: "KES 100 one-time verification",
+  },
+  {
+    requirement: "Monthly upkeep & hosting",
+    agency: "KES 3,000 – KES 8,000 / mo",
+    afyvia: "Free to launch · Premium KES 500 / mo",
+  },
+  {
+    requirement: "Time to launch",
+    agency: "2 to 4 months of scoping",
+    afyvia: "Under 10 minutes to configure",
+  },
+  {
+    requirement: "M-Pesa integration",
+    agency: "Extra KES 25,000 developer fee",
+    afyvia: "Pre-built for your Till or Paybill",
+  },
+  {
+    requirement: "WhatsApp refill reminders",
+    agency: "Custom integration required",
+    afyvia: "Built in out of the box",
+  },
+  {
+    requirement: "Verification badge",
+    agency: "Unverified generic site",
+    afyvia: "Admin-reviewed licence badge",
+  },
+] as const;
+
+const LAUNCH_STEPS = [
+  {
+    step: "1",
+    title: "Create your account",
+    desc: "Register your pharmacy trading name and choose your link. Your storefront stays private until approval.",
+  },
+  {
+    step: "2",
+    title: "Share verification details",
+    desc: "Submit your PPB, premises, pharmacist, and business details as available. Missing documents can be completed before final approval.",
+  },
+  {
+    step: "3",
+    title: "Complete KES 100 review",
+    desc: "One-time verification fee covers premise review, duplicate-listing protection, and payment handshake.",
+  },
+  {
+    step: "4",
+    title: "Publish & welcome patients",
+    desc: "After admin approval, select stocked medicines, set opening hours, and begin accepting refill and pickup requests.",
+  },
+] as const;
+
 export default function ForPharmaciesPage() {
   return (
-    <div className={`${styles.page} ${styles.landing} afyvia-route-surface afyvia-artwork-surface bg-transparent`}>
-      <div className={styles.frame}>
-        {/* Top Trust Notification Bar */}
-        <div className="liquid-glass care-glass mb-2.5 sm:mb-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--care-glass)] backdrop-blur-xl px-3 py-1.5 text-[11px] text-[var(--muted)] shadow-sm">
-          <div className="flex items-center gap-2">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-semibold text-[var(--foreground)]">Community Chemist Network:</span>
-            <span>Nairobi, Mombasa, Kisumu &amp; Eldoret pharmacy network</span>
+    <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] px-4 pb-16 pt-[calc(5rem+env(safe-area-inset-top))] text-[var(--text-primary)] sm:px-6 sm:pt-[calc(var(--public-header-offset,8rem)+0.75rem)] lg:px-8">
+      <div className="mx-auto max-w-6xl space-y-10 sm:space-y-14">
+        {/* Quiet top context bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs text-[var(--text-secondary)] shadow-[var(--elev-1)]">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-[var(--status-success)]" aria-hidden="true" />
+            <span className="font-semibold text-[var(--text-primary)]">
+              Community Pharmacy Network:
+            </span>
+            <span>Nairobi, Mombasa, Kisumu, Eldoret &amp; across Kenya</span>
           </div>
-          <div className="flex items-center gap-2.5">
-            <span className="hidden sm:inline">Admin verification: <strong>before launch</strong></span>
-            <Link href="/for-pharmacies/walkthrough" className="font-bold text-[var(--brand)] hover:underline flex items-center gap-1">
-              Step-by-step walkthrough <ArrowRight size={12} aria-hidden />
-            </Link>
-          </div>
+          <Link
+            href="/for-pharmacies/walkthrough"
+            className="afyvia-focus-ring inline-flex min-h-9 shrink-0 items-center gap-1 font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline"
+          >
+            Step-by-step walkthrough
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
 
-        {/* HERO SECTION */}
-        <section className={styles.hero}>
-          <div>
-            <p className={styles.kicker}>
-              <Store size={15} aria-hidden /> Afyvia for community pharmacies
+        {/* Hero */}
+        <section className="grid items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="min-w-0 lg:col-span-6">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+              <Store className="h-4 w-4" aria-hidden="true" />
+              Afyvia for pharmacies
             </p>
-            <h1 className={styles.heroTitle}>
-              Your pharmacy.<br />
-              <em>Now open online.</em>
+            <h1
+              className="mt-3 text-[clamp(2rem,4.6vw,3.15rem)] font-semibold leading-[1.08] tracking-[-0.028em] text-[var(--text-primary)]"
+              style={{ fontFamily: "var(--font-display), Georgia, serif" }}
+            >
+              Bring your pharmacy online. Keep chronic patients coming back.
             </h1>
-            <p className={styles.lead}>
-              Get found nearby. Let chronic patients request refills over WhatsApp. Launch on the free plan after a one-time KES 100 verification fee.
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
+              Publish your verified storefront, show real stock in KES, and manage
+              refill requests without juggling phone calls. Launch on the free
+              plan after a one-time KES 100 verification review.
             </p>
 
-            <div className={styles.heroActions}>
-              <Link href="/onboard" className="btn-primary !px-5 !py-2.5 text-sm sm:text-base shadow-md shadow-emerald-900/15">
-                Create your pharmacy <ArrowRight size={16} aria-hidden />
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link
+                href="/onboard"
+                className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-6 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-1)] transition-colors hover:bg-[var(--brand-primary-hover)] sm:w-auto"
+              >
+                Start pharmacy application
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <a href="#pricing" className={styles.quietLink}>
-                Simple, upfront pricing <ArrowRight size={14} aria-hidden />
+              <a
+                href="#pricing"
+                className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] sm:w-auto"
+              >
+                View pricing
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center gap-3.5 text-xs font-semibold text-[var(--muted)]">
-              <span className="flex items-center gap-1.5">
-                <ShieldCheck size={15} className="text-[var(--brand)]" aria-hidden />
-                Manual verification before launch
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Smartphone size={15} className="text-[var(--brand)]" aria-hidden />
-                Direct M-PESA Till &amp; Paybill payouts
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Sparkles size={15} className="text-[var(--brand)]" aria-hidden />
-                Free plan · KES 100 verification
-              </span>
-            </div>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[var(--text-secondary)]">
+              <li className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" />
+                Manual licence review before launch
+              </li>
+              <li className="inline-flex items-center gap-1.5">
+                <Smartphone className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" />
+                Direct M-Pesa Till &amp; Paybill payouts
+              </li>
+            </ul>
 
-            {/* Quick Outcomes */}
-            <div className={styles.outcomes}>
-              {[
-                ["01", "Get found nearby", "Your own web link at afyvia.health/p/your-slug"],
-                ["02", "One clean queue", "Refills, prescriptions & walk-ins in one place"],
-                ["03", "Keep chronic regulars", "Automated WhatsApp reminders before medicine runs out"],
-              ].map(([number, title, detail]) => (
-                <div key={number}>
-                  <small>{number}</small>
-                  <strong>{title}</strong>
-                  <span>{detail}</span>
+            <dl className="mt-7 grid gap-4 border-t border-[var(--border-subtle)] pt-5 sm:grid-cols-3">
+              {OUTCOMES.map((item) => (
+                <div key={item.title} className="min-w-0">
+                  <dt className="text-sm font-semibold text-[var(--text-primary)]">
+                    {item.title}
+                  </dt>
+                  <dd className="mt-1 break-words text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {item.detail}
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
 
-          {/* INTERACTIVE WORKSPACE DEMO */}
-          <div className={styles.heroDemo}>
+          {/* Interactive preview inside clean solid frame */}
+          <div className="min-w-0 rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 shadow-[var(--elev-1)] sm:p-4 lg:col-span-6">
             <PharmacyDemo />
-            <p className={`${styles.fieldHint} mt-2 text-center text-xs`}>
-              ⚡ Live demo: Tap Storefront, Live Stock, or Refill Queue above to try it.
+            <p className="mt-3 text-center text-xs text-[var(--text-tertiary)]">
+              Interactive preview: switch between Storefront, Live Stock, and Refill Queue above.
             </p>
           </div>
         </section>
 
-        {/* INTERACTIVE RETENTION & ROI CALCULATOR */}
-        <PharmacyRoiCalculator />
-
-        {/* PRICING HERO SECTION */}
-        <section id="pricing" className={`${styles.offer} mt-8 sm:mt-10`}>
-          <div>
-            <p className={styles.kicker}>
-              <WalletCards size={15} aria-hidden /> Simple, honest pricing
-            </p>
-            <h2>Small cost.<br />New front door.</h2>
-            <p>
-              Digital storefront, live stock, prescription intake, and automated refill reminders. No commissions, no agency lock-in.
-            </p>
-          </div>
-          <div className={styles.offerPrice}>
-            <span>ONE TIME</span>
-            <strong><small>KES</small> 100</strong>
-            <p>Admin verification review &amp; anti-clone lock</p>
-          </div>
-          <div className={styles.offerPrice}>
-            <span>ONLY AFTER LAUNCH</span>
-            <strong><small>KES</small> 500<small> /mo</small></strong>
-            <p>~KES 17 a day. KES 0 while setting up. 1 saved refill covers 5 months.</p>
-          </div>
+        {/* Retention & ROI Calculator */}
+        <section aria-label="Retention calculator" className="min-w-0">
+          <PharmacyRoiCalculator />
         </section>
 
-        {/* WHY THESE FEES - DETAILED TRANSPARENCY */}
-        <section className="mt-6 sm:mt-8 grid gap-4 sm:gap-6 md:grid-cols-2" aria-label="Why these fees">
-          {/* Card 1: KES 100 Verification Fee */}
-          <div className="liquid-glass care-glass rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--care-glass)] backdrop-blur-xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--brand)]">
-                  <ShieldCheck size={16} aria-hidden />
-                  <span>Why KES 100 Verification Fee?</span>
+        {/* Transparent Pricing Band — 2 crisp side-by-side opaque cards */}
+        <section id="pricing" className="scroll-mt-28 space-y-6">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+              <WalletCards className="h-4 w-4" aria-hidden="true" />
+              Transparent pricing
+            </p>
+            <h2
+              className="mt-2 text-[clamp(1.5rem,3vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.022em] text-[var(--text-primary)]"
+              style={{ fontFamily: "var(--font-display), Georgia, serif" }}
+            >
+              Predictable fees with zero commissions.
+            </h2>
+            <p className="mt-2 text-base leading-relaxed text-[var(--text-secondary)]">
+              Digital storefront, live stock, prescription intake, and refill
+              tracking — no agency retainers and no percentage taken from your
+              dispensing sales.
+            </p>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2">
+            {/* Plan 1: Free Launch + KES 100 verification */}
+            <article className="flex flex-col justify-between rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-7">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--brand-primary)]">
+                    Free Launch Plan
+                  </span>
+                  <span className="rounded-full bg-[var(--status-success-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-success)]">
+                    Paid once
+                  </span>
                 </div>
-                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200">
-                  Paid Once
-                </span>
-              </div>
-              <h3 className="mt-2 text-lg sm:text-xl font-semibold text-[var(--foreground)]">
-                Protecting patients and your pharmacy&apos;s name
-              </h3>
-              <p className="mt-1 text-xs text-[var(--muted)] leading-relaxed">
-                Anyone can put a business name online. The KES 100 fee covers real validation before you go live:
-              </p>
-              <ul className="mt-3.5 space-y-2 text-xs text-[var(--muted)]">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[var(--brand)]" aria-hidden />
-                  <span>
-                    <strong>Regulatory Evidence Review:</strong> Share PPB and licensing details when available. Missing paperwork does not stop intake; an admin reviews the evidence before approval.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Lock size={15} className="mt-0.5 shrink-0 text-[var(--brand)]" aria-hidden />
-                  <span>
-                    <strong>Anti-Clone Lock:</strong> Locks your pharmacy name &amp; GPS pin so copycats can&apos;t pretend to be you.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Smartphone size={15} className="mt-0.5 shrink-0 text-[var(--brand)]" aria-hidden />
-                  <span>
-                    <strong>M-PESA Handshake:</strong> 1-second STK test links your Till or Paybill for instant patient payouts.
-                  </span>
-                </li>
-              </ul>
-            </div>
-            <div className="mt-4 rounded-xl bg-[var(--brand-soft)] p-3 text-xs font-semibold text-[var(--brand-deep)]">
-              ☕ Paid once. Less than chai &amp; mandazi to unlock the verified badge patients look for.
-            </div>
-          </div>
 
-          {/* Card 2: KES 500/Month Subscription */}
-          <div className="liquid-glass care-glass rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--care-glass)] backdrop-blur-xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--brand)]">
-                  <Sparkles size={16} aria-hidden />
-                  <span>Optional Premium · KES 500 / month</span>
+                <div className="mt-3 flex flex-wrap items-baseline gap-2">
+                  <span className="clinical-num text-3xl font-semibold text-[var(--text-primary)] sm:text-4xl">
+                    KES 100
+                  </span>
+                  <span className="text-sm text-[var(--text-secondary)]">
+                    one-time verification review
+                  </span>
                 </div>
-                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200">
-                  After Launch
-                </span>
+
+                <h3 className="mt-3 text-lg font-semibold text-[var(--text-primary)]">
+                  Protecting patients and your pharmacy&apos;s reputation
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  The one-time KES 100 verification fee funds manual review
+                  before any storefront appears in patient search results:
+                </p>
+
+                <ul className="mt-4 space-y-3 text-sm text-[var(--text-secondary)]">
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                    <span>
+                      <strong className="font-semibold text-[var(--text-primary)]">
+                        Premise &amp; licence review:
+                      </strong>{" "}
+                      Share PPB and licensing details when available. Missing paperwork never blocks drafting; an admin reviews evidence before approval.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                    <span>
+                      <strong className="font-semibold text-[var(--text-primary)]">
+                        Duplicate &amp; clone lock:
+                      </strong>{" "}
+                      Locks your pharmacy name and GPS pin so unauthorized listings cannot impersonate your premises.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                    <span>
+                      <strong className="font-semibold text-[var(--text-primary)]">
+                        Payment &amp; referral allowance:
+                      </strong>{" "}
+                      Includes M-Pesa verification plus 10 free Afyvia marketplace prescription referrals every month.
+                    </span>
+                  </li>
+                </ul>
               </div>
-              <h3 className="mt-2 text-lg sm:text-xl font-semibold text-[var(--foreground)]">
-                1 saved regular covers 5 months of service
-              </h3>
-              <p className="mt-1 text-xs text-[var(--muted)] leading-relaxed">
-                Pharmacies lose up to 35% of chronic patients to silent churn. Here is what your KES 17/day replaces:
+
+              <p className="mt-5 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Verification is charged once. Your pharmacy remains free to run on
+                the launch tier with zero monthly obligation.
               </p>
-              <ul className="mt-3.5 space-y-2 text-xs text-[var(--muted)]">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[var(--brand)]" aria-hidden />
-                  <span>
-                    <strong>WhatsApp Refill Reminders:</strong> Pings hypertension &amp; diabetes patients before their medicines run out.
+            </article>
+
+            {/* Plan 2: Optional Premium */}
+            <article className="flex flex-col justify-between rounded-[var(--radius-xl)] border border-[var(--brand-primary)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-7">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--brand-primary)]">
+                    Optional Premium
                   </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[var(--brand)]" aria-hidden />
-                  <span>
-                    <strong>1,400+ Kenyan Medicines:</strong> Pre-loaded dosages &amp; packs. Zero tedious typing or manual catalog entry.
+                  <span className="rounded-full bg-[var(--brand-soft)] px-3 py-1 text-xs font-semibold text-[var(--brand-primary)]">
+                    After launch
                   </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[var(--brand)]" aria-hidden />
-                  <span>
-                    <strong>Prescription Reach:</strong> Your direct storefront requests stay available; Free includes 10 new Afyvia marketplace prescription referrals each month, while Premium removes that marketplace cap.
+                </div>
+
+                <div className="mt-3 flex flex-wrap items-baseline gap-2">
+                  <span className="clinical-num text-3xl font-semibold text-[var(--text-primary)] sm:text-4xl">
+                    KES 500
                   </span>
-                </li>
-              </ul>
-            </div>
-            <div className="mt-4 rounded-xl bg-[var(--brand-soft)] p-3 text-xs font-semibold text-[var(--brand-deep)]">
-              Free remains available after launch. Optional Premium costs KES 500/month; verification is KES 100 once.
-            </div>
+                  <span className="text-sm text-[var(--text-secondary)]">
+                    per month (approx. KES 17/day)
+                  </span>
+                </div>
+
+                <h3 className="mt-3 text-lg font-semibold text-[var(--text-primary)]">
+                  Built for growing dispensing volumes
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  Upgrade only when your branch needs unlimited marketplace reach
+                  and automated chronic-care retention:
+                </p>
+
+                <ul className="mt-4 space-y-3 text-sm text-[var(--text-secondary)]">
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                    <span>
+                      <strong className="font-semibold text-[var(--text-primary)]">
+                        Unlimited marketplace referrals:
+                      </strong>{" "}
+                      Removes the 10-referral monthly cap on new Afyvia marketplace prescription requests.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                    <span>
+                      <strong className="font-semibold text-[var(--text-primary)]">
+                        Automated refill reminders:
+                      </strong>{" "}
+                      Follow up with hypertension, diabetes, and long-term patients via WhatsApp before medicines run out.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                    <span>
+                      <strong className="font-semibold text-[var(--text-primary)]">
+                        Pre-loaded Kenyan catalogue:
+                      </strong>{" "}
+                      Quickly publish from 1,400+ Kenyan medicines with standard dosages and pack sizes.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <p className="mt-5 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--brand-soft)] px-4 py-3 text-xs leading-relaxed text-[var(--brand-primary)]">
+                Retaining a single chronic-care refill typically covers several
+                months of the optional Premium plan.
+              </p>
+            </article>
           </div>
         </section>
 
-        {/* COMPARISON: CUSTOM AGENCY BUILD VS AFYVIA */}
-        <section className="liquid-glass care-glass mt-8 sm:mt-10 rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--care-glass)] backdrop-blur-xl p-4 sm:p-6 shadow-sm" aria-label="Comparison with custom build">
-          <div className="text-center max-w-xl mx-auto">
-            <span className="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">The Smart Choice</span>
-            <h3 className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-[var(--foreground)]">
-              Custom Agency Website vs Afyvia Platform
-            </h3>
-            <p className="mt-0.5 text-xs sm:text-sm text-[var(--muted)]">
-              Why Kenyan community pharmacists choose Afyvia over hiring freelance web developers.
+        {/* Agency vs Afyvia Comparison Table */}
+        <section
+          aria-label="Comparison with custom agency build"
+          className="rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-7"
+        >
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+              Cost comparison
+            </p>
+            <h2
+              className="mt-1.5 text-[clamp(1.35rem,2.5vw,1.85rem)] font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
+              style={{ fontFamily: "var(--font-display), Georgia, serif" }}
+            >
+              Custom agency website vs Afyvia
+            </h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Practical comparison for independent Kenyan community pharmacies.
             </p>
           </div>
 
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+          <div className="afyvia-scroll-x mt-5 -mx-1 px-1">
+            <table className="w-full min-w-[540px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] text-[var(--muted)]">
-                  <th className="py-2.5 px-3 font-bold">Requirement</th>
-                  <th className="py-2.5 px-3 font-bold text-rose-700 dark:text-rose-300">Hiring an Agency</th>
-                  <th className="py-2.5 px-3 font-bold text-[var(--brand)]">Afyvia Pharmacy Platform</th>
+                <tr className="border-b border-[var(--border-strong)] text-xs uppercase tracking-[0.05em] text-[var(--text-tertiary)]">
+                  <th className="afyvia-sticky-col bg-[var(--bg-surface)] py-3 pr-4 font-semibold">
+                    Requirement
+                  </th>
+                  <th className="px-4 py-3 font-semibold text-[var(--text-secondary)]">
+                    Custom agency build
+                  </th>
+                  <th className="px-4 py-3 font-semibold text-[var(--brand-primary)]">
+                    Afyvia platform
+                  </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] text-[var(--foreground)]">
-                <tr>
-                  <td className="py-2.5 px-3 font-semibold">Upfront development cost</td>
-                  <td className="py-2.5 px-3 text-[var(--muted)]">KES 60,000 – KES 120,000</td>
-                  <td className="py-2.5 px-3 font-bold text-[var(--brand)]">KES 100 (one-time check)</td>
-                </tr>
-                <tr>
-                  <td className="py-2.5 px-3 font-semibold">Monthly upkeep &amp; hosting</td>
-                  <td className="py-2.5 px-3 text-[var(--muted)]">KES 3,000 – KES 8,000 / mo</td>
-                  <td className="py-2.5 px-3 font-bold text-[var(--brand)]">Free to launch · Premium KES 500 / mo</td>
-                </tr>
-                <tr>
-                  <td className="py-2.5 px-3 font-semibold">Time to launch</td>
-                  <td className="py-2.5 px-3 text-[var(--muted)]">2 to 4 months of meetings</td>
-                  <td className="py-2.5 px-3 font-bold text-[var(--brand)]">Live in 10 minutes</td>
-                </tr>
-                <tr>
-                  <td className="py-2.5 px-3 font-semibold">M-PESA Daraja setup</td>
-                  <td className="py-2.5 px-3 text-[var(--muted)]">Extra KES 25,000 developer fee</td>
-                  <td className="py-2.5 px-3 font-bold text-[var(--brand)]">Pre-built, direct to your Till</td>
-                </tr>
-                <tr>
-                  <td className="py-2.5 px-3 font-semibold">WhatsApp refill reminders</td>
-                  <td className="py-2.5 px-3 text-[var(--muted)]">Expensive custom build</td>
-                  <td className="py-2.5 px-3 font-bold text-[var(--brand)]">Included out of the box</td>
-                </tr>
-                <tr>
-                  <td className="py-2.5 px-3 font-semibold">Verification badge</td>
-                  <td className="py-2.5 px-3 text-[var(--muted)]">None (generic website)</td>
-                  <td className="py-2.5 px-3 font-bold text-[var(--brand)]">Admin-reviewed trust badge</td>
-                </tr>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {COMPARISON_ROWS.map((row, idx) => (
+                  <tr
+                    key={row.requirement}
+                    className={idx % 2 === 1 ? "bg-[var(--bg-surface-subtle)]/60" : ""}
+                  >
+                    <td
+                      className={`afyvia-sticky-col py-3 pr-4 font-medium text-[var(--text-primary)] ${
+                        idx % 2 === 1 ? "bg-[var(--bg-surface-subtle)]" : "bg-[var(--bg-surface)]"
+                      }`}
+                    >
+                      {row.requirement}
+                    </td>
+                    <td className="px-4 py-3 text-[var(--text-secondary)]">
+                      {row.agency}
+                    </td>
+                    <td className="px-4 py-3 font-semibold text-[var(--brand-primary)]">
+                      {row.afyvia}
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
         </section>
 
-        {/* LAUNCH PATHWAY */}
-        <section className="mt-8 sm:mt-10" aria-label="Your path to launch">
-          <div className="mb-3.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">Simple 4-Step Process</span>
-            <h3 className="mt-0.5 font-serif text-xl sm:text-2xl font-semibold text-[var(--foreground)]">
-              From join to your first online patient
-            </h3>
+        {/* Launch Path — Genuine sequential 1–4 steps */}
+        <section aria-label="Onboarding steps" className="space-y-5">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+              Onboarding process
+            </p>
+            <h2
+              className="mt-1.5 text-[clamp(1.35rem,2.5vw,1.85rem)] font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
+              style={{ fontFamily: "var(--font-display), Georgia, serif" }}
+            >
+              From application to your first online patient
+            </h2>
           </div>
-          <div className={styles.launchPath}>
-            {[
-              ["Create account", "Name your pharmacy and pick your link. Stays private until you launch."],
-              ["Share verification details", "Add the PPB, licensing, pharmacist and business details you already have. Missing documents can be reviewed by the admin later."],
-              ["Confirm with KES 100", "Quick STK test links your M-PESA Till or Paybill."],
-              ["Set up & launch", "After admin approval, pick your stocked medicines, set your hours, and welcome patients."],
-            ].map(([title, desc], i) => (
-              <div key={title} className="liquid-glass care-glass flex flex-col p-3.5 sm:p-4 rounded-xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--care-glass)] backdrop-blur-xl shadow-sm">
-                <span className="text-xs font-mono font-bold text-[var(--brand)]">{String(i + 1).padStart(2, "0")}</span>
-                <strong className="mt-1 text-sm font-semibold text-[var(--foreground)]">{title}</strong>
-                <p className="mt-0.5 text-xs text-[var(--muted)] leading-relaxed">{desc}</p>
-                <div className="mt-2.5 flex items-center gap-1 text-[11px] font-bold text-[var(--brand)]">
-                  {i < 3 ? (
-                    <>Next step <ArrowRight size={12} aria-hidden /></>
-                  ) : (
-                    <>Live storefront <Check size={12} aria-hidden /></>
-                  )}
+
+          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {LAUNCH_STEPS.map((item, i) => (
+              <li
+                key={item.step}
+                className="flex flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)]"
+              >
+                <div>
+                  <span className="clinical-num inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface-subtle)] text-xs font-semibold text-[var(--brand-primary)]">
+                    {item.step}
+                  </span>
+                  <h3 className="mt-3 text-base font-semibold text-[var(--text-primary)]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {item.desc}
+                  </p>
                 </div>
-              </div>
+                <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-primary)]">
+                  {i < LAUNCH_STEPS.length - 1 ? (
+                    <>
+                      Next step
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </>
+                  ) : (
+                    <>
+                      Live storefront
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    </>
+                  )}
+                </p>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
-        {/* CLOSING BANNER */}
-        <div className={`liquid-glass care-glass ${styles.closing} mt-8 sm:mt-10 rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--care-glass)] backdrop-blur-xl p-6 sm:p-7 shadow-sm`}>
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">Zero Risk. Immediate Impact.</span>
-            <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-[var(--foreground)]">
+        {/* Closing band — solid deep forest */}
+        <section className="rounded-[var(--radius-xl)] border border-white/15 bg-[var(--surface-dark-band)] p-6 text-[#f1f6f4] shadow-[var(--elev-2)] sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-9">
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#ecc968]">
+              Independent pharmacy network
+            </p>
+            <h2
+              className="mt-2 text-[clamp(1.5rem,3vw,2.1rem)] font-semibold leading-tight tracking-[-0.02em]"
+              style={{ fontFamily: "var(--font-display), Georgia, serif" }}
+            >
               Ready to open your digital front door?
             </h2>
-            <p className="mt-0.5 text-xs sm:text-sm text-[var(--muted)]">
-              Start with your pharmacy name. Build at your own pace. KES 0 monthly until you choose to launch.
+            <p className="mt-2 text-sm leading-relaxed text-[#c4d9d1]">
+              Start with your pharmacy name and save your draft at your own pace.
+              Pay nothing monthly on the free launch tier.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link href="/onboard" className="btn-primary !px-5 !py-2.5 text-sm sm:text-base">
-              Get started now <ArrowRight size={16} aria-hidden />
+
+          <div className="mt-6 flex w-full flex-col gap-3 sm:mt-0 sm:w-auto sm:flex-row sm:items-center">
+            <Link
+              href="/onboard"
+              className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#34d3bf] px-6 text-sm font-semibold text-[#061a16] transition-colors hover:bg-[#5eead4] sm:w-auto"
+            >
+              Start application
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link href="/for-pharmacies/walkthrough" className="btn-ghost !px-4 !py-2.5 text-xs sm:text-sm">
-              See detailed walkthrough
+            <Link
+              href="/for-pharmacies/walkthrough"
+              className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[#5f857b] bg-transparent px-5 text-sm font-semibold text-[#f1f6f4] transition-colors hover:bg-white/10 sm:w-auto"
+            >
+              See walkthrough
             </Link>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

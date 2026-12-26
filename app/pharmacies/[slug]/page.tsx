@@ -182,7 +182,7 @@ export default async function PharmacyProfilePage({
             className="object-cover"
           />
         </div>
-        <div className={`${styles.identity} liquid-glass care-glass`}>
+        <div className={`${styles.identity}`}>
           <p className={styles.kicker}>COMMUNITY HEALTHCARE PARTNER</p>
           <div className={styles.logo}>
             {p.logoUrl ? (
@@ -280,7 +280,7 @@ export default async function PharmacyProfilePage({
 
       {/* About & Visit grid */}
       <div className={styles.detailsGrid}>
-        <section id="about" className={`${styles.panel} liquid-glass care-glass`}>
+        <section id="about" className={`${styles.panel}`}>
           <p className={styles.kicker}>YOUR PHARMACY, UP CLOSE</p>
           <h2>Care with a local connection.</h2>
           <p className={styles.body}>
@@ -325,7 +325,7 @@ export default async function PharmacyProfilePage({
           </div>
         </section>
 
-        <section className={`${styles.panel} liquid-glass care-glass`}>
+        <section className={`${styles.panel}`}>
           <p className={styles.kicker}>PLAN YOUR VISIT</p>
           <h2>
             <Clock size={22} aria-hidden />
@@ -360,7 +360,7 @@ export default async function PharmacyProfilePage({
 
       <section id="medicines" className={listStyles.block}>
         <Aisle
-          title="On the shelf"
+          title="Available medicines"
           aside={
             <Link className={listStyles.textLink} href={`/p/${slug}/medicines`}>
               {inventoryData.total > inventoryData.items.length ? `All ${inventoryData.total}` : "All medicines"}
@@ -379,7 +379,7 @@ export default async function PharmacyProfilePage({
                   prescriptionRequired={item.prescriptionRequired}
                   priceLabel={item.availableStock > 0 ? shelfPrice(item.price) : "Out"}
                   meta={joinMeta([
-                    item.prescriptionRequired ? "Prescription" : "No prescription",
+                    item.prescriptionRequired ? "Rx required" : "Over the counter",
                     item.medicationMaster.category && item.medicationMaster.category !== "general"
                       ? item.medicationMaster.category.replace(/[-_]+/g, " ")
                       : null,
@@ -388,11 +388,11 @@ export default async function PharmacyProfilePage({
               ))}
             </div>
           ) : (
-            <EmptyShelf title="The shelf is still being stocked">
+            <EmptyShelf title="No medicines listed yet">
               <p>Browse the live storefront to order or request a refill from {p.name}.</p>
               <div className={listStyles.emptyActions}>
                 <Link className={listStyles.primary} href={`/p/${slug}/medicines`}>
-                  Open the shelf
+                  Browse medicines
                 </Link>
               </div>
             </EmptyShelf>
@@ -438,7 +438,7 @@ export default async function PharmacyProfilePage({
 
       {/* ── Visit & Directions ── */}
       <section id="visit" className={styles.visit}>
-        <div className={`${styles.panel} liquid-glass care-glass`}>
+        <div className={`${styles.panel}`}>
           <p className={styles.kicker}>FIND YOUR WAY HERE</p>
           <h2>
             A familiar place,
@@ -529,7 +529,7 @@ export default async function PharmacyProfilePage({
             ))}
           </div>
         ) : (
-          <div className={`${styles.emptyGallery} liquid-glass care-glass`}>
+          <div className={`${styles.emptyGallery}`}>
             <Camera size={27} aria-hidden />
             <p>
               The pharmacy’s own photos will appear here when they are published.
@@ -552,7 +552,7 @@ export default async function PharmacyProfilePage({
             listing. Your enquiry goes directly to its team.
           </p>
         </div>
-        <div className={`${styles.panel} liquid-glass care-glass`}>
+        <div className={`${styles.panel}`}>
           <ContactForm pharmacySlug={slug} />
         </div>
       </section>

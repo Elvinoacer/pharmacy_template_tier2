@@ -41,10 +41,10 @@ export default function PharmacySwitcher() {
         aria-haspopup="menu"
         aria-expanded={open}
         disabled={pending}
-        className="flex h-11 max-w-[125px] sm:max-w-[220px] items-center gap-1.5 rounded-full border border-teal-900/15 bg-white px-3 text-xs font-semibold text-[#084c3f] transition hover:bg-[#f0faf6] disabled:opacity-60"
+        className="flex min-h-11 max-w-[140px] sm:max-w-[220px] items-center gap-1.5 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-primary)] transition hover:bg-[var(--bg-surface-subtle)] disabled:opacity-60"
         title="Switch active pharmacy"
       >
-        <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden />
+        <Building2 className="h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" aria-hidden />
         <span className="truncate">{label}</span>
         <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
       </button>
@@ -52,8 +52,8 @@ export default function PharmacySwitcher() {
       {open && (
         <>
           <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} aria-hidden />
-          <div className="absolute right-0 top-full z-40 mt-2 w-72 max-w-[calc(100vw-2rem)] origin-top-right rounded-2xl border border-[#e3ebe6] bg-white p-2 shadow-xl animate-scale-in">
-            <p className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-[#8a9a92]">
+          <div className="absolute right-0 top-full z-40 mt-2 w-72 max-w-[calc(100vw-2rem)] origin-top-right rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-2 shadow-[var(--elev-3)]">
+            <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
               Your pharmacies
             </p>
             <ul role="menu">
@@ -66,27 +66,29 @@ export default function PharmacySwitcher() {
                       role="menuitemradio"
                       aria-checked={isActive}
                       onClick={() => (isActive ? setOpen(false) : switchTo(p.slug))}
-                      className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm transition ${
-                        isActive ? "bg-[#e6f4ef] text-[#084c3f]" : "text-[#3d4f46] hover:bg-[#f0faf6]"
+                      className={`flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm transition ${
+                        isActive
+                          ? "bg-[var(--brand-soft)] font-semibold text-[var(--brand-primary)]"
+                          : "text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
                       }`}
                     >
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium">{p.name}</span>
-                        {p.city && <span className="block truncate text-[11px] text-[#8a9a92]">{p.city}</span>}
+                        {p.city && <span className="block truncate text-xs text-[var(--text-secondary)]">{p.city}</span>}
                       </span>
-                      {isActive && <Check className="h-4 w-4 shrink-0 text-[#0d6e5a]" aria-hidden />}
+                      {isActive && <Check className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden />}
                     </button>
                   </li>
                 );
               })}
             </ul>
-            <div className="my-1 h-px bg-[#e3ebe6]" />
+            <div className="my-1 h-px bg-[var(--border-subtle)]" />
             <Link
               href="/portal/pharmacies"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-[#3d4f46] hover:bg-[#e6f4ef]"
+              className="flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--brand-soft)]"
             >
-              <Plus className="h-4 w-4" aria-hidden /> Add or manage pharmacies
+              <Plus className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden /> Add or manage pharmacies
             </Link>
           </div>
         </>

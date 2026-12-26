@@ -77,11 +77,8 @@ export default function MedicineCatalogCard({
           className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
         />
         <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
-          <Badge
-            tone={isRxOnly ? "warning" : "success"}
-            className="backdrop-blur-md shadow-xs"
-          >
-            {isRxOnly ? "Rx Required" : "OTC"}
+          <Badge tone={isRxOnly ? "warning" : "success"} className="shadow-xs">
+            {isRxOnly ? "Rx required" : "OTC"}
           </Badge>
         </div>
       </TenantLink>
@@ -134,7 +131,7 @@ export default function MedicineCatalogCard({
         {item.pharmacy && (
           <Link
             href={`/pharmacies/${item.pharmacy.slug}`}
-            className="mt-2 inline-flex items-center gap-1 truncate text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-primary)]"
+            className="mt-2 inline-flex min-h-8 items-center gap-1 truncate text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-primary)]"
           >
             <span className="truncate">{item.pharmacy.name}</span>
             <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -143,12 +140,12 @@ export default function MedicineCatalogCard({
 
         <TenantLink
           href={href}
-          className="mt-auto flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[var(--text-primary)]"
+          className="mt-auto flex min-h-11 items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[var(--text-primary)]"
         >
           <strong className="clinical-num text-sm font-semibold tracking-tight sm:text-base">
             KES {formatPrice(Number(item.price))}
           </strong>
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-[var(--brand-primary)] group-hover:text-[var(--brand-on-primary)]">
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:bg-[var(--brand-primary)] group-hover:text-[var(--brand-on-primary)]">
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </span>
         </TenantLink>
@@ -167,7 +164,7 @@ export function MedicineCatalogGrid({
   if (items.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
       {items.map((m) => (
         <MedicineCatalogCard key={m.id} item={m} badge={badges?.[m.id]} />
       ))}

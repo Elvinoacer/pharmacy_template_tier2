@@ -67,24 +67,31 @@ export default async function ArticlePage({ params }: Props) {
           </div>
 
           <div className={styles.authorBar}>
-            <strong>{article.author}</strong>
-            <span aria-hidden>·</span>
-            <time dateTime={article.date}>{article.date}</time>
-            <span aria-hidden>·</span>
+            <strong>Reviewed by a PPB-registered pharmacist</strong>
+            <span aria-hidden="true">·</span>
+            <span>{article.author}</span>
+            <span aria-hidden="true">·</span>
+            <span>Updated <time dateTime={article.date}>{article.date}</time></span>
+            <span aria-hidden="true">·</span>
             <span>{article.readTime} read</span>
           </div>
 
           <div className={styles.articleCopy}>
             {article.content.map((para, i) => (
-              <p key={i} style={{ color: "var(--foreground)" }}>
-                {para}
-              </p>
+              <p key={i}>{para}</p>
             ))}
           </div>
 
           <div className={styles.disclaimer}>
-            <strong className="font-semibold">Medical disclaimer:</strong> This article is for general education
+            <strong>Medical disclaimer:</strong> This article is for general education
             only and is not a substitute for professional medical advice, diagnosis, or treatment.
+          </div>
+
+          <div className={styles.emergencyBox}>
+            <strong>When to seek urgent care:</strong> If you have severe chest pain, difficulty
+            breathing, heavy bleeding, seizures, or sudden confusion, call{" "}
+            <a href="tel:999">999</a> or <a href="tel:112">112</a> immediately. Poison Info:{" "}
+            <a href="tel:0800723253">0800 723 253</a>.
           </div>
 
           <Link href="/health" className={styles.backLink}>

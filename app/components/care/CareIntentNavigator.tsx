@@ -59,9 +59,9 @@ export default function CareIntentNavigator({
   initialIntent,
   initialQuery = "",
   compact = false,
-  title = "What brings you today?",
+  title = "What do you need today?",
   description =
-    "Start with what you need. We’ll show availability and connect the pharmacy only when it matters.",
+    "Choose a task below — we’ll show licensed pharmacies near you with availability.",
 }: {
   signedIn?: boolean;
   initialIntent?: CareIntent;
@@ -112,7 +112,7 @@ export default function CareIntentNavigator({
       <div className={styles.heading}>
         <span className={styles.step}>1</span>
         <div>
-          <p className={styles.eyebrow}>START WITH YOUR NEED</p>
+          <p className={styles.eyebrow}>QUICK START</p>
           <h2 id="care-intent-title">{title}</h2>
           <p>{description}</p>
         </div>

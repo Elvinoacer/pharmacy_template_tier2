@@ -144,13 +144,11 @@ export default function SmartSearchAssist({
 
   const formClassName =
     variant === "hero"
-      ? "travel-lab-hero-cta relative z-20 flex !visible !opacity-100 !translate-y-0 w-full max-w-lg items-center rounded-full border border-white/15 bg-black/40 p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all focus-within:border-emerald-400/80 focus-within:ring-2 focus-within:ring-emerald-400/20 sm:p-2"
-      : "flex w-full max-w-md items-center rounded-full border border-white/10 bg-black/40 p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all focus-within:border-emerald-400/80 focus-within:ring-2 focus-within:ring-emerald-400/20 sm:p-2";
+      ? "travel-lab-hero-cta relative z-20 flex w-full max-w-lg items-center rounded-full border border-[var(--border-control,var(--border-strong))] bg-[var(--bg-surface)] p-1.5 shadow-[var(--elev-2)] transition-colors focus-within:border-[var(--brand-primary)] focus-within:ring-2 focus-within:ring-[color-mix(in_srgb,var(--brand-primary)_20%,transparent)]"
+      : "flex w-full max-w-md items-center rounded-full border border-[var(--border-control,var(--border-strong))] bg-[var(--bg-surface)] p-1.5 shadow-[var(--elev-1)] transition-colors focus-within:border-[var(--brand-primary)] focus-within:ring-2 focus-within:ring-[color-mix(in_srgb,var(--brand-primary)_20%,transparent)]";
 
   const inputClassName =
-    variant === "hero"
-      ? "w-full !bg-transparent !text-white !opacity-100 pl-3 pr-2 text-sm placeholder:!text-slate-400 outline-none sm:text-base"
-      : "w-full bg-transparent pl-3 pr-2 text-sm text-white placeholder:text-slate-400 outline-none";
+    "min-h-11 w-full bg-transparent pl-2.5 pr-2 text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] outline-none";
 
   const popularCards = useMemo(
     () =>
@@ -161,20 +159,20 @@ export default function SmartSearchAssist({
           <Link
             key={intent.id}
             href={primary?.href ?? "/pharmacies"}
-            className="group flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2.5 transition hover:border-emerald-400/35 hover:bg-white/[0.08]"
+            className="flex min-h-12 items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-400/25 bg-emerald-700/40 text-emerald-200">
-              <Icon className="h-4 w-4" aria-hidden />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+              <Icon className="h-4 w-4" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[13px] font-semibold text-white">{intent.label}</span>
-              <span className="mt-0.5 block truncate text-[11px] text-slate-400">
+              <span className="block text-sm font-semibold text-[var(--text-primary)]">{intent.label}</span>
+              <span className="mt-0.5 block truncate text-xs text-[var(--text-secondary)]">
                 {intent.blurb}
               </span>
             </span>
             <ArrowRight
-              className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-emerald-300"
-              aria-hidden
+              className="h-4 w-4 shrink-0 text-[var(--brand-primary)]"
+              aria-hidden="true"
             />
           </Link>
         );
@@ -185,11 +183,11 @@ export default function SmartSearchAssist({
   return (
     <div
       ref={wrapperRef}
-      className={`relative mt-8 w-full ${variant === "hero" ? "max-w-lg" : "max-w-md"}`}
+      className={`relative mt-6 w-full ${variant === "hero" ? "max-w-lg" : "max-w-md"}`}
     >
       <form action="/pharmacies" method="GET" className={formClassName}>
-        <div className={variant === "hero" ? "flex min-w-0 flex-1 items-center pl-3 sm:pl-4" : "flex flex-1 items-center pl-3"}>
-          <MapPin className="h-5 w-5 shrink-0 text-slate-400" aria-hidden />
+        <div className="flex min-w-0 flex-1 items-center pl-3">
+          <MapPin className="h-5 w-5 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -213,43 +211,42 @@ export default function SmartSearchAssist({
         <button
           type="submit"
           aria-label={ariaLabel}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0d825c] text-white shadow-md shadow-emerald-950/40 transition-all hover:bg-[#10a374] hover:scale-105 active:scale-95 sm:h-11 sm:w-11"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] text-[var(--brand-on-primary)] transition-colors hover:bg-[var(--brand-primary-hover)] active:scale-95"
         >
-          <Search className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
+          <Search className="h-4 w-4" aria-hidden="true" />
         </button>
       </form>
 
-      {/* Quick-assist dropdown — never blocks the native search on Enter */}
+      {/* Quick-assist dropdown — solid opaque surface */}
       <div
         id={panelId}
         role="listbox"
         aria-label="Quick assist suggestions"
-        className={`assist-panel absolute left-0 right-0 top-[calc(100%+10px)] z-40 rounded-2xl border border-white/10 bg-[#05130d]/95 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.6)] backdrop-blur-2xl transition-all duration-200 ${
+        className={`assist-panel absolute left-0 right-0 top-[calc(100%+8px)] z-40 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-4 shadow-[var(--elev-3)] transition-[opacity,transform] duration-150 ${
           open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"
         }`}
         style={{ visibility: open ? "visible" : "hidden" }}
       >
         {showPopular && (
           <div className="assist-enter">
-            <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
-              <Sparkles className="h-3 w-3 text-emerald-300" aria-hidden />
-              What do you need? One tap and you&apos;re there
+            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)]">
+              <Sparkles className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" />
+              Quick actions
             </p>
             <div className="mt-3 grid gap-2">{popularCards}</div>
-            <p className="mt-3 text-[10px] text-slate-500">
-              Or keep typing — the assistant will read your request and point you the right way.
-              Press Enter to search the pharmacy directory.
+            <p className="mt-3 text-xs text-[var(--text-tertiary)]">
+              Keep typing for smart matches, or press Enter to search the pharmacy directory.
             </p>
           </div>
         )}
 
         {showAssist && (
           <div>
-            {loading && <AssistSkeleton theme="dark" />}
+            {loading && <AssistSkeleton theme="adaptive" />}
             {!loading && result && (
               <AssistResultCards
                 result={result}
-                theme="dark"
+                theme="adaptive"
                 onFollowup={(q) => {
                   setQuery(q);
                   void runAssist(q);
@@ -257,15 +254,17 @@ export default function SmartSearchAssist({
               />
             )}
             {!loading && !result && !failed && (
-              <p className="text-xs text-slate-400">
-                Press <kbd className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-200">Enter</kbd>{" "}
+              <p className="text-xs text-[var(--text-secondary)]">
+                Press{" "}
+                <kbd className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-1.5 py-0.5 text-[var(--text-primary)]">
+                  Enter
+                </kbd>{" "}
                 to search the directory for “{trimmed}”.
               </p>
             )}
             {!loading && failed && (
-              <p className="text-xs text-slate-400">
-                Quick assist is unavailable right now — press Enter to search the directory for
-                “{trimmed}”.
+              <p className="text-xs text-[var(--text-secondary)]">
+                Quick assist is unavailable right now — press Enter to search the directory for “{trimmed}”.
               </p>
             )}
           </div>

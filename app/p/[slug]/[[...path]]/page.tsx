@@ -24,13 +24,14 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Store, MapPin, ArrowUpRight, Phone, Camera } from "lucide-react";
+import { Store, MapPin, ArrowUpRight, Phone, Camera, ShieldCheck } from "lucide-react";
 import { publicPharmacyProfile } from "@/app/lib/services/public-pharmacy-profile";
 import { publicStorefrontMedicines, publicStorefrontServices } from "@/app/lib/services/public-storefront-catalog";
 import { publicStorefrontRoute } from "@/app/lib/public-storefront";
 import { prismaUnscoped } from "@/app/lib/db";
 import { buildPublicInventoryWhere } from "@/app/lib/services/public-medication-visibility";
 import { resolvePharmacyCover } from "@/app/lib/media-fallbacks";
+import ThemeToggle from "@/app/components/ThemeProvider";
 import styles from "../Storefront.module.css";
 import { StorefrontMedicineShelf, StorefrontServiceShelf } from "../StorefrontShelf";
 
@@ -189,44 +190,87 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pro
   const catalogue = section === "medicines" || section === "services";
   return (
     <div className={`${styles.storefront} ${catalogue ? styles.catalogue : ""}`}>
-      <header className={styles.header}>
-        <Link href={base} className={styles.identity}>
-          {p.logoUrl ? <Image src={p.logoUrl} alt="" width={40} height={40} unoptimized /> : <Store size={28} aria-hidden />}
-          <span>{p.name}<small>Dispensary & care storefront</small></span>
-        </Link>
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
-          <Link href={`/pharmacies/${p.slug}`} className={styles.network} title="View full profile and map directions">
-            Pharmacy Profile & Directions <ArrowUpRight size={14} aria-hidden />
-          </Link>
-          <Link href="/pharmacies" className={styles.network}>
-            Explore the network <ArrowUpRight size={14} aria-hidden />
+      <div className={styles.networkBar}>
+        <div className={styles.networkBarInner}>
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <ShieldCheck size={14} aria-hidden />
+            Powered by Afyvia Pharmacy Network
+          </span>
+          <Link href="/medicines" className={styles.networkBarLink}>
+            Search all pharmacies <ArrowUpRight size={13} aria-hidden />
           </Link>
         </div>
-      </header>
+      </div>
+      <div className={styles.headerWrap}>
+        <header className={styles.header}>
+          <Link href={base} className={styles.identity}>
+            {p.logoUrl ? (
+              <Image src={p.logoUrl} alt="" width={40} height={40} unoptimized />
+            ) : (
+              <span className={styles.identityIcon} aria-hidden>
+                <Store size={20} />
+              </span>
+            )}
+            <span className={styles.identityText}>
+              {p.name}
+              <small>Licensed pharmacy storefront</small>
+            </span>
+          </Link>
+          <div className={styles.headerActions}>
+            <Link href={`/pharmacies/${p.slug}`} className={styles.network} title="View full profile and map directions">
+              Profile &amp; directions <ArrowUpRight size={14} aria-hidden />
+            </Link>
+            <ThemeToggle compact />
+          </div>
+        </header>
+      </div>
       <a href="#main-content" className="skip-link">Skip to content</a>
-      <nav className={styles.nav} aria-label={`${p.name} pages`}>
-        {sections.map(([part, label]) => <Link key={part} href={`${base}${part ? `/${part}` : ""}`} aria-current={(part || "home") === section ? "page" : undefined}>{label}</Link>)}
-      </nav>
+      <div className={styles.navWrap}>
+        <nav className={styles.nav} aria-label={`${p.name} pages`}>
+          {sections.map(([part, label]) => (
+            <Link key={part} href={`${base}${part ? `/${part}` : ""}`} aria-current={(part || "home") === section ? "page" : undefined}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </div>
       <main id="main-content" className={styles.main} tabIndex={-1}>
-        <p className={styles.eyebrow}>{p.name} / {detail ? section : section === "home" ? "Welcome" : section}</p>
-        <h1>{detail ? medicines?.[0]?.medicationMaster.name || services?.[0]?.title : section === "home" ? p.name : section === "location" ? "Plan your visit." : `${section[0].toUpperCase()}${section.slice(1)} at ${p.name}`}</h1>
-        {section === "home" && <section className={styles.hero}>
-          <div><p className={styles.lead}>{p.tagline || p.description || "Explore this pharmacy’s medicines, services and visiting information."}</p>
-            {hasLocation && <p className={styles.location}><MapPin size={17} aria-hidden />{p.address.full}</p>}
-            <div className={styles.actions}><Link href={`${base}/medicines`}>Browse medicines <ArrowUpRight size={17} aria-hidden /></Link><Link href={`${base}/location`}>Plan a visit</Link></div>
-          </div>
-          <div className={styles.cover}>
-            <Image
-              src={resolvePharmacyCover(p.coverImageUrl, p.slug)}
-              alt={`${p.name}, pharmacy interior and dispensary`}
-              fill
-              priority
-              unoptimized
-              sizes="(max-width: 700px) 100vw, 50vw"
-            />
-          </div>
-        </section>}
-        {(section === "home" || section === "about") && <section className={styles.panel}><p className={styles.eyebrow}>About your pharmacy</p><h2>Care, close to you.</h2><p className={styles.copy}>{p.about?.trim() || p.description?.trim() || "This pharmacy hasn’t published its story yet."}</p>{p.deliveryNotes && <><h3>Delivery information</h3><p className={styles.copy}>{p.deliveryNotes}</p></>}</section>}
+        <p className={styles.eyebrow}>{p.name} · {detail ? section : section === "home" ? "Storefront" : section}</p>
+        <h1>{detail ? medicines?.[0]?.medicationMaster.name || services?.[0]?.title : section === "home" ? p.name : section === "location" ? "Plan your visit" : `${section[0].toUpperCase()}${section.slice(1)} at ${p.name}`}</h1>
+        {section === "home" && (
+          <section className={styles.hero}>
+            <div>
+              <p className={styles.lead}>{p.tagline || p.description || "Browse medicines, clinical services, and visiting hours published by this pharmacy."}</p>
+              {hasLocation && (
+                <p className={styles.location}>
+                  <MapPin size={17} aria-hidden />
+                  <span>{p.address.full}</span>
+                </p>
+              )}
+              <div className={styles.actions}>
+                <Link href={`${base}/medicines`}>
+                  Browse medicines <ArrowUpRight size={17} aria-hidden />
+                </Link>
+                <Link href={`${base}/location`}>Plan a visit</Link>
+              </div>
+            </div>
+            <div className={styles.cover}>
+              <Image
+                src={resolvePharmacyCover(p.coverImageUrl, p.slug)}
+                alt={`${p.name}, pharmacy interior and dispensary`}
+                fill
+                priority
+                unoptimized
+                sizes="(max-width: 767px) 100vw, 50vw"
+              />
+              <div className={styles.coverScrim}>
+                <ShieldCheck size={14} aria-hidden />
+                <span>{p.address.city ? `${p.address.city} · ` : ""}Verified storefront</span>
+              </div>
+            </div>
+          </section>
+        )}
+        {(section === "home" || section === "about") && <section className={styles.panel}><p className={styles.eyebrow}>About this pharmacy</p><h2>Care, close to you</h2><p className={styles.copy}>{p.about?.trim() || p.description?.trim() || "This pharmacy hasn’t published its story yet."}</p>{p.deliveryNotes && <><h3>Delivery information</h3><p className={styles.copy}>{p.deliveryNotes}</p></>}</section>}
         {section === "medicines" && <>
           <StorefrontMedicineShelf
             action={`${base}/medicines`}
@@ -258,12 +302,21 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pro
         }))} />}
         {section === "gallery" && <><p className={styles.lead}>A look inside, through this pharmacy’s own photos.</p>{gallery.length ? <div className={styles.gallery}>{gallery.map((photo, index) => <figure key={`${photo.src}-${index}`}><a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${photo.caption || `photo ${index + 1}`}`}><Image src={photo.src} alt={photo.alt} width={720} height={540} unoptimized /></a>{photo.caption && <figcaption>{photo.caption}</figcaption>}</figure>)}</div> : <div className={styles.empty}><Camera size={28} aria-hidden /><p>This pharmacy hasn’t published photos yet.</p></div>}</>}
         {section === "location" && <section className={styles.grid}>
-          <div className={styles.panel}><h2>Find us</h2><p className={styles.copy}>{hasLocation ? p.address.full : "Address details haven’t been published yet."}</p>{hasLocation && <a className={styles.textLink} href={p.mapsDirections} target="_blank" rel="noopener noreferrer">Get directions ↗</a>}{hasLocation && p.latitude == null && <p className={styles.note}>Directions use the published address; an exact map pin hasn’t been provided.</p>}{mapsEmbed && <iframe className={styles.map} src={mapsEmbed} title={`Map of ${p.name}`} loading="lazy" referrerPolicy="no-referrer" />}</div>
+          <div className={styles.panel}><h2>Find us</h2><p className={styles.copy}>{hasLocation ? p.address.full : "Address details haven’t been published yet."}</p>{hasLocation && <a className={styles.textLink} href={p.mapsDirections} target="_blank" rel="noopener noreferrer">Get directions <ArrowUpRight size={14} aria-hidden /></a>}{hasLocation && p.latitude == null && <p className={styles.note}>Directions use the published address; an exact map pin hasn’t been provided.</p>}{mapsEmbed && <iframe className={styles.map} src={mapsEmbed} title={`Map of ${p.name}`} loading="lazy" referrerPolicy="no-referrer" />}</div>
           <div className={styles.panel}><h2>Opening hours</h2>{p.hours.length ? <dl className={styles.hours}>{p.hours.map((hour, index) => <div key={`${hour.day}-${index}`}><dt>{hour.day}</dt><dd>{hour.time}</dd></div>)}</dl> : <p className={styles.copy}>Hours haven’t been published yet. Check with the pharmacy before you visit.</p>}</div>
         </section>}
-        <section className={styles.contact}><div><p className={styles.eyebrow}>Talk to {p.name}</p><h2>A question? Start here.</h2></div><div className={styles.actions}>{hasPhone && <a href={p.phoneHref}><Phone size={16} aria-hidden />{p.phone}</a>}{hasEmail && <a href={`mailto:${p.email}`}>Email pharmacy</a>}{hasWhatsapp && <a href={p.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>}{!hasPhone && !hasEmail && !hasWhatsapp && <p className={styles.note}>Contact details haven’t been published yet.</p>}</div></section>
+        <section className={styles.contact}><div><p className={styles.eyebrow}>Talk to {p.name}</p><h2>Have a question? Reach out directly.</h2></div><div className={styles.actions}>{hasPhone && <a href={p.phoneHref}><Phone size={16} aria-hidden />{p.phone}</a>}{hasEmail && <a href={`mailto:${p.email}`}>Email pharmacy</a>}{hasWhatsapp && <a href={p.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={14} aria-hidden /></a>}{!hasPhone && !hasEmail && !hasWhatsapp && <p className={styles.note}>Contact details haven’t been published yet.</p>}</div></section>
       </main>
-      <footer className={styles.footer}><span>{p.name}</span><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/pharmacies">Afyvia pharmacy network ↗</Link></div></footer>
+      <div className={styles.footerWrap}>
+        <footer className={styles.footer}>
+          <span className="font-semibold text-[#f1f6f4]">{p.name}</span>
+          <div>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/pharmacies">Afyvia Pharmacy Network</Link>
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }

@@ -106,9 +106,10 @@ export default async function PortalPrescriptionsPage() {
   const totalMissedDoses = calculatedPrescriptions.reduce((acc, c) => acc + c.metrics.missedDosesCount, 0);
   const totalRemainingUnits = calculatedPrescriptions.reduce((acc, c) => acc + c.metrics.unitsRemaining, 0);
 
-  const overallAdherence = totalExpectedDoses > 0
+  const hasExpectedDoses = totalExpectedDoses > 0;
+  const overallAdherence = hasExpectedDoses
     ? Math.min(100, Math.round((totalTakenDoses / totalExpectedDoses) * 100))
-    : 100;
+    : null;
 
   const nowTime = formatTime(new Date());
 
@@ -139,31 +140,31 @@ export default async function PortalPrescriptionsPage() {
     <PortalShell
       user={user}
       title="Prescriptions"
-      subtitle="Dose schedule, adherence, and refill supply."
+      subtitle="Upload prescriptions, check today's doses, and track supply."
       actions={
-        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
-          <Link
-            href="/portal/calendar"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#e3ebe6] bg-white px-3 py-2 text-sm font-semibold text-[#0d6e5a] shadow-2xs transition hover:bg-[#f2f7f4] dark:border-white/10 dark:bg-white/[0.035] dark:text-teal-300 dark:hover:bg-white/[0.07]"
-          >
-            <CalendarClock className="h-4 w-4" />
-            <span>Med Calendar</span>
-          </Link>
-          <Link
-            href="/portal/sync"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#e3ebe6] bg-white px-3 py-2 text-sm font-semibold text-[#0d6e5a] shadow-2xs transition hover:bg-[#f2f7f4] dark:border-white/10 dark:bg-white/[0.035] dark:text-teal-300 dark:hover:bg-white/[0.07]"
-          >
-            <RefreshCw className="h-4 w-4" />
-            <span>Med Sync</span>
-          </Link>
-          <div className="min-w-0">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+          <div className="min-w-0 flex-1 sm:flex-initial">
             <PrescriptionUploadModal />
           </div>
           <Link
             href="/portal/refills/new"
-            className="btn-primary inline-flex min-h-11 items-center justify-center gap-2"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] transition hover:bg-[var(--bg-surface-subtle)] sm:min-h-11 sm:flex-initial"
           >
-            <Plus className="h-4 w-4" /> Request refill
+            <Plus className="h-4 w-4" aria-hidden /> Request refill
+          </Link>
+          <Link
+            href="/portal/calendar"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)]"
+          >
+            <CalendarClock className="h-4 w-4" aria-hidden />
+            <span>Calendar</span>
+          </Link>
+          <Link
+            href="/portal/sync"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)]"
+          >
+            <RefreshCw className="h-4 w-4" aria-hidden />
+            <span>Align dates</span>
           </Link>
         </div>
       }
@@ -175,10 +176,18 @@ export default async function PortalPrescriptionsPage() {
       <div className="mb-5 grid grid-cols-2 gap-3 sm:mb-6 sm:gap-4 lg:grid-cols-4">
         <StatCard
           label="Adherence"
-          value={`${overallAdherence}%`}
-          hint={`${totalTakenDoses}/${totalExpectedDoses} doses`}
-          icon={<TrendingUp className="h-4 w-4 sm:h-5 sm:w-5" />}
-          tone={overallAdherence >= 85 ? "good" : overallAdherence >= 70 ? "warn" : "bad"}
+          value={overallAdherence == null ? "No data" : `${overallAdherence}%`}
+          hint={hasExpectedDoses ? `${totalTakenDoses} of ${totalExpectedDoses} doses` : "No doses logged yet"}
+          icon={<TrendingUp className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />}
+          tone={
+            overallAdherence == null
+              ? "neutral"
+              : overallAdherence >= 85
+                ? "good"
+                : overallAdherence >= 70
+                  ? "warn"
+                  : "bad"
+          }
         />
         <StatCard
           label="Active"
@@ -380,19 +389,19 @@ export default async function PortalPrescriptionsPage() {
                         ~{metrics.daysRemaining} days supply
                       </span>
                     </div>
-                    <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700 sm:h-3.5">
+                    <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-subtle)] sm:h-3">
                       <div
-                        className={`h-full rounded-full transition-all ${
+                        className={`h-full rounded-full transition-[width] ${
                           percentRemaining > 30
-                            ? "bg-gradient-to-r from-emerald-500 to-[#0d6e5a]"
+                            ? "bg-[var(--brand-primary)]"
                             : percentRemaining > 15
-                            ? "bg-gradient-to-r from-amber-400 to-amber-500"
-                            : "animate-pulse bg-gradient-to-r from-rose-500 to-rose-600"
+                            ? "bg-[var(--status-warning)]"
+                            : "bg-[var(--status-danger)]"
                         }`}
                         style={{ width: `${percentRemaining}%` }}
                       />
                     </div>
-                    <div className="mt-2 flex flex-wrap items-center justify-between gap-1 text-sm text-[#5a6b62] dark:text-slate-400">
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-1 text-sm text-[var(--text-secondary)]">
                       <span>Started {formatDate(metrics.startDate)}</span>
                       {metrics.projectedRunOutDate && (
                         <span>Run-out {formatDate(metrics.projectedRunOutDate)}</span>
@@ -402,52 +411,55 @@ export default async function PortalPrescriptionsPage() {
 
                   <div className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
                     {p.rxReference && (
-                      <div className="flex min-w-0 items-center gap-2 text-[#5a6b62] dark:text-slate-400">
-                        <Hash className="h-3.5 w-3.5 shrink-0 text-[#8a9a92] dark:text-slate-500" />
-                        <span className="break-words font-mono">{p.rxReference}</span>
+                      <div className="flex min-w-0 items-center gap-2 text-[var(--text-secondary)]">
+                        <Hash className="h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)]" aria-hidden />
+                        <span className="clinical-num break-words">{p.rxReference}</span>
                       </div>
                     )}
                     {p.prescriber && (
-                      <div className="flex min-w-0 items-center gap-2 text-[#5a6b62] dark:text-slate-400">
-                        <User className="h-3.5 w-3.5 shrink-0 text-[#8a9a92] dark:text-slate-500" />
+                      <div className="flex min-w-0 items-center gap-2 text-[var(--text-secondary)]">
+                        <User className="h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)]" aria-hidden />
                         <span className="break-words">{p.prescriber}</span>
                       </div>
                     )}
-                    <div className="flex items-center gap-2 text-[#5a6b62] dark:text-slate-400">
-                      <Activity className="h-3.5 w-3.5 shrink-0 text-[#8a9a92] dark:text-slate-500" />
-                      <span>{p.refillsRemaining ?? 0} refills left</span>
+                    <div className="flex items-center gap-2 text-[var(--text-secondary)]">
+                      <Activity className="h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)]" aria-hidden />
+                      <span><span className="clinical-num">{p.refillsRemaining ?? 0}</span> refills left</span>
                     </div>
                     {p.nextRefillDue && (
-                      <div className="flex items-center gap-2 text-[#0d6e5a] dark:text-teal-300">
-                        <CalendarClock className="h-3.5 w-3.5 shrink-0" />
+                      <div className="flex items-center gap-2 text-[var(--brand-primary)]">
+                        <CalendarClock className="h-3.5 w-3.5 shrink-0" aria-hidden />
                         <span>Due {formatDate(p.nextRefillDue)}</span>
                       </div>
                     )}
                   </div>
 
-                  <div className="mt-4 flex flex-col gap-2 border-t border-[#e3ebe6] pt-3 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-4">
+                  <div className="mt-4 flex flex-col gap-2 border-t border-[var(--border-subtle)] pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-4">
                     <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                       <Link
                         href="/portal/counselling"
-                        className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-2 text-sm font-bold text-teal-900 transition hover:bg-teal-100 dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-teal-200 dark:hover:bg-teal-500/15"
+                        className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)]"
                       >
-                        <span className="break-words">📋 Digital Counselling Leaflet →</span>
+                        <FileText className="h-4 w-4 shrink-0" aria-hidden />
+                        <span className="break-words">Medicine leaflet</span>
                       </Link>
-                      <p className="text-sm leading-relaxed text-[#8a9a92] dark:text-slate-500">
+                      <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                         Log doses from <strong>Today&apos;s doses</strong> above.
                       </p>
                     </div>
-                    <Link
-                      href={`/portal/refills/new?prescriptionId=${p.id}&medicine=${encodeURIComponent(p.medicineName)}&rx=${encodeURIComponent(p.rxReference || "")}`}
-                      className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold shadow-xs transition sm:w-auto ${
-                        (p.refillsRemaining ?? 0) > 0
-                          ? "bg-gradient-to-r from-[#0d6e5a] to-[#084c3f] text-white hover:brightness-110"
-                          : "cursor-not-allowed bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-400"
-                      }`}
-                    >
-                      <Plus className="h-4 w-4" />
-                      {(p.refillsRemaining ?? 0) > 0 ? "Request refill" : "No refills left"}
-                    </Link>
+                    {(p.refillsRemaining ?? 0) > 0 ? (
+                      <Link
+                        href={`/portal/refills/new?prescriptionId=${p.id}&medicine=${encodeURIComponent(p.medicineName)}&rx=${encodeURIComponent(p.rxReference || "")}`}
+                        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] sm:min-h-11 sm:w-auto"
+                      >
+                        <Plus className="h-4 w-4" aria-hidden />
+                        Request refill
+                      </Link>
+                    ) : (
+                      <span className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[var(--bg-surface-subtle)] px-4 py-2 text-sm font-semibold text-[var(--text-tertiary)] sm:w-auto">
+                        No refills left
+                      </span>
+                    )}
                   </div>
                 </li>
               );
@@ -528,37 +540,37 @@ function StatCard({
 }) {
   const iconBg =
     tone === "good"
-      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+      ? "bg-[var(--status-success-soft)] text-[var(--status-success)]"
       : tone === "warn"
-      ? "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
+      ? "bg-[var(--status-warning-soft)] text-[var(--status-warning)]"
       : tone === "bad"
-      ? "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300"
+      ? "bg-[var(--status-danger-soft)] text-[var(--status-danger)]"
       : tone === "info"
-      ? "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300"
-      : "bg-[#0d6e5a]/10 text-[#0d6e5a] dark:bg-teal-500/15 dark:text-teal-300";
+      ? "bg-[var(--status-info-soft)] text-[var(--status-info)]"
+      : "bg-[var(--brand-soft)] text-[var(--brand-primary)]";
   const valueColor =
     tone === "good"
-      ? "text-emerald-700 dark:text-emerald-300"
+      ? "text-[var(--status-success)]"
       : tone === "warn"
-      ? "text-amber-700 dark:text-amber-300"
+      ? "text-[var(--status-warning)]"
       : tone === "bad"
-      ? "text-rose-700 dark:text-rose-300"
-      : "text-[#0c1a14] dark:text-slate-100";
+      ? "text-[var(--status-danger)]"
+      : "text-[var(--text-primary)]";
 
   return (
-    <div className="min-w-0 rounded-xl border border-white/60 bg-gradient-to-br from-white to-[#f4f7f4] p-3 shadow-sm dark:border-white/10 dark:from-white/[0.05] dark:to-white/[0.02] sm:rounded-2xl sm:p-5">
+    <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-5">
       <div className="flex min-w-0 items-center justify-between gap-2">
-        <span className="break-words text-sm font-bold uppercase tracking-wider text-[#5a6b62] dark:text-slate-400 sm:text-sm">
+        <span className="break-words text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
           {label}
         </span>
-        <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg sm:h-9 sm:w-9 sm:rounded-xl ${iconBg}`}>
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${iconBg}`}>
           {icon}
         </span>
       </div>
-      <div className="mt-2 flex min-w-0 flex-wrap items-baseline gap-1 sm:mt-3 sm:gap-2">
-        <span className={`break-words text-xl font-extrabold sm:text-3xl ${valueColor}`}>{value}</span>
+      <div className="mt-2 flex min-w-0 flex-wrap items-baseline gap-1 sm:mt-3">
+        <span className={`clinical-num break-words text-2xl font-bold sm:text-3xl ${valueColor}`}>{value}</span>
       </div>
-      <p className="mt-1 break-words text-sm leading-snug text-[#5a6b62] dark:text-slate-400 sm:mt-1 sm:text-sm">{hint}</p>
+      <p className="mt-1 break-words text-xs leading-snug text-[var(--text-secondary)] sm:text-sm">{hint}</p>
     </div>
   );
 }
@@ -566,34 +578,34 @@ function StatCard({
 function StatusPill({ status }: { status: string }) {
   if (status === "taken") {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2 py-1 text-sm font-bold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 sm:text-sm">
-        <CheckCircle2 className="h-3 w-3 text-emerald-600 dark:text-emerald-300 sm:h-3.5 sm:w-3.5" /> Taken
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--status-success-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--status-success)]">
+        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Taken
       </span>
     );
   }
   if (status === "late") {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-100 px-2 py-1 text-sm font-bold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 sm:text-sm">
-        <Clock className="h-3 w-3 text-amber-600 dark:text-amber-300 sm:h-3.5 sm:w-3.5" /> Late
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--status-warning-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--status-warning)]">
+        <Clock className="h-3.5 w-3.5" aria-hidden /> Late
       </span>
     );
   }
   if (status === "missed") {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-rose-100 px-2 py-1 text-sm font-bold text-rose-800 dark:bg-rose-500/15 dark:text-rose-300 sm:text-sm">
-        <AlertCircle className="h-3 w-3 text-rose-600 dark:text-rose-300 sm:h-3.5 sm:w-3.5" /> Missed
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--status-danger-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--status-danger)]">
+        <AlertCircle className="h-3.5 w-3.5" aria-hidden /> Missed
       </span>
     );
   }
   if (status === "skipped") {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-100 px-2 py-1 text-sm font-bold text-slate-700 dark:bg-slate-700/50 dark:text-slate-300 sm:text-sm">
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--bg-surface-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--text-secondary)]">
         Skipped
       </span>
     );
   }
   return (
-    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-blue-100 px-2 py-1 text-sm font-bold text-blue-800 dark:bg-blue-500/15 dark:text-blue-300 sm:text-sm">
+    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--status-info-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--status-info)]">
       Upcoming
     </span>
   );

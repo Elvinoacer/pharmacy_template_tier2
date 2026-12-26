@@ -23,8 +23,8 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] text-center",
-        compact ? "px-5 py-8" : "px-6 py-12",
+        "flex flex-col items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-[var(--border-control)] bg-[var(--bg-surface)] text-center",
+        compact ? "px-4 py-8 sm:px-5" : "px-5 py-10 sm:px-6 sm:py-12",
         className,
       )}
     >

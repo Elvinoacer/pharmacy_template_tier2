@@ -1,16 +1,12 @@
 .surface {
-  --public-flow-ui-border: color-mix(in srgb, var(--foreground) 60%, var(--card));
-  --public-flow-editorial-body: color-mix(in srgb, var(--foreground) 22%, var(--muted));
+  --public-flow-ui-border: var(--border-control);
+  --public-flow-editorial-body: var(--text-secondary);
   width: 100%;
   min-width: 0;
   min-height: 100%;
   overflow-x: clip;
-  color: var(--foreground);
-  background: var(--background);
-}
-
-.surface :global(*) {
-  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
 }
 
 .surface :global(main),
@@ -23,90 +19,45 @@
   min-width: 0;
 }
 
-/* Convert hard-coded light palette utilities used by these public routes to the
-   shared Afyvia theme tokens. The selectors are intentionally scoped to this
-   wrapper so admin/portal surfaces remain untouched. */
-.surface :global([class~="bg-white"]),
-.surface :global([class~="bg-white/70"]),
-.surface :global([class~="bg-white/80"]),
-.surface :global([class~="bg-white/90"]),
-.surface :global([class~="bg-slate-50"]),
-.surface :global([class~="bg-[#f4f7f4]"]),
-.surface :global([class~="bg-[#f0faf6]"]),
-.surface :global([class~="bg-[#e6f4ef]"]) {
-  background-color: var(--card) !important;
-}
-
-.surface :global([class~="text-slate-950"]),
-.surface :global([class~="text-slate-900"]),
-.surface :global([class~="text-slate-800"]),
-.surface :global([class~="text-[#0c1a14]"]) {
-  color: var(--foreground) !important;
-}
-
-.surface :global([class~="text-[#5a6b62]"]) {
-  color: var(--public-flow-editorial-body) !important;
-}
-
-.surface :global([class~="text-slate-600"]),
-.surface :global([class~="text-slate-500"]) {
-  color: var(--muted) !important;
-}
-
-.surface :global([class~="text-[#0d6e5a]"]),
-.surface :global([class~="text-[#084c3f]"]),
-.surface :global([class~="text-[#0b5c4b]"]) {
-  color: var(--brand) !important;
-}
-
-.surface :global([class~="border-slate-200"]),
-.surface :global([class~="border-[#e3ebe6]"]),
-.surface :global([class~="border-teal-900/10"]),
-.surface :global([class*="border-[var(--care-border)]"]),
-.surface :global([class*="border-[var(--line)]"]),
-.surface :global([class*="border-[var(--line-2)]"]) {
-  border-color: var(--public-flow-ui-border) !important;
-}
-
 .surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"])),
 .surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(select),
 .surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(textarea) {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  color: var(--foreground) !important;
-  border-color: var(--public-flow-ui-border) !important;
-  background: var(--card) !important;
+  color: var(--text-primary);
+  border-color: var(--border-control);
+  background-color: var(--bg-surface);
 }
 
 .surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(input::placeholder),
 .surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(textarea::placeholder) {
-  color: var(--muted) !important;
+  color: var(--text-tertiary);
   opacity: 1;
 }
 
-.surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(input:focus),
-.surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(select:focus),
-.surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(textarea:focus) {
-  border-color: var(--brand) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 13%, transparent);
+.surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(input:focus-visible),
+.surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(select:focus-visible),
+.surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(textarea:focus-visible) {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+  outline: none;
+}
+
+.surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(input[type="checkbox"]),
+.surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(input[type="radio"]) {
+  accent-color: var(--brand-primary);
 }
 
 .surface :global(.btn-primary),
 .surface :global(.btn-ghost) {
-  min-height: 44px;
+  min-height: 48px;
   max-width: 100%;
   justify-content: center;
 }
 
 .surface :global(.btn-ghost) {
-  border-color: var(--public-flow-ui-border) !important;
-}
-
-/* Auth submit buttons keep a visible disabled boundary in both themes instead
-   of inheriting the lower-contrast generic disabled border. */
-.surface:is([data-flow="login"], [data-flow="register"], [data-flow="forgot-password"], [data-flow="reset-password"]) :global(.btn-primary:disabled) {
-  border-color: color-mix(in srgb, var(--foreground) 55%, var(--card-elev)) !important;
+  border-color: var(--border-control);
 }
 
 .surface :global(code) {
@@ -118,106 +69,53 @@
   max-width: 100%;
 }
 
-/* Status surfaces retain their semantic colours while avoiding light-only
-   backgrounds in dark mode. */
-:global(html[data-theme="dark"]) .surface :global([class~="bg-rose-50"]) {
-  background-color: rgba(244, 63, 94, 0.11) !important;
+/* Auth flows keep clean solid surfaces */
+.surface:is([data-flow="login"], [data-flow="register"]) {
+  background-color: var(--bg-canvas);
 }
 
-:global(html[data-theme="dark"]) .surface :global([class~="border-rose-200"]) {
-  border-color: color-mix(in srgb, #fb7185 62%, var(--card)) !important;
+.surface:is([data-flow="login"], [data-flow="register"], [data-flow="forgot-password"], [data-flow="reset-password"]) :global(.btn-primary:disabled) {
+  border-color: var(--border-control);
 }
 
-:global(html[data-theme="dark"]) .surface :global([class~="text-rose-700"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-rose-800"]) {
-  color: #fda4af !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="bg-teal-50"]),
-:global(html[data-theme="dark"]) .surface :global([class~="bg-emerald-50"]),
-:global(html[data-theme="dark"]) .surface :global([class~="bg-teal-100"]) {
-  background-color: color-mix(in srgb, var(--brand) 16%, var(--card)) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="text-teal-900"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-teal-800"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-teal-700"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-emerald-700"]) {
-  color: #5eead4 !important;
-}
-
-/* Auth routes: the shared AuthForm still carries a few fixed utility colours.
-   Normalize those without flattening the branded left-hand panel. */
-.surface[data-flow="login"],
-.surface[data-flow="register"] {
-  background: transparent !important;
-}
-
-.surface[data-flow="login"] :global([class~="bg-white/80"]),
-.surface[data-flow="forgot-password"] :global([class~="bg-white/80"]),
-.surface[data-flow="reset-password"] :global([class~="bg-white/80"]) {
-  background-color: color-mix(in srgb, var(--card) 88%, transparent) !important;
-}
-
-.surface[data-flow="login"] :global(form > a),
-.surface[data-flow="forgot-password"] :global(form > a),
-.surface[data-flow="reset-password"] :global(form > a) {
-  color: var(--foreground) !important;
-  border-color: var(--public-flow-ui-border) !important;
-  background: var(--card) !important;
-}
-
-/* Storefront contains a larger amount of legacy light-first utility styling.
-   Keep imagery/brand gradients intact while mapping functional content surfaces
-   and copy to theme tokens. */
+/* Storefront variant preserves tenant brand token compatibility on solid surfaces */
 .surface[data-flow="storefront"] :global(.glass-tile),
 .surface[data-flow="storefront"] :global(.glass-tile-strong),
 .surface[data-flow="storefront"] :global(.glass-panel),
 .surface[data-flow="storefront"] :global(.glass-panel-strong) {
-  color: var(--foreground);
-  border-color: color-mix(in srgb, var(--foreground) 60%, var(--card)) !important;
-  background: color-mix(in srgb, var(--card) 88%, transparent) !important;
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: var(--elev-1);
 }
 
 .surface[data-flow="storefront"] :global(.hero-badge) {
-  color: var(--tenant-brand-text, var(--brand-deep)) !important;
-  border-color: color-mix(in srgb, var(--foreground) 60%, var(--card)) !important;
-  background: color-mix(in srgb, var(--card) 88%, transparent) !important;
+  color: var(--tenant-brand-text, var(--brand-primary));
+  border-color: var(--border-subtle);
+  background-color: var(--bg-surface);
 }
 
 .surface[data-flow="storefront"] :global(.btn-primary) {
-  background: linear-gradient(
-    135deg,
-    var(--tenant-brand-button-bg, var(--brand-deep)) 0%,
-    var(--tenant-brand-button-bg-hover, #041f19) 100%
-  ) !important;
-  color: #ffffff !important;
+  background-color: var(--tenant-brand-button-bg, var(--brand-primary));
+  color: var(--brand-on-primary);
 }
 
-.surface[data-flow="storefront"] :global(.btn-primary:hover) {
-  background: var(--tenant-brand-button-bg-hover, #041f19) !important;
+@media (hover: hover) {
+  .surface[data-flow="storefront"] :global(.btn-primary:hover:not(:disabled)) {
+    background-color: var(--tenant-brand-button-bg-hover, var(--brand-primary-hover));
+  }
 }
 
 .surface[data-flow="storefront"] :global(.btn-ghost) {
-  border-color: color-mix(in srgb, var(--foreground) 60%, var(--card)) !important;
+  border-color: var(--border-control);
 }
 
 :global(html[data-theme="dark"]) .surface[data-flow="storefront"] :global(.hero-badge) {
-  color: var(--tenant-brand-text, #99f6e4) !important;
-  background: rgba(8, 34, 28, 0.88) !important;
-}
-
-:global(html[data-theme="dark"]) .surface[data-flow="storefront"] :global([class~="ring-white/25"]),
-:global(html[data-theme="dark"]) .surface[data-flow="storefront"] :global([class~="border-white/70"]) {
-  --tw-ring-color: rgba(255, 255, 255, 0.12) !important;
-  border-color: var(--public-flow-ui-border) !important;
+  color: var(--tenant-brand-primary-text-dark, var(--brand-primary));
+  background-color: var(--bg-surface-elevated);
 }
 
 @media (max-width: 767px) {
-  .surface {
-    overflow-x: hidden;
-  }
-
   .surface :global(main),
   .surface :global(section),
   .surface :global(article),
@@ -229,29 +127,7 @@
   .surface :global(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"])),
   .surface :global(select),
   .surface :global(textarea) {
-    font-size: 16px !important;
-  }
-
-  .surface :global([class~="rounded-3xl"]) {
-    border-radius: 1.25rem !important;
-  }
-
-  .surface :global([class~="p-8"]) {
-    padding: 1.25rem !important;
-  }
-
-  .surface :global([class~="gap-10"]) {
-    gap: 1.5rem !important;
-  }
-
-  .surface :global([class~="py-20"]) {
-    padding-top: 3.5rem !important;
-    padding-bottom: 3.5rem !important;
-  }
-
-  .surface :global([class~="py-16"]) {
-    padding-top: 3rem !important;
-    padding-bottom: 3rem !important;
+    font-size: 16px;
   }
 
   .surface[data-flow="storefront"] :global(h1),
@@ -267,14 +143,8 @@
     width: 100%;
   }
 
-  .surface :global([class~="px-5"]),
-  .surface :global([class~="px-4"]) {
-    padding-left: 0.875rem !important;
-    padding-right: 0.875rem !important;
-  }
-
   .surface[data-flow="refill-status"] :global(dl) {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .surface[data-flow="caregiver-accept"] :global(section) {
@@ -282,51 +152,11 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .surface *,
-  .surface *::before,
-  .surface *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-
-.surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(button:disabled) {
-  opacity: 1 !important;
-}
-
 .surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(input:disabled),
 .surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(select:disabled),
 .surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(textarea:disabled) {
-  opacity: 1 !important;
   cursor: not-allowed;
-  border-color: var(--public-flow-ui-border) !important;
-  background: color-mix(in srgb, var(--foreground) 7%, var(--card)) !important;
-  color: var(--muted) !important;
-}
-
-.surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(input[type="checkbox"]),
-.surface:not([data-flow="login"]):not([data-flow="register"]):not([data-flow="forgot-password"]):not([data-flow="reset-password"]) :global(input[type="radio"]) {
-  accent-color: var(--brand);
-}
-
-.surface[data-flow="order"] :global([class*="border-amber-500/"]),
-.surface[data-flow="order"] :global([class*="border-rose-500/"]),
-.surface[data-flow="order"] :global([class*="border-emerald-500/"]) {
-  border-color: var(--public-flow-ui-border) !important;
-}
-
-:global(html[data-theme="dark"]) .surface[data-flow="order"] :global([class*="border-amber-500/"]) {
-  border-color: color-mix(in srgb, #fbbf24 62%, var(--card)) !important;
-}
-
-:global(html[data-theme="dark"]) .surface[data-flow="order"] :global([class*="border-rose-500/"]) {
-  border-color: color-mix(in srgb, #fb7185 62%, var(--card)) !important;
-}
-
-:global(html[data-theme="dark"]) .surface[data-flow="order"] :global([class*="border-emerald-500/"]) {
-  border-color: color-mix(in srgb, #34d399 62%, var(--card)) !important;
+  border-color: var(--border-control);
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-tertiary);
 }

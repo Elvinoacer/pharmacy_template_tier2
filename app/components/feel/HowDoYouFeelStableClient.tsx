@@ -330,29 +330,42 @@ export default function HowDoYouFeelStableClient({
 
   if (!session) {
     return (
-      <div className="space-y-6 text-slate-900 dark:text-slate-100">
+      <div className="space-y-6 text-[var(--text-primary)]">
         <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
-              <ShieldCheck className="h-3.5 w-3.5" /> Guided self-care check-in
+            <div className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-soft)] px-3 py-1 text-xs font-semibold text-[var(--brand-primary)]">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> Guided self-care check-in
             </div>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">What are you feeling today?</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300 sm:text-base">
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+              What are you feeling today?
+            </h2>
+            <p className="mt-2 max-w-[68ch] text-sm leading-6 text-[var(--text-secondary)] sm:text-base">
               Choose the closest match. The assistant will ask a few focused questions and can hand the conversation to a pharmacist whenever you want.
             </p>
           </div>
           <Link
             href={contactHref}
-            className="inline-flex h-10 items-center justify-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
           >
             Talk to pharmacy
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-amber-200/80 bg-amber-50/80 p-4 text-sm text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100">
+        <div className="rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] p-4 text-sm text-[var(--text-primary)]">
           <div className="flex gap-3">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
-            <p><strong>Not a diagnosis.</strong> This is for mild, everyday concerns. Severe breathing problems, chest pain, severe bleeding, seizures or other emergencies need urgent in-person care.</p>
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--status-danger)]" aria-hidden="true" />
+            <div className="space-y-1">
+              <p>
+                <strong className="text-[var(--status-danger)]">For guidance only — not a medical diagnosis.</strong>{" "}
+                This check-in is for mild, everyday concerns. Severe breathing problems, chest pain, severe bleeding, seizures, or sudden confusion need urgent in-person care.
+              </p>
+              <p className="text-xs font-medium text-[var(--text-primary)]">
+                Medical emergency in Kenya? Call{" "}
+                <a href="tel:999" className="font-bold text-[var(--status-danger)] underline underline-offset-2">999</a> or{" "}
+                <a href="tel:112" className="font-bold text-[var(--status-danger)] underline underline-offset-2">112</a> · Poison Info:{" "}
+                <a href="tel:0800723253" className="font-bold text-[var(--status-danger)] underline underline-offset-2">0800 723 253</a>
+              </p>
+            </div>
           </div>
         </div>
 
@@ -363,39 +376,45 @@ export default function HowDoYouFeelStableClient({
               type="button"
               disabled={busy}
               onClick={() => void startSession(category.id)}
-              className="group min-h-36 rounded-2xl border border-slate-200/90 bg-white/90 p-5 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:cursor-wait disabled:opacity-100 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-emerald-300"
+              className="group min-h-36 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-left shadow-[var(--elev-1)] transition hover:border-[var(--brand-primary)] hover:shadow-[var(--elev-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] disabled:cursor-wait disabled:opacity-70"
             >
-              <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 transition group-hover:bg-emerald-600 group-hover:text-white dark:bg-emerald-950 dark:text-emerald-300">
-                <Sparkles className="h-4 w-4" />
+              <div className="mb-3.5 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)] transition group-hover:bg-[var(--brand-primary)] group-hover:text-[var(--brand-on-primary)]">
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
               </div>
-              <p className="font-semibold text-slate-900 dark:text-white">{category.label}</p>
-              <p className="mt-1.5 text-sm leading-5 text-slate-600 dark:text-slate-400">{category.description}</p>
+              <p className="font-semibold text-[var(--text-primary)]">{category.label}</p>
+              <p className="mt-1.5 text-sm leading-5 text-[var(--text-secondary)]">{category.description}</p>
             </button>
           ))}
         </div>
 
-        <div className="rounded-2xl border border-slate-200/80 bg-white/70 p-4 dark:border-slate-800 dark:bg-slate-900/60">
-          <div className="flex items-center justify-between gap-3">
-            <p className="flex items-center gap-2 text-sm font-semibold"><Clock3 className="h-4 w-4 text-emerald-600" /> Recent check-ins</p>
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+              <Clock3 className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" /> Recent check-ins
+            </p>
             <div className="flex items-center gap-2">
-              {historyLoading && <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading history</span>}
+              {historyLoading && (
+                <span className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Loading history
+                </span>
+              )}
               {mode !== "portal" && pastSessions.length > 0 && (
                 <button
                   type="button"
                   onClick={clearDeviceHistory}
-                  className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--status-danger)]"
                   title="Remove check-in history from this browser (useful for shared devices)"
                 >
-                  <Trash2 className="h-3 w-3" /> Clear device history
+                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Clear device history
                 </button>
               )}
             </div>
           </div>
           {!historyLoading && historyUnavailable && pastSessions.length === 0 && (
-            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">History is temporarily unavailable. You can still start a new check-in above.</p>
+            <p className="mt-3 text-sm text-[var(--text-secondary)]">History is temporarily unavailable. You can still start a new check-in above.</p>
           )}
           {!historyLoading && !historyUnavailable && pastSessions.length === 0 && (
-            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">No previous check-ins on this device yet.</p>
+            <p className="mt-3 text-sm text-[var(--text-secondary)]">No previous check-ins on this device yet.</p>
           )}
           {pastSessions.length > 0 && (
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -405,17 +424,21 @@ export default function HowDoYouFeelStableClient({
                   type="button"
                   disabled={busy}
                   onClick={() => void openSession(item.id)}
-                  className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-left transition hover:bg-white dark:border-slate-800 dark:bg-slate-950/70 dark:hover:bg-slate-900"
+                  className="min-h-12 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-3 text-left transition hover:border-[var(--brand-primary)]"
                 >
-                  <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-100">{item.provisionalLabel || item.chiefComplaint || item.category || "Check-in"}</p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{STATUS_LABEL[item.status] || item.status}</p>
+                  <p className="truncate text-sm font-medium text-[var(--text-primary)]">{item.provisionalLabel || item.chiefComplaint || item.category || "Check-in"}</p>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{STATUS_LABEL[item.status] || item.status}</p>
                 </button>
               ))}
             </div>
           )}
         </div>
 
-        {error && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200">{error}</div>}
+        {error && (
+          <div role="alert" className="rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm text-[var(--text-primary)]">
+            {error}
+          </div>
+        )}
       </div>
     );
   }
@@ -423,47 +446,76 @@ export default function HowDoYouFeelStableClient({
   const escalated = session.status === "escalated";
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
-      <section className="flex min-h-[540px] max-h-[72dvh] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
-        <header className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800 sm:px-5">
+      <section className="flex min-h-[540px] max-h-[72dvh] flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]">
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 sm:px-5">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">{selectedCategory?.label || "Symptom check-in"}</p>
-            <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">{session.provisionalLabel || session.chiefComplaint || "Tell us how you feel"}</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">{selectedCategory?.label || "Symptom check-in"}</p>
+            <p className="truncate text-sm font-semibold text-[var(--text-primary)]">{session.provisionalLabel || session.chiefComplaint || "Tell us how you feel"}</p>
           </div>
           <div className="flex items-center gap-2">
             {mode !== "portal" && (
               <button
                 type="button"
                 onClick={clearDeviceHistory}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-rose-300 hover:text-rose-600 dark:border-slate-700 dark:text-slate-300 dark:hover:border-rose-800 dark:hover:text-rose-400"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--status-danger)] hover:text-[var(--status-danger)]"
                 title="Clear check-in from this device"
               >
-                <Trash2 className="h-3 w-3" /> Clear
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Clear
               </button>
             )}
-            <button type="button" onClick={() => { setSession(null); setError(null); }} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900"><ArrowLeft className="h-3.5 w-3.5" /> New</button>
+            <button
+              type="button"
+              onClick={() => { setSession(null); setError(null); }}
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> New
+            </button>
           </div>
         </header>
 
-        {escalated && <div className="flex gap-2 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100"><Stethoscope className="mt-0.5 h-4 w-4 shrink-0" /> A pharmacist has been notified. You can keep adding details while you wait.</div>}
+        {escalated && (
+          <div className="flex gap-2.5 border-b border-[var(--status-warning)] bg-[var(--status-warning-soft)] px-4 py-3 text-sm text-[var(--text-primary)]">
+            <Stethoscope className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-warning)]" aria-hidden="true" />
+            <span>A pharmacist has been notified. You can keep adding details while you wait.</span>
+          </div>
+        )}
 
-        <div ref={listRef} role="log" aria-live="polite" className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-slate-50/60 px-4 py-4 dark:bg-slate-950 sm:px-5">
+        <div ref={listRef} role="log" aria-live="polite" className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-[var(--bg-surface-subtle)] px-4 py-4 sm:px-5">
           {session.messages.map((message) => {
             const isUser = message.role === "user";
             const isStaff = message.role === "staff";
             return (
               <div key={message.id} className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
-                <div className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 text-sm leading-6 sm:max-w-[82%] ${isUser ? "bg-emerald-700 text-white" : isStaff ? "border border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100" : "border border-slate-200 bg-white text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"}`}>
-                  {isStaff && <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Pharmacist</p>}
+                <div
+                  className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm leading-6 sm:max-w-[82%] ${
+                    isUser
+                      ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
+                      : isStaff
+                        ? "border border-[var(--status-warning)] bg-[var(--status-warning-soft)] text-[var(--text-primary)]"
+                        : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
+                  }`}
+                >
+                  {isStaff && (
+                    <p className="mb-1 text-xs font-bold uppercase tracking-wider text-[var(--status-warning)]">Pharmacist</p>
+                  )}
                   <p className="whitespace-pre-wrap">{message.content}</p>
                 </div>
               </div>
             );
           })}
-          {busy && <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"><Loader2 className="h-4 w-4 animate-spin" /> Working…</div>}
+          {busy && (
+            <div className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm text-[var(--text-secondary)]">
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Working…
+            </div>
+          )}
         </div>
 
-        <form onSubmit={onSubmit} className="border-t border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950 sm:p-4">
-          {error && <div role="alert" className="mb-2 rounded-lg bg-rose-50 px-3 py-2 text-xs text-rose-800 dark:bg-rose-950/30 dark:text-rose-200">{error}</div>}
+        <form onSubmit={onSubmit} className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 sm:p-4">
+          {error && (
+            <div role="alert" className="mb-2.5 rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-3.5 py-2.5 text-xs text-[var(--text-primary)]">
+              {error}
+            </div>
+          )}
           <div className="flex items-end gap-2">
             <textarea
               value={input}
@@ -472,47 +524,77 @@ export default function HowDoYouFeelStableClient({
               rows={1}
               disabled={busy || session.status === "closed"}
               placeholder={escalated ? "Add details for the pharmacist…" : "Describe how you feel…"}
-              className="max-h-32 min-h-11 flex-1 resize-none rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 outline-none placeholder:text-[var(--muted)] focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 disabled:opacity-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-[var(--muted)]"
+              aria-label={escalated ? "Add details for the pharmacist" : "Describe how you feel"}
+              className="max-h-32 min-h-12 flex-1 resize-none rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-3 text-base text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] md:text-sm"
             />
-            <button type="submit" disabled={busy || !input.trim() || session.status === "closed"} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-sm transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-100" aria-label="Send message"><Send className="h-4 w-4" /></button>
+            <button
+              type="submit"
+              disabled={busy || !input.trim() || session.status === "closed"}
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] disabled:cursor-not-allowed disabled:border disabled:border-[var(--border-control)] disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)]"
+              aria-label="Send message"
+            >
+              <Send className="h-4 w-4" aria-hidden="true" />
+            </button>
           </div>
         </form>
       </section>
 
       <aside className="space-y-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Current status</p>
-          <p className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100"><CheckCircle2 className="h-4 w-4 text-emerald-600" /> {STATUS_LABEL[session.status] || session.status}</p>
-          {!escalated && session.status !== "closed" && <button type="button" disabled={busy} onClick={() => void escalate()} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900 transition hover:bg-amber-100 disabled:opacity-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200"><Stethoscope className="h-4 w-4" /> Talk to a pharmacist</button>}
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)]">
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">Current status</p>
+          <p className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+            <CheckCircle2 className="h-4 w-4 text-[var(--status-success)]" aria-hidden="true" />
+            {STATUS_LABEL[session.status] || session.status}
+          </p>
+          {!escalated && session.status !== "closed" && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void escalate()}
+              className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition hover:opacity-90 disabled:opacity-60"
+            >
+              <Stethoscope className="h-4 w-4 text-[var(--status-warning)]" aria-hidden="true" /> Talk to a pharmacist
+            </button>
+          )}
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-600 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-          <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white"><MessageCircle className="h-4 w-4 text-emerald-600" /> How this works</p>
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--text-secondary)] shadow-[var(--elev-1)]">
+          <p className="flex items-center gap-2 font-semibold text-[var(--text-primary)]">
+            <MessageCircle className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" /> How this works
+          </p>
           <p className="mt-2 leading-6">Answer one question at a time. The assistant keeps the conversation focused and can escalate it to the pharmacy team.</p>
+        </div>
+        <div className="rounded-2xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] p-4 text-xs text-[var(--text-primary)]">
+          <p className="font-bold text-[var(--status-danger)]">Emergency?</p>
+          <p className="mt-1 leading-5">
+            Call <a href="tel:999" className="font-bold text-[var(--status-danger)] underline">999</a> /{" "}
+            <a href="tel:112" className="font-bold text-[var(--status-danger)] underline">112</a> · Poison Info:{" "}
+            <a href="tel:0800723253" className="font-bold text-[var(--status-danger)] underline">0800 723 253</a>.
+          </p>
         </div>
       </aside>
 
       {showEscalationModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-overlay)] p-4">
+          <div className="w-full max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-6 shadow-[var(--elev-3)]">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                <Stethoscope className="h-5 w-5" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--status-warning-soft)] text-[var(--status-warning)]">
+                <Stethoscope className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-slate-900 dark:text-white">Choose pharmacy branch</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Select which pharmacy team will review your case.</p>
+                <h3 className="text-base font-semibold text-[var(--text-primary)]">Choose pharmacy branch</h3>
+                <p className="text-xs text-[var(--text-secondary)]">Select which pharmacy team will review your case.</p>
               </div>
             </div>
 
             <div className="mt-4">
-              <label htmlFor="escalate-pharmacy-select" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+              <label htmlFor="escalate-pharmacy-select" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
                 Available branches
               </label>
               <select
                 id="escalate-pharmacy-select"
                 value={modalChoice}
                 onChange={(e) => setModalChoice(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="mt-1.5 min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-base text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] md:text-sm"
               >
                 {pharmacies.map((p) => (
                   <option key={p.slug} value={p.slug}>
@@ -522,11 +604,11 @@ export default function HowDoYouFeelStableClient({
               </select>
             </div>
 
-            <div className="mt-6 flex justify-end gap-2">
+            <div className="mt-6 flex flex-wrap justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowEscalationModal(false)}
-                className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="min-h-11 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
               >
                 Cancel
               </button>
@@ -534,7 +616,7 @@ export default function HowDoYouFeelStableClient({
                 type="button"
                 disabled={busy || !modalChoice}
                 onClick={() => void escalate(modalChoice)}
-                className="rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-800 disabled:opacity-100"
+                className="min-h-11 rounded-xl bg-[var(--brand-primary)] px-4 text-xs font-semibold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-60"
               >
                 Connect with pharmacist
               </button>

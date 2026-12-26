@@ -16,18 +16,15 @@ export function PlatformPage({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
         <div className="min-w-0">
           {eyebrow ? (
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--admin-accent)]">
+            <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
               {eyebrow}
             </p>
           ) : null}
-          <h1
-            className="text-2xl font-semibold tracking-tight text-[var(--admin-text)] sm:text-3xl"
-            style={{ fontFamily: "var(--font-display), serif" }}
-          >
+          <h1 className="text-[clamp(1.375rem,2.4vw,1.875rem)] font-bold tracking-[-0.025em] leading-[1.2] text-[var(--text-primary)]">
             {title}
           </h1>
           {description ? (
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--admin-text-muted)] sm:text-[15px]">
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--text-secondary)]">
               {description}
             </p>
           ) : null}
@@ -55,10 +52,10 @@ export function PlatformSection({
   return (
     <section className={className}>
       <div className="mb-3 flex flex-col gap-2 sm:mb-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
-        <div>
-          <h2 className="text-base font-semibold tracking-tight text-[var(--admin-text)] sm:text-lg">{title}</h2>
+        <div className="min-w-0">
+          <h2 className="text-base font-semibold tracking-tight text-[var(--text-primary)] sm:text-lg">{title}</h2>
           {description ? (
-            <p className="mt-1 max-w-2xl text-xs leading-5 text-[var(--admin-text-muted)] sm:text-sm">{description}</p>
+            <p className="mt-1 max-w-2xl text-sm leading-5 text-[var(--text-secondary)]">{description}</p>
           ) : null}
         </div>
         {action ? <div className="shrink-0">{action}</div> : null}
@@ -80,19 +77,19 @@ export function PlatformStat({
   tone?: "default" | "success" | "warning" | "danger";
 }) {
   const toneClass = {
-    default: "text-[var(--admin-accent)]",
-    success: "text-emerald-600 dark:text-emerald-300",
-    warning: "text-amber-600 dark:text-amber-300",
-    danger: "text-rose-600 dark:text-rose-300",
+    default: "text-[var(--brand-primary)]",
+    success: "text-[var(--status-success)]",
+    warning: "text-[var(--status-warning)]",
+    danger: "text-[var(--status-danger)]",
   }[tone];
 
   return (
-    <div className="group min-w-0 rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-card)] p-3.5 shadow-[var(--admin-shadow)] transition duration-200 motion-safe:hover:-translate-y-0.5 sm:p-4">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--admin-text-soft)] sm:text-[11px]">
+    <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 shadow-[var(--elev-1)] transition-[border-color] duration-150 afyvia-hover-card sm:p-4">
+      <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]">
         {label}
       </p>
-      <p className={`mt-1.5 truncate text-xl font-semibold tracking-tight sm:text-2xl ${toneClass}`}>{value}</p>
-      {detail ? <p className="mt-1 text-xs leading-5 text-[var(--admin-text-muted)]">{detail}</p> : null}
+      <p className={`mt-1.5 truncate text-xl font-bold tracking-tight tabular-nums sm:text-2xl ${toneClass}`}>{value}</p>
+      {detail ? <p className="mt-1 text-xs leading-5 text-[var(--text-secondary)]">{detail}</p> : null}
     </div>
   );
 }
@@ -108,7 +105,7 @@ export function PlatformTable({
 }) {
   if (rows.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-[var(--admin-border-2)] bg-[var(--admin-card-2)] px-4 py-9 text-center text-sm text-[var(--admin-text-muted)] sm:px-5 sm:py-10">
+      <div className="rounded-2xl border border-dashed border-[var(--border-control)] bg-[var(--bg-surface-subtle)] px-4 py-9 text-center text-sm text-[var(--text-secondary)] sm:px-5 sm:py-10">
         {empty}
       </div>
     );
@@ -120,26 +117,26 @@ export function PlatformTable({
         {rows.map((row, i) => (
           <article
             key={i}
-            className="min-w-0 rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-card)] p-3.5 shadow-[var(--admin-shadow)] transition duration-200 motion-safe:hover:-translate-y-0.5"
+            className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 shadow-[var(--elev-1)]"
           >
             {row.map((cell, j) => (
               <div
                 key={j}
-                className={`min-w-0 ${j === 0 ? "pb-3" : "grid grid-cols-[minmax(5.75rem,0.38fr)_minmax(0,1fr)] gap-3 border-t border-[var(--admin-border)] py-2.5 last:pb-0"}`}
+                className={`min-w-0 ${j === 0 ? "pb-3" : "grid grid-cols-[minmax(5.75rem,0.38fr)_minmax(0,1fr)] gap-3 border-t border-[var(--border-subtle)] py-2.5 last:pb-0"}`}
               >
                 {j === 0 ? (
                   <>
-                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--admin-text-soft)]">
+                    <p className="mb-1 text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]">
                       {headers[j]}
                     </p>
-                    <div className="min-w-0 break-words text-sm font-semibold text-[var(--admin-text)]">{cell}</div>
+                    <div className="min-w-0 break-words text-sm font-semibold text-[var(--text-primary)]">{cell}</div>
                   </>
                 ) : (
                   <>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--admin-text-soft)]">
+                    <p className="text-xs font-semibold uppercase tracking-[0.03em] text-[var(--text-tertiary)]">
                       {headers[j]}
                     </p>
-                    <div className="min-w-0 break-words text-right text-xs leading-5 text-[var(--admin-text)]">{cell}</div>
+                    <div className="min-w-0 break-words text-right text-sm leading-5 text-[var(--text-primary)] tabular-nums">{cell}</div>
                   </>
                 )}
               </div>
@@ -148,12 +145,15 @@ export function PlatformTable({
         ))}
       </div>
 
-      <div className="hidden overflow-x-auto overscroll-x-contain rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-card)] shadow-[var(--admin-shadow)] md:block">
+      <div className="afyvia-scroll-x hidden overflow-x-auto overscroll-x-contain rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)] md:block">
         <table className="w-full min-w-[640px] text-left text-sm">
-          <thead className="bg-[var(--admin-card-2)] text-[11px] uppercase tracking-wide text-[var(--admin-text-soft)]">
+          <thead className="bg-[var(--bg-surface-subtle)] text-xs uppercase tracking-[0.04em] text-[var(--text-secondary)]">
             <tr>
-              {headers.map((h) => (
-                <th key={h} className="whitespace-nowrap px-4 py-3.5 font-semibold">
+              {headers.map((h, idx) => (
+                <th
+                  key={h}
+                  className={`whitespace-nowrap px-4 py-3 font-semibold ${idx === 0 ? "afyvia-sticky-col" : ""}`}
+                >
                   {h}
                 </th>
               ))}
@@ -163,10 +163,13 @@ export function PlatformTable({
             {rows.map((row, i) => (
               <tr
                 key={i}
-                className="border-t border-[var(--admin-border)] transition-colors duration-150 hover:bg-[var(--admin-hover)]"
+                className="border-t border-[var(--border-subtle)] transition-colors duration-150 [@media(hover:hover)]:hover:bg-[var(--brand-soft)]"
               >
                 {row.map((cell, j) => (
-                  <td key={j} className="max-w-[28rem] px-4 py-3.5 align-top text-[var(--admin-text)]">
+                  <td
+                    key={j}
+                    className={`max-w-[28rem] px-4 py-3 align-top text-[var(--text-primary)] tabular-nums ${j === 0 ? "afyvia-sticky-col" : ""}`}
+                  >
                     <div className="min-w-0 break-words">{cell}</div>
                   </td>
                 ))}

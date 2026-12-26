@@ -65,28 +65,28 @@ export default function CustomerLocationCapture() {
   const message = state.error || geoError;
 
   return (
-    <section className="rounded-2xl border border-[#dcebe5] bg-[#f8fbf9] p-4 sm:p-5" aria-labelledby="customer-location-title">
+    <section className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-5" aria-labelledby="customer-location-title">
       <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e6f4ef] text-[#0d6e5a]">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-soft)] text-[var(--brand-primary)]">
           <MapPin className="h-5 w-5" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <h2 id="customer-location-title" className="text-sm font-semibold text-[#0c1a14]">
+          <h2 id="customer-location-title" className="text-sm font-semibold text-[var(--text-primary)]">
             Find pharmacies near you
           </h2>
-          <p className="mt-1 text-xs leading-5 text-[#5a6b62]">
+          <p className="mt-1 text-xs leading-5 text-[var(--text-secondary)]">
             Share your current location to help Afyvia show nearby pharmacies and improve location-aware services. Your browser will ask for permission first.
           </p>
         </div>
       </div>
 
       {message && (
-        <p className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs leading-5 text-rose-800" role="alert">
+        <p className="mt-3 rounded-[var(--radius-md)] border border-[var(--status-danger)]/35 bg-[var(--status-danger-soft)] px-3 py-2.5 text-xs leading-5 text-[var(--status-danger)]" role="alert">
           {message}
         </p>
       )}
       {state.success && !message && (
-        <p className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs leading-5 text-emerald-800" role="status">
+        <p className="mt-3 flex items-start gap-2 rounded-[var(--radius-md)] border border-[var(--status-success)]/35 bg-[var(--status-success-soft)] px-3 py-2.5 text-xs leading-5 text-[var(--status-success)]" role="status">
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{state.success}</span>
         </p>
@@ -102,14 +102,14 @@ export default function CustomerLocationCapture() {
           type="button"
           onClick={useCurrentLocation}
           disabled={busy || pending}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0d6e5a] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0a5b4b] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--brand-primary)] px-4 py-3 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {busy || pending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Crosshair className="h-4 w-4" aria-hidden="true" />}
           {busy ? "Finding your location…" : pending ? "Saving location…" : "Use my current location"}
         </button>
 
-        <p className="text-[11px] leading-5 text-[#7a8b84]">
-          Location sharing is optional. You can continue without it and add/update your location later from your profile.
+        <p className="text-xs leading-5 text-[var(--text-tertiary)]">
+          Location sharing is optional. You can continue without it and add or update your location later from your profile.
         </p>
       </form>
     </section>

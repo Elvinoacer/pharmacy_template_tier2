@@ -178,20 +178,21 @@ export function MedicationsTable({
   return (
     <div className="space-y-4">
       {/* Search & Filter Toolbar */}
-      <div className="rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-card)] p-4 shadow-[var(--admin-shadow)]">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)]">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-[var(--admin-text-soft)]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]" />
             <input
-              type="text"
-              placeholder="Search by name, generic, brand, or barcode..."
+              type="search"
+              inputMode="search"
+              placeholder="Search by name, generic, brand, or barcode…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-[var(--admin-border)] bg-[var(--admin-panel)] pl-9 pr-20 py-2 text-sm text-[var(--admin-text)] placeholder-[var(--admin-text-soft)] focus:border-[var(--admin-accent)] focus:outline-none"
+              className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] pl-9 pr-24 py-2 text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus-visible:border-[var(--brand-primary)] focus-visible:outline-none md:min-h-11 md:text-sm"
             />
             <button
               type="submit"
-              className="absolute right-1.5 top-1.5 rounded-lg bg-[var(--admin-accent)] px-2.5 py-1 text-xs font-medium text-white shadow-sm hover:brightness-105"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 min-h-9 rounded-lg bg-[var(--brand-primary)] px-3 text-xs font-semibold text-[var(--brand-on-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-primary-hover)]"
             >
               Search
             </button>
@@ -361,10 +362,10 @@ export function MedicationsTable({
       </div>
 
       {/* Main Table */}
-      <div className="overflow-hidden rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-card)] shadow-[var(--admin-shadow)]">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-[var(--admin-border)] bg-[var(--admin-panel)] text-[var(--admin-text-soft)]">
+      <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]">
+        <div className="afyvia-scroll-x overflow-x-auto">
+          <table className="w-full min-w-[900px] text-left text-xs">
+            <thead className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]">
               <tr>
                 <th className="w-10 px-3 py-3">
                   <input
@@ -372,13 +373,13 @@ export function MedicationsTable({
                     checked={allSelected}
                     onChange={toggleSelectAll}
                     aria-label="Select all on this page"
-                    className="rounded border-[var(--admin-border)]"
+                    className="rounded border-[var(--border-control)]"
                   />
                 </th>
-                <th className="px-3 py-3 font-semibold uppercase tracking-wider">
+                <th className="afyvia-sticky-col px-3 py-3 font-semibold uppercase tracking-wider">
                   <button
                     onClick={() => updateQuery({ sort: "name", sortDir: searchParams.get("sortDir") === "asc" ? "desc" : "asc" })}
-                    className="inline-flex items-center gap-1 hover:text-[var(--admin-text)]"
+                    className="inline-flex min-h-10 items-center gap-1 [@media(hover:hover)]:hover:text-[var(--text-primary)]"
                   >
                     Medicine Name <ArrowUpDown className="h-3 w-3" />
                   </button>

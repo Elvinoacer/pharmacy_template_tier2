@@ -5,7 +5,6 @@ import { cookies, headers } from "next/headers";
 import AppChrome from "./components/AppChrome";
 import { Toaster } from "./components/Toaster";
 import JsonLd from "./components/JsonLd";
-import EditorialBackdrop from "./components/EditorialBackdrop";
 import { platform } from "./lib/data";
 import { ensureEnvConfigured } from "./lib/ensure-env";
 import { getResolvedPharmacyOrNull } from "./lib/services/pharmacy-settings";
@@ -42,8 +41,8 @@ const jetbrains = JetBrains_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f8f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#080d0c" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f6f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1110" },
   ],
   colorScheme: "light dark",
 };
@@ -215,7 +214,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         data-tenant-theme={tenantStyle ? "true" : undefined}
         style={tenantStyle}
       >
-        <EditorialBackdrop />
         <div className="afyvia-app-layer">
           <ThemeProvider>
             <JsonLd pharmacy={onStorefrontRewrite ? resolved : null} />

@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FileUp, HeartPulse, Pill, RotateCw } from "lucide-react";
+import { FileUp, HeartPulse, Pill, RotateCw, ShieldCheck } from "lucide-react";
 import styles from "./CarePages.module.css";
 
 export type CareSection = "medicines" | "services" | "prescription" | "refill";
+
 const links = [
   { href: "/medicines", label: "Medicines", key: "medicines", Icon: Pill },
   {
@@ -15,6 +16,7 @@ const links = [
   { href: "/refill", label: "Refills", key: "refill", Icon: RotateCw },
   { href: "/services", label: "Services", key: "services", Icon: HeartPulse },
 ];
+
 export default function CareHero({
   section,
   eyebrow,
@@ -48,35 +50,37 @@ export default function CareHero({
               href={href}
               aria-current={section === key ? "page" : undefined}
             >
-              <Icon size={15} aria-hidden />
-              {label}
+              <Icon size={16} aria-hidden="true" />
+              <span>{label}</span>
             </Link>
           ))}
         </nav>
       </div>
-      <div className={styles.heroPhoto}>
-        <Image
-          src={
-            section === "services"
-              ? "/images/care/editorial-pharmacy.png"
-              : "/images/care/medicine-still-life.png"
-          }
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 700px) 100vw, 40vw"
-          className={styles.cover}
-        />
-        <div className={styles.photoGlass}>
-          <span className={styles.dot} />
+
+      <figure className={styles.heroPhoto}>
+        <div className={styles.heroImageFrame}>
+          <Image
+            src={
+              section === "services"
+                ? "/images/care/editorial-pharmacy.png"
+                : "/images/care/medicine-still-life.png"
+            }
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 700px) 100vw, 42vw"
+            className={styles.cover}
+          />
+        </div>
+        <figcaption className={styles.photoGlass}>
+          <ShieldCheck size={16} className={styles.captionIcon} aria-hidden="true" />
           <span>
             {section === "services"
-              ? "A little care. A lot of possibility."
-              : "Live availability across verified pharmacies."}
+              ? "Screenings, vaccinations, and consultations at PPB-licensed pharmacies."
+              : "Live stock and clear KES prices across verified local pharmacies."}
           </span>
-        </div>
-        <span className={styles.imageCredit}>Illustrative imagery</span>
-      </div>
+        </figcaption>
+      </figure>
     </section>
   );
 }

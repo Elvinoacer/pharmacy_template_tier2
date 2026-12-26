@@ -85,10 +85,10 @@ export default function VerificationStatusModal() {
 
   const Icon = isApproved ? CheckCircle2 : isRejected ? AlertCircle : Info;
   const iconClass = isApproved
-    ? "text-emerald-600"
+    ? "text-[var(--status-success)]"
     : isRejected
-      ? "text-red-600"
-      : "text-amber-600";
+      ? "text-[var(--status-danger)]"
+      : "text-[var(--status-warning)]";
 
   const ctaHref = isApproved
     ? "/admin/setup"
@@ -106,8 +106,8 @@ export default function VerificationStatusModal() {
       open={open}
       onClose={dismiss}
       title={
-        <span className="inline-flex items-center gap-2">
-          <Icon className={`h-5 w-5 shrink-0 ${iconClass}`} aria-hidden />
+        <span className="inline-flex items-center gap-2 text-[var(--text-primary)]">
+          <Icon className={`h-5 w-5 shrink-0 ${iconClass}`} aria-hidden="true" />
           {title}
         </span>
       }
@@ -116,22 +116,22 @@ export default function VerificationStatusModal() {
           <button
             type="button"
             onClick={dismiss}
-            className="rounded-full border border-[#d5e0da] bg-white px-4 py-2 text-sm font-medium text-[#3d4f47] transition hover:bg-[#f4f7f4]"
+            className="inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
           >
             Dismiss
           </button>
           <Link
             href={ctaHref}
             onClick={dismiss}
-            className="rounded-full bg-[#0d6e5a] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0a5c4b]"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-[var(--brand-on-primary)] transition-colors hover:bg-[var(--brand-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
           >
             {ctaLabel}
           </Link>
         </>
       }
     >
-      <p className="mb-3 text-[#3d4f47]">
-        <strong className="text-[#0c1a14]">{decision.name}</strong>
+      <p className="mb-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+        <strong className="text-[var(--text-primary)]">{decision.name}</strong>
         {isApproved && (
           <>
             {" "}has been approved to join the Afyvia Pharmacy Network. Finish the setup checklist
@@ -152,11 +152,11 @@ export default function VerificationStatusModal() {
         )}
       </p>
       {decision.notes ? (
-        <div className="rounded-xl border border-[#e3ebe6] bg-[#f8faf8] px-4 py-3 text-sm text-[#3d4f47]">
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-[#8a9a92]">
+        <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 py-3 text-sm text-[var(--text-secondary)]">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">
             {isRejected ? "Reason" : isNeedsInfo ? "What we need" : "Note"}
           </p>
-          <p className="whitespace-pre-wrap">{decision.notes}</p>
+          <p className="whitespace-pre-wrap text-[var(--text-primary)]">{decision.notes}</p>
         </div>
       ) : null}
     </Modal>

@@ -129,7 +129,7 @@ export default async function StorefrontPage() {
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div className="animate-fade-up">
-            <div className="hero-badge mb-6 inline-flex items-center gap-2 rounded-full border border-teal-800/10 bg-white/70 px-3 py-1.5 text-xs font-semibold text-[#084c3f] shadow-sm backdrop-blur">
+            <div className="hero-badge mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--brand-primary)] shadow-sm ">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -141,7 +141,7 @@ export default async function StorefrontPage() {
             </div>
 
             <h1
-              className="max-w-2xl text-4xl font-bold leading-[1.12] tracking-tight text-[#0c1a14] sm:text-5xl lg:text-[3.6rem]"
+              className="max-w-2xl text-4xl font-bold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.6rem]"
               style={{ fontFamily: "var(--font-display), serif" }}
             >
               <span className="hero-line-1 block">
@@ -163,12 +163,12 @@ export default async function StorefrontPage() {
                 )}
                 {content.hero.headlineEnd}
               </span>
-              <span className="hero-line-2 mt-1.5 block font-normal italic text-[#0b5c4b]">
+              <span className="hero-line-2 mt-1.5 block font-normal italic text-[var(--brand-primary)]">
                 {content.hero.subline}
               </span>
             </h1>
 
-            <p className="hero-line-3 mt-5 max-w-lg text-base leading-relaxed text-[#5a6b62] sm:text-lg">
+            <p className="hero-line-3 mt-5 max-w-lg text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
               {content.hero.description}
             </p>
 
@@ -186,14 +186,14 @@ export default async function StorefrontPage() {
 
             <div className="hero-line-5 mt-10 flex flex-wrap gap-6 text-sm">
               <div>
-                <p className="font-semibold text-[#0c1a14]">{resolved.address.full || place || "Kenya"}</p>
-                <p className="text-[#5a6b62]">{content.hero.secondaryLineLabel}</p>
+                <p className="font-semibold text-[var(--text-primary)]">{resolved.address.full || place || "Kenya"}</p>
+                <p className="text-[var(--text-secondary)]">{content.hero.secondaryLineLabel}</p>
               </div>
               <div>
                 <a href={resolved.phoneHref} className="font-semibold text-teal-800 hover:underline">
                   {resolved.phone}
                 </a>
-                <p className="text-[#5a6b62]">Call or WhatsApp</p>
+                <p className="text-[var(--text-secondary)]">Call or WhatsApp</p>
               </div>
             </div>
           </div>
@@ -211,7 +211,7 @@ export default async function StorefrontPage() {
                     className="object-cover"
                     sizes="(max-width: 768px) 60vw, 320px"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#084c3f]/70 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0c1914]/80 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
                     <p className="text-xs font-medium uppercase tracking-wider text-white/90">
                       {place || "Kenya"}
@@ -239,13 +239,13 @@ export default async function StorefrontPage() {
                 </div>
               </div>
               <div className="glass-tile col-span-5 rounded-[1.25rem] p-3.5">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-teal-700/70">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--brand-primary)]">
                   Today&apos;s hours
                 </p>
-                <p className="mt-1 text-sm font-semibold text-[#0c1a14]">
+                <p className="mt-1 text-sm font-semibold text-[var(--text-primary)]">
                   {todayHours ? todayHours.time : "Call to confirm"}
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#5a6b62]">
+                <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                   Walk-ins welcome · Vaccines available
                 </p>
               </div>
@@ -268,8 +268,8 @@ export default async function StorefrontPage() {
                   <a.Icon className="h-5 w-5" aria-hidden />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-[#0c1a14] transition-colors duration-300 group-hover:text-teal-800">{a.title}</span>
-                  <span className="block truncate text-xs text-[#5a6b62]">{a.desc}</span>
+                  <span className="block text-sm font-semibold text-[var(--text-primary)] transition-colors duration-300 group-hover:text-[var(--brand-primary)]">{a.title}</span>
+                  <span className="block truncate text-xs text-[var(--text-secondary)]">{a.desc}</span>
                 </span>
               </Link>
             </Reveal>
@@ -279,7 +279,7 @@ export default async function StorefrontPage() {
 
       {/* ── Trust band — tenant-honest facts, not network-wide marketing ── */}
       <section className="px-4 py-12 sm:px-6">
-        <div className="hero-mesh-band relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#084c3f] via-[#0d6e5a] to-[#0f766e] px-6 py-12 text-white shadow-2xl shadow-teal-900/25 sm:px-12 tenant-trust-band">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-[var(--surface-dark-band)] px-6 py-12 text-white shadow-[var(--elev-2)] sm:px-12 tenant-trust-band">
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-teal-300/8 via-transparent to-transparent" aria-hidden />
           <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden />
           <div className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -321,9 +321,9 @@ export default async function StorefrontPage() {
               </div>
             </Reveal>
             {featuredServices.length === 0 ? (
-              <div className="mt-10 rounded-3xl border border-dashed border-[color-mix(in_srgb,var(--foreground)_55%,var(--card))] bg-white/70 p-10 text-center backdrop-blur-sm">
-                <p className="text-sm font-semibold text-[#0c1a14]">Services are being updated</p>
-                <p className="mx-auto mt-2 max-w-md text-sm text-[#5a6b62]">
+              <div className="mt-10 rounded-3xl border border-dashed border-[var(--border-control)] bg-[var(--bg-surface)] p-10 text-center ">
+                <p className="text-sm font-semibold text-[var(--text-primary)]">Services are being updated</p>
+                <p className="mx-auto mt-2 max-w-md text-sm text-[var(--text-secondary)]">
                   {resolved.name} hasn&apos;t published its service catalogue yet. Call{" "}
                   <a href={resolved.phoneHref} className="font-semibold text-teal-800 hover:underline">{resolved.phone}</a>{" "}
                   and the team will gladly help.
@@ -337,7 +337,7 @@ export default async function StorefrontPage() {
                       href={`${base}/services/${s.slug}`}
                       className="card-lift glass-tile-strong group flex h-full flex-col overflow-hidden rounded-3xl transition-shadow duration-500 hover:shadow-[0_24px_60px_rgba(8,40,32,0.16)]"
                     >
-                      <div className="relative h-44 overflow-hidden bg-[#eef5f1]">
+                      <div className="relative h-44 overflow-hidden bg-[var(--bg-surface-subtle)]">
                         {s.imageUrl ? (
                           <Image unoptimized
                             src={s.imageUrl}
@@ -355,12 +355,12 @@ export default async function StorefrontPage() {
                       </div>
                       <div className="flex flex-1 flex-col p-5">
                         <h3
-                          className="text-lg font-semibold text-[#0c1a14] transition-colors duration-300 group-hover:text-teal-800"
+                          className="text-lg font-semibold text-[var(--text-primary)] transition-colors duration-300 group-hover:text-[var(--brand-primary)]"
                           style={{ fontFamily: "var(--font-display), serif" }}
                         >
                           {s.title}
                         </h3>
-                        <p className="mt-2 flex-1 text-sm leading-relaxed text-[#5a6b62]">{s.short}</p>
+                        <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--text-secondary)]">{s.short}</p>
                         <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-800 transition-transform duration-300 group-hover:translate-x-1">
                           Learn more
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
@@ -394,18 +394,18 @@ export default async function StorefrontPage() {
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent to-white/5 lg:block hidden" aria-hidden />
                 </div>
                 <div className="flex flex-col justify-center p-8 sm:p-12">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-700">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-primary)]">
                     {content.whyChooseUs.eyebrow || `Why ${resolved.name}`}
                   </p>
                   <h2
-                    className="mt-3 text-2xl font-semibold tracking-tight text-[#0c1a14] sm:text-3xl"
+                    className="mt-3 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl"
                     style={{ fontFamily: "var(--font-display), serif" }}
                   >
                     {content.whyChooseUs.title}
                   </h2>
                   <ul className="mt-6 space-y-3">
                     {whyBullets.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-[#0c1a14]">
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-[var(--text-primary)]">
                         <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-800">
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
                             <path d="M5 12l5 5L20 7" />
@@ -430,7 +430,7 @@ export default async function StorefrontPage() {
         <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2">
           <div className="glass-panel-strong rounded-3xl p-6 sm:p-8">
             <h2
-              className="text-xl font-semibold text-[#0c1a14]"
+              className="text-xl font-semibold text-[var(--text-primary)]"
               style={{ fontFamily: "var(--font-display), serif" }}
             >
               Opening hours
@@ -440,15 +440,15 @@ export default async function StorefrontPage() {
                 {resolved.hours.map((h) => (
                   <li
                     key={h.day}
-                    className="flex items-center justify-between border-b border-[color-mix(in_srgb,var(--foreground)_55%,var(--card))] pb-3 text-sm last:border-0"
+                    className="flex items-center justify-between border-b border-[var(--border-control)] pb-3 text-sm last:border-0"
                   >
-                    <span className="text-[#5a6b62]">{h.day}</span>
-                    <span className="font-semibold text-[#0c1a14]">{h.time}</span>
+                    <span className="text-[var(--text-secondary)]">{h.day}</span>
+                    <span className="font-semibold text-[var(--text-primary)]">{h.time}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-4 rounded-2xl bg-[#f0faf6]/80 px-4 py-3 text-sm text-[#5a6b62] backdrop-blur-sm">
+              <p className="mt-4 rounded-2xl bg-[var(--bg-surface-subtle)] px-4 py-3 text-sm text-[var(--text-secondary)] ">
                 Opening hours aren&apos;t published yet — call{" "}
                 <a href={resolved.phoneHref} className="font-semibold text-teal-800 hover:underline">
                   {resolved.phone}
@@ -459,31 +459,31 @@ export default async function StorefrontPage() {
           </div>
           <div className="glass-panel-strong rounded-3xl p-6 sm:p-8">
             <h2
-              className="text-xl font-semibold text-[#0c1a14]"
+              className="text-xl font-semibold text-[var(--text-primary)]"
               style={{ fontFamily: "var(--font-display), serif" }}
             >
               Contact
             </h2>
-            <ul className="mt-4 space-y-3 text-sm text-[#5a6b62]">
+            <ul className="mt-4 space-y-3 text-sm text-[var(--text-secondary)]">
               <li>
-                <span className="block text-xs font-bold uppercase tracking-wider text-teal-700">
+                <span className="block text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">
                   Address
                 </span>
                 {resolved.address.full || place || "Kenya"}
               </li>
               <li>
-                <span className="block text-xs font-bold uppercase tracking-wider text-teal-700">
+                <span className="block text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">
                   Phone
                 </span>
-                <a href={resolved.phoneHref} className="font-semibold text-[#0c1a14] hover:text-teal-800">
+                <a href={resolved.phoneHref} className="font-semibold text-[var(--text-primary)] hover:text-[var(--brand-primary)]">
                   {resolved.phone}
                 </a>
               </li>
               <li>
-                <span className="block text-xs font-bold uppercase tracking-wider text-teal-700">
+                <span className="block text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">
                   Email
                 </span>
-                <a href={`mailto:${resolved.email}`} className="font-semibold text-[#0c1a14] hover:text-teal-800">
+                <a href={`mailto:${resolved.email}`} className="font-semibold text-[var(--text-primary)] hover:text-[var(--brand-primary)]">
                   {resolved.email}
                 </a>
               </li>
@@ -507,12 +507,12 @@ export default async function StorefrontPage() {
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
               {content.certifications.length > 0 && (
                 <div className="lg:w-72 lg:shrink-0">
-                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-teal-700">
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--brand-primary)]">
                     <ShieldCheck className="h-4 w-4" aria-hidden /> Certifications
                   </p>
                   <ul className="mt-3 space-y-2">
                     {content.certifications.map((c) => (
-                      <li key={c} className="flex items-start gap-2 text-sm text-[#0c1a14]">
+                      <li key={c} className="flex items-start gap-2 text-sm text-[var(--text-primary)]">
                         <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600/70" aria-hidden />
                         {c}
                       </li>
@@ -522,12 +522,12 @@ export default async function StorefrontPage() {
               )}
               {content.insurance.length > 0 && (
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-700">Insurance we welcome</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--brand-primary)]">Insurance we welcome</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {content.insurance.map((insurer) => (
                       <span
                         key={insurer}
-                        className="glass-chip rounded-full px-3.5 py-1.5 text-xs font-medium text-[#23423a]"
+                        className="border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)]"
                       >
                         {insurer}
                       </span>
@@ -575,16 +575,16 @@ export default async function StorefrontPage() {
                       />
                     </div>
                     <div className="p-5">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-teal-700">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">
                         {a.category} · {a.readTime}
                       </p>
                       <h3
-                        className="mt-2 text-lg font-semibold text-[#0c1a14] transition-colors duration-300 group-hover:text-teal-800"
+                        className="mt-2 text-lg font-semibold text-[var(--text-primary)] transition-colors duration-300 group-hover:text-[var(--brand-primary)]"
                         style={{ fontFamily: "var(--font-display), serif" }}
                       >
                         {a.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#5a6b62]">{a.excerpt}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{a.excerpt}</p>
                     </div>
                   </Link>
                 </Reveal>

@@ -107,28 +107,27 @@ export function RefillSyncView({
   return (
     <div className="min-w-0 space-y-8">
       {/* ── HERO BANNER ── */}
-      <div className="rounded-3xl border border-teal-200/80 bg-gradient-to-br from-teal-900 via-[#0d6e5a] to-emerald-950 p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
-        <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-sm font-bold text-teal-100 backdrop-blur-xs">
-              <Sparkles className="h-3.5 w-3.5 text-teal-300" />
-              Med Sync · Refill Synchronization Program
+      <div className="rounded-2xl border border-[#254f45] bg-[#0c2620] p-6 text-[#f1f6f4] sm:p-8">
+        <div className="max-w-3xl space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#254f45] bg-[#12322d] px-3 py-1 text-xs font-semibold text-[#5eead4]">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden />
+              Refill alignment
             </span>
             {plan.isEnrolled && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 px-3 py-1 text-sm font-bold text-emerald-200 backdrop-blur-xs">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />
-                Active Enrollment
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#112b1d] px-3 py-1 text-xs font-semibold text-[#86efac]">
+                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
+                Active enrollment
               </span>
             )}
           </div>
 
-          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-            All Your Maintenance Medications. <br className="hidden sm:inline" />
-            One Single Monthly Pickup.
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            All your regular medicines. One monthly pickup.
           </h2>
 
-          <p className="text-sm sm:text-base text-teal-50/90 leading-relaxed max-w-2xl">
-            Never make multiple trips or juggle different refill dates again. We align all your recurring chronic treatments to one convenient anchor date each month.
+          <p className="max-w-2xl text-sm leading-relaxed text-[#c4d9d1] sm:text-base">
+            Stop making separate trips for each prescription. Align your recurring treatments to one convenient date each month.
           </p>
         </div>
       </div>

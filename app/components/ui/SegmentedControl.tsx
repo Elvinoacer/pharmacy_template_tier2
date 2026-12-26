@@ -53,7 +53,7 @@ export function SegmentedControl<T extends string>({
       role="radiogroup"
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex items-center gap-1 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-1",
+        "afyvia-scroll-x inline-flex max-w-full items-center gap-1 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface-subtle)] p-1",
         fullWidth && "w-full",
         className,
       )}
@@ -81,13 +81,15 @@ export function SegmentedControl<T extends string>({
               }
             }}
             className={cn(
-              "afyvia-focus-ring afyvia-tactile inline-flex items-center justify-center gap-1.5 rounded-[calc(var(--radius-md)-4px)] font-medium transition-all cursor-pointer",
+              "afyvia-focus-ring afyvia-tactile inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(var(--radius-md)-4px)] font-semibold cursor-pointer",
               "disabled:cursor-not-allowed disabled:opacity-45",
-              size === "sm" ? "min-h-9 px-3 text-xs" : "min-h-10 px-3.5 text-sm",
+              size === "sm"
+                ? "min-h-11 sm:min-h-9 px-3 text-xs"
+                : "min-h-12 sm:min-h-10 px-3.5 text-sm",
               fullWidth && "flex-1",
               selected
                 ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--elev-1)] border border-[var(--border-subtle)]"
-                : "border border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+                : "border border-transparent text-[var(--text-secondary)] [@media(hover:hover)]:hover:text-[var(--text-primary)]",
             )}
           >
             {option.icon && (

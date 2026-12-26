@@ -365,7 +365,7 @@ export default function MedicinesDirectory({
             <p className="mb-3">
               <button
                 type="button"
-                className="rounded-full border border-[var(--brand)] bg-[var(--card)] px-4 py-2 text-sm font-bold text-[var(--brand)] shadow-sm transition hover:bg-[var(--brand-tint)]"
+                className="rounded-full border border-[var(--brand)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-bold text-[var(--brand)] shadow-sm transition hover:bg-[var(--brand-tint)]"
                 onClick={() => {
                   setQuery(noMatchSuggestion);
                   setSortTouched(false);
@@ -393,7 +393,7 @@ export default function MedicinesDirectory({
           )}
           <p>
             {query
-              ? "Check the spelling, try the generic name (e.g. paracetamol), or clear the filters to see everything on the shelf."
+              ? "Check the spelling, try the generic name (e.g. paracetamol), or clear the filters to browse the full catalogue."
               : "Try removing a filter or two — you can also browse every category with the filters cleared."}
           </p>
           <div className={styles.emptyActions}>
@@ -442,7 +442,7 @@ export default function MedicinesDirectory({
             </Aisle>
           ))}
           {shelf.loose.length > 0 ? (
-            <Aisle title="Also on the shelf" aside={<span className={styles.aisleCount}>{shelf.loose.length}</span>}>
+            <Aisle title="More medicines" aside={<span className={styles.aisleCount}>{shelf.loose.length}</span>}>
               <div className={styles.rail}>
                 {shelf.loose.map((item) => (
                   <MedicineTile
@@ -482,7 +482,7 @@ export default function MedicinesDirectory({
       {sorted.length > 0 ? (
         <p className={styles.footnote}>
           Prices are each pharmacy’s own. Prescription items are checked before they leave the counter.
-          {total > initialItems.length && !query.trim() ? ` Showing ${initialItems.length} of ${total}. Search to narrow the shelf.` : ""}
+          {total > initialItems.length && !query.trim() ? ` Showing ${initialItems.length} of ${total}. Search to narrow the results.` : ""}
         </p>
       ) : null}
     </div>

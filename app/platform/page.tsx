@@ -24,10 +24,10 @@ function kes(n: number): string {
 }
 
 const cardLinkClass =
-  "group block rounded-2xl border border-[#dce7e1] bg-white p-4 shadow-sm shadow-black/[0.025] transition duration-200 active:scale-[0.99] hover:-translate-y-0.5 hover:border-teal-200 hover:bg-[#fbfdfc] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-teal-200/15 dark:bg-teal-950/30 dark:shadow-none dark:hover:border-teal-300/35 dark:hover:bg-teal-900/35 dark:focus-visible:ring-teal-300 sm:p-5";
+  "group block rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] transition-[border-color] duration-150 afyvia-hover-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] sm:p-5";
 
 const panelClass =
-  "rounded-2xl border border-[#dce7e1] bg-white shadow-sm shadow-black/[0.02] dark:border-teal-200/15 dark:bg-teal-950/30 dark:shadow-none";
+  "rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]";
 
 export default async function PlatformHomePage() {
   const since = new Date();
@@ -132,12 +132,12 @@ export default async function PlatformHomePage() {
     {
       label: "Pharmacies",
       value: pharmacies,
-      detail: "Total tenant accounts",
+      detail: "Total pharmacy accounts",
       href: "/platform/pharmacies",
       icon: Building2,
     },
     {
-      label: "Needs attention",
+      label: "Needs review",
       value: pending,
       detail: "Applications awaiting review",
       href: "/platform/applications",
@@ -145,9 +145,9 @@ export default async function PlatformHomePage() {
       highlight: pending > 0,
     },
     {
-      label: "Live storefronts",
+      label: "Live pharmacies",
       value: live,
-      detail: "Visible in the marketplace",
+      detail: "Visible in the directory",
       href: "/platform/pharmacies?status=active",
       icon: ShoppingBag,
     },
@@ -161,33 +161,31 @@ export default async function PlatformHomePage() {
   ];
 
   return (
-    <div className="space-y-5 sm:space-y-7">
+    <div className="space-y-5 sm:space-y-6">
       <section
         aria-labelledby="platform-overview-title"
-        className="overflow-hidden rounded-2xl border border-[#d4e4dc] bg-[linear-gradient(145deg,#ffffff_0%,#f3fbf7_56%,#e7f6ef_100%)] px-4 py-5 shadow-sm shadow-black/[0.025] dark:border-teal-300/20 dark:bg-[linear-gradient(145deg,rgba(20,120,100,.28),rgba(6,17,15,.74)_55%,rgba(255,255,255,.035))] dark:shadow-none sm:rounded-3xl sm:px-6 sm:py-7 md:px-8"
+        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-5 shadow-[var(--elev-1)] sm:px-6 sm:py-6"
       >
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-700/80 dark:text-teal-200/80 sm:text-xs">
+        <p className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
           Platform overview
         </p>
-        <div className="mt-2.5 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div className="mt-2 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="min-w-0">
             <h1
               id="platform-overview-title"
-              className="text-2xl font-semibold tracking-tight text-[#14211d] dark:text-white sm:text-3xl md:text-4xl"
-              style={{ fontFamily: "var(--font-display), serif" }}
+              className="text-[clamp(1.5rem,3vw,2.125rem)] font-bold tracking-[-0.025em] leading-[1.15] text-[var(--text-primary)]"
             >
-              Network control
+              Network overview
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#5b6d64] dark:text-teal-50/85">
-              Review urgent pharmacy applications, monitor network activity and move directly into the
-              most common platform operations.
+            <p className="mt-1.5 max-w-2xl text-sm leading-6 text-[var(--text-secondary)]">
+              Review waiting pharmacy applications, track network activity and jump into daily operations.
             </p>
           </div>
           <Link
             href="/platform/applications"
-            className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98] hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-teal-100 dark:text-[#06110f] dark:hover:bg-teal-50 dark:focus-visible:ring-teal-200 dark:focus-visible:ring-offset-[#06110f] sm:w-auto"
+            className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-1)] transition [@media(hover:hover)]:hover:bg-[var(--brand-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] sm:min-h-11 sm:w-auto"
           >
-            Open verification queue <ArrowRight className="h-4 w-4" aria-hidden />
+            Open review queue <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
       </section>
@@ -196,7 +194,7 @@ export default async function PlatformHomePage() {
         <h2 id="network-statistics-title" className="sr-only">
           Network statistics
         </h2>
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           {stats.map((stat) => {
             const Icon = stat.icon;
             const highlighted = "highlight" in stat && stat.highlight;
@@ -206,24 +204,24 @@ export default async function PlatformHomePage() {
                 href={stat.href}
                 className={`${cardLinkClass} ${
                   highlighted
-                    ? "border-amber-200 bg-amber-50/75 hover:border-amber-300 dark:border-amber-400/35 dark:bg-amber-500/10 dark:hover:bg-amber-500/15"
+                    ? "border-[var(--status-warning)]/35 bg-[var(--status-warning-soft)]"
                     : ""
                 }`}
               >
                 <div className="flex items-start justify-between gap-2 sm:gap-3">
                   <div className="min-w-0">
-                    <p className={`text-[9px] font-semibold uppercase tracking-[0.1em] sm:text-[11px] ${highlighted ? "text-amber-800 dark:text-amber-200/80" : "text-[#708079] dark:text-teal-100/70"}`}>
+                    <p className={`text-xs font-semibold uppercase tracking-[0.04em] ${highlighted ? "text-[var(--status-warning)]" : "text-[var(--text-tertiary)]"}`}>
                       {stat.label}
                     </p>
-                    <p className={`mt-2 text-2xl font-semibold tabular-nums sm:mt-3 sm:text-3xl ${highlighted ? "text-amber-950 dark:text-amber-50" : "text-[#14211d] dark:text-white"}`}>
+                    <p className="mt-2 text-2xl font-bold tabular-nums text-[var(--text-primary)] sm:text-3xl">
                       {stat.value.toLocaleString("en-KE")}
                     </p>
                   </div>
-                  <span className={`shrink-0 rounded-xl border p-2 sm:p-2.5 ${highlighted ? "border-amber-200 bg-amber-100 text-amber-800 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200" : "border-[#dce7e1] bg-[#f4f7f5] text-teal-700 dark:border-teal-200/15 dark:bg-teal-300/10 dark:text-teal-100"}`}>
+                  <span className={`shrink-0 rounded-xl border p-2 ${highlighted ? "border-[var(--status-warning)]/25 bg-[var(--bg-surface)] text-[var(--status-warning)]" : "border-[var(--border-subtle)] bg-[var(--brand-soft)] text-[var(--brand-primary)]"}`}>
                     <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
                   </span>
                 </div>
-                <p className={`mt-2 text-[10px] leading-4 sm:mt-3 sm:text-xs ${highlighted ? "text-amber-800/75 dark:text-amber-100/65" : "text-[#6c7a73] dark:text-teal-100/65"}`}>
+                <p className={`mt-2 text-xs leading-4 ${highlighted ? "text-[var(--status-warning)]" : "text-[var(--text-secondary)]"}`}>
                   {stat.detail}
                 </p>
               </Link>
@@ -233,19 +231,19 @@ export default async function PlatformHomePage() {
       </section>
 
       <section aria-labelledby="attention-title" className={`overflow-hidden ${panelClass}`}>
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8efeb] px-4 py-3.5 dark:border-teal-200/10 sm:gap-3 sm:px-5 sm:py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-4 py-3.5 sm:px-5 sm:py-4">
           <div className="min-w-0">
-            <h2 id="attention-title" className="flex items-center gap-2 text-base font-semibold text-[#1b2d25] dark:text-white sm:text-lg">
-              <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-300 sm:h-5 sm:w-5" aria-hidden />
-              Needs verification
+            <h2 id="attention-title" className="flex items-center gap-2 text-base font-semibold text-[var(--text-primary)] sm:text-lg">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-[var(--status-warning)] sm:h-5 sm:w-5" aria-hidden />
+              Awaiting review
             </h2>
-            <p className="mt-0.5 text-[11px] text-[#74817b] dark:text-teal-100/60 sm:text-xs">
-              Aging submissions and needs-info cases surface first
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+              Older submissions and follow-ups appear first
             </p>
           </div>
           <Link
             href="/platform/applications"
-            className="rounded-lg px-2 py-1.5 text-xs font-semibold text-teal-700 underline-offset-4 transition hover:bg-teal-50 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-teal-200 dark:hover:bg-teal-300/10 dark:hover:text-teal-100 dark:focus-visible:ring-teal-300"
+            className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-[var(--brand-primary)] underline-offset-4 transition [@media(hover:hover)]:hover:bg-[var(--brand-soft)] [@media(hover:hover)]:hover:underline"
           >
             Full queue
           </Link>

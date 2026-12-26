@@ -33,7 +33,7 @@ export default async function MedicationCounsellingSlugPage({ params }: Props) {
   if (!profile) notFound();
 
   return (
-    <div className={`${styles.surface} min-h-screen bg-transparent text-[var(--foreground)]`}>
+    <div className={`${styles.surface} min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]`}>
       <PageHero
         eyebrow="Digital Medication Counselling"
         title={`${profile.brandNames[0]} Patient Counselling Leaflet`}
@@ -45,19 +45,19 @@ export default async function MedicationCounsellingSlugPage({ params }: Props) {
         ]}
       />
 
-      <div className="px-3 pb-14 sm:px-6 sm:pb-16">
+      <div className="px-4 pb-16 sm:px-6">
         <div className="mx-auto max-w-5xl space-y-8 sm:space-y-10">
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
             <Link
               href="/health/counselling"
-              className="inline-flex min-h-10 w-full items-center gap-1.5 rounded-xl border border-[var(--health-ui-border)] bg-[var(--card)] px-3 py-2 text-xs font-bold text-[var(--brand-deep)] transition hover:bg-[var(--card-elev)] sm:min-h-0 sm:w-auto sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:hover:bg-transparent sm:hover:underline"
+              className="inline-flex min-h-11 w-full items-center gap-1.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)] sm:w-auto sm:border-0 sm:bg-transparent sm:px-0 sm:hover:bg-transparent sm:hover:underline"
             >
-              <ArrowLeft className="h-4 w-4 shrink-0" /> Back to Counselling Hub
+              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" /> Back to Counselling Hub
             </Link>
 
             <Link
               href={`/medicines/${profile.medicineKey}`}
-              className="inline-flex min-h-10 w-full items-center justify-center rounded-xl border border-[var(--health-ui-border)] bg-[var(--card)] px-3 py-2 text-center text-xs font-bold text-[var(--brand-deep)] transition hover:bg-[var(--card-elev)] sm:min-h-0 sm:w-auto sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:text-left sm:hover:bg-transparent sm:hover:underline"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-2 text-center text-xs font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)] sm:w-auto sm:border-0 sm:bg-transparent sm:px-0 sm:text-left sm:hover:bg-transparent sm:hover:underline"
             >
               View Catalogue Stock &amp; Refills →
             </Link>
@@ -70,11 +70,11 @@ export default async function MedicationCounsellingSlugPage({ params }: Props) {
           {(profile.specialDosageForm || profile.device) && (
             <div>
               <div className="mb-4">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--brand-deep)]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">
                   Technique Demonstration
                 </span>
                 <h3
-                  className="text-xl font-bold text-[var(--foreground)]"
+                  className="text-xl font-bold text-[var(--text-primary)]"
                   style={{ fontFamily: "var(--font-display), serif" }}
                 >
                   Step-by-Step Technique for this Medication

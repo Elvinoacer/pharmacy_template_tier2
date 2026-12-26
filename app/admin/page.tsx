@@ -82,17 +82,26 @@ export default async function AdminDashboardPage() {
             ["/admin/medications", `${discoverableMedicines} medicines discoverable`, "Publish medicines and keep stock and prices current. Your pharmacy must be active and listed."],
             ["/admin/refills", "Incoming medicine requests", "Review requests from prescription searches and update customers as you prepare their medicines."],
             ["/admin/services", `${publishedServices} services discoverable`, "Publish services, set prices and manage online booking availability."],
-          ].map(([href, title, description]) => <Link key={href} href={href} className="rounded-2xl border border-[var(--line-2)] bg-[var(--card)] p-4 transition hover:border-[var(--brand)]"><h2 className="text-sm font-semibold admin-text">{title}</h2><p className="mt-2 text-sm leading-5 admin-muted">{description}</p></Link>)}
+          ].map(([href, title, description]) => (
+            <Link
+              key={href}
+              href={href}
+              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] transition-[border-color] duration-150 afyvia-hover-card"
+            >
+              <h2 className="text-sm font-semibold text-[var(--text-primary)]">{title}</h2>
+              <p className="mt-1.5 text-sm leading-5 text-[var(--text-secondary)]">{description}</p>
+            </Link>
+          ))}
         </section>
 
         <section aria-labelledby="stock-priority-heading">
           <div className="mb-4 flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="admin-eyebrow mb-1">Operational priority</p>
-              <h2 id="stock-priority-heading" className="text-base font-semibold admin-text sm:text-lg">Stock to check</h2>
+              <h2 id="stock-priority-heading" className="text-base font-semibold text-[var(--text-primary)] sm:text-lg">Stock to check</h2>
             </div>
-            <Link href="/admin/inventory" className="inline-flex min-h-11 w-full items-center justify-between rounded-xl bg-[var(--admin-inset)] px-3 text-sm font-semibold admin-accent-text hover:underline sm:w-auto sm:justify-start sm:bg-transparent">
-              Open stock <ArrowRight className="ml-1 inline h-3 w-3" />
+            <Link href="/admin/inventory" className="inline-flex min-h-11 w-full items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-sm font-semibold text-[var(--brand-primary)] [@media(hover:hover)]:hover:underline sm:w-auto sm:justify-start sm:border-0 sm:bg-transparent sm:px-0">
+              Open stock <ArrowRight className="ml-1 inline h-4 w-4" />
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
@@ -134,14 +143,14 @@ export default async function AdminDashboardPage() {
           </div>
         </details>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           <AdminPanel
             title="Refill pipeline"
             description="Distribution of all refill requests by status"
             className="md:col-span-2 lg:col-span-2"
             action={
-              <Link href="/admin/refills" className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--admin-inset)] px-3 text-sm font-semibold admin-accent-text transition hover:bg-[var(--admin-inset-2)] sm:w-auto sm:bg-transparent">
-                Manage <ArrowRight className="h-3 w-3" />
+              <Link href="/admin/refills" className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--bg-surface-subtle)] px-3.5 text-sm font-semibold text-[var(--brand-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-soft)] sm:w-auto sm:bg-transparent">
+                Manage <ArrowRight className="h-4 w-4" />
               </Link>
             }
           >
@@ -155,11 +164,11 @@ export default async function AdminDashboardPage() {
                   const meta = refillStatusMeta(status);
                   const pct = pipelinePct(status);
                   return (
-                    <div key={status} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2">
-                      <span className="break-words text-sm font-medium admin-muted">{meta.label}</span>
-                      <span className="text-sm font-bold admin-text">{row._count}</span>
+                    <div key={status} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5">
+                      <span className="break-words text-sm font-medium text-[var(--text-secondary)]">{meta.label}</span>
+                      <span className="text-sm font-bold text-[var(--text-primary)] tabular-nums">{row._count}</span>
                       <div className="admin-progress col-span-2">
-                        <div className="admin-progress-bar transition-[width] duration-500" style={{ width: `${Math.max(pct, 3)}%` }} />
+                        <div className="admin-progress-bar transition-[width] duration-300" style={{ width: `${Math.max(pct, 3)}%` }} />
                       </div>
                     </div>
                   );
@@ -170,32 +179,40 @@ export default async function AdminDashboardPage() {
 
           <AdminPanel title="Customer growth & retention" description="Last 30 days">
             <dl className="space-y-3 text-sm">
-              <div className="flex justify-between gap-4 border-b border-[var(--admin-border)] pb-2"><dt className="admin-muted">Active customer records</dt><dd className="font-bold admin-text">{a.totalCustomers}</dd></div>
-              <div className="flex justify-between gap-4 border-b border-[var(--admin-border)] pb-2"><dt className="admin-muted">New registrations (30d)</dt><dd className="font-bold text-emerald-600">+{a.newCustomers}</dd></div>
-              <div className="flex justify-between gap-4 border-b border-[var(--admin-border)] pb-2"><dt className="admin-muted">Avg feedback rating</dt><dd className="font-bold admin-text">{avgRating} <span className="text-sm admin-soft">({a.feedbackCount})</span></dd></div>
-              <div className="flex justify-between gap-4"><dt className="admin-muted">Cancelled refills</dt><dd className="font-bold text-rose-500">{a.cancelledRefills}</dd></div>
+              <div className="flex justify-between gap-4 border-b border-[var(--border-subtle)] pb-2"><dt className="text-[var(--text-secondary)]">Active customer records</dt><dd className="font-bold text-[var(--text-primary)] tabular-nums">{a.totalCustomers}</dd></div>
+              <div className="flex justify-between gap-4 border-b border-[var(--border-subtle)] pb-2"><dt className="text-[var(--text-secondary)]">New registrations (30d)</dt><dd className="font-bold text-[var(--status-success)] tabular-nums">+{a.newCustomers}</dd></div>
+              <div className="flex justify-between gap-4 border-b border-[var(--border-subtle)] pb-2"><dt className="text-[var(--text-secondary)]">Avg feedback rating</dt><dd className="font-bold text-[var(--text-primary)] tabular-nums">{avgRating} <span className="text-sm font-normal text-[var(--text-tertiary)]">({a.feedbackCount})</span></dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-[var(--text-secondary)]">Cancelled refills</dt><dd className="font-bold text-[var(--status-danger)] tabular-nums">{a.cancelledRefills}</dd></div>
             </dl>
           </AdminPanel>
 
           <AdminPanel title="AI assistant" description="Customer self-service usage">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-xl bg-[var(--admin-inset)] p-3"><div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide admin-muted"><Brain className="h-3 w-3" /> Conversations</div><p className="mt-1 text-2xl font-bold admin-text">{a.aiConversations}</p></div>
-              <div className="rounded-xl bg-[var(--admin-inset)] p-3"><div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide admin-muted"><TrendingUp className="h-3 w-3" /> Escalations</div><p className="mt-1 text-2xl font-bold text-amber-500">{a.aiEscalations}</p></div>
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3"><div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]"><Brain className="h-3.5 w-3.5" /> Conversations</div><p className="mt-1 text-2xl font-bold text-[var(--text-primary)] tabular-nums">{a.aiConversations}</p></div>
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3"><div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.04em] text-[var(--text-tertiary)]"><TrendingUp className="h-3.5 w-3.5" /> Escalations</div><p className="mt-1 text-2xl font-bold text-[var(--status-warning)] tabular-nums">{a.aiEscalations}</p></div>
             </div>
-            <Link href="/admin/ai" className="mt-3 flex min-h-11 items-center justify-between rounded-xl bg-[var(--admin-inset)] px-3 text-sm font-medium admin-accent-text transition hover:bg-[var(--admin-inset-2)]">View escalations <ArrowRight className="h-3.5 w-3.5" /></Link>
+            <Link href="/admin/ai" className="mt-3 flex min-h-11 items-center justify-between rounded-xl bg-[var(--bg-surface-subtle)] px-3.5 text-sm font-semibold text-[var(--brand-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-soft)]">View escalations <ArrowRight className="h-4 w-4" /></Link>
           </AdminPanel>
 
           <AdminPanel title="Campaigns" description="Marketing activity">
-            <div className="flex items-center gap-3"><div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-amber-950 sm:h-14 sm:w-14"><Megaphone className="h-6 w-6 sm:h-7 sm:w-7" /></div><div><p className="text-2xl font-bold admin-text sm:text-3xl">{a.campaigns}</p><p className="text-sm admin-muted">Total campaigns created</p></div></div>
-            <Link href="/admin/campaigns" className="mt-3 flex min-h-11 items-center justify-between rounded-xl bg-[var(--admin-inset)] px-3 text-sm font-medium admin-accent-text transition hover:bg-[var(--admin-inset-2)]">Manage campaigns <ArrowRight className="h-3.5 w-3.5" /></Link>
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--status-warning)]/20 bg-[var(--status-warning-soft)] text-[var(--status-warning)]">
+                <Megaphone className="h-6 w-6" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-[var(--text-primary)] tabular-nums sm:text-3xl">{a.campaigns}</p>
+                <p className="text-sm text-[var(--text-secondary)]">Total campaigns created</p>
+              </div>
+            </div>
+            <Link href="/admin/campaigns" className="mt-3 flex min-h-11 items-center justify-between rounded-xl bg-[var(--bg-surface-subtle)] px-3.5 text-sm font-semibold text-[var(--brand-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-soft)]">Manage campaigns <ArrowRight className="h-4 w-4" /></Link>
           </AdminPanel>
 
           <AdminPanel title="Quick actions" description="Jump to common tasks">
             <div className="grid grid-cols-2 gap-2">
-              <Link href="/admin/customers" className="flex min-h-12 items-center gap-2 rounded-xl bg-[var(--admin-inset)] px-3 py-3 text-sm font-medium admin-text transition hover:bg-[var(--admin-inset-2)]"><Users className="h-4 w-4 shrink-0" /> Customers</Link>
-              <Link href="/admin/messages" className="flex min-h-12 items-center gap-2 rounded-xl bg-[var(--admin-inset)] px-3 py-3 text-sm font-medium admin-text transition hover:bg-[var(--admin-inset-2)]"><MessageSquare className="h-4 w-4 shrink-0" /> Messages</Link>
-              <Link href="/admin/feedback" className="flex min-h-12 items-center gap-2 rounded-xl bg-[var(--admin-inset)] px-3 py-3 text-sm font-medium admin-text transition hover:bg-[var(--admin-inset-2)]"><Star className="h-4 w-4 shrink-0" /> Feedback</Link>
-              <Link href="/admin/reminders" className="flex min-h-12 items-center gap-2 rounded-xl bg-[var(--admin-inset)] px-3 py-3 text-sm font-medium admin-text transition hover:bg-[var(--admin-inset-2)]"><Clock className="h-4 w-4 shrink-0" /> Reminders</Link>
+              <Link href="/admin/customers" className="flex min-h-12 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-3 text-sm font-medium text-[var(--text-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-soft)]"><Users className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" /> Customers</Link>
+              <Link href="/admin/messages" className="flex min-h-12 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-3 text-sm font-medium text-[var(--text-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-soft)]"><MessageSquare className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" /> Messages</Link>
+              <Link href="/admin/feedback" className="flex min-h-12 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-3 text-sm font-medium text-[var(--text-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-soft)]"><Star className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" /> Feedback</Link>
+              <Link href="/admin/reminders" className="flex min-h-12 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-3 text-sm font-medium text-[var(--text-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-soft)]"><Clock className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" /> Reminders</Link>
             </div>
           </AdminPanel>
         </div>

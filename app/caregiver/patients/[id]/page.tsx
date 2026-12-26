@@ -123,24 +123,34 @@ export default async function CaregiverPatientDetailPage({
       }
     >
       {/* Top stat strip */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div className="card-stat p-4">
-          <p className="text-sm uppercase tracking-wide text-[#8a9a92]">14-day adherence</p>
-          <p className={`mt-1 text-xl font-bold ${stats.adherenceRate >= 80 ? "text-emerald-700" : stats.adherenceRate >= 60 ? "text-amber-700" : "text-rose-700"}`}>
-            {stats.adherenceRate}%
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">14-day adherence</p>
+          <p
+            className={`clinical-num mt-1 text-xl font-bold ${
+              stats.adherenceRate === null
+                ? "text-[var(--text-primary)]"
+                : stats.adherenceRate >= 80
+                  ? "text-[var(--status-success)]"
+                  : stats.adherenceRate >= 60
+                    ? "text-[var(--status-warning)]"
+                    : "text-[var(--status-danger)]"
+            }`}
+          >
+            {stats.adherenceRate !== null ? `${stats.adherenceRate}%` : "No data"}
           </p>
         </div>
         <div className="card-stat p-4">
-          <p className="text-sm uppercase tracking-wide text-[#8a9a92]">Doses logged (14d)</p>
-          <p className="mt-1 text-xl font-bold text-[#0c1a14]">{stats.totalLogged}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Doses logged (14d)</p>
+          <p className="clinical-num mt-1 text-xl font-bold text-[var(--text-primary)]">{stats.totalLogged}</p>
         </div>
         <div className="card-stat p-4">
-          <p className="text-sm uppercase tracking-wide text-[#8a9a92]">Current streak</p>
-          <p className="mt-1 text-xl font-bold text-[#0d6e5a]">{stats.currentStreakDays}d</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Current streak</p>
+          <p className="clinical-num mt-1 text-xl font-bold text-[var(--brand-primary)]">{stats.currentStreakDays}d</p>
         </div>
         <div className="card-stat p-4">
-          <p className="text-sm uppercase tracking-wide text-[#8a9a92]">Active meds</p>
-          <p className="mt-1 text-xl font-bold text-[#0c1a14]">{patient.prescriptions.length}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Active meds</p>
+          <p className="clinical-num mt-1 text-xl font-bold text-[var(--text-primary)]">{patient.prescriptions.length}</p>
         </div>
       </div>
 

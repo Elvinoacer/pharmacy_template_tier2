@@ -1,10 +1,10 @@
 .surface {
-  --public-health-ui-border: color-mix(in srgb, var(--foreground) 60%, var(--card));
-  --public-health-editorial-body: color-mix(in srgb, var(--foreground) 22%, var(--muted));
+  --public-health-ui-border: var(--border-control);
+  --public-health-editorial-body: var(--text-secondary);
   min-width: 0;
   overflow-x: clip;
-  background: var(--background);
-  color: var(--foreground);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
 }
 
 .surface :global(.max-w-6xl),
@@ -26,109 +26,32 @@
   min-width: 0;
 }
 
-.surface :global(input),
+.surface :global(input:not([type="checkbox"]):not([type="radio"])),
 .surface :global(select),
 .surface :global(textarea) {
   max-width: 100%;
-  border-color: var(--public-health-ui-border) !important;
-  background: var(--card-elev) !important;
-  color: var(--foreground) !important;
-  color-scheme: light dark;
+  border-color: var(--border-control);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
 }
 
 .surface :global(input::placeholder),
 .surface :global(textarea::placeholder) {
-  color: var(--muted) !important;
+  color: var(--text-tertiary);
+  opacity: 1;
 }
 
-.surface :global([class~="bg-white"]),
-.surface :global([class~="bg-white/95"]),
-.surface :global([class~="bg-white/80"]),
-.surface :global([class~="bg-white/75"]) {
-  background-color: var(--card) !important;
+.surface :global(input[type="radio"]),
+.surface :global(input[type="checkbox"]) {
+  accent-color: var(--brand-primary);
 }
 
-.surface :global([class~="border-white/80"]),
-.surface :global([class~="border-white/60"]),
-.surface :global([class~="border-teal-900/15"]),
-.surface :global([class~="border-teal-900/10"]),
-.surface :global([class~="border-teal-900/5"]),
-.surface :global([class~="border-slate-100"]),
-.surface :global([class~="border-slate-200"]),
-.surface :global([class~="border-gray-100"]),
-.surface :global([class~="border-gray-200"]),
-.surface :global([class~="border-[#e3ebe6]"]),
-.surface :global([class~="border-[#dceee9]"]),
-.surface :global([class*="border-[var(--care-border)]"]),
-.surface :global([class*="border-[var(--line-2)]"]) {
-  border-color: var(--public-health-ui-border) !important;
-}
-
-.surface :global([class~="bg-[#f7faf8]"]),
-.surface :global([class~="bg-[#f4fbf8]"]),
-.surface :global([class~="bg-[#f4f7f4]"]),
-.surface :global([class~="bg-[#f3faf8]"]),
-.surface :global([class~="bg-slate-50"]),
-.surface :global([class~="bg-slate-100"]) {
-  background-color: var(--card-elev) !important;
-}
-
-.surface :global([class~="bg-[#e8f5f1]"]),
-.surface :global([class~="bg-teal-50"]),
-.surface :global([class~="bg-teal-100"]) {
-  background-color: var(--brand-tint) !important;
-}
-
-.surface :global([class~="text-[#0c1a14]"]),
-.surface :global([class~="text-[#31423a]"]) {
-  color: var(--foreground) !important;
-}
-
-.surface :global([class~="text-[#5a6b62]"]) {
-  color: var(--public-health-editorial-body) !important;
-}
-
-.surface :global([class~="text-[#718078]"]),
-.surface :global([class~="text-[#7a8781]"]),
-.surface :global([class~="text-slate-500"]),
-.surface :global([class~="text-slate-700"]) {
-  color: var(--muted) !important;
-}
-
-.surface :global([class~="text-[#084c3f]"]),
-.surface :global([class~="text-[#0b5f50]"]),
-.surface :global([class~="text-teal-800"]),
-.surface :global([class~="text-teal-900"]) {
-  color: var(--brand-deep) !important;
-}
-
-.surface :global([class~="text-[#0d6e5a]"]),
-.surface :global([class~="text-teal-700"]) {
-  color: var(--brand) !important;
-}
-
-.surface :global([class~="bg-[#0d6e5a]"]) {
-  background-color: var(--brand) !important;
-}
-
-.surface :global([class~="bg-[#084c3f]"]),
-.surface :global([class~="bg-teal-800"]) {
-  background-color: var(--brand-deep) !important;
-}
-
-.surface :global([class~="border-teal-700"]) {
-  border-color: var(--brand) !important;
-}
-
-.surface :global([class*="hover:bg-teal-50"]:hover) {
-  background-color: var(--brand-tint) !important;
-}
-
-.surface :global([class~="btn-primary"]),
-.surface :global([class~="btn-ghost"]) {
+.surface :global(.btn-primary),
+.surface :global(.btn-ghost) {
   min-height: 44px;
   max-width: 100%;
   white-space: normal;
+  justify-content: center;
 }
 
 .surface :global(a:focus-visible),
@@ -136,58 +59,24 @@
 .surface :global(input:focus-visible),
 .surface :global(select:focus-visible),
 .surface :global(textarea:focus-visible) {
-  outline: 3px solid var(--brand);
-  outline-offset: 3px;
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
 }
 
-:global(html[data-theme="dark"]) .surface :global([class~="bg-amber-50"]),
-:global(html[data-theme="dark"]) .surface :global([class~="bg-amber-50/80"]) {
-  background-color: rgba(245, 158, 11, 0.14) !important;
+.vaccinationSurface {
+  min-width: 0;
 }
 
-:global(html[data-theme="dark"]) .surface :global([class~="border-amber-200/80"]),
-:global(html[data-theme="dark"]) .surface :global([class~="border-amber-200"]) {
-  border-color: color-mix(in srgb, #fbbf24 62%, var(--card)) !important;
+.refillSurface {
+  min-width: 0;
 }
 
-:global(html[data-theme="dark"]) .surface :global([class~="text-amber-700"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-amber-900"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-amber-950"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-amber-900/80"]) {
-  color: #fde68a !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="bg-emerald-50"]),
-:global(html[data-theme="dark"]) .surface :global([class~="bg-emerald-100"]) {
-  background-color: rgba(16, 185, 129, 0.14) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="border-emerald-100"]),
-:global(html[data-theme="dark"]) .surface :global([class~="border-emerald-200"]) {
-  border-color: color-mix(in srgb, #34d399 62%, var(--card)) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="text-emerald-700"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-emerald-800"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-emerald-900"]) {
-  color: #b9f6d5 !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="bg-rose-50"]),
-:global(html[data-theme="dark"]) .surface :global([class~="bg-red-50"]) {
-  background-color: rgba(244, 63, 94, 0.14) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="border-red-100"]),
-:global(html[data-theme="dark"]) .surface :global([class~="border-rose-200"]) {
-  border-color: color-mix(in srgb, #fb7185 62%, var(--card)) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="text-rose-800"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-rose-900"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-rose-950"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-red-700"]) {
-  color: #fecdd3 !important;
+@media (max-width: 767px) {
+  .surface :global(input:not([type="checkbox"]):not([type="radio"])),
+  .surface :global(select),
+  .surface :global(textarea) {
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 639px) {
@@ -197,29 +86,10 @@
     overflow-wrap: anywhere;
   }
 
-  .surface :global([class~="rounded-3xl"]) {
-    border-radius: 1.25rem;
-  }
-
-  .surface :global([class~="p-8"]),
-  .surface :global([class~="p-6"]) {
-    padding: 1rem !important;
-  }
-
-  .surface :global([class~="p-5"]) {
-    padding: 0.9rem !important;
-  }
-
   .surface :global(a),
   .surface :global(button) {
     max-width: 100%;
     overflow-wrap: anywhere;
-  }
-
-  .surface :global([class~="btn-primary"]),
-  .surface :global([class~="btn-ghost"]) {
-    min-height: 2.75rem;
-    justify-content: center;
   }
 
   .vaccinationSurface :global(article > div.flex.items-start.justify-between) {
@@ -231,21 +101,8 @@
     align-self: flex-start;
   }
 
-  .vaccinationSurface :global([class~="ml-auto"]) {
-    margin-left: 0 !important;
-  }
-
-  .refillSurface :global([class~="grid-cols-3"]) {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  .refillSurface :global([class~="grid-cols-3"] > div) {
-    border-right: 0 !important;
-    border-bottom: 1px solid var(--line-2);
-  }
-
-  .refillSurface :global([class~="grid-cols-3"] > div:last-child) {
-    border-bottom: 0;
+  .refillSurface :global(.grid-cols-3) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -256,7 +113,7 @@
   }
 
   .vaccinationSurface :global(form > div.mt-6.flex > button),
-  .vaccinationSurface :global([class~="btn-primary"]) {
+  .vaccinationSurface :global(.btn-primary) {
     width: 100%;
     justify-content: center;
   }
@@ -269,48 +126,4 @@
   .refillSurface :global([class~="flex-wrap"][class~="gap-2"] > a) {
     flex: 1 1 8.5rem;
   }
-}
-
-
-.surface :global(input[type="radio"]),
-.surface :global(input[type="checkbox"]) {
-  accent-color: var(--brand);
-}
-
-.surface :global(input[type="date"]) {
-  color-scheme: light;
-}
-
-:global(html[data-theme="dark"]) .surface :global(input[type="date"]) {
-  color-scheme: dark;
-}
-
-.surface :global(input:disabled),
-.surface :global(select:disabled),
-.surface :global(textarea:disabled),
-.surface :global(button:disabled) {
-  opacity: 1 !important;
-}
-
-.surface :global([class*="border-amber-200"]),
-.surface :global([class*="border-amber-500/"]) {
-  border-color: color-mix(in srgb, #b45309 68%, var(--card)) !important;
-}
-
-.surface :global([class*="border-emerald-100"]),
-.surface :global([class*="border-emerald-200"]) {
-  border-color: color-mix(in srgb, #047857 68%, var(--card)) !important;
-}
-
-.surface :global([class*="border-rose-200"]),
-.surface :global([class*="border-red-100"]) {
-  border-color: color-mix(in srgb, #be123c 66%, var(--card)) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="bg-slate-100"]) {
-  background-color: var(--card-elev) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class~="text-slate-500"]) {
-  color: var(--muted) !important;
 }

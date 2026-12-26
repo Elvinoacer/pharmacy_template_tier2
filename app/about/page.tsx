@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, Building2, HeartPulse, ShieldCheck } from "lucide-react";
 import CtaBanner from "../components/CtaBanner";
 import PageHero from "../components/PageHero";
 import Reveal from "../components/Reveal";
@@ -8,7 +9,6 @@ import StorefrontUnavailable from "@/app/components/StorefrontUnavailable";
 import { platform } from "../lib/data";
 import { getStorefrontView } from "../lib/services/storefront-content";
 import { resolvePharmacyCover } from "../lib/media-fallbacks";
-import { ArrowRight, HeartPulse, ShieldCheck, Building2 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -19,60 +19,68 @@ export const metadata: Metadata = {
 };
 
 const pageShell =
-  "afyvia-route-surface min-h-screen overflow-x-hidden text-[var(--foreground)] transition-colors duration-300";
+  "min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]";
 
-const adaptiveCard =
-  "liquid-glass care-glass rounded-[1.35rem] transition-colors duration-300 sm:rounded-3xl";
+const solidCard =
+  "rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]";
 
 const storyPanel =
-  "liquid-glass care-glass mx-auto grid max-w-6xl gap-6 rounded-[1.5rem] p-4 sm:gap-8 sm:rounded-[2rem] sm:p-6 lg:grid-cols-2 lg:items-center lg:gap-10 lg:p-8";
+  "mx-auto grid max-w-6xl gap-6 rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:gap-8 sm:p-7 lg:grid-cols-2 lg:items-center lg:gap-10 lg:p-9";
 
 function NetworkAbout() {
   return (
     <div className={pageShell}>
       <PageHero
         eyebrow="About the network"
-        title="A country of pharmacies. One promise of care."
-        description={platform.promise + " Afyvia is the rails independent pharmacies share — never a takeover of the counter."}
+        title="Independent pharmacies, connected for Kenyan patients."
+        description={
+          platform.promise +
+          " Afyvia gives independent pharmacies shared digital tools while letting every shop keep its identity and clinical records."
+        }
         crumbs={[{ label: "About" }]}
       />
 
-      <section className="px-3 pb-10 sm:px-6 sm:pb-16">
+      <section className="px-4 pb-10 sm:px-6 sm:pb-14">
         <div className={storyPanel}>
           <Reveal>
-            <div className="relative aspect-[16/11] overflow-hidden rounded-[1.4rem] shadow-lg ring-1 ring-[var(--line-2)] sm:aspect-[4/3] sm:rounded-[2rem] sm:shadow-xl">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]">
               <Image
                 src="https://pub-cc07856d657b4a7197710051042b3eda.r2.dev/images/gallery/welcoming_retail_floor.webp"
                 alt="Neighbourhood pharmacy interior"
                 fill
                 className="object-cover"
-                sizes="(max-width: 640px) calc(100vw - 24px), (max-width: 1024px) calc(100vw - 48px), 50vw"
+                sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) calc(100vw - 48px), 50vw"
                 priority
               />
             </div>
           </Reveal>
           <Reveal delay={80}>
-            <div className="min-w-0 px-1 sm:px-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--brand)] sm:text-xs sm:tracking-[0.2em]">Our story</p>
+            <div className="min-w-0 max-w-[68ch]">
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+                Our story
+              </p>
               <h2
-                className="mt-2 break-words text-[1.65rem] font-semibold leading-[1.08] tracking-[-0.02em] text-[var(--foreground)] sm:text-3xl sm:leading-tight"
-                style={{ fontFamily: "var(--font-display), serif" }}
+                className="mt-2 break-words text-[clamp(1.5rem,3vw,2.15rem)] font-semibold leading-[1.15] tracking-[-0.022em] text-[var(--text-primary)]"
+                style={{ fontFamily: "var(--font-display), Georgia, serif" }}
               >
-                Built so Kenya can find a pharmacist — and pharmacies can still be themselves.
+                Built so Kenya can find a licensed pharmacist nearby.
               </h2>
-              <div className="mt-4 space-y-3 text-[13.5px] leading-6 text-[var(--muted)] sm:space-y-4 sm:text-base sm:leading-relaxed">
+              <div className="mt-4 space-y-3.5 text-base leading-relaxed text-[var(--text-secondary)]">
                 <p>
-                  Afyvia started from a simple observation: families already have a neighbourhood pharmacy they
-                  trust, but the internet still pretends there is only one shop in the country.
+                  Afyvia started from a practical observation: families already
+                  have a neighbourhood pharmacy they trust, yet finding real
+                  stock and clear KES prices online still meant calling multiple
+                  counters.
                 </p>
                 <p>
-                  We built a network instead. Every live listing is licence-reviewed. Every tenant keeps their
-                  brand, their M-Pesa, their staff, and their clinical record. Patients keep one account that
-                  works from Nairobi to the coast.
+                  We built a shared network instead. Every live listing undergoes
+                  premise and licence review. Every pharmacy keeps its own name,
+                  M-Pesa checkout, staff, and clinical record — while patients
+                  keep one account that works across Kenya.
                 </p>
                 <p>
-                  The first impression we protect is not a campaign line. It is a duty: life, and caring, before
-                  anything else on the page.
+                  Our priority stays simple: safe, understandable pharmacy care
+                  backed by licensed professionals.
                 </p>
               </div>
             </div>
@@ -80,56 +88,82 @@ function NetworkAbout() {
         </div>
       </section>
 
-      <section className="px-3 py-5 sm:px-6 sm:py-8">
-        <div className="mx-auto grid max-w-6xl gap-3 sm:gap-5 md:grid-cols-2">
-          <div className={`${adaptiveCard} p-5 sm:p-8`}>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--brand)] sm:text-xs sm:tracking-[0.2em]">Mission</p>
-            <p
-              className="mt-2.5 text-[1.08rem] font-semibold leading-snug text-[var(--foreground)] sm:mt-3 sm:text-xl"
-              style={{ fontFamily: "var(--font-display), serif" }}
-            >
-              Make safe, understandable pharmacy care easy to reach — without erasing the shop that provides it.
+      <section className="px-4 py-4 sm:px-6 sm:py-6">
+        <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2">
+          <article className={`${solidCard} p-6 sm:p-8`}>
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+              Mission
             </p>
-          </div>
-          <div className={`${adaptiveCard} p-5 sm:p-8`}>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--brand)] sm:text-xs sm:tracking-[0.2em]">Vision</p>
             <p
-              className="mt-2.5 text-[1.08rem] font-semibold leading-snug text-[var(--foreground)] sm:mt-3 sm:text-xl"
-              style={{ fontFamily: "var(--font-display), serif" }}
+              className="mt-2.5 max-w-[46ch] text-lg font-semibold leading-snug text-[var(--text-primary)] sm:text-xl"
+              style={{ fontFamily: "var(--font-display), Georgia, serif" }}
             >
-              A Kenya where every neighbourhood pharmacy can be found, trusted, and chosen — on its own terms.
+              Make safe, transparent pharmacy care easy to reach without erasing
+              the independent shops that provide it.
             </p>
-          </div>
+          </article>
+          <article className={`${solidCard} p-6 sm:p-8`}>
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+              Vision
+            </p>
+            <p
+              className="mt-2.5 max-w-[46ch] text-lg font-semibold leading-snug text-[var(--text-primary)] sm:text-xl"
+              style={{ fontFamily: "var(--font-display), Georgia, serif" }}
+            >
+              A Kenya where every neighbourhood pharmacy can be found, trusted,
+              and chosen online on its own terms.
+            </p>
+          </article>
         </div>
       </section>
 
-      <section className="px-3 py-10 sm:px-6 sm:py-16">
-        <div className="mx-auto grid max-w-6xl gap-3 sm:gap-5 md:grid-cols-3">
+      <section className="px-4 py-10 sm:px-6 sm:py-14">
+        <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
           {[
-            { icon: ShieldCheck, title: "Verified first", body: "PPB premises review before a pharmacy appears on the marketplace." },
-            { icon: Building2, title: "Tenant isolation", body: "Inventory, refills, loyalty, and messages never cross shop boundaries." },
-            { icon: HeartPulse, title: "One patient identity", body: "Your login works across the network. Clinical records stay with the pharmacy that earned them." },
+            {
+              icon: ShieldCheck,
+              title: "Reviewed before listing",
+              body: "PPB premise and licensing review happens before a pharmacy appears in patient search results.",
+            },
+            {
+              icon: Building2,
+              title: "Strict record separation",
+              body: "Inventory, refills, loyalty balances, and messages stay strictly isolated per pharmacy.",
+            },
+            {
+              icon: HeartPulse,
+              title: "One patient account",
+              body: "One login works across the network, while clinical records stay with the pharmacy you choose.",
+            },
           ].map((c) => (
-            <div key={c.title} className={`${adaptiveCard} flex items-start gap-3 p-4 sm:p-5 md:block md:p-6`}>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] sm:h-11 sm:w-11">
-                <c.icon className="h-5 w-5 text-[var(--brand)] sm:h-6 sm:w-6" />
+            <article key={c.title} className={`${solidCard} p-5 sm:p-6`}>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                <c.icon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <div className="min-w-0">
-                <h3 className="text-[15px] font-semibold leading-tight text-[var(--foreground)] md:mt-4 md:text-lg">{c.title}</h3>
-                <p className="mt-1.5 text-[12.5px] leading-5 text-[var(--muted)] sm:text-sm sm:leading-relaxed">{c.body}</p>
-              </div>
-            </div>
+              <h3 className="mt-4 text-[17px] font-semibold leading-snug text-[var(--text-primary)]">
+                {c.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {c.body}
+              </p>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="px-3 pb-14 sm:px-6 sm:pb-20">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
-          <Link href="/#pharmacies" className="btn-primary w-full justify-center sm:w-auto">
+      <section className="px-4 pb-16 sm:px-6 sm:pb-20">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
+          <Link
+            href="/pharmacies"
+            className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-6 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-1)] transition-colors hover:bg-[var(--brand-primary-hover)] sm:w-auto"
+          >
             Find a pharmacy
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <Link href="/for-pharmacies" className="btn-ghost w-full justify-center sm:w-auto">
+          <Link
+            href="/for-pharmacies"
+            className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-6 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] sm:w-auto"
+          >
             Join as a pharmacy
           </Link>
         </div>
@@ -161,30 +195,35 @@ export default async function AboutPage() {
         crumbs={[{ label: "About" }]}
       />
 
-      <section className="px-3 pb-10 sm:px-6 sm:pb-16">
+      <section className="px-4 pb-10 sm:px-6 sm:pb-14">
         <div className={storyPanel}>
           <Reveal>
-            <div className="relative aspect-[16/11] overflow-hidden rounded-[1.4rem] shadow-lg ring-1 ring-[var(--line-2)] sm:aspect-[4/3] sm:rounded-[2rem] sm:shadow-xl">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]">
               <Image
-                src={resolvePharmacyCover(pharmacy.coverImageUrl, pharmacy.slug || pharmacy.name || 0)}
+                src={resolvePharmacyCover(
+                  pharmacy.coverImageUrl,
+                  pharmacy.slug || pharmacy.name || 0,
+                )}
                 alt={`${pharmacy.name} interior`}
                 fill
                 className="object-cover"
-                sizes="(max-width: 640px) calc(100vw - 24px), (max-width: 1024px) calc(100vw - 48px), 50vw"
+                sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) calc(100vw - 48px), 50vw"
                 priority
               />
             </div>
           </Reveal>
           <Reveal delay={80}>
-            <div className="min-w-0 px-1 sm:px-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--brand)] sm:text-xs sm:tracking-[0.2em]">Our story</p>
+            <div className="min-w-0 max-w-[68ch]">
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+                Our story
+              </p>
               <h2
-                className="mt-2 break-words text-[1.65rem] font-semibold leading-[1.08] tracking-[-0.02em] text-[var(--foreground)] sm:text-3xl sm:leading-tight"
-                style={{ fontFamily: "var(--font-display), serif" }}
+                className="mt-2 break-words text-[clamp(1.5rem,3vw,2.15rem)] font-semibold leading-[1.15] tracking-[-0.022em] text-[var(--text-primary)]"
+                style={{ fontFamily: "var(--font-display), Georgia, serif" }}
               >
                 {content.about.storyHeading}
               </h2>
-              <div className="mt-4 space-y-3 break-words text-[13.5px] leading-6 text-[var(--muted)] sm:space-y-4 sm:text-base sm:leading-relaxed">
+              <div className="mt-4 space-y-3.5 break-words text-base leading-relaxed text-[var(--text-secondary)]">
                 <p>{aboutCopy}</p>
                 {pharmacy.address.full && <p>Find us at {pharmacy.address.full}.</p>}
                 <p>{content.about.closingNote}</p>
@@ -194,52 +233,61 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="px-3 py-5 sm:px-6 sm:py-8">
-        <div className="mx-auto grid max-w-6xl gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+      <section className="px-4 py-4 sm:px-6 sm:py-6">
+        <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v) => (
-            <div key={v.title} className={`${adaptiveCard} min-w-0 p-5 sm:p-6`}>
-              <h3 className="break-words text-[15px] font-semibold leading-tight text-[var(--foreground)] sm:text-base">{v.title}</h3>
-              <p className="mt-2 break-words text-[12.5px] leading-5 text-[var(--muted)] sm:text-sm sm:leading-relaxed">{v.description}</p>
-            </div>
+            <article key={v.title} className={`${solidCard} min-w-0 p-5 sm:p-6`}>
+              <h3 className="break-words text-base font-semibold leading-snug text-[var(--text-primary)]">
+                {v.title}
+              </h3>
+              <p className="mt-2 break-words text-sm leading-relaxed text-[var(--text-secondary)]">
+                {v.description}
+              </p>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* Team + gallery are template content every tenant can personalise from
-          the Storefront Studio (/admin/settings/storefront) — real rooms no
-          longer inherit another pharmacy's staff photos by hard-coding. */}
       {content.about.showTeam && content.team.length > 0 && (
-        <section className="px-3 py-10 sm:px-6 sm:py-12">
+        <section className="px-4 py-10 sm:px-6 sm:py-12">
           <div className="mx-auto max-w-6xl">
             <h2
-              className="text-[1.65rem] font-semibold leading-tight text-[var(--foreground)] sm:text-2xl"
-              style={{ fontFamily: "var(--font-display), serif" }}
+              className="text-2xl font-semibold leading-tight text-[var(--text-primary)]"
+              style={{ fontFamily: "var(--font-display), Georgia, serif" }}
             >
               The people at the counter
             </h2>
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-6 lg:grid-cols-4">
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {content.team.map((m) => (
                 <article
                   key={m.id}
-                  className="care-glass min-w-0 overflow-hidden rounded-[1.25rem] transition-colors duration-300 sm:rounded-3xl"
+                  className={`${solidCard} min-w-0 overflow-hidden`}
                 >
                   {m.photo && (
-                    <div className="relative aspect-[4/5]">
+                    <div className="relative aspect-[4/5] bg-[var(--bg-surface-subtle)]">
                       <Image
                         src={m.photo}
                         alt={m.name}
                         fill
                         className="object-cover"
-                        sizes="(max-width: 640px) 46vw, (max-width: 1024px) 50vw, 240px"
+                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 240px"
                       />
                     </div>
                   )}
-                  <div className="min-w-0 p-3 sm:p-4">
-                    <p className="break-words text-sm font-semibold leading-tight text-[var(--foreground)] sm:text-base">{m.name}</p>
-                    <p className="mt-1 break-words text-[10px] font-medium leading-tight text-[var(--brand)] sm:text-xs">{m.role}</p>
-                    {m.bio && <p className="mt-2 hidden text-sm leading-relaxed text-[var(--muted)] sm:block">{m.bio}</p>}
+                  <div className="min-w-0 p-4">
+                    <p className="break-words text-base font-semibold leading-tight text-[var(--text-primary)]">
+                      {m.name}
+                    </p>
+                    <p className="mt-1 break-words text-xs font-medium leading-snug text-[var(--brand-primary)]">
+                      {m.role}
+                    </p>
+                    {m.bio && (
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {m.bio}
+                      </p>
+                    )}
                     {m.qualifications && (
-                      <p className="mt-2 break-words text-[10px] font-medium leading-tight text-[var(--brand)] sm:text-xs">
+                      <p className="mt-2 break-words text-xs font-medium leading-snug text-[var(--text-tertiary)]">
                         {m.qualifications}
                       </p>
                     )}
@@ -252,17 +300,20 @@ export default async function AboutPage() {
       )}
 
       {content.sections.insuranceStrip && content.certifications.length > 0 && (
-        <section className="px-3 pb-8 sm:px-6">
+        <section className="px-4 pb-8 sm:px-6">
           <div className="mx-auto max-w-6xl">
-            <div className="care-glass flex flex-col items-start gap-3 rounded-[1.35rem] p-4 transition-colors duration-300 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-3 sm:rounded-3xl sm:p-6">
-              <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--brand)] sm:text-xs sm:tracking-[0.18em]">
-                <ShieldCheck className="h-4 w-4" aria-hidden /> Credentials
+            <div
+              className={`${solidCard} flex flex-col items-start gap-3 p-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:p-6`}
+            >
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--brand-primary)]">
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                Credentials
               </span>
               <div className="flex w-full flex-wrap gap-2 sm:w-auto">
                 {content.certifications.map((c) => (
                   <span
                     key={c}
-                    className="max-w-full break-words rounded-full border border-[var(--line-2)] bg-[var(--card-elev)] px-3 py-1.5 text-[11px] font-medium leading-tight text-[var(--foreground)] sm:text-sm"
+                    className="max-w-full break-words rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"
                   >
                     {c}
                   </span>
@@ -274,21 +325,23 @@ export default async function AboutPage() {
       )}
 
       {content.about.showGallery && content.gallery.length > 0 && (
-        <section className="px-3 pb-8 sm:px-6">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+        <section className="px-4 pb-8 sm:px-6">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {content.gallery.slice(0, 6).map((g, index) => (
               <div
                 key={g.src}
-                className={`relative overflow-hidden rounded-[1rem] ring-1 ring-inset ring-[var(--line-2)] sm:rounded-2xl ${
-                  index === 0 ? "col-span-2 aspect-[16/9] sm:col-span-1 sm:aspect-[4/3]" : "aspect-[4/3]"
-                }`}
+                className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]"
               >
                 <Image
                   src={g.src}
                   alt={g.alt}
                   fill
                   className="object-cover"
-                  sizes={index === 0 ? "(max-width: 640px) calc(100vw - 24px), 33vw" : "(max-width: 640px) 46vw, 33vw"}
+                  sizes={
+                    index === 0
+                      ? "(max-width: 640px) calc(100vw - 32px), 33vw"
+                      : "(max-width: 640px) calc(100vw - 32px), 33vw"
+                  }
                 />
               </div>
             ))}

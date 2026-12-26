@@ -39,12 +39,7 @@ export function AdaptivePlatformPage({
       <header className={styles.header}>
         <div>
           <p className={styles.eyebrow}>{eyebrow}</p>
-          <h1
-            className={styles.title}
-            style={{ fontFamily: "var(--font-display), serif" }}
-          >
-            {title}
-          </h1>
+          <h1 className={styles.title}>{title}</h1>
           <p className={styles.description}>{description}</p>
         </div>
       </header>
@@ -129,12 +124,16 @@ export function AdaptiveDataTable({
         ))}
       </div>
 
-      <div className={styles.tableWrap}>
+      <div className={`${styles.tableWrap} afyvia-scroll-x`}>
         <table className={styles.table} style={minWidth ? { minWidth } : undefined}>
           <thead>
             <tr>
-              {headers.map((header) => (
-                <th key={header} scope="col">
+              {headers.map((header, index) => (
+                <th
+                  key={header}
+                  scope="col"
+                  className={index === primaryColumn ? "afyvia-sticky-col" : undefined}
+                >
                   {header}
                 </th>
               ))}
@@ -144,7 +143,12 @@ export function AdaptiveDataTable({
             {rows.map((row) => (
               <tr key={row.key}>
                 {row.cells.map((cell, index) => (
-                  <td key={`${row.key}-${index}`}>{cell}</td>
+                  <td
+                    key={`${row.key}-${index}`}
+                    className={index === primaryColumn ? "afyvia-sticky-col" : undefined}
+                  >
+                    {cell}
+                  </td>
                 ))}
               </tr>
             ))}

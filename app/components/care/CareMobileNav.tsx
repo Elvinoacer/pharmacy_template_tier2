@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { FileUp, HeartPulse, Pill, RotateCw, UserRound } from "lucide-react";
 import styles from "./CareMobileNav.module.css";
 const items = [
-  { href: "/medicines", label: "Medicines", Icon: Pill },
-  { href: "/prescription", label: "Prescription", Icon: FileUp },
+  { href: "/medicines", label: "Meds", Icon: Pill },
+  { href: "/prescription", label: "Upload Rx", Icon: FileUp },
   { href: "/refill", label: "Refills", Icon: RotateCw },
   { href: "/services", label: "Services", Icon: HeartPulse },
   { href: "/portal", label: "My care", Icon: UserRound },

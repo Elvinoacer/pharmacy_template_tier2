@@ -194,7 +194,7 @@ export function AdherenceTracker({
       <button
         type="button"
         onClick={() => setShowNotes((v) => !v)}
-        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#5a6b62] hover:text-[#0d6e5a]"
+        className="inline-flex items-center gap-1 text-xs font-medium text-[#5a6b62] hover:text-[#0d6e5a]"
         title="Add note"
       >
         <StickyNote className="h-3 w-3 text-[#8a9a92]" />

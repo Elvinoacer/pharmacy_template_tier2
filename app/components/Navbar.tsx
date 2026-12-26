@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   Activity,
-  BadgeCheck,
   BookOpen,
   Briefcase,
   Building2,
@@ -23,11 +22,10 @@ import {
   Menu,
   Phone,
   Pill,
-  Search,
   RotateCw,
+  Search,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Stethoscope,
   Syringe,
   Truck,
@@ -44,93 +42,215 @@ interface NavSubItem {
   label: string;
   desc: string;
   icon: React.ElementType;
-  badge?: string;
 }
 
-interface NavCategory {
+interface NavMenu {
   key: string;
   label: string;
+  href?: string;
   items: NavSubItem[];
 }
 
-const STOREFRONT_CATEGORIES: NavCategory[] = [
+const PLATFORM_MENUS: NavMenu[] = [
   {
     key: "services",
-    label: "Services & Meds",
+    label: "Services",
+    href: "/services",
     items: [
-      { href: "/refill", label: "Request Refill", desc: "Fast Rx refill & status updates", icon: Pill, badge: "Fastest" },
-      { href: "/medicines", label: "OTC Medicines", desc: "Browse non-prescription products", icon: ShoppingBag },
-      { href: "/medicines?photo=1", label: "Photo medicine search", desc: "AI reads your pack, we match live stock", icon: Camera, badge: "New" },
-      { href: "/order", label: "Order OTC Direct", desc: "Quick cart for healthcare items", icon: ShoppingBag },
-      { href: "/vaccinations", label: "Vaccinations", desc: "Book flu, travel & adult vaccines", icon: Syringe, badge: "Clinic" },
-      { href: "/services", label: "Pharmacy Services", desc: "Vaccinations & wellness consults", icon: Stethoscope },
-      { href: "/delivery", label: "Rx Home Delivery", desc: "Same-day delivery to your doorstep", icon: Truck },
+      {
+        href: "/prescription",
+        label: "Upload prescription",
+        desc: "Send a clear photo to check pharmacy stock",
+        icon: Camera,
+      },
+      {
+        href: "/refill",
+        label: "Request a refill",
+        desc: "Check availability for your next refill",
+        icon: RotateCw,
+      },
+      {
+        href: "/services",
+        label: "Pharmacy services",
+        desc: "Consultations, vitals & clinic support",
+        icon: Stethoscope,
+      },
+      {
+        href: "/vaccinations",
+        label: "Vaccinations",
+        desc: "Book flu, travel & adult vaccines",
+        icon: Syringe,
+      },
+      {
+        href: "/screenings",
+        label: "Screenings & vitals",
+        desc: "Blood pressure, glucose & BMI checks",
+        icon: Activity,
+      },
+      {
+        href: "/how-do-you-feel",
+        label: "Symptom check-in",
+        desc: "Guided self-care vs clinic triage",
+        icon: HeartPulse,
+      },
     ],
   },
   {
     key: "health",
-    label: "Health & AI",
+    label: "Health Guides",
+    href: "/health",
     items: [
-      { href: "/how-do-you-feel", label: "How Do You Feel?", desc: "AI-powered symptom checker", icon: Sparkles, badge: "AI Tool" },
-      { href: "/health/self-care-guide", label: "Self-Care vs Doctor Guide", desc: "When to self-treat vs see a clinician", icon: ShieldCheck, badge: "Triage" },
-      { href: "/health", label: "Health Library", desc: "Medication guides & wellness tips", icon: HeartPulse },
-      { href: "/health/counselling", label: "Patient Counselling", desc: "12-pillar digital medication guides", icon: BookOpen },
-      { href: "/screenings", label: "Health Screenings & Vitals", desc: "BP, glucose, BMI & clinical referrals", icon: Activity, badge: "Screening" },
-      { href: "/preventive", label: "Preventive health", desc: "Counselling, campaigns & education", icon: HeartPulse },
-      { href: "/caregiver", label: "Caregiver Portal", desc: "Manage meds for family members", icon: Users },
-    ],
-  },
-  {
-    key: "company",
-    label: "About & Support",
-    items: [
-      { href: "/about", label: "About this pharmacy", desc: "Story, team, and neighbourhood care", icon: Info },
-      { href: "/contact", label: "Contact", desc: "Reach out to the pharmacy dispensary", icon: Mail },
-      { href: "/faq", label: "FAQ & Help Center", desc: "Answers to common Rx questions", icon: HelpCircle },
-      { href: "/careers", label: "Careers", desc: "Join this pharmacy’s team", icon: Briefcase },
+      {
+        href: "/health",
+        label: "Health library",
+        desc: "Practical guides reviewed by pharmacists",
+        icon: HeartPulse,
+      },
+      {
+        href: "/health/self-care-guide",
+        label: "Self-care vs doctor",
+        desc: "When to treat at home or visit a clinic",
+        icon: ShieldCheck,
+      },
+      {
+        href: "/health/counselling",
+        label: "Medication counselling",
+        desc: "How to take common medicines safely",
+        icon: BookOpen,
+      },
+      {
+        href: "/delivery",
+        label: "Delivery coverage",
+        desc: "Pickup and doorstep courier options",
+        icon: Truck,
+      },
+      {
+        href: "/faq",
+        label: "FAQ & help",
+        desc: "Answers on stock, orders & M-Pesa",
+        icon: HelpCircle,
+      },
     ],
   },
 ];
 
-const PLATFORM_CATEGORIES: NavCategory[] = [
+const STOREFRONT_MENUS: NavMenu[] = [
   {
-    key: "patients",
-    label: "For patients",
+    key: "services",
+    label: "Services",
+    href: "/services",
     items: [
-      { href: "/medicines", label: "Find medicine", desc: "Compare medicine availability and prices", icon: Pill },
-      { href: "/prescription", label: "Upload prescription", desc: "Find pharmacy options for your medicines", icon: Camera },
-      { href: "/services", label: "Find a service", desc: "Explore care and booking options", icon: Stethoscope },
-      { href: "/pharmacies", label: "Pharmacy directory", desc: "Find local verified pharmacies near you", icon: Building2 },
-      { href: "/refill", label: "Refill medicine", desc: "Find availability for your next refill", icon: RotateCw },
-      { href: "/register", label: "Patient account", desc: "One login across every Afyvia pharmacy", icon: User },
-      { href: "/health", label: "Health library", desc: "Guides written for people, not pamphlets", icon: HeartPulse },
-      { href: "/health/self-care-guide", label: "Self-care vs doctor", desc: "When to treat at home vs seek care", icon: ShieldCheck },
-      { href: "/health/counselling", label: "Medication counselling", desc: "12-pillar guides for common medicines", icon: BookOpen },
+      {
+        href: "/refill",
+        label: "Request a refill",
+        desc: "Fast prescription refill & status updates",
+        icon: RotateCw,
+      },
+      {
+        href: "/order",
+        label: "Order OTC direct",
+        desc: "Quick cart for everyday essentials",
+        icon: ShoppingBag,
+      },
+      {
+        href: "/medicines?photo=1",
+        label: "Photo medicine search",
+        desc: "Match a pack photo against live stock",
+        icon: Camera,
+      },
+      {
+        href: "/vaccinations",
+        label: "Vaccinations",
+        desc: "Book flu, travel & adult vaccines",
+        icon: Syringe,
+      },
+      {
+        href: "/services",
+        label: "Clinic services",
+        desc: "Screenings & pharmacist consultations",
+        icon: Stethoscope,
+      },
+      {
+        href: "/delivery",
+        label: "Home delivery",
+        desc: "Same-day local courier options",
+        icon: Truck,
+      },
     ],
   },
   {
-    key: "pharmacies",
-    label: "For pharmacies",
+    key: "health",
+    label: "Health Guides",
+    href: "/health",
     items: [
-      { href: "/for-pharmacies", label: "Why Afyvia", desc: "Be found. Keep refill patients.", icon: Building2 },
-      { href: "/for-pharmacies/walkthrough", label: "Platform walkthrough", desc: "Interactive demo of pharmacist features", icon: Sparkles },
-      { href: "/onboard", label: "List your pharmacy", desc: "KES 100 verification, then launch free", icon: BadgeCheck, badge: "Join" },
-      { href: "/login?next=/admin", label: "Staff sign in", desc: "CRM, refills, and the pharmacy workspace", icon: LayoutDashboard },
+      {
+        href: "/how-do-you-feel",
+        label: "Symptom check-in",
+        desc: "Guided self-care vs clinic triage",
+        icon: HeartPulse,
+      },
+      {
+        href: "/health/self-care-guide",
+        label: "Self-care vs doctor",
+        desc: "When to treat at home or visit a clinic",
+        icon: ShieldCheck,
+      },
+      {
+        href: "/health",
+        label: "Health library",
+        desc: "Medication guides & wellness tips",
+        icon: BookOpen,
+      },
+      {
+        href: "/health/counselling",
+        label: "Medication counselling",
+        desc: "Safe-use guides for common medicines",
+        icon: BookOpen,
+      },
+      {
+        href: "/screenings",
+        label: "Screenings & vitals",
+        desc: "BP, glucose & BMI checks",
+        icon: Activity,
+      },
+      {
+        href: "/preventive",
+        label: "Preventive care",
+        desc: "Ongoing wellness & education",
+        icon: HeartPulse,
+      },
     ],
   },
-  {
-    key: "company",
-    label: "Company",
-    items: [
-      { href: "/about", label: "About Us", desc: "Why we exist — life and caring first", icon: Info },
-      { href: "/careers", label: "Careers", desc: "Join our healthcare & engineering team", icon: Briefcase, badge: "Hiring" },
-      { href: "/contact", label: "Contact Us", desc: "Get in touch with the Afyvia support team", icon: Mail },
-      { href: "/delivery", label: "Delivery network", desc: "Fast prescription courier network", icon: Truck },
-      { href: "/faq", label: "FAQ", desc: "Common patient and pharmacy questions", icon: HelpCircle },
-      { href: "/privacy", label: "Privacy", desc: "Kenya Data Protection Act 2019", icon: ShieldCheck },
-      { href: "/terms", label: "Terms", desc: "How the network and storefronts work", icon: HelpCircle },
-    ],
-  },
+];
+
+const PLATFORM_MOBILE_FIND_CARE: NavSubItem[] = [
+  { href: "/medicines", label: "Medicines", desc: "Search live stock & KES prices", icon: Pill },
+  { href: "/pharmacies?focus=search", label: "Find a pharmacy", desc: "Browse PPB-verified pharmacies", icon: Building2 },
+  { href: "/prescription", label: "Upload prescription", desc: "Send a photo to check availability", icon: Camera },
+  { href: "/refill", label: "Request a refill", desc: "Start your next medication refill", icon: RotateCw },
+  { href: "/services", label: "Services & vaccines", desc: "Screenings, immunisations & consults", icon: Stethoscope },
+  { href: "/health", label: "Health Guides", desc: "Pharmacist-reviewed advice", icon: HeartPulse },
+];
+
+const PLATFORM_MOBILE_PARTNERS: NavSubItem[] = [
+  { href: "/for-pharmacies", label: "For pharmacies", desc: "Launch your verified storefront", icon: Building2 },
+  { href: "/onboard", label: "Apply to join", desc: "KES 100 verification, free launch plan", icon: ShieldCheck },
+  { href: "/login?next=/admin", label: "Staff sign in", desc: "Refills, stock & pharmacy workspace", icon: LayoutDashboard },
+];
+
+const PLATFORM_MOBILE_SUPPORT: NavSubItem[] = [
+  { href: "/about", label: "About Afyvia", desc: "Our mission & network standards", icon: Info },
+  { href: "/delivery", label: "Delivery coverage", desc: "Pickup & courier options", icon: Truck },
+  { href: "/contact", label: "Contact support", desc: "Reach the Afyvia team", icon: Mail },
+  { href: "/faq", label: "FAQ", desc: "Common questions & help", icon: HelpCircle },
+  { href: "/careers", label: "Careers", desc: "Open roles at Afyvia", icon: Briefcase },
+];
+
+const STOREFRONT_MOBILE_SUPPORT: NavSubItem[] = [
+  { href: "/about", label: "About this pharmacy", desc: "Story, team & neighbourhood care", icon: Info },
+  { href: "/contact", label: "Contact dispensary", desc: "Call, message or visit", icon: Mail },
+  { href: "/faq", label: "FAQ & help", desc: "Answers to common Rx questions", icon: HelpCircle },
+  { href: "/careers", label: "Careers", desc: "Join this pharmacy’s team", icon: Briefcase },
 ];
 
 const CTA_ICON = {
@@ -155,7 +275,7 @@ export default function Navbar({
   const fromPath = pathname.match(/^\/p\/([^/]+)/);
   const slug = pharmacySlug || fromPath?.[1] || brand.slug || null;
   const isPlatform = surface === "platform";
-  const categories = isPlatform ? PLATFORM_CATEGORIES : STOREFRONT_CATEGORIES;
+  const menus = isPlatform ? PLATFORM_MENUS : STOREFRONT_MENUS;
 
   const withBase = (href: string) => {
     if (isPlatform || !slug) return href;
@@ -174,7 +294,7 @@ export default function Navbar({
   const PortalIcon = CTA_ICON[portalCta.kind];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 15);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -227,311 +347,294 @@ export default function Navbar({
   };
 
   const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => setActiveDropdown(null), 180);
+    timeoutRef.current = setTimeout(() => setActiveDropdown(null), 160);
   };
 
   const isActive = (href: string) => {
-    const target = withBase(href).split("?")[0] || "/";
+    const clean = href.split("?")[0] || "/";
+    const target = withBase(clean);
     if (target === "/") return pathname === "/";
     return pathname === target || pathname.startsWith(`${target}/`);
   };
 
-  const isCategoryActive = (cat: NavCategory) => cat.items.some((item) => isActive(item.href));
+  const isMenuActive = (menu: NavMenu) =>
+    (menu.href ? isActive(menu.href) : false) || menu.items.some((item) => isActive(item.href));
 
-  const shortAddress = brand.addressShort;
-  const isLandingPage = isPlatform && pathname === "/";
-  const onDarkHero = isLandingPage && !isPlatform;
   const brandLabel = isPlatform ? "Afyvia" : brand.name.replace(/ Pharmacy$/i, "") || "Afyvia";
   const brandMeta = isPlatform ? "Network" : slug || "Pharmacy";
-
-  const headerSurface = onDarkHero
-    ? menuOpen || scrolled
-      ? "border-white/12 bg-[#07120f]/92 shadow-[0_12px_40px_rgba(0,0,0,0.55)] backdrop-blur-2xl"
-      : "border-white/10 bg-white/[0.08] shadow-none backdrop-blur-md"
-    : "border-[var(--glass-edge)] bg-[var(--glass-fill)] shadow-[var(--glass-shadow)] backdrop-blur-xl";
+  const searchHref = isPlatform ? "/medicines" : withBase("/search");
+  const mobileSupportLinks = isPlatform ? PLATFORM_MOBILE_SUPPORT : STOREFRONT_MOBILE_SUPPORT;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 transition-all duration-300 ${menuOpen ? "z-[120]" : "z-50"}`}
+      className={`fixed inset-x-0 top-0 ${menuOpen ? "z-[120]" : "z-50"}`}
       data-menu-open={menuOpen ? "true" : "false"}
     >
+      {/* Calm top utility bar (desktop/tablet only, collapses on scroll) */}
       <div
-        className={`relative z-50 hidden text-xs transition-all duration-300 sm:block ${
-          onDarkHero
-            ? "bg-transparent text-teal-50/80"
-            : "border-b border-[var(--line-2)] bg-[color-mix(in_srgb,var(--background)_78%,var(--brand)_22%)] text-[var(--foreground)]"
-        } ${scrolled ? "max-h-0 overflow-hidden py-0 opacity-0" : "max-h-12 py-2 opacity-100"}`}
+        className={`hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] transition-[max-height,opacity,padding] duration-200 sm:block ${
+          scrolled ? "max-h-0 overflow-hidden border-b-0 py-0 opacity-0" : "max-h-10 py-1.5 opacity-100"
+        }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-4 text-[11px] font-medium tracking-wide sm:gap-6">
-            <a href={brand.phoneHref} className="flex shrink-0 items-center gap-1.5 whitespace-nowrap transition hover:text-[var(--brand-deep)]">
-              <Phone className="h-3 w-3 shrink-0 text-[var(--brand)]" aria-hidden="true" />
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 text-xs font-medium sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-5">
+            <a
+              href={brand.phoneHref}
+              className="clinical-num inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-[var(--brand-primary)]"
+            >
+              <Phone className="h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
               <span>{brand.phone}</span>
             </a>
             <a
               href={`mailto:${brand.email}`}
-              className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap transition hover:text-[var(--brand-deep)] md:flex"
+              className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-[var(--brand-primary)] md:inline-flex"
             >
-              <Mail className="h-3 w-3 shrink-0 text-[var(--brand)]" aria-hidden="true" />
+              <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
               <span>{brand.email}</span>
             </a>
-            <div className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap text-[var(--muted)] lg:flex">
-              <MapPin className="h-3 w-3 shrink-0 text-[var(--brand)]" aria-hidden="true" />
-              <span>{shortAddress}</span>
-            </div>
+            <span className="hidden min-w-0 items-center gap-1.5 truncate text-[var(--text-tertiary)] lg:inline-flex">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+              <span className="truncate">{brand.addressShort}</span>
+            </span>
           </div>
-          {sessionUser?.fullName ? (
-            <p className="hidden truncate text-[11px] text-[var(--muted)] xl:block">
-              Signed in as <span className="font-semibold text-[var(--foreground)]">{sessionUser.fullName}</span>
-            </p>
-          ) : null}
+          <div className="flex shrink-0 items-center gap-4">
+            {sessionUser?.fullName ? (
+              <span className="hidden truncate text-[var(--text-secondary)] xl:inline">
+                Signed in as{" "}
+                <span className="font-semibold text-[var(--text-primary)]">{sessionUser.fullName}</span>
+              </span>
+            ) : (
+              <a
+                href="tel:999"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[var(--text-secondary)] transition-colors hover:text-[var(--status-danger)]"
+              >
+                <span className="font-semibold text-[var(--text-primary)]">Emergency:</span>
+                <span className="clinical-num font-semibold">999 / 112</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
 
+      {/* Main navigation bar — solid opaque high-contrast clinical surface */}
       <div
-        className={`relative z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-gradient-to-b from-[var(--background)]/92 via-[var(--background)]/65 to-transparent py-1.5 sm:py-2"
-            : "py-2 sm:py-3"
+        data-care-header-surface
+        className={`border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-shadow duration-200 ${
+          scrolled ? "shadow-[var(--elev-2)]" : "shadow-none"
         }`}
       >
-        <div className="mx-auto max-w-7xl px-2.5 sm:px-6 lg:px-8">
-          <div
-            data-care-header-surface
-            className={`flex min-h-14 min-w-0 items-center gap-2 rounded-[20px] border px-2.5 py-2 transition-all duration-300 sm:gap-3 sm:rounded-2xl sm:px-5 sm:py-2.5 ${headerSurface}`}
+        <div className="mx-auto flex h-14 max-w-7xl min-w-0 items-center gap-2 px-3 sm:h-16 sm:gap-3 sm:px-6 lg:px-8">
+          {/* Brand mark */}
+          <Link
+            href={isPlatform ? "/" : `/p/${slug}`}
+            className="flex min-h-[44px] min-w-0 shrink items-center gap-2.5 rounded-xl pr-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)] sm:gap-3 lg:shrink-0"
+            aria-label={`${brandLabel} home`}
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] p-1.5 sm:h-11 sm:w-11">
+              <BrandMark size={32} />
+            </span>
+            <span className="flex min-w-0 flex-col leading-none">
+              <span
+                className="truncate text-[17px] font-semibold tracking-tight text-[var(--text-primary)] sm:text-xl"
+                style={{ fontFamily: "var(--font-display), serif" }}
+                title={brandLabel}
+              >
+                {brandLabel}
+              </span>
+              <span
+                className="mt-1 truncate text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--brand-primary)]"
+                title={brandMeta}
+              >
+                {brandMeta}
+              </span>
+            </span>
+          </Link>
+
+          {/* Desktop primary navigation — patient-first hierarchy */}
+          <nav
+            className="ml-4 hidden min-w-0 flex-1 items-center gap-1 lg:flex xl:ml-6"
+            aria-label="Main navigation"
           >
             <Link
-              href={isPlatform ? "/" : `/p/${slug}`}
-              className="group flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden sm:gap-3 lg:flex-none"
-              aria-label={`${brandLabel} home`}
+              href={withBase("/medicines")}
+              className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors ${
+                isActive("/medicines")
+                  ? "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
+                  : "text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--brand-primary)]"
+              }`}
             >
-              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[15px] bg-[var(--brand-soft)] p-1.5 transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12 sm:p-1.5">
-                <BrandMark size={39} />
-              </span>
-              <span className="flex min-w-0 flex-col leading-none">
-                <span
-                  className={`block max-w-[9.5rem] truncate text-[17px] font-bold tracking-tight sm:max-w-[13rem] sm:text-xl lg:max-w-none ${
-                    onDarkHero ? "text-white" : "text-[var(--foreground)]"
-                  }`}
-                  style={{ fontFamily: "var(--font-display), serif" }}
-                  title={brandLabel}
-                >
-                  {brandLabel}
-                </span>
-                <span
-                  className={`mt-1 block max-w-[9.5rem] truncate text-[10px] font-semibold uppercase tracking-[0.16em] sm:max-w-[13rem] sm:text-[11px] lg:max-w-none ${
-                    onDarkHero ? "text-teal-100/80" : "text-[var(--brand)]"
-                  }`}
-                  title={brandMeta}
-                >
-                  {brandMeta}
-                </span>
-              </span>
+              Medicines
             </Link>
 
-            <nav className="hidden shrink-0 items-center gap-1.5 lg:flex" aria-label="Main navigation">
-              {isPlatform ? (
-                <Link
-                  href="/pharmacies"
-                  className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-all ${
-                    isActive("/pharmacies")
-                      ? "bg-[var(--brand-soft)] text-[var(--brand-deep)]"
-                      : "text-[var(--foreground)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-deep)]"
-                  }`}
+            {isPlatform ? (
+              <Link
+                href="/pharmacies"
+                className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors ${
+                  isActive("/pharmacies")
+                    ? "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
+                    : "text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--brand-primary)]"
+                }`}
+              >
+                Pharmacies
+              </Link>
+            ) : null}
+
+            {menus.map((menu) => {
+              const menuActive = isMenuActive(menu);
+              const isOpen = activeDropdown === menu.key;
+
+              return (
+                <div
+                  key={menu.key}
+                  className="relative shrink-0"
+                  onMouseEnter={() => handleMouseEnter(menu.key)}
+                  onMouseLeave={handleMouseLeave}
                 >
-                  <MapPin className="h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
-                  <span>Find a pharmacy</span>
-                </Link>
-              ) : null}
-              {categories.map((cat, index) => {
-                const catActive = isCategoryActive(cat);
-                const isOpen = activeDropdown === cat.key;
-                const alignRight = index === categories.length - 1;
-
-                return (
-                  <div
-                    key={cat.key}
-                    className="relative shrink-0"
-                    onMouseEnter={() => handleMouseEnter(cat.key)}
-                    onMouseLeave={handleMouseLeave}
+                  <button
+                    type="button"
+                    onClick={() => setActiveDropdown(isOpen ? null : menu.key)}
+                    className={`inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors ${
+                      menuActive || isOpen
+                        ? "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
+                        : "text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--brand-primary)]"
+                    }`}
+                    aria-expanded={isOpen}
+                    aria-haspopup="menu"
+                    aria-controls={`desktop-nav-menu-${menu.key}`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => setActiveDropdown(isOpen ? null : cat.key)}
-                      className={`group flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-all ${
-                        catActive || isOpen
-                          ? onDarkHero
-                            ? "bg-white/15 text-white"
-                            : "bg-[var(--brand-soft)] text-[var(--brand-deep)]"
-                          : onDarkHero
-                            ? "text-teal-50/90 hover:bg-white/10 hover:text-white"
-                            : "text-[var(--foreground)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-deep)]"
-                      }`}
-                      aria-expanded={isOpen}
-                      aria-haspopup="menu"
-                      aria-controls={`desktop-nav-menu-${cat.key}`}
+                    <span>{menu.label}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {isOpen ? (
+                    <div
+                      id={`desktop-nav-menu-${menu.key}`}
+                      role="menu"
+                      className="absolute left-0 top-full z-50 w-80 pt-2"
+                      onMouseEnter={() => handleMouseEnter(menu.key)}
+                      onMouseLeave={handleMouseLeave}
                     >
-                      <span>{cat.label}</span>
-                      <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
-                    </button>
+                      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-2 shadow-[var(--elev-3)]">
+                        <div className="space-y-0.5">
+                          {menu.items.map((sub) => {
+                            const SubIcon = sub.icon;
+                            const subActive = isActive(sub.href);
 
-                    {isOpen ? (
-                      <div
-                        className={`absolute top-full z-50 w-80 animate-in fade-in slide-in-from-top-2 pt-2 duration-200 ${
-                          alignRight ? "right-0" : "left-0"
-                        }`}
-                        id={`desktop-nav-menu-${cat.key}`}
-                        role="menu"
-                        onMouseEnter={() => handleMouseEnter(cat.key)}
-                        onMouseLeave={handleMouseLeave}
-                      >
-                        <div
-                          className={`rounded-2xl p-3 shadow-2xl backdrop-blur-xl ${
-                            onDarkHero
-                              ? "border border-white/15 bg-black/92 text-white ring-1 ring-white/10"
-                              : "border border-[var(--line-2)] bg-[color-mix(in_srgb,var(--card-elev)_96%,transparent)] text-[var(--foreground)] ring-1 ring-black/10 dark:ring-white/10"
-                          }`}
-                        >
-                          <div className="space-y-1">
-                            {cat.items.map((sub) => {
-                              const SubIcon = sub.icon;
-                              const subActive = isActive(sub.href);
-
-                              return (
-                                <Link
-                                  key={sub.href}
-                                  href={withBase(sub.href)}
-                                  role="menuitem"
-                                  className={`flex items-start gap-3 rounded-xl p-2.5 transition-all ${
-                                    subActive
-                                      ? onDarkHero
-                                        ? "bg-white/15 text-white"
-                                        : "bg-[var(--brand-soft)] text-[var(--brand-deep)]"
-                                      : onDarkHero
-                                        ? "text-slate-300 hover:bg-white/10 hover:text-white"
-                                        : "text-[var(--foreground)] hover:bg-[var(--brand-soft)]"
-                                  }`}
-                                >
-                                  <div
-                                    className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
-                                      onDarkHero
-                                        ? "border border-emerald-500/30 bg-emerald-950/80 text-emerald-400"
-                                        : "bg-[var(--brand-soft)] text-[var(--brand)]"
-                                    }`}
-                                  >
-                                    <SubIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                                  </div>
-                                  <div className="min-w-0 flex-1">
-                                    <div className="flex items-center justify-between gap-2">
-                                      <span className={`text-xs font-bold ${onDarkHero ? "text-white" : "text-[var(--foreground)]"}`}>
-                                        {sub.label}
-                                      </span>
-                                      {sub.badge ? (
-                                        <span
-                                          className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] font-bold ${
-                                            onDarkHero
-                                              ? "border border-emerald-500/30 bg-emerald-950 text-emerald-300"
-                                              : "bg-[var(--brand-soft)] text-[var(--brand-deep)]"
-                                          }`}
-                                        >
-                                          {sub.badge}
-                                        </span>
-                                      ) : null}
-                                    </div>
-                                    <p className={`truncate text-[11px] ${onDarkHero ? "text-slate-400" : "text-[var(--muted)]"}`}>
-                                      {sub.desc}
-                                    </p>
-                                  </div>
-                                </Link>
-                              );
-                            })}
-                          </div>
+                            return (
+                              <Link
+                                key={sub.href}
+                                href={withBase(sub.href)}
+                                role="menuitem"
+                                onClick={() => setActiveDropdown(null)}
+                                className={`flex min-h-12 items-start gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+                                  subActive
+                                    ? "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
+                                    : "text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
+                                }`}
+                              >
+                                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                                  <SubIcon className="h-4 w-4" aria-hidden="true" />
+                                </span>
+                                <span className="min-w-0 flex-1">
+                                  <span className="block text-sm font-semibold leading-snug text-[var(--text-primary)]">
+                                    {sub.label}
+                                  </span>
+                                  <span className="mt-0.5 block text-xs leading-snug text-[var(--text-secondary)]">
+                                    {sub.desc}
+                                  </span>
+                                </span>
+                              </Link>
+                            );
+                          })}
                         </div>
                       </div>
-                    ) : null}
-                  </div>
-                );
-              })}
-            </nav>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
 
-            <div className="ml-auto flex shrink-0 items-center gap-2">
+            {isPlatform ? (
               <Link
-                href={isPlatform ? "/medicines" : withBase("/search")}
-                className={`${
-                  isLandingPage && !scrolled ? "hidden" : "hidden sm:flex"
-                } h-11 shrink-0 items-center justify-center gap-2 rounded-full border px-3 text-xs font-semibold transition ${
-                  onDarkHero
-                    ? "border-white/15 bg-white/10 text-white hover:bg-white/15"
-                    : "border-[var(--line-2)] bg-[var(--glass-fill)] text-[var(--brand-deep)] hover:bg-[var(--card-elev)]"
+                href="/for-pharmacies"
+                className={`ml-1 inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors ${
+                  isActive("/for-pharmacies")
+                    ? "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
+                    : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
                 }`}
-                aria-label={isPlatform ? "Find medicines" : "Search medications"}
               >
-                <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Search</span>
+                For pharmacies
               </Link>
-
+            ) : (
               <Link
-                href={portalCta.href}
-                className={`flex h-11 w-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-xs font-bold transition sm:w-auto sm:px-3 ${
-                  onDarkHero
-                    ? "text-white hover:bg-white/10"
-                    : portalCta.kind === "guest"
-                      ? "text-[var(--foreground)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-deep)]"
-                      : "bg-[var(--brand-soft)] text-[var(--brand-deep)] hover:brightness-95"
+                href={withBase("/about")}
+                className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors ${
+                  isActive("/about")
+                    ? "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
+                    : "text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--brand-primary)]"
                 }`}
-                title={portalCta.label}
-                aria-label={portalCta.label}
               >
-                <PortalIcon className="h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">{portalCta.shortLabel}</span>
+                About
               </Link>
+            )}
+          </nav>
 
-              <div className="hidden sm:block [&_.theme-toggle]:h-11 [&_.theme-toggle]:w-11 [&_.theme-toggle]:rounded-full">
-                <ThemeToggle />
-              </div>
+          {/* Right actions — non-wrapping, >=44px touch targets */}
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <Link
+              href={searchHref}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-subtle)] xl:w-auto xl:gap-2 xl:px-3.5"
+              aria-label={isPlatform ? "Search medicines" : "Search medications"}
+            >
+              <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="hidden text-sm font-semibold xl:inline">Search</span>
+            </Link>
 
-              {isPlatform ? (
-                <Link
-                  href="/onboard"
-                  className="hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--brand-deep)] px-3 py-2 text-xs font-bold text-[var(--background)] shadow-md shadow-teal-900/20 transition-all hover:scale-[1.02] sm:inline-flex sm:px-4 sm:py-2.5"
-                >
-                  <Building2 className="h-3.5 w-3.5 shrink-0 text-current opacity-80" aria-hidden="true" />
-                  <span>Join as a pharmacy</span>
-                </Link>
-              ) : (
-                <Link
-                  href={withBase("/refill")}
-                  className="hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--brand-deep)] px-3 py-2 text-xs font-bold text-[var(--background)] shadow-md shadow-teal-900/20 transition-all hover:scale-[1.02] sm:inline-flex sm:px-4 sm:py-2.5"
-                >
-                  <Pill className="h-3.5 w-3.5 shrink-0 text-current opacity-80" aria-hidden="true" />
-                  <span>Request Refill</span>
-                </Link>
-              )}
-
-              <button
-                type="button"
-                className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition lg:hidden ${
-                  onDarkHero
-                    ? "border-white/15 bg-white/10 text-white hover:bg-white/15"
-                    : "border-[var(--line-2)] bg-[var(--glass-fill)] text-[var(--brand-deep)] hover:bg-[var(--card-elev)]"
-                }`}
-                onClick={() => setMenuOpen((value) => !value)}
-                aria-label={menuOpen ? "Close menu" : "Open menu"}
-                aria-expanded={menuOpen}
-                aria-controls="mobile-site-navigation"
-              >
-                {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-              </button>
+            <div className="hidden sm:flex [&_.theme-toggle]:inline-flex [&_.theme-toggle]:h-11 [&_.theme-toggle]:w-11 [&_.theme-toggle]:items-center [&_.theme-toggle]:justify-center [&_.theme-toggle]:rounded-xl [&_.theme-toggle]:border [&_.theme-toggle]:border-[var(--border-subtle)] [&_.theme-toggle]:bg-[var(--bg-surface)] [&_.theme-toggle]:text-[var(--text-primary)] hover:[&_.theme-toggle]:bg-[var(--bg-surface-subtle)]">
+              <ThemeToggle />
             </div>
+
+            <Link
+              href={portalCta.href}
+              className={`hidden min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 text-sm font-semibold transition-colors sm:inline-flex ${
+                portalCta.kind === "guest"
+                  ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]"
+                  : "border border-[var(--border-subtle)] bg-[var(--brand-soft)] text-[var(--brand-primary)] hover:border-[var(--brand-primary)]"
+              }`}
+              title={portalCta.label}
+              aria-label={portalCta.label}
+            >
+              <PortalIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{portalCta.shortLabel}</span>
+            </Link>
+
+            <button
+              type="button"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-control,var(--border-strong))] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)] lg:hidden"
+              onClick={() => setMenuOpen((value) => !value)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-site-navigation"
+            >
+              {menuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
       </div>
 
+      {/* Mobile slide-down drawer — solid opaque high-contrast surface */}
       {menuOpen ? (
         <>
           <button
             type="button"
-            className="fixed inset-0 z-40 cursor-default bg-slate-950/50 backdrop-blur-[2px] lg:hidden"
+            className="fixed inset-0 top-14 z-40 cursor-default bg-[var(--bg-overlay,rgba(8,13,12,0.5))] sm:top-16 lg:hidden"
             onClick={() => setMenuOpen(false)}
             aria-label="Close navigation menu"
           />
@@ -539,26 +642,27 @@ export default function Navbar({
           <nav
             id="mobile-site-navigation"
             aria-label="Mobile navigation"
-            className="absolute left-2 right-2 top-[calc(100%+0.25rem)] z-50 max-h-[calc(100dvh-4.75rem)] overflow-y-auto overscroll-contain rounded-[24px] border border-[var(--line-2)] bg-[var(--card-elev)] p-3 pb-[calc(1rem+env(safe-area-inset-bottom))] text-[var(--foreground)] shadow-2xl backdrop-blur-xl sm:left-6 sm:right-6 sm:max-h-[calc(100dvh-8rem)] sm:p-5 lg:hidden dark:bg-[#10231a]"
+            className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-b border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 text-[var(--text-primary)] shadow-[var(--elev-3)] sm:max-h-[calc(100dvh-4rem)] sm:px-6 sm:pt-4 lg:hidden"
           >
-            <div className="mb-3 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:mb-4 sm:gap-2.5">
+            {/* Primary quick actions */}
+            <div className="mb-4 grid grid-cols-1 gap-2 min-[340px]:grid-cols-2">
               {isPlatform ? (
                 <>
                   <Link
-                    href="/pharmacies"
+                    href="/medicines"
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[var(--brand)] to-[var(--brand-deep)] px-3 py-3 text-xs font-bold text-[var(--background)] shadow-md"
+                    className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-3 py-2.5 text-sm font-semibold text-[var(--brand-on-primary)] transition-colors hover:bg-[var(--brand-primary-hover)]"
                   >
-                    <MapPin className="h-4 w-4 shrink-0 text-current opacity-80" aria-hidden="true" />
-                    <span>Find a pharmacy</span>
+                    <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Search stock</span>
                   </Link>
                   <Link
-                    href="/for-pharmacies"
+                    href="/prescription"
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[var(--line-2)] bg-[var(--brand-soft)] px-3 py-3 text-xs font-bold text-[var(--brand-deep)]"
+                    className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[var(--border-control,var(--border-strong))] bg-[var(--bg-surface)] px-3 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)]"
                   >
-                    <Building2 className="h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
-                    <span>For pharmacies</span>
+                    <Camera className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                    <span>Upload Rx</span>
                   </Link>
                 </>
               ) : (
@@ -566,129 +670,203 @@ export default function Navbar({
                   <Link
                     href={withBase("/refill")}
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[var(--brand)] to-[var(--brand-deep)] px-3 py-3 text-xs font-bold text-[var(--background)] shadow-md"
+                    className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-3 py-2.5 text-sm font-semibold text-[var(--brand-on-primary)]"
                   >
-                    <Pill className="h-4 w-4 shrink-0 text-current opacity-80" aria-hidden="true" />
-                    <span>Request Refill</span>
+                    <RotateCw className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Request refill</span>
                   </Link>
                   <Link
                     href={withBase("/order")}
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[var(--line-2)] bg-[var(--brand-soft)] px-3 py-3 text-xs font-bold text-[var(--brand-deep)]"
+                    className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[var(--border-control,var(--border-strong))] bg-[var(--bg-surface)] px-3 py-2.5 text-sm font-semibold text-[var(--text-primary)]"
                   >
-                    <ShoppingBag className="h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
+                    <ShoppingBag className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
                     <span>Order OTC</span>
                   </Link>
                 </>
               )}
             </div>
 
-            <div className="mb-4 flex items-center gap-2 sm:hidden">
-              <Link
-                href={isPlatform ? "/medicines" : withBase("/search")}
-                onClick={() => setMenuOpen(false)}
-                className="flex min-h-11 flex-1 items-center gap-2.5 rounded-2xl border border-[var(--line-2)] bg-[var(--brand-tint)] px-3.5 py-2 text-xs font-semibold text-[var(--foreground)]"
-              >
-                <Search className="h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
-                <span>{isPlatform ? "Search medicines" : "Search medications"}</span>
-              </Link>
-              <div className="flex shrink-0 items-center gap-1.5 rounded-2xl border border-[var(--line-2)] bg-[var(--brand-tint)] px-2.5 py-1 [&_.theme-toggle]:h-9 [&_.theme-toggle]:w-9 [&_.theme-toggle]:rounded-xl">
-                <span className="text-[11px] font-semibold text-[var(--muted)]">Theme</span>
+            {/* Theme switcher row on compact phones */}
+            <div className="mb-4 flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3.5 py-2 sm:hidden">
+              <span className="text-sm font-medium text-[var(--text-primary)]">Appearance</span>
+              <div className="[&_.theme-toggle]:inline-flex [&_.theme-toggle]:h-11 [&_.theme-toggle]:w-11 [&_.theme-toggle]:items-center [&_.theme-toggle]:justify-center [&_.theme-toggle]:rounded-xl [&_.theme-toggle]:border [&_.theme-toggle]:border-[var(--border-control,var(--border-strong))] [&_.theme-toggle]:bg-[var(--bg-surface)] [&_.theme-toggle]:text-[var(--text-primary)]">
                 <ThemeToggle compact />
               </div>
             </div>
 
-            <div className="space-y-4 sm:space-y-5">
-              {categories.map((cat) => (
-                <section key={cat.key} className="space-y-1">
-                  <h2 className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--brand)] sm:px-3 sm:text-[11px]">
-                    {cat.label}
-                  </h2>
-                  <div className="space-y-1">
-                    {cat.items.map((sub) => {
-                      const SubIcon = sub.icon;
-                      const active = isActive(sub.href);
+            <div className="space-y-5">
+              {/* Find care */}
+              <section className="space-y-1">
+                <h2 className="px-2 pb-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-tertiary)]">
+                  Find care
+                </h2>
+                <div className="space-y-0.5">
+                  {(isPlatform
+                    ? PLATFORM_MOBILE_FIND_CARE
+                    : [
+                        { href: "/medicines", label: "Medicines", desc: "Browse pharmacy stock", icon: Pill },
+                        ...STOREFRONT_MENUS[0].items,
+                        ...STOREFRONT_MENUS[1].items.slice(0, 3),
+                      ]
+                  ).map((sub) => {
+                    const SubIcon = sub.icon;
+                    const active = isActive(sub.href);
+                    return (
+                      <Link
+                        key={sub.href}
+                        href={withBase(sub.href)}
+                        onClick={() => setMenuOpen(false)}
+                        className={`flex min-h-12 min-w-0 items-center gap-3 rounded-xl px-2.5 py-2.5 transition-colors ${
+                          active
+                            ? "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
+                            : "text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
+                        }`}
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                          <SubIcon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-semibold">{sub.label}</span>
+                          <span className="block truncate text-xs text-[var(--text-secondary)]">
+                            {sub.desc}
+                          </span>
+                        </span>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-[var(--text-tertiary)]" aria-hidden="true" />
+                      </Link>
+                    );
+                  })}
+                </div>
+              </section>
 
+              {/* My account */}
+              <section className="space-y-1 border-t border-[var(--border-subtle)] pt-4">
+                <h2 className="px-2 pb-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-tertiary)]">
+                  My account
+                </h2>
+                <Link
+                  href={portalCta.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex min-h-12 items-center justify-between gap-3 rounded-xl px-2.5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)]"
+                >
+                  <span className="flex min-w-0 items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                      <PortalIcon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="truncate">{portalCta.label}</span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-[var(--text-tertiary)]" aria-hidden="true" />
+                </Link>
+                {portalCta.kind === "guest" ? (
+                  <Link
+                    href="/register"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex min-h-12 items-center justify-between gap-3 rounded-xl px-2.5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)]"
+                  >
+                    <span className="flex min-w-0 items-center gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                        <User className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <span>Create patient account</span>
+                    </span>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[var(--text-tertiary)]" aria-hidden="true" />
+                  </Link>
+                ) : null}
+              </section>
+
+              {/* For pharmacy owners (platform only) */}
+              {isPlatform ? (
+                <section className="space-y-1 border-t border-[var(--border-subtle)] pt-4">
+                  <h2 className="px-2 pb-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-tertiary)]">
+                    For pharmacy owners
+                  </h2>
+                  <div className="space-y-0.5">
+                    {PLATFORM_MOBILE_PARTNERS.map((sub) => {
+                      const SubIcon = sub.icon;
                       return (
                         <Link
                           key={sub.href}
-                          href={withBase(sub.href)}
+                          href={sub.href}
                           onClick={() => setMenuOpen(false)}
-                          className={`flex min-w-0 items-center gap-2.5 rounded-2xl px-2.5 py-2.5 text-sm font-semibold transition sm:gap-3 sm:px-3.5 sm:py-3 ${
-                            active
-                              ? "bg-[var(--brand-soft)] text-[var(--brand-deep)]"
-                              : "text-[var(--foreground)] hover:bg-[var(--brand-tint)]"
-                          }`}
+                          className="flex min-h-12 min-w-0 items-center gap-3 rounded-xl px-2.5 py-2.5 text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)]"
                         >
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]">
                             <SubIcon className="h-4 w-4" aria-hidden="true" />
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex min-w-0 items-center gap-2">
-                              <span className="min-w-0 flex-1 truncate">{sub.label}</span>
-                              {sub.badge ? (
-                                <span className="shrink-0 rounded-full bg-[var(--brand-tint)] px-2 py-0.5 text-[9px] font-bold text-[var(--brand-deep)]">
-                                  {sub.badge}
-                                </span>
-                              ) : null}
-                            </div>
-                            <p className="mt-0.5 line-clamp-1 text-[11px] font-normal leading-4 text-[var(--muted)]">{sub.desc}</p>
-                          </div>
-                          <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted-2)]" aria-hidden="true" />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-sm font-semibold">{sub.label}</span>
+                            <span className="block truncate text-xs text-[var(--text-secondary)]">
+                              {sub.desc}
+                            </span>
+                          </span>
+                          <ChevronRight className="h-4 w-4 shrink-0 text-[var(--text-tertiary)]" aria-hidden="true" />
                         </Link>
                       );
                     })}
                   </div>
                 </section>
-              ))}
+              ) : null}
 
-              <section className="space-y-1 border-t border-[var(--line)] pt-3">
-                <h2 className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--brand)] sm:px-3 sm:text-[11px]">
-                  Account
+              {/* Support & legal */}
+              <section className="space-y-1 border-t border-[var(--border-subtle)] pt-4">
+                <h2 className="px-2 pb-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-tertiary)]">
+                  Support &amp; legal
                 </h2>
-                <Link
-                  href={portalCta.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between rounded-2xl px-2.5 py-2.5 text-sm font-semibold text-[var(--foreground)] transition hover:bg-[var(--brand-tint)] sm:px-3.5"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
-                      <PortalIcon className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                    <span className="truncate">{portalCta.label}</span>
-                  </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted-2)]" aria-hidden="true" />
-                </Link>
-
-                {portalCta.kind === "guest" ? (
+                <div className="grid grid-cols-1 gap-0.5 min-[360px]:grid-cols-2">
+                  {mobileSupportLinks.map((sub) => (
+                    <Link
+                      key={sub.href}
+                      href={withBase(sub.href)}
+                      onClick={() => setMenuOpen(false)}
+                      className="flex min-h-11 items-center rounded-xl px-2.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
+                    >
+                      {sub.label}
+                    </Link>
+                  ))}
                   <Link
-                    href="/register"
+                    href={withBase("/privacy")}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center justify-between rounded-2xl px-2.5 py-2.5 text-sm font-semibold text-[var(--foreground)] transition hover:bg-[var(--brand-tint)] sm:px-3.5"
+                    className="flex min-h-11 items-center rounded-xl px-2.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
                   >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
-                        <User className="h-4 w-4" aria-hidden="true" />
-                      </div>
-                      <span>Create account</span>
-                    </div>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted-2)]" aria-hidden="true" />
+                    Privacy
                   </Link>
-                ) : null}
+                  <Link
+                    href={withBase("/terms")}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex min-h-11 items-center rounded-xl px-2.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
+                  >
+                    Terms
+                  </Link>
+                </div>
               </section>
             </div>
 
-            <div className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--brand-tint)] p-3.5 text-center sm:mt-6 sm:p-4">
-              <p className="text-xs font-bold text-[var(--brand-deep)]">
-                {isPlatform ? "Need a pharmacy near you?" : "Need help with a prescription?"}
-              </p>
-              <a
-                href={brand.phoneHref}
-                className="mt-2.5 inline-flex items-center gap-2 rounded-full bg-[var(--brand)] px-5 py-2.5 text-xs font-bold text-[var(--background)] shadow-md"
-              >
-                <Phone className="h-3.5 w-3.5 text-current opacity-80" aria-hidden="true" />
-                <span className="truncate">Call {brand.phone}</span>
-              </a>
+            {/* Emergency & direct phone strip */}
+            <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3.5">
+              <div className="flex flex-col gap-2.5 min-[380px]:flex-row min-[380px]:items-center min-[380px]:justify-between">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-[var(--text-primary)]">
+                    Need help with a prescription?
+                  </p>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                    Emergency:{" "}
+                    <a href="tel:999" className="clinical-num font-semibold text-[var(--status-danger)] underline underline-offset-2">
+                      999
+                    </a>{" "}
+                    or{" "}
+                    <a href="tel:112" className="clinical-num font-semibold text-[var(--status-danger)] underline underline-offset-2">
+                      112
+                    </a>
+                  </p>
+                </div>
+                <a
+                  href={brand.phoneHref}
+                  className="clinical-num inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)]"
+                >
+                  <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Call</span>
+                </a>
+              </div>
             </div>
           </nav>
         </>

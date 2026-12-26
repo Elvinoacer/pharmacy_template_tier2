@@ -8,27 +8,13 @@ import {
   type DeviceGuideType,
 } from "@/app/lib/medication-counselling";
 import {
-  Wind,
-  Eye,
-  Ear,
-  Layers,
-  Shield,
-  Activity,
-  HeartPulse,
-  Cloud,
   AlertTriangle,
-  Calendar,
-  Sparkles,
   CheckCircle2,
   AlertOctagon,
-  HelpCircle,
   ChevronRight,
   ChevronLeft,
-  Info,
-  Beaker,
-  Smile,
-  Coffee,
   Check,
+  Lightbulb,
 } from "lucide-react";
 
 export default function DeviceDosageViewer({
@@ -53,7 +39,6 @@ export default function DeviceDosageViewer({
     return MEDICAL_DEVICE_GUIDES[activeDeviceId] || MEDICAL_DEVICE_GUIDES.spacer;
   }, [guideCategory, activeFormId, activeDeviceId]);
 
-  // Reset active step when changing guide
   const handleSelectGuide = (id: string) => {
     if (guideCategory === "dosage_forms") {
       setActiveFormId(id as DosageFormGuideType);
@@ -72,68 +57,68 @@ export default function DeviceDosageViewer({
   };
 
   return (
-    <div className="min-w-0 overflow-hidden rounded-3xl border border-[var(--health-ui-border)] bg-white shadow-sm">
-      {/* Category Tabs */}
-      <div className="bg-[#0c1a14] p-4 sm:p-6 text-white">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]">
+      <div className="bg-[#0c2620] p-5 text-[#f1f6f4] sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="rounded-full bg-emerald-400/20 px-3 py-0.5 text-sm font-bold uppercase tracking-wider text-emerald-200 border border-emerald-400/30">
-              Interactive Technique Masterclass
+            <span className="inline-flex rounded-full border border-[#254f45] bg-[#12322d] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#5eead4]">
+              Technique Guides
             </span>
             <h3
-              className="mt-2 text-xl font-bold sm:text-2xl text-white"
+              className="mt-2 text-xl font-bold text-[#f1f6f4] sm:text-2xl"
               style={{ fontFamily: "var(--font-display), serif" }}
             >
-              Dosage Forms &amp; Medical Devices Mastery
+              Dosage Forms &amp; Medical Devices
             </h3>
-            <p className="mt-0.5 text-sm text-emerald-100/80">
-              Up to 70% of medication errors happen due to technique mistakes. Master proper administration:
+            <p className="mt-1 max-w-[60ch] text-sm text-[#c4d9d1]">
+              Up to 70% of medication errors happen due to technique mistakes. Follow step-by-step guidance:
             </p>
           </div>
 
-          <div className="grid w-full grid-cols-1 gap-1 rounded-2xl bg-white/10 p-1 backdrop-blur-md sm:w-auto sm:grid-cols-2">
+          <div className="grid w-full grid-cols-1 gap-1.5 rounded-xl border border-[#254f45] bg-[#12322d] p-1 sm:w-auto sm:grid-cols-2">
             <button
               type="button"
+              aria-pressed={guideCategory === "dosage_forms"}
               onClick={() => {
                 setGuideCategory("dosage_forms");
                 setActiveStepIndex(0);
                 setCompletedSteps({});
               }}
-              className={`rounded-xl px-4 py-2 text-sm font-bold transition ${
+              className={`min-h-11 rounded-lg px-4 text-xs font-semibold transition ${
                 guideCategory === "dosage_forms"
-                  ? "bg-teal-700 text-white shadow-xs"
-                  : "text-emerald-100 hover:text-white"
+                  ? "bg-[#34d3bf] text-[#061a16]"
+                  : "text-[#f1f6f4] hover:bg-[#1b463f]"
               }`}
             >
-              💊 11 Dosage Forms
+              11 Dosage Forms
             </button>
             <button
               type="button"
+              aria-pressed={guideCategory === "devices"}
               onClick={() => {
                 setGuideCategory("devices");
                 setActiveStepIndex(0);
                 setCompletedSteps({});
               }}
-              className={`rounded-xl px-4 py-2 text-sm font-bold transition ${
+              className={`min-h-11 rounded-lg px-4 text-xs font-semibold transition ${
                 guideCategory === "devices"
-                  ? "bg-teal-700 text-white shadow-xs"
-                  : "text-emerald-100 hover:text-white"
+                  ? "bg-[#34d3bf] text-[#061a16]"
+                  : "text-[#f1f6f4] hover:bg-[#1b463f]"
               }`}
             >
-              🩺 7 Medical Devices
+              7 Medical Devices
             </button>
           </div>
         </div>
       </div>
 
       <div className="grid gap-0 lg:grid-cols-12">
-        {/* Left Side Selection List */}
-        <div className="border-b lg:border-b-0 lg:border-r border-[var(--health-ui-border)] bg-[#f8faf9] p-4 sm:p-5 lg:col-span-4">
-          <p className="text-sm font-bold uppercase tracking-wider text-[var(--health-editorial-body)] px-2 mb-3">
-            {guideCategory === "dosage_forms" ? "Select Dosage Formulation:" : "Select Medical Device:"}
+        <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 sm:p-5 lg:col-span-4 lg:border-b-0 lg:border-r">
+          <p className="mb-3 px-1 text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+            {guideCategory === "dosage_forms" ? "Select Dosage Formulation" : "Select Medical Device"}
           </p>
 
-          <div className="space-y-2 max-h-[520px] overflow-y-auto pr-1">
+          <div className="max-h-[520px] space-y-2 overflow-y-auto pr-1">
             {guideCategory === "dosage_forms"
               ? Object.entries(SPECIAL_DOSAGE_FORM_GUIDES).map(([id, guide]) => {
                   const isSelected = activeFormId === id;
@@ -141,23 +126,23 @@ export default function DeviceDosageViewer({
                     <button
                       key={id}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => handleSelectGuide(id)}
-                      className={`w-full text-left rounded-2xl p-3 transition flex items-center justify-between border ${
+                      className={`flex min-h-14 w-full items-center justify-between rounded-xl border p-3 text-left transition ${
                         isSelected
-                          ? "border-teal-700 bg-teal-50/90 shadow-xs font-bold text-teal-950"
-                          : "border-transparent bg-white hover:border-[var(--health-ui-border)] text-[#2c3e35]"
+                          ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--text-primary)]"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
                       }`}
                     >
                       <div className="min-w-0 pr-2">
-                        <p className="text-sm font-bold truncate">{guide.title}</p>
-                        <p className="text-sm text-[var(--health-editorial-body)] truncate mt-0.5">
+                        <p className="truncate text-sm font-semibold">{guide.title}</p>
+                        <p className="mt-0.5 truncate text-xs text-[var(--text-secondary)]">
                           {guide.steps.length} verified clinical steps
                         </p>
                       </div>
                       <ChevronRight
-                        className={`h-4 w-4 shrink-0 transition ${
-                          isSelected ? "text-teal-800 translate-x-0.5" : "text-[var(--muted)]"
-                        }`}
+                        className={`h-4 w-4 shrink-0 ${isSelected ? "text-[var(--brand-primary)]" : "text-[var(--text-tertiary)]"}`}
+                        aria-hidden="true"
                       />
                     </button>
                   );
@@ -168,23 +153,23 @@ export default function DeviceDosageViewer({
                     <button
                       key={id}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => handleSelectGuide(id)}
-                      className={`w-full text-left rounded-2xl p-3 transition flex items-center justify-between border ${
+                      className={`flex min-h-14 w-full items-center justify-between rounded-xl border p-3 text-left transition ${
                         isSelected
-                          ? "border-teal-700 bg-teal-50/90 shadow-xs font-bold text-teal-950"
-                          : "border-transparent bg-white hover:border-[var(--health-ui-border)] text-[#2c3e35]"
+                          ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--text-primary)]"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
                       }`}
                     >
                       <div className="min-w-0 pr-2">
-                        <p className="text-sm font-bold truncate">{guide.title}</p>
-                        <p className="text-sm text-[var(--health-editorial-body)] truncate mt-0.5">
+                        <p className="truncate text-sm font-semibold">{guide.title}</p>
+                        <p className="mt-0.5 truncate text-xs text-[var(--text-secondary)]">
                           {guide.steps.length} verified clinical steps
                         </p>
                       </div>
                       <ChevronRight
-                        className={`h-4 w-4 shrink-0 transition ${
-                          isSelected ? "text-teal-800 translate-x-0.5" : "text-[var(--muted)]"
-                        }`}
+                        className={`h-4 w-4 shrink-0 ${isSelected ? "text-[var(--brand-primary)]" : "text-[var(--text-tertiary)]"}`}
+                        aria-hidden="true"
                       />
                     </button>
                   );
@@ -192,34 +177,30 @@ export default function DeviceDosageViewer({
           </div>
         </div>
 
-        {/* Right Side Step-by-Step Viewer */}
-        <div className="p-6 sm:p-8 lg:col-span-8 space-y-6">
-          {/* Active Guide Title */}
-          <div className="border-b border-[var(--health-ui-border)] pb-4">
+        <div className="space-y-6 p-5 sm:p-8 lg:col-span-8">
+          <div className="border-b border-[var(--border-subtle)] pb-4">
             <h4
-              className="text-xl font-bold text-[#0c1a14]"
+              className="text-xl font-bold text-[var(--text-primary)]"
               style={{ fontFamily: "var(--font-display), serif" }}
             >
               {activeGuide.title}
             </h4>
-            <p className="mt-1 text-sm text-[var(--health-editorial-body)] leading-relaxed">
+            <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-[var(--text-secondary)]">
               {activeGuide.shortDescription}
             </p>
           </div>
 
-          {/* Interactive Step Carousel Tracker */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-bold text-[#0c1a14]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="clinical-num text-sm font-semibold text-[var(--text-primary)]">
                 Step {activeStepIndex + 1} of {totalSteps}
               </span>
-              <span className="text-sm text-[var(--health-editorial-body)]">
-                {Object.values(completedSteps).filter(Boolean).length}/{totalSteps} steps completed
+              <span className="clinical-num text-xs text-[var(--text-secondary)]">
+                {Object.values(completedSteps).filter(Boolean).length}/{totalSteps} completed
               </span>
             </div>
 
-            {/* Step Progress Circles */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5" role="group" aria-label="Jump to step">
               {activeGuide.steps.map((st, idx) => {
                 const isActive = idx === activeStepIndex;
                 const isDone = Boolean(completedSteps[idx]);
@@ -228,104 +209,102 @@ export default function DeviceDosageViewer({
                     key={idx}
                     type="button"
                     onClick={() => setActiveStepIndex(idx)}
-                    className={`flex-1 h-2.5 rounded-full transition-all duration-200 ${
+                    aria-label={`Go to step ${idx + 1}: ${st.title}`}
+                    className={`h-2.5 flex-1 rounded-full transition ${
                       isActive
-                        ? "bg-teal-700 ring-2 ring-teal-300"
+                        ? "bg-[var(--brand-primary)]"
                         : isDone
-                        ? "bg-emerald-500"
-                        : "bg-[#e3ebe6] hover:bg-[#cfe0d8]"
+                          ? "bg-[var(--status-success)]"
+                          : "bg-[var(--border-strong)]"
                     }`}
-                    title={`Go to Step ${idx + 1}: ${st.title}`}
                   />
                 );
               })}
             </div>
 
-            {/* Active Step Card */}
-            <div className="rounded-3xl border-2 border-teal-200 bg-gradient-to-br from-teal-50/50 via-white to-teal-50/20 p-6 sm:p-7 shadow-xs space-y-4">
+            <div className="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 sm:p-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-800 text-sm font-extrabold text-white shadow-xs">
+                  <span className="clinical-num flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-primary)] text-sm font-bold text-[var(--brand-on-primary)]">
                     {currentStep.stepNumber}
                   </span>
-                  <h5 className="font-extrabold text-base text-[#0c1a14]">{currentStep.title}</h5>
+                  <h5 className="text-base font-bold text-[var(--text-primary)]">{currentStep.title}</h5>
                 </div>
 
                 <button
                   type="button"
+                  aria-pressed={Boolean(completedSteps[activeStepIndex])}
                   onClick={() => toggleStepCompleted(activeStepIndex)}
-                  className={`flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold transition ${
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition ${
                     completedSteps[activeStepIndex]
-                      ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
-                      : "border border-[var(--health-ui-border)] bg-white text-[var(--health-editorial-body)] hover:bg-slate-50"
+                      ? "border-[var(--status-success)] bg-[var(--status-success-soft)] text-[var(--status-success)]"
+                      : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
                   }`}
                 >
-                  <Check className="h-3.5 w-3.5" />
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
                   {completedSteps[activeStepIndex] ? "Step Done" : "Mark Done"}
                 </button>
               </div>
 
-              <p className="text-sm sm:text-sm leading-relaxed text-[#2c3e35]">
+              <p className="max-w-[68ch] text-sm leading-relaxed text-[var(--text-primary)]">
                 {currentStep.instruction}
               </p>
 
               {currentStep.keyNote && (
-                <div className="rounded-2xl border border-teal-200 bg-white p-4 text-sm text-teal-950 font-medium flex items-start gap-2 shadow-2xs">
-                  <span className="text-base shrink-0">💡</span>
+                <div className="flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--text-primary)]">
+                  <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
                   <div>
-                    <strong>Pharmacist Clinical Key:</strong> {currentStep.keyNote}
+                    <strong>Pharmacist Key:</strong> {currentStep.keyNote}
                   </div>
                 </div>
               )}
 
-              {/* Prev / Next Buttons */}
-              <div className="flex flex-col gap-2 border-t border-teal-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4">
                 <button
                   type="button"
                   disabled={activeStepIndex === 0}
                   onClick={() => setActiveStepIndex((prev) => Math.max(0, prev - 1))}
-                  className="flex items-center gap-1 text-sm font-bold text-teal-900 disabled:opacity-30 disabled:pointer-events-none hover:underline"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--brand-soft)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)]"
                 >
-                  <ChevronLeft className="h-4 w-4" /> Previous Step
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" /> Previous
                 </button>
 
                 <button
                   type="button"
                   disabled={activeStepIndex === totalSteps - 1}
                   onClick={() => setActiveStepIndex((prev) => Math.min(totalSteps - 1, prev + 1))}
-                  className="flex items-center gap-1 rounded-full bg-teal-800 px-4 py-2 text-sm font-bold text-white shadow-xs hover:bg-teal-900 transition disabled:opacity-30 disabled:pointer-events-none"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)] disabled:cursor-not-allowed disabled:border disabled:border-[var(--border-control)] disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)]"
                 >
-                  Next Step <ChevronRight className="h-4 w-4" />
+                  Next Step <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Do and Donts Comparative Grid */}
           {"crucialDoList" in activeGuide && (
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4">
-                <h6 className="font-bold text-sm text-emerald-950 flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-700" /> Essential Do&apos;s
+              <div className="rounded-xl border border-[var(--status-success)] bg-[var(--status-success-soft)] p-4">
+                <h6 className="flex items-center gap-2 text-sm font-bold text-[var(--status-success)]">
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Essential Do&apos;s
                 </h6>
-                <ul className="mt-2 space-y-2 text-sm text-emerald-900">
-                  {(activeGuide as any).crucialDoList.map((d: string, i: number) => (
+                <ul className="mt-2 space-y-1.5 text-sm text-[var(--text-primary)]">
+                  {(activeGuide as { crucialDoList: string[] }).crucialDoList.map((d: string, i: number) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-700" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-success)]" />
                       <span>{d}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-rose-200 bg-rose-50/40 p-4">
-                <h6 className="font-bold text-sm text-rose-950 flex items-center gap-2">
-                  <AlertOctagon className="h-4 w-4 text-rose-700" /> Crucial Don&apos;ts
+              <div className="rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] p-4">
+                <h6 className="flex items-center gap-2 text-sm font-bold text-[var(--status-danger)]">
+                  <AlertOctagon className="h-4 w-4" aria-hidden="true" /> Crucial Don&apos;ts
                 </h6>
-                <ul className="mt-2 space-y-2 text-sm text-rose-900">
-                  {(activeGuide as any).crucialDontList.map((d: string, i: number) => (
+                <ul className="mt-2 space-y-1.5 text-sm text-[var(--text-primary)]">
+                  {(activeGuide as { crucialDontList: string[] }).crucialDontList.map((d: string, i: number) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-600" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-danger)]" />
                       <span>{d}</span>
                     </li>
                   ))}
@@ -335,14 +314,14 @@ export default function DeviceDosageViewer({
           )}
 
           {"safetyWarnings" in activeGuide && (
-            <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 text-sm">
-              <h6 className="font-bold text-amber-950 flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-amber-700" /> Device Safety Warnings &amp; Ranges:
+            <div className="rounded-xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] p-4 text-sm">
+              <h6 className="flex items-center gap-2 font-bold text-[var(--status-warning)]">
+                <AlertTriangle className="h-4 w-4" aria-hidden="true" /> Device Safety Warnings &amp; Ranges
               </h6>
-              <ul className="mt-2 space-y-1 text-amber-900">
-                {(activeGuide as any).safetyWarnings.map((w: string, i: number) => (
+              <ul className="mt-2 space-y-1.5 text-[var(--text-primary)]">
+                {(activeGuide as { safetyWarnings: string[] }).safetyWarnings.map((w: string, i: number) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-warning)]" />
                     <span>{w}</span>
                   </li>
                 ))}

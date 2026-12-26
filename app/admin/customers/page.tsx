@@ -62,12 +62,12 @@ export default async function AdminCustomersPage({
               name="q"
               defaultValue={sp.q || ""}
               placeholder="Search name, email, or phone…"
-              className="min-h-11 w-full rounded-xl border border-[var(--admin-border)] bg-[var(--admin-inset)] py-2.5 pl-10 pr-12 text-base admin-text placeholder:admin-soft transition focus:border-[var(--admin-accent)] focus:bg-[var(--admin-card)] focus:outline-none sm:text-sm"
+              className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] py-2.5 pl-10 pr-12 text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] transition focus-visible:border-[var(--brand-primary)] focus-visible:outline-none md:min-h-11 md:text-sm"
             />
             {sp.q && (
               <Link
                 href="/admin/customers"
-                className="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg admin-soft transition hover:bg-[var(--admin-inset-2)] hover:text-[var(--admin-text)]"
+                className="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg text-[var(--text-tertiary)] transition [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)] [@media(hover:hover)]:hover:text-[var(--text-primary)]"
                 aria-label="Clear search"
                 title="Clear search"
               >
@@ -77,22 +77,22 @@ export default async function AdminCustomersPage({
           </div>
           <button
             type="submit"
-            className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--admin-accent)] px-4 py-2 text-sm font-semibold text-[var(--admin-btn-fg)] transition hover:brightness-110 sm:w-auto"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-[var(--brand-on-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-primary-hover)] md:min-h-11 sm:w-auto"
           >
-            <Search className="h-3.5 w-3.5" /> Search
+            <Search className="h-4 w-4" /> Search
           </button>
           {sp.q && (
             <Link
               href="/admin/customers"
-              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--admin-inset-2)] px-3 py-2 text-sm font-semibold admin-muted transition hover:bg-[var(--admin-inset)] hover:text-[var(--admin-text)] sm:w-auto"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-semibold text-[var(--text-secondary)] transition [@media(hover:hover)]:hover:text-[var(--text-primary)] md:min-h-11 sm:w-auto"
             >
-              <X className="h-3.5 w-3.5" /> Clear
+              <X className="h-4 w-4" /> Clear
             </Link>
           )}
         </form>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--admin-border)] pt-3 text-sm admin-muted">
-          <span className="inline-flex items-center gap-1.5">
-            <Users className="h-3.5 w-3.5 admin-accent-text" />
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-sm text-[var(--text-secondary)]">
+          <span className="inline-flex items-center gap-1.5 tabular-nums">
+            <Users className="h-4 w-4 text-[var(--brand-primary)]" />
             {sp.q ? `${total} matching records` : `${total} total records`}
           </span>
           <span>Tap a customer to open their clinical and commerce workspace.</span>
@@ -119,16 +119,16 @@ export default async function AdminCustomersPage({
                 return (
                   <article
                     key={c.id}
-                    className="rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-inset)] p-4 transition-[border-color,box-shadow,background-color] duration-200 hover:border-[var(--admin-border-2)] hover:bg-[var(--admin-card)] hover:shadow-sm"
+                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)]"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--admin-accent)] to-[var(--admin-accent-2)] text-sm font-bold text-[var(--admin-btn-fg)]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-sm font-bold text-[var(--brand-on-primary)]">
                         {initials || "?"}
                       </span>
                       <div className="min-w-0 flex-1">
                         <Link
                           href={`/admin/customers/${c.id}`}
-                          className="flex min-h-11 items-center break-words text-sm font-semibold admin-text hover:admin-accent-text"
+                          className="flex min-h-11 items-center break-words text-sm font-semibold text-[var(--text-primary)]"
                         >
                           {c.fullName}
                         </Link>

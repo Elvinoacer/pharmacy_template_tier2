@@ -1,208 +1,188 @@
 .surface {
   min-height: 100dvh;
   min-width: 0;
-  background: var(--background);
-  color: var(--foreground);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
 }
 
 .surface :global(.caregiver-shell),
 .surface :global(.shell-grid) {
   min-width: 0;
-  background:
-    radial-gradient(ellipse at 0 0, var(--canvas-glow), transparent 60%),
-    radial-gradient(ellipse at 100% 80%, rgba(201, 162, 39, 0.065), transparent 55%),
-    var(--background) !important;
-  color: var(--foreground) !important;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
 }
 
 .surface :global(.caregiver-sidebar-surface),
-.surface :global(.sidebar-drawer) {
-  background: var(--card) !important;
-  border-color: var(--line) !important;
-  color: var(--foreground);
-}
-
+.surface :global(.sidebar-drawer),
 .surface :global(.shell-header) {
-  background: var(--glass-fill) !important;
-  border-color: var(--line) !important;
-  color: var(--foreground);
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
 }
 
 .surface :global(.card-premium),
 .surface :global(.card-stat) {
   min-width: 0;
-  background: var(--glass-fill);
-  border-color: var(--glass-edge);
-  box-shadow: var(--glass-shadow);
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--elev-1);
 }
 
-.surface :global([class~="bg-white"]),
-.surface :global([class~="bg-white/95"]),
-.surface :global([class~="bg-white/90"]),
-.surface :global([class~="bg-white/80"]),
-.surface :global([class~="bg-white/70"]) {
-  background-color: var(--card) !important;
+/* Legacy light-utility compatibility for dark mode inside caregiver routes. */
+:global(html[data-theme="dark"]) .surface :global([class~="bg-white"]),
+:global(html[data-theme="dark"]) .surface :global([class~="bg-white/95"]),
+:global(html[data-theme="dark"]) .surface :global([class~="bg-white/90"]),
+:global(html[data-theme="dark"]) .surface :global([class~="bg-white/80"]),
+:global(html[data-theme="dark"]) .surface :global([class~="bg-white/70"]) {
+  background-color: var(--bg-surface);
 }
 
-.surface :global([class~="bg-[#f4f7f4]"]) {
-  background-color: var(--background) !important;
+:global(html[data-theme="dark"]) .surface :global([class~="bg-[#f4f7f4]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="bg-[#fafbfa]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="bg-[#f8faf9]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="bg-[#f7faf8]"]) {
+  background-color: var(--bg-surface-subtle);
 }
 
-.surface :global([class~="bg-[#fafbfa]"]),
-.surface :global([class~="bg-[#f8faf9]"]),
-.surface :global([class~="bg-[#f7faf8]"]) {
-  background-color: var(--card-elev) !important;
+:global(html[data-theme="dark"]) .surface :global([class~="bg-[#f0faf6]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="bg-[#e6f4ef]"]) {
+  background-color: var(--brand-soft);
 }
 
-.surface :global([class~="bg-[#f0faf6]"]),
-.surface :global([class~="bg-[#e6f4ef]"]) {
-  background-color: var(--brand-soft) !important;
+:global(html[data-theme="dark"]) .surface :global([class~="border-[#e3ebe6]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="border-white/60"]) {
+  border-color: var(--border-subtle);
 }
 
-.surface :global([class~="border-[#e3ebe6]"]),
-.surface :global([class~="border-white/60"]) {
-  border-color: var(--line-2) !important;
+:global(html[data-theme="dark"]) .surface :global([class~="text-[#0c1a14]"]) {
+  color: var(--text-primary);
 }
 
-.surface :global([class~="text-[#0c1a14]"]) {
-  color: var(--foreground) !important;
+:global(html[data-theme="dark"]) .surface :global([class~="text-[#5a6b62]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="text-[#3d4f46]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="text-slate-500"]),
+:global(html[data-theme="dark"]) .surface :global([class~="text-slate-700"]) {
+  color: var(--text-secondary);
 }
 
-.surface :global([class~="text-[#5a6b62]"]) {
-  color: var(--muted) !important;
+:global(html[data-theme="dark"]) .surface :global([class~="text-[#8a9a92]"]) {
+  color: var(--text-tertiary);
 }
 
-.surface :global([class~="text-[#8a9a92]"]) {
-  color: var(--muted-2) !important;
+:global(html[data-theme="dark"]) .surface :global([class~="text-[#0d6e5a]"]),
+:global(html[data-theme="dark"]) .surface :global([class~="text-[#084c3f]"]) {
+  color: var(--brand-primary);
 }
 
-.surface :global([class~="text-[#0d6e5a]"]) {
-  color: var(--brand) !important;
-}
-
-.surface :global([class~="text-[#084c3f]"]) {
-  color: var(--brand-deep) !important;
-}
-
-.surface :global(input),
+.surface :global(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"])),
 .surface :global(select),
 .surface :global(textarea) {
   max-width: 100%;
-  background-color: var(--card);
-  border-color: var(--line-2);
-  color: var(--foreground);
+  background-color: var(--bg-surface);
+  border-color: var(--border-control);
+  color: var(--text-primary);
 }
 
 .surface :global(input::placeholder),
 .surface :global(textarea::placeholder) {
-  color: var(--muted-2);
+  color: var(--text-tertiary);
 }
 
 .surface :global(input[readonly]) {
-  background-color: var(--background);
-  color: var(--muted);
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-secondary);
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="bg-emerald-50"]),
 :global(html[data-theme="dark"]) .surface :global([class~="bg-emerald-100"]) {
-  background-color: rgba(16, 185, 129, 0.14) !important;
+  background-color: color-mix(in srgb, var(--status-success) 16%, var(--bg-surface));
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="bg-blue-50"]),
 :global(html[data-theme="dark"]) .surface :global([class~="bg-blue-100"]) {
-  background-color: rgba(59, 130, 246, 0.14) !important;
+  background-color: color-mix(in srgb, var(--status-info) 16%, var(--bg-surface));
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="bg-rose-50"]),
 :global(html[data-theme="dark"]) .surface :global([class~="bg-rose-100"]) {
-  background-color: rgba(244, 63, 94, 0.14) !important;
+  background-color: color-mix(in srgb, var(--status-danger) 16%, var(--bg-surface));
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="bg-amber-50"]),
 :global(html[data-theme="dark"]) .surface :global([class~="bg-amber-100"]),
 :global(html[data-theme="dark"]) .surface :global([class~="bg-orange-100"]) {
-  background-color: rgba(245, 158, 11, 0.14) !important;
+  background-color: color-mix(in srgb, var(--status-warning) 16%, var(--bg-surface));
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="bg-slate-100"]),
 :global(html[data-theme="dark"]) .surface :global([class~="bg-slate-200"]),
 :global(html[data-theme="dark"]) .surface :global([class~="bg-slate-300"]) {
-  background-color: rgba(148, 163, 184, 0.14) !important;
+  background-color: var(--bg-surface-subtle);
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="border-emerald-200"]) {
-  border-color: rgba(52, 211, 153, 0.34) !important;
+  border-color: color-mix(in srgb, var(--status-success) 34%, transparent);
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="border-blue-200"]) {
-  border-color: rgba(96, 165, 250, 0.34) !important;
+  border-color: color-mix(in srgb, var(--status-info) 34%, transparent);
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="border-rose-200"]),
 :global(html[data-theme="dark"]) .surface :global([class~="border-rose-100"]) {
-  border-color: rgba(251, 113, 133, 0.34) !important;
+  border-color: color-mix(in srgb, var(--status-danger) 34%, transparent);
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="text-emerald-700"]),
 :global(html[data-theme="dark"]) .surface :global([class~="text-emerald-800"]) {
-  color: #6ee7b7 !important;
+  color: var(--status-success);
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="text-blue-700"]),
 :global(html[data-theme="dark"]) .surface :global([class~="text-blue-800"]) {
-  color: #93c5fd !important;
+  color: var(--status-info);
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="text-rose-700"]),
 :global(html[data-theme="dark"]) .surface :global([class~="text-rose-800"]) {
-  color: #fda4af !important;
+  color: var(--status-danger);
 }
 
 :global(html[data-theme="dark"]) .surface :global([class~="text-amber-700"]),
 :global(html[data-theme="dark"]) .surface :global([class~="text-amber-800"]),
 :global(html[data-theme="dark"]) .surface :global([class~="text-orange-700"]) {
-  color: #fcd34d !important;
+  color: var(--status-warning);
 }
 
-:global(html[data-theme="dark"]) .surface :global([class~="text-slate-500"]),
-:global(html[data-theme="dark"]) .surface :global([class~="text-slate-700"]) {
-  color: var(--muted) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class*="from-white"][class*="to-emerald"]) {
-  background-image: linear-gradient(135deg, var(--card), rgba(16, 185, 129, 0.12)) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class*="from-white"][class*="to-rose"]) {
-  background-image: linear-gradient(135deg, var(--card), rgba(244, 63, 94, 0.12)) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class*="from-white"][class*="to-amber"]) {
-  background-image: linear-gradient(135deg, var(--card), rgba(245, 158, 11, 0.12)) !important;
-}
-
-:global(html[data-theme="dark"]) .surface :global([class*="from-white"][class*="to-[#f4f7f4]"]) {
-  background-image: linear-gradient(135deg, var(--card), var(--card-elev)) !important;
-}
-
+/* Remove translucent gradient washes on dark caregiver cards. */
+:global(html[data-theme="dark"]) .surface :global([class*="from-white"][class*="to-emerald"]),
+:global(html[data-theme="dark"]) .surface :global([class*="from-white"][class*="to-rose"]),
+:global(html[data-theme="dark"]) .surface :global([class*="from-white"][class*="to-amber"]),
+:global(html[data-theme="dark"]) .surface :global([class*="from-white"][class*="to-[#f4f7f4]"]),
 :global(html[data-theme="dark"]) .surface :global([class*="from-rose-500/10"]) {
-  background-image: linear-gradient(90deg, rgba(244, 63, 94, 0.12), var(--card), rgba(245, 158, 11, 0.08)) !important;
+  background-image: none;
+  background-color: var(--bg-surface);
 }
 
 .surface :global(.caregiver-scroll-table) {
+  max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   -webkit-overflow-scrolling: touch;
 }
 
-.surface :global(.caregiver-scroll-table table) {
-  min-width: 620px;
+/* Only enforce minimum table width on tablet/desktop; narrow phones use
+   stacked cards or natural horizontal scroll inside .afyvia-scroll-x. */
+@media (min-width: 768px) {
+  .surface :global(.caregiver-scroll-table table) {
+    min-width: 560px;
+  }
 }
 
 @media (max-width: 639px) {
   .surface :global(.page-container) {
     width: 100%;
-    padding: 1rem 0.875rem calc(2rem + env(safe-area-inset-bottom));
+    padding: 1rem 0.75rem calc(2rem + env(safe-area-inset-bottom));
   }
 
   .surface :global(.caregiver-page-heading) {
@@ -217,14 +197,14 @@
 
   .surface :global(.caregiver-page-heading h1) {
     max-width: 100%;
-    font-size: clamp(1.35rem, 7vw, 1.75rem);
-    line-height: 1.12;
+    font-size: clamp(1.375rem, 6.5vw, 1.75rem);
+    line-height: 1.15;
     overflow-wrap: anywhere;
   }
 
   .surface :global(.caregiver-page-heading p) {
-    font-size: 0.8125rem;
-    line-height: 1.45;
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 
   .surface :global(.caregiver-page-actions) {
@@ -238,13 +218,7 @@
 
   .surface :global(.card-premium),
   .surface :global(.card-stat) {
-    border-radius: 1rem;
-  }
-
-  .surface :global(.card-premium[class*="p-5"]),
-  .surface :global(.card-premium[class*="p-6"]),
-  .surface :global(.card-stat[class*="p-5"]) {
-    padding: 1rem !important;
+    border-radius: var(--radius-lg, 1rem);
   }
 
   .surface :global(.sidebar-drawer) {
@@ -253,44 +227,17 @@
   }
 
   .surface :global(.grid-cols-7) {
-    gap: 0.3rem;
+    gap: 0.25rem;
   }
 
   .surface :global(.grid-cols-7 > *) {
     min-width: 0;
-    padding-inline: 0.25rem;
-  }
-
-  .surface :global([class~="bg-white/90"][class~="flex"]) {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .surface :global([class~="bg-white/90"] a) {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .surface :global([class~="bg-[#f4f7f4]"][class~="flex"]) {
-    flex-wrap: wrap;
-  }
-
-  .surface :global(.caregiver-scroll-table) {
-    margin-inline: -0.25rem;
-    padding-inline: 0.25rem;
+    padding-inline: 0.2rem;
   }
 }
 
-@media (max-width: 379px) {
+@media (min-width: 375px) and (max-width: 639px) {
   .surface :global(.page-container) {
-    padding-inline: 0.75rem;
-  }
-
-  .surface :global(.grid-cols-3) {
-    gap: 0.4rem;
-  }
-
-  .surface :global(.grid-cols-3 > *) {
-    padding-inline: 0.4rem;
+    padding-inline: 1rem;
   }
 }

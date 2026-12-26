@@ -83,26 +83,26 @@ export default async function PlatformMedicationsPage({ searchParams }: Props) {
   ]);
 
   const actions = (
-    <div className="flex items-center gap-2.5">
+    <div className="flex flex-wrap items-center gap-2">
       <Link
         href="/platform/medications/review"
-        className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+        className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold transition ${
           metrics.needsReview > 0
-            ? "border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-200 hover:bg-amber-500/20"
-            : "border border-[var(--admin-border)] bg-[var(--admin-card)] text-[var(--admin-text)] hover:bg-[var(--admin-hover)]"
+            ? "border-[var(--status-warning)]/35 bg-[var(--status-warning-soft)] text-[var(--status-warning)]"
+            : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] [@media(hover:hover)]:hover:bg-[var(--bg-surface-subtle)]"
         }`}
       >
-        <GitMerge className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+        <GitMerge className="h-4 w-4" />
         <span>Review queue</span>
         {metrics.needsReview > 0 && (
-          <span className="rounded-full bg-amber-500 px-1.5 py-0.2 text-[10px] font-bold text-white">
+          <span className="rounded-full bg-[var(--status-warning)] px-2 py-0.5 text-xs font-bold tabular-nums text-white">
             {metrics.needsReview}
           </span>
         )}
       </Link>
       <Link
         href="/platform/medications/import"
-        className="inline-flex items-center gap-2 rounded-xl bg-[var(--admin-accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:brightness-105"
+        className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-[var(--brand-on-primary)] transition [@media(hover:hover)]:hover:bg-[var(--brand-primary-hover)]"
       >
         <FileUp className="h-4 w-4" />
         <span>Import CSV</span>

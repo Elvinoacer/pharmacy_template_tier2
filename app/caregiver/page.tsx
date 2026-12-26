@@ -310,22 +310,24 @@ export default async function CaregiverPortalPage() {
                 </div>
 
                 {/* Adherence mini-stats */}
-                <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
-                  <div className="rounded-lg bg-[#f4f7f4] px-3 py-2">
-                    <p className="text-sm uppercase tracking-wide text-[#8a9a92]">14-day rate</p>
-                    <p className="text-sm font-bold text-[#0c1a14]">{stats.adherenceRate}%</p>
+                <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+                  <div className="rounded-xl bg-[var(--bg-surface-subtle)] px-3 py-2.5">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">14-day rate</p>
+                    <p className="clinical-num mt-0.5 text-base font-bold text-[var(--text-primary)]">
+                      {stats.adherenceRate !== null ? `${stats.adherenceRate}%` : "No data"}
+                    </p>
                   </div>
-                  <div className="rounded-lg bg-[#f4f7f4] px-3 py-2">
-                    <p className="text-sm uppercase tracking-wide text-[#8a9a92]">Taken</p>
-                    <p className="text-sm font-bold text-emerald-700">{stats.takenCount}</p>
+                  <div className="rounded-xl bg-[var(--bg-surface-subtle)] px-3 py-2.5">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Taken</p>
+                    <p className="clinical-num mt-0.5 text-base font-bold text-[var(--status-success)]">{stats.takenCount}</p>
                   </div>
-                  <div className="rounded-lg bg-[#f4f7f4] px-3 py-2">
-                    <p className="text-sm uppercase tracking-wide text-[#8a9a92]">Missed</p>
-                    <p className="text-sm font-bold text-rose-700">{stats.missedCount}</p>
+                  <div className="rounded-xl bg-[var(--bg-surface-subtle)] px-3 py-2.5">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Missed</p>
+                    <p className="clinical-num mt-0.5 text-base font-bold text-[var(--status-danger)]">{stats.missedCount}</p>
                   </div>
-                  <div className="rounded-lg bg-[#f4f7f4] px-3 py-2">
-                    <p className="text-sm uppercase tracking-wide text-[#8a9a92]">Streak</p>
-                    <p className="text-sm font-bold text-[#0d6e5a]">{stats.currentStreakDays}d</p>
+                  <div className="rounded-xl bg-[var(--bg-surface-subtle)] px-3 py-2.5">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Streak</p>
+                    <p className="clinical-num mt-0.5 text-base font-bold text-[var(--brand-primary)]">{stats.currentStreakDays}d</p>
                   </div>
                 </div>
 
@@ -475,21 +477,21 @@ function StatCardLink({
 }) {
   const accentClass =
     accent === "accent"
-      ? "from-amber-400 to-amber-600"
+      ? "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]"
       : accent === "info"
-        ? "from-blue-400 to-blue-600"
+        ? "bg-[var(--status-info-soft)] text-[var(--status-info)]"
         : accent === "neutral"
-          ? "from-slate-400 to-slate-600"
-          : "from-[#0d6e5a] to-[#084c3f]";
+          ? "bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]"
+          : "bg-[var(--brand-soft)] text-[var(--brand-primary)]";
 
   return (
-    <Link href={href} className="card-stat block min-h-11 transition hover:shadow-lg">
+    <Link href={href} className="card-stat block min-h-12 p-4 transition hover:border-[var(--brand-primary)]">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm font-semibold uppercase tracking-wider text-[#5a6b62]">{label}</p>
-          <p className="mt-1.5 text-2xl font-bold tracking-tight text-[#0c1a14]">{value}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">{label}</p>
+          <p className="clinical-num mt-1.5 text-2xl font-bold tracking-tight text-[var(--text-primary)]">{value}</p>
         </div>
-        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${accentClass} text-white shadow-md`}>
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${accentClass}`} aria-hidden="true">
           <Icon className="h-5 w-5" />
         </span>
       </div>

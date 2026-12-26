@@ -199,19 +199,19 @@ export function PortalNotificationsPanel({
                       {n.title}
                       {isUnread && <span className="ml-2 inline-block h-2 w-2 rounded-full bg-rose-500" title="Unread" />}
                     </p>
-                    <span className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-[var(--card)] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[var(--muted-2)]">
+                    <span className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-[var(--card)] px-2 py-0.5 text-xs font-medium uppercase tracking-wide text-[var(--muted-2)]">
                       <ChannelIcon className="h-2.5 w-2.5" />
                       {n.channel}
                     </span>
                   </div>
                   <p className="mt-0.5 line-clamp-2 break-words text-xs leading-relaxed text-[var(--muted)]">{n.body}</p>
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-wide text-[var(--muted-2)]">
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs uppercase tracking-wide text-[var(--muted-2)]">
                     <span className="inline-flex items-center gap-1">
                       <Clock className="h-2.5 w-2.5" />
                       {formatTimeAgo(n.createdAt)}
                     </span>
                     {n.status === "failed" && (
-                      <span className="rounded-full bg-rose-100 px-1.5 py-0.5 text-[9px] font-semibold text-rose-700">
+                      <span className="rounded-full bg-rose-100 px-1.5 py-0.5 text-xs font-semibold text-rose-700">
                         failed
                       </span>
                     )}

@@ -106,7 +106,7 @@ export default function AppChrome({
       }}
     >
       <div
-        className={`mesh-bg relative flex min-h-screen flex-col ${isCarePage ? careStyles.experience : ""} ${publicChromeStyles.publicChrome} ${
+        className={`relative flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] ${isCarePage ? careStyles.experience : ""} ${publicChromeStyles.publicChrome} ${
           isLandingPage
             ? `${publicChromeStyles.landingChrome} ${contrastStyles.landingContrast}`
             : ""
