@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { createPortal } from "react-dom";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import styles from "./listing.module.css";
 
@@ -78,8 +79,20 @@ export default function ListingChrome({
   const searchId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [portalReady, setPortalReady] = useState(false);
+  const [desktopLayout, setDesktopLayout] = useState(false);
+  const [desktopPosition, setDesktopPosition] = useState<{
+    top: number;
+    left: number;
+    width: number;
+  } | null>(null);
   const [manuallyOpen, setManuallyOpen] = useState(openSearch);
   const [sheetOpen, setSheetOpen] = useState(false);
+
+  useEffect(() => {
+    setPortalReady(true);
+  }, []);
   const searchOpen = manuallyOpen || query.trim().length > 0;
 
   useEffect(() => {
@@ -98,23 +111,78 @@ export default function ListingChrome({
   }, []);
 
   useEffect(() => {
-    if (!sheetOpen) return;
-    const node = sheetRef.current;
-    const previously = document.activeElement as HTMLElement | null;
-    node?.focus();
-    const narrow = window.matchMedia("(max-width: 839px)").matches;
+    if (!sheetOpen || !portalReady) return;
+
+    const previously =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previousOverflow = document.body.style.overflow;
-    if (narrow) document.body.style.overflow = "hidden";
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSheetOpen(false);
+    const desktopMedia = window.matchMedia("(min-width: 840px)");
+    let bodyLocked = false;
+
+    const syncLayout = () => {
+      const desktop = desktopMedia.matches;
+      setDesktopLayout(desktop);
+
+      if (!desktop) {
+        setDesktopPosition(null);
+        if (!bodyLocked) {
+          document.body.style.overflow = "hidden";
+          bodyLocked = true;
+        }
+        return;
+      }
+
+      if (bodyLocked) {
+        document.body.style.overflow = previousOverflow;
+        bodyLocked = false;
+      }
+
+      const trigger = triggerRef.current;
+      if (!trigger) return;
+
+      const rect = trigger.getBoundingClientRect();
+      const width = Math.min(320, Math.max(0, window.innerWidth - 24));
+      const maxHeight = Math.min(window.innerHeight * 0.7, 540);
+      const top = Math.max(
+        12,
+        Math.min(rect.bottom + 8, window.innerHeight - maxHeight - 12),
+      );
+      const left = Math.max(
+        12,
+        Math.min(rect.right - width, window.innerWidth - width - 12),
+      );
+
+      setDesktopPosition((current) =>
+        current?.top === top && current.left === left && current.width === width
+          ? current
+          : { top, left, width },
+      );
     };
+
+    syncLayout();
+    sheetRef.current?.focus();
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setSheetOpen(false);
+      }
+    };
+
     document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", syncLayout);
+    window.addEventListener("scroll", syncLayout, true);
+    desktopMedia.addEventListener("change", syncLayout);
+
     return () => {
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", syncLayout);
+      window.removeEventListener("scroll", syncLayout, true);
+      desktopMedia.removeEventListener("change", syncLayout);
       document.body.style.overflow = previousOverflow;
       previously?.focus();
     };
-  }, [sheetOpen]);
+  }, [sheetOpen, portalReady]);
 
   function onSheetKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
     if (event.key !== "Tab" || !sheetRef.current) return;
@@ -205,6 +273,7 @@ export default function ListingChrome({
         </span>
 
         <button
+          ref={triggerRef}
           type="button"
           className={styles.iconBtn}
           aria-label={tuneCount > 0 ? `Refine, ${tuneCount} active` : "Refine"}
@@ -217,13 +286,30 @@ export default function ListingChrome({
           {tuneCount > 0 ? <span className={styles.dot} aria-hidden /> : null}
         </button>
 
-        {sheetOpen ? (
-          <>
-            <button type="button" className={styles.backdrop} aria-label="Close refine" onClick={() => setSheetOpen(false)} />
+      </div>
+
+      {sheetOpen && portalReady
+        ? createPortal(
+            <>
+              <button
+                type="button"
+                className={styles.backdrop}
+                aria-label="Close refine"
+                onClick={() => setSheetOpen(false)}
+              />
             <div
               ref={sheetRef}
               id={sheetId}
               className={styles.sheet}
+              style={
+                desktopLayout && desktopPosition
+                  ? {
+                      top: desktopPosition.top,
+                      left: desktopPosition.left,
+                      width: desktopPosition.width,
+                    }
+                  : undefined
+              }
               role="dialog"
               aria-modal="true"
               aria-labelledby={`${sheetId}-title`}
@@ -316,9 +402,10 @@ export default function ListingChrome({
                 </button>
               ) : null}
             </div>
-          </>
-        ) : null}
-      </div>
+            </>,
+            document.body,
+          )
+        : null}
 
       {summary ? (
         <p className={styles.summary}>
