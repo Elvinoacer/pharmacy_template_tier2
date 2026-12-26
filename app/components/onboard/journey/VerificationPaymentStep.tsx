@@ -56,6 +56,13 @@ export function VerificationPaymentStep({
     }
   }, [payment.paid, payment.waived, state.settled, router, pharmacy?.id]);
 
+  // Sync promo code on error so user input is preserved
+  useEffect(() => {
+    if (typeof state.values?.code === "string") {
+      setPromoCode(state.values.code);
+    }
+  }, [state.values]);
+
   // If promo code applied successfully:
   useEffect(() => {
     if (state.success) {
@@ -69,15 +76,14 @@ export function VerificationPaymentStep({
   const verificationDiscountKes = grant?.verificationDiscountKes || (verificationWaived ? 100 : 0);
   const currentCost = Math.max(0, 100 - verificationDiscountKes);
   const isWaivedZero = currentCost === 0;
-  const canSubmit = pending || (!paymentAvailable && !isWaivedZero);
+  const isDisabled = pending || (!paymentAvailable && !isWaivedZero);
 
   return (
     <div className={`${styles.form} ${polish.wizardShell}`} aria-busy={pending}>
       <div className={polish.topline}>
-        <span className={polish.stepPill}>Step 5 · Verification Fee</span>
+        <span className={polish.stepPill}>Step 3 of 5 · Verification Fee</span>
         <span className={polish.securePill}>
-          <ShieldCheck className="h-3.5 w-3.5" aria-hidden /> Secure IntaSend
-          Checkout
+          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> Secure IntaSend Checkout
         </span>
       </div>
 
@@ -89,8 +95,7 @@ export function VerificationPaymentStep({
         </p>
       </header>
 
-      {/* Returning from IntaSend waiting state */}
-      <p className="text-sm text-[var(--muted)]">
+      <p className="mb-4 text-sm text-[var(--text-secondary)]">
         After payment is confirmed, review your details and select Submit for verification.
         The verification team is notified when you submit. Payment alone does not approve your pharmacy.
       </p>
@@ -113,7 +118,6 @@ export function VerificationPaymentStep({
         </div>
       ) : null}
 
-      {/* Feedback states */}
       {state.success ? (
         <p className={`${styles.alert} ${styles.alertOk} mb-4`} role="status">
           {state.success}
@@ -163,14 +167,9 @@ export function VerificationPaymentStep({
         </section>
       </GlimmerCard>
 
-      {/* Payment Action Form */}
       <form action={action}>
         <input type="hidden" name="pharmacyId" value={pharmacy.id} />
-        <input
-          type="hidden"
-          name="intent"
-          value="verification_checkout"
-        />
+        <input type="hidden" name="intent" value="verification_checkout" />
 
         <div className={`${styles.actions} ${polish.actionsBar}`}>
           {isReviewEdit ? (
@@ -188,7 +187,7 @@ export function VerificationPaymentStep({
           <button
             className={`btn-primary justify-center ${polish.primaryAction}`}
             type="submit"
-            disabled={canSubmit}
+            disabled={isDisabled}
           >
             {pending
               ? "Securing checkout…"
@@ -202,13 +201,13 @@ export function VerificationPaymentStep({
 
       <details
         className="mt-5 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]"
-        open={Boolean(grant)}
+        open={Boolean(grant) || state.field === "code"}
       >
         <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-4 py-3 text-xs font-semibold text-[var(--text-primary)] marker:hidden">
           <Tag className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" />
-          <span>Have a voucher or need help with the fee?</span>
+          <span>Have a promo code?</span>
           <span className="ml-auto text-xs font-medium text-[var(--text-tertiary)]">
-            Optional
+            Voucher or fee waiver
           </span>
         </summary>
         <div className="space-y-4 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
@@ -216,7 +215,7 @@ export function VerificationPaymentStep({
             <input type="hidden" name="pharmacyId" value={pharmacy.id} />
             <input type="hidden" name="intent" value="apply_promo" />
             <label
-              className="block text-xs font-semibold text-[var(--foreground)]"
+              className="block text-xs font-semibold text-[var(--text-primary)]"
               htmlFor="pharmacy-promo-code"
             >
               Promotional code
@@ -231,7 +230,7 @@ export function VerificationPaymentStep({
                   autoComplete="off"
                   autoCapitalize="characters"
                   spellCheck={false}
-                  className="input-admin min-h-10 w-full min-w-0 flex-1 uppercase font-mono text-sm tracking-wider"
+                  className="input-admin min-h-10 w-full min-w-0 flex-1 font-mono text-sm uppercase tracking-wider"
                   disabled={pending}
                 />
                 <button
@@ -240,7 +239,7 @@ export function VerificationPaymentStep({
                   className="btn-ghost min-h-10 w-full shrink-0 justify-center px-4 text-xs font-semibold sm:w-auto"
                 >
                   {pending ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                   ) : (
                     "Apply code"
                   )}
@@ -251,7 +250,7 @@ export function VerificationPaymentStep({
 
           {grant ? (
             <div className="flex items-start gap-2 rounded-lg bg-[var(--status-success-soft)] p-2.5 text-xs text-[var(--status-success)]">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-success)]" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-success)]" aria-hidden="true" />
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <strong>
@@ -282,8 +281,8 @@ export function VerificationPaymentStep({
         </div>
       </details>
 
-      <div className="mt-4 flex items-center justify-center gap-2 text-xs text-[var(--muted)]">
-        <Lock className="h-3 w-3" />
+      <div className="mt-4 flex items-center justify-center gap-2 text-xs text-[var(--text-tertiary)]">
+        <Lock className="h-3 w-3" aria-hidden="true" />
         <span>
           Supports M-PESA STK Push, Visa, Mastercard, and Bank Transfer
         </span>

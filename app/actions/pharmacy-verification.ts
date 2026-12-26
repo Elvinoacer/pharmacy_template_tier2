@@ -19,6 +19,8 @@ import { reviewPharmacyAction, type ReviewActionState } from "@/app/actions/plat
 export type VerificationActionState = {
   error?: string;
   success?: string;
+  field?: string;
+  values?: Record<string, string>;
 };
 
 function text(formData: FormData, key: string) {
@@ -49,54 +51,80 @@ export async function savePharmacyVerificationProfileAction(
   _prev: VerificationActionState,
   formData: FormData,
 ): Promise<VerificationActionState> {
+  const values: Record<string, string> = {
+    licenseNumber: text(formData, "licenseNumber"),
+    ppbPremisesNumber: text(formData, "ppbPremisesNumber"),
+    facilityType: text(formData, "facilityType"),
+    physicalAddress: text(formData, "physicalAddress"),
+    licenseExpiryDate: text(formData, "licenseExpiryDate"),
+    licenseQrPayload: text(formData, "licenseQrPayload"),
+    licenseDocumentUrl: text(formData, "licenseDocumentUrl"),
+    superintendentName: text(formData, "superintendentName"),
+    superintendentRegistrationNumber: text(formData, "superintendentRegistrationNumber"),
+    superintendentPracticeLicenseNumber: text(formData, "superintendentPracticeLicenseNumber"),
+    ownershipType: text(formData, "ownershipType"),
+    businessRegistrationNumber: text(formData, "businessRegistrationNumber"),
+    kraPin: text(formData, "kraPin").toUpperCase(),
+    businessDocumentUrl: text(formData, "businessDocumentUrl"),
+  };
+
   try {
     const user = await getSessionUser();
-    if (!user) return { error: "Sign in before editing the verification dossier." };
+    if (!user) return { error: "Sign in before editing the verification dossier.", values };
 
     const pharmacyId = text(formData, "pharmacyId");
     const pharmacy = await prismaUnscoped.pharmacy.findUnique({ where: { id: pharmacyId } });
-    if (!pharmacy) return { error: "Pharmacy application not found." };
+    if (!pharmacy) return { error: "Pharmacy application not found.", values };
     if (pharmacy.ownerUserId !== user.id && !user.platformAdmin) {
-      return { error: "You do not have permission to edit this pharmacy application." };
+      return { error: "You do not have permission to edit this pharmacy application.", values };
     }
     if (!["draft", "needs_info"].includes(pharmacy.status)) {
-      return { error: "This verification dossier can no longer be edited while the application is in review." };
+      return { error: "This verification dossier can no longer be edited while the application is in review.", values };
     }
 
     const draft = text(formData, "intent") === "draft";
-    const licenseNumber = text(formData, "licenseNumber") || pharmacy.licenseNumber || "";
-    const ppbPremisesNumber = text(formData, "ppbPremisesNumber");
-    const facilityType = text(formData, "facilityType");
-    const physicalAddress = text(formData, "physicalAddress");
-    const licenseExpiryDate = text(formData, "licenseExpiryDate");
-    const licenseQrPayload = text(formData, "licenseQrPayload");
-    const licenseDocumentUrl = text(formData, "licenseDocumentUrl");
-    const superintendentName = text(formData, "superintendentName");
-    const superintendentRegistrationNumber = text(formData, "superintendentRegistrationNumber");
-    const superintendentPracticeLicenseNumber = text(formData, "superintendentPracticeLicenseNumber");
-    const ownershipType = text(formData, "ownershipType");
-    const businessRegistrationNumber = text(formData, "businessRegistrationNumber");
-    const kraPin = text(formData, "kraPin");
-    const businessDocumentUrl = text(formData, "businessDocumentUrl");
+    const licenseNumber = values.licenseNumber || pharmacy.licenseNumber || "";
+    const ppbPremisesNumber = values.ppbPremisesNumber;
+    const facilityType = values.facilityType;
+    const physicalAddress = values.physicalAddress;
+    const licenseExpiryDate = values.licenseExpiryDate;
+    const licenseQrPayload = values.licenseQrPayload;
+    const licenseDocumentUrl = values.licenseDocumentUrl;
+    const superintendentName = values.superintendentName;
+    const superintendentRegistrationNumber = values.superintendentRegistrationNumber;
+    const superintendentPracticeLicenseNumber = values.superintendentPracticeLicenseNumber;
+    const ownershipType = values.ownershipType;
+    const businessRegistrationNumber = values.businessRegistrationNumber;
+    const kraPin = values.kraPin;
+    const businessDocumentUrl = values.businessDocumentUrl;
     const applicantAuthorityConfirmed = checked(formData, "applicantAuthorityConfirmed");
 
-    // Regulatory evidence is intentionally optional at intake. The owner can
-    // submit what they currently have and the platform reviewer decides whether
-    // the available evidence is sufficient for approval. The authority
-    // declaration remains mandatory when leaving this step.
-    if (!draft && !applicantAuthorityConfirmed) {
-      return { error: "Confirm that you are authorised to represent this pharmacy before continuing." };
+    // At least one verification document (PPB licence or business registration /
+    // CR12) and the applicant authority declaration are required to leave this
+    // step. Individual reference numbers (PPB number, expiry, superintendent
+    // registrations, KRA PIN) remain optional at intake because reviewers can
+    // extract them directly from the uploaded document.
+    if (!draft && !licenseDocumentUrl && !businessDocumentUrl) {
+      return {
+        error: "Upload at least one document image (PPB Licence or Business Registration / CR12) to continue, or click Save draft to finish later.",
+        field: "documents",
+        values,
+      };
     }
 
-    if (!draft && !licenseDocumentUrl && !businessDocumentUrl) {
-      return { error: "Please upload at least one verification image (licence or business registration) to continue." };
+    if (!draft && !applicantAuthorityConfirmed) {
+      return {
+        error: "Confirm the Applicant Authority Declaration below before continuing, or click Save draft to finish later.",
+        field: "applicantAuthorityConfirmed",
+        values,
+      };
     }
 
     if (licenseDocumentUrl && !validVerificationReference(licenseDocumentUrl, pharmacyId, "license")) {
-      return { error: "Upload the PPB licence through the secure document uploader." };
+      return { error: "Upload the PPB licence through the secure document uploader.", field: "licenseDocumentUrl", values };
     }
     if (businessDocumentUrl && !validVerificationReference(businessDocumentUrl, pharmacyId, "business")) {
-      return { error: "Upload the business-registration evidence through the secure document uploader." };
+      return { error: "Upload the business-registration evidence through the secure document uploader.", field: "businessDocumentUrl", values };
     }
 
     for (const reference of [licenseDocumentUrl, businessDocumentUrl].filter(Boolean)) {
@@ -104,7 +132,13 @@ export async function savePharmacyVerificationProfileAction(
         where: { pharmacyId, type: "verification_document_uploaded", meta: { path: ["reference"], equals: reference } },
         select: { id: true },
       });
-      if (!uploaded) return { error: "Document not found in your secure uploads. Please upload it again." };
+      if (!uploaded) {
+        return {
+          error: "Document not found in your secure uploads. Please upload it again.",
+          field: "documents",
+          values,
+        };
+      }
     }
 
     if (licenseNumber || ppbPremisesNumber) {
@@ -125,6 +159,8 @@ export async function savePharmacyVerificationProfileAction(
       if (duplicate) {
         return {
           error: "That PPB licence or premises number is already attached to another pharmacy application. Contact platform support if this is a legitimate transfer or duplicate record.",
+          field: "ppbPremisesNumber",
+          values,
         };
       }
     }
@@ -177,7 +213,7 @@ export async function savePharmacyVerificationProfileAction(
     return {
       success: draft
         ? "Progress saved securely. Return any time to continue."
-        : "Verification details saved. Missing PPB or licensing evidence can be reviewed by the platform admin later.",
+        : "Verification details saved. Our team will review your uploaded document and any optional numbers you included.",
     };
   } catch (err) {
     console.error("[verification] save owner dossier", err);
@@ -186,6 +222,7 @@ export async function savePharmacyVerificationProfileAction(
         err,
         "We couldn't save the verification dossier right now. Your previous information is unchanged. Please try again.",
       ),
+      values,
     };
   }
 }

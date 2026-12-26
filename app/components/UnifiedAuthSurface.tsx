@@ -3,6 +3,7 @@
 import { useActionState, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Building2,
@@ -14,6 +15,7 @@ import {
   LogIn,
   Mail,
   Phone,
+  RefreshCw,
   ShieldCheck,
   User,
   UserPlus,
@@ -22,6 +24,8 @@ import type { AuthActionState } from "@/app/actions/auth";
 import { AtmosphericCanvas, GlimmerCard } from "@/app/components/motion";
 import { platform } from "@/app/lib/data";
 import { evaluatePassword } from "@/app/lib/password";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
+import { isSafeInternalPath } from "@/app/lib/session-claim";
 import styles from "./UnifiedAuthSurface.module.css";
 
 export type AuthMode = "login" | "register";
@@ -29,12 +33,46 @@ export type AuthMode = "login" | "register";
 type Props = {
   initialMode?: AuthMode;
   next?: string;
+  initialEmail?: string;
   initialError?: string;
   verified?: boolean;
   loginAction: (prev: AuthActionState, formData: FormData) => Promise<AuthActionState>;
   registerAction: (prev: AuthActionState, formData: FormData) => Promise<AuthActionState>;
   showDemoCredentials?: boolean;
 };
+
+function validateEmailInline(raw: string): string | null {
+  const value = raw.trim();
+  if (!value) return "Enter your email address.";
+  if (!value.includes("@")) return "Add the @ symbol, e.g. name@example.com.";
+  const [local, domain] = value.split("@");
+  if (!local) return "Add the part before @, e.g. name@example.com.";
+  if (!domain || !domain.includes(".") || domain.endsWith(".")) {
+    return "Add a valid domain after @, e.g. name@example.com.";
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    return "Enter a valid email address, such as name@example.com.";
+  }
+  return null;
+}
+
+function getAuthContextLabel(safeNext: string, mode: AuthMode): string | null {
+  if (!safeNext) return null;
+  const pathname = safeNext.split(/[?#]/)[0] || "";
+  const verb = mode === "register" ? "Create an account" : "Sign in";
+  if (pathname.startsWith("/onboard")) return `${verb} to continue pharmacy onboarding`;
+  if (pathname.startsWith("/prescription")) return `${verb} to continue your prescription`;
+  if (pathname.startsWith("/refill")) return `${verb} to continue your refill request`;
+  if (pathname.startsWith("/order")) return `${verb} to continue checkout`;
+  if (pathname.startsWith("/vaccinations") || pathname.startsWith("/services")) {
+    return `${verb} to continue your booking`;
+  }
+  if (pathname.startsWith("/admin")) return `${verb} to open your pharmacy workspace`;
+  if (pathname.startsWith("/platform")) return `${verb} to open platform admin`;
+  if (pathname.startsWith("/caregiver")) return `${verb} to open your caregiver portal`;
+  if (pathname.startsWith("/portal")) return `${verb} to open your patient portal`;
+  return `${verb} to continue where you left off`;
+}
 
 function BrandCrossIcon({ size = 20 }: { size?: number }) {
   return (
@@ -101,6 +139,7 @@ const REGISTER_BENEFITS = [
 export default function UnifiedAuthSurface({
   initialMode = "login",
   next = "",
+  initialEmail = "",
   initialError = "",
   verified = false,
   loginAction,
@@ -108,6 +147,7 @@ export default function UnifiedAuthSurface({
   showDemoCredentials = false,
 }: Props) {
   const [mode, setMode] = useState<AuthMode>(initialMode);
+  const safeNext = isSafeInternalPath(next) ? next : "";
 
   const tabLoginId = useId();
   const tabRegisterId = useId();
@@ -116,8 +156,13 @@ export default function UnifiedAuthSurface({
 
   const [csrfToken, setCsrfToken] = useState("");
   const [csrfError, setCsrfError] = useState<string | null>(null);
+  const [csrfRetrying, setCsrfRetrying] = useState(false);
+  const [retriedLoginState, setRetriedLoginState] = useState<AuthActionState | null>(null);
+  const [retriedRegisterState, setRetriedRegisterState] = useState<AuthActionState | null>(null);
 
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(initialEmail.trim());
+  const [loginEmailError, setLoginEmailError] = useState<string | null>(null);
+  const [registerEmailError, setRegisterEmailError] = useState<string | null>(null);
 
   // Sign in state
   const [loginPassword, setLoginPassword] = useState("");
@@ -131,6 +176,7 @@ export default function UnifiedAuthSurface({
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [phone, setPhone] = useState("");
+  const [phoneTouched, setPhoneTouched] = useState(false);
   const [registerPassword, setRegisterPassword] = useState("");
   const [registerConfirm, setRegisterConfirm] = useState("");
   const [showRegisterPassword, setShowRegisterPassword] = useState(false);
@@ -141,10 +187,34 @@ export default function UnifiedAuthSurface({
     {} as AuthActionState,
   );
 
+  // Keep non-secret fields synced with echoed server-action values
+  const [lastLoginState, setLastLoginState] = useState(loginState);
+  if (loginState !== lastLoginState) {
+    setLastLoginState(loginState);
+    if (loginState?.values?.email !== undefined) setEmail(loginState.values.email);
+  }
+  const [lastRegisterState, setLastRegisterState] = useState(registerState);
+  if (registerState !== lastRegisterState) {
+    setLastRegisterState(registerState);
+    if (registerState?.values) {
+      if (registerState.values.firstName !== undefined) setFirstName(registerState.values.firstName);
+      if (registerState.values.lastName !== undefined) setLastName(registerState.values.lastName);
+      if (registerState.values.email !== undefined) setEmail(registerState.values.email);
+      if (registerState.values.phone !== undefined) setPhone(registerState.values.phone);
+    }
+  }
+
   const [showDemoDrawer, setShowDemoDrawer] = useState(false);
 
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
+  const loginPasswordRef = useRef<HTMLInputElement | null>(null);
+
+  const phoneNormalized = useMemo(() => normalizeKenyaPhone(phone), [phone]);
+  const phoneError =
+    phoneTouched && phone.trim().length > 0 && !phoneNormalized.ok
+      ? "Enter a valid Kenyan mobile number like 0712 345 678."
+      : null;
 
   const pwCheck = useMemo(() => evaluatePassword(registerPassword), [registerPassword]);
   const confirmMismatch =
@@ -152,8 +222,30 @@ export default function UnifiedAuthSurface({
   const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
   const filledSegments = registerPassword ? Math.max(1, Math.round(pwCheck.score * 5)) : 0;
   const canSubmitRegister =
-    Boolean(csrfToken) && !registerPending && agreed && pwCheck.ok && !confirmMismatch;
-  const canSubmitLogin = Boolean(csrfToken) && !loginPending;
+    Boolean(csrfToken) && !registerPending && !csrfRetrying && agreed && pwCheck.ok && !confirmMismatch;
+  const canSubmitLogin = Boolean(csrfToken) && !loginPending && !csrfRetrying;
+
+  const loadCsrf = useCallback(async () => {
+    setCsrfRetrying(true);
+    try {
+      const res = await fetch("/api/csrf", {
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      if (!res.ok) throw new Error(`CSRF endpoint returned ${res.status}`);
+      const data = (await res.json()) as { token?: string };
+      if (!data.token) throw new Error("CSRF token missing from response");
+      setCsrfToken(data.token);
+      setCsrfError(null);
+      return true;
+    } catch (error) {
+      console.error("[UnifiedAuthSurface] CSRF bootstrap failed", error);
+      setCsrfError("Could not prepare a secure session. Tap retry below to try again.");
+      return false;
+    } finally {
+      setCsrfRetrying(false);
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -173,7 +265,7 @@ export default function UnifiedAuthSurface({
       } catch (error) {
         console.error("[UnifiedAuthSurface] CSRF bootstrap failed", error);
         if (!cancelled) {
-          setCsrfError("Could not prepare a secure session. Please refresh the page.");
+          setCsrfError("Could not prepare a secure session. Tap retry below to try again.");
         }
       }
     })();
@@ -193,7 +285,8 @@ export default function UnifiedAuthSurface({
   }, []);
 
   const switchMode = useCallback(
-    (newMode: AuthMode) => {
+    (newMode: AuthMode, overrideEmail?: string) => {
+      if (overrideEmail !== undefined) setEmail(overrideEmail);
       if (newMode === mode) return;
       setMode(newMode);
       if (typeof document !== "undefined") {
@@ -202,19 +295,20 @@ export default function UnifiedAuthSurface({
             ? `Create account | ${platform.name}`
             : `Sign in | ${platform.name}`;
       }
-      const targetPath =
-        newMode === "register"
-          ? next
-            ? `/register?next=${encodeURIComponent(next)}`
-            : "/register"
-          : next
-            ? `/login?next=${encodeURIComponent(next)}`
-            : "/login";
+      const params = new URLSearchParams();
+      if (safeNext) params.set("next", safeNext);
+      const emailToKeep = (overrideEmail ?? email).trim();
+      if (emailToKeep && newMode === "login" && overrideEmail !== undefined) {
+        params.set("email", emailToKeep);
+      }
+      const qs = params.toString();
+      const basePath = newMode === "register" ? "/register" : "/login";
+      const targetPath = qs ? `${basePath}?${qs}` : basePath;
       if (typeof window !== "undefined") {
         window.history.replaceState({ mode: newMode }, "", targetPath);
       }
     },
-    [mode, next],
+    [email, mode, safeNext],
   );
 
   const handleTabKeyDown = (e: React.KeyboardEvent) => {
@@ -259,9 +353,29 @@ export default function UnifiedAuthSurface({
   };
 
   const benefits = mode === "login" ? LOGIN_BENEFITS : REGISTER_BENEFITS;
-  const googleAuthHref = next
-    ? `/api/auth/google?next=${encodeURIComponent(next)}`
+  const googleAuthHref = safeNext
+    ? `/api/auth/google?next=${encodeURIComponent(safeNext)}`
     : "/api/auth/google";
+  const forgotPasswordHref = useMemo(() => {
+    const params = new URLSearchParams();
+    if (safeNext) params.set("next", safeNext);
+    if (email.trim()) params.set("email", email.trim());
+    const qs = params.toString();
+    return qs ? `/forgot-password?${qs}` : "/forgot-password";
+  }, [email, safeNext]);
+  const contextLabel = getAuthContextLabel(safeNext, mode);
+  const activeError =
+    mode === "login"
+      ? loginState?.code === "CSRF" && retriedLoginState === loginState
+        ? null
+        : loginState?.error || initialError
+      : registerState?.code === "CSRF" && retriedRegisterState === registerState
+        ? null
+        : registerState?.error;
+  const showActiveCsrfRetry =
+    Boolean(csrfError) ||
+    (mode === "login" && loginState?.code === "CSRF" && retriedLoginState !== loginState) ||
+    (mode === "register" && registerState?.code === "CSRF" && retriedRegisterState !== registerState);
 
   return (
     <div className={styles.authRoot}>
@@ -410,6 +524,17 @@ export default function UnifiedAuthSurface({
                 </div>
               </div>
 
+              {/* Return-path context chip */}
+              {contextLabel && (
+                <p
+                  className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--brand-primary)_22%,transparent)] bg-[var(--brand-soft)] px-3 py-1 text-xs font-medium text-[var(--brand-primary)]"
+                  role="status"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{contextLabel}</span>
+                </p>
+              )}
+
               {/* Alerts */}
               {verified && mode === "login" && (
                 <div role="status" className={`${styles.alertBase} ${styles.alertSuccess}`}>
@@ -421,27 +546,53 @@ export default function UnifiedAuthSurface({
                 </div>
               )}
 
-              {csrfError && (
-                <div role="alert" className={`${styles.alertBase} ${styles.alertError}`}>
-                  <span>{csrfError}</span>
-                </div>
-              )}
-
-              {mode === "login" && (loginState?.error || initialError) && (
-                <div role="alert" className={`${styles.alertBase} ${styles.alertError}`}>
-                  <span>{loginState?.error || initialError}</span>
+              {(csrfError || activeError) && (
+                <div role="alert" className={`${styles.alertBase} ${styles.alertError} flex-col items-stretch gap-2`}>
+                  <div className="flex items-start gap-2">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{activeError || csrfError}</span>
+                  </div>
+                  {mode === "register" && registerState?.code === "EMAIL_EXISTS" && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const prefill = (registerState?.values?.email || email).trim();
+                        switchMode("login", prefill);
+                        requestAnimationFrame(() => loginPasswordRef.current?.focus());
+                      }}
+                      className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold text-[var(--brand-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+                    >
+                      <span>Sign in with this email</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+                  {showActiveCsrfRetry && (
+                    <button
+                      type="button"
+                      disabled={csrfRetrying}
+                      onClick={async () => {
+                        const ok = await loadCsrf();
+                        if (ok) {
+                          if (mode === "login" && loginState?.code === "CSRF") {
+                            setRetriedLoginState(loginState);
+                          }
+                          if (mode === "register" && registerState?.code === "CSRF") {
+                            setRetriedRegisterState(registerState);
+                          }
+                        }
+                      }}
+                      className="inline-flex min-h-9 w-fit items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color-mix(in_srgb,var(--status-danger)_35%,transparent)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--status-danger)] transition-colors hover:bg-[var(--bg-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] disabled:opacity-60"
+                    >
+                      <RefreshCw className={`h-3.5 w-3.5 ${csrfRetrying ? "animate-spin" : ""}`} aria-hidden="true" />
+                      <span>{csrfRetrying ? "Retrying security check…" : "Retry security check"}</span>
+                    </button>
+                  )}
                 </div>
               )}
 
               {mode === "login" && loginState?.success && (
                 <div role="status" className={`${styles.alertBase} ${styles.alertSuccess}`}>
                   <span>{loginState.success}</span>
-                </div>
-              )}
-
-              {mode === "register" && registerState?.error && (
-                <div role="alert" className={`${styles.alertBase} ${styles.alertError}`}>
-                  <span>{registerState.error}</span>
                 </div>
               )}
 
@@ -468,7 +619,7 @@ export default function UnifiedAuthSurface({
 
                   <form action={runLoginAction} className="flex flex-col gap-3 sm:gap-4">
                     <input type="hidden" name="csrfToken" value={csrfToken} />
-                    <input type="hidden" name="next" value={next} />
+                    <input type="hidden" name="next" value={safeNext} />
 
                     <div className={styles.fieldGroup}>
                       <label htmlFor="login-email" className={styles.fieldLabel}>
@@ -483,14 +634,37 @@ export default function UnifiedAuthSurface({
                           name="email"
                           type="email"
                           value={email}
-                          onChange={(e) => setEmail(e.target.value)}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setEmail(val);
+                            if (loginEmailError && !validateEmailInline(val)) {
+                              setLoginEmailError(null);
+                            }
+                          }}
+                          onBlur={() => {
+                            if (email.trim().length > 0) {
+                              setLoginEmailError(validateEmailInline(email));
+                            }
+                          }}
                           placeholder="you@example.com"
                           required
                           autoComplete="email"
                           inputMode="email"
-                          className={styles.textInput}
+                          aria-invalid={Boolean(loginEmailError) || undefined}
+                          aria-describedby={loginEmailError ? "login-email-err" : undefined}
+                          className={`${styles.textInput} ${loginEmailError ? styles.textInputInvalid : ""}`}
                         />
                       </div>
+                      {loginEmailError && (
+                        <p
+                          id="login-email-err"
+                          role="alert"
+                          className="mt-1 flex items-start gap-1.5 text-xs font-medium text-[var(--status-danger)]"
+                        >
+                          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span>{loginEmailError}</span>
+                        </p>
+                      )}
                     </div>
 
                     <div className={styles.fieldGroup}>
@@ -499,7 +673,7 @@ export default function UnifiedAuthSurface({
                           Password
                         </label>
                         <Link
-                          href="/forgot-password"
+                          href={forgotPasswordHref}
                           className="inline-flex min-h-11 items-center rounded-sm text-xs font-semibold text-[var(--brand-primary)] underline-offset-2 hover:text-[var(--brand-primary-hover)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
                         >
                           Forgot password?
@@ -510,6 +684,7 @@ export default function UnifiedAuthSurface({
                           <Lock className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <input
+                          ref={loginPasswordRef}
                           id="login-password"
                           name="password"
                           type={showLoginPassword ? "text" : "password"}
@@ -633,7 +808,7 @@ export default function UnifiedAuthSurface({
 
                   <form action={runRegisterAction} className="flex flex-col gap-3 sm:gap-4">
                     <input type="hidden" name="csrfToken" value={csrfToken} />
-                    <input type="hidden" name="next" value={next} />
+                    <input type="hidden" name="next" value={safeNext} />
                     <input type="hidden" name="fullName" value={fullName} />
                     <input type="hidden" name="dateOfBirth" value="" />
 
@@ -696,13 +871,36 @@ export default function UnifiedAuthSurface({
                           type="email"
                           placeholder="you@example.com"
                           value={email}
-                          onChange={(e) => setEmail(e.target.value)}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setEmail(val);
+                            if (registerEmailError && !validateEmailInline(val)) {
+                              setRegisterEmailError(null);
+                            }
+                          }}
+                          onBlur={() => {
+                            if (email.trim().length > 0) {
+                              setRegisterEmailError(validateEmailInline(email));
+                            }
+                          }}
                           required
                           autoComplete="email"
                           inputMode="email"
-                          className={styles.textInput}
+                          aria-invalid={Boolean(registerEmailError) || undefined}
+                          aria-describedby={registerEmailError ? "reg-email-err" : undefined}
+                          className={`${styles.textInput} ${registerEmailError ? styles.textInputInvalid : ""}`}
                         />
                       </div>
+                      {registerEmailError && (
+                        <p
+                          id="reg-email-err"
+                          role="alert"
+                          className="mt-1 flex items-start gap-1.5 text-xs font-medium text-[var(--status-danger)]"
+                        >
+                          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span>{registerEmailError}</span>
+                        </p>
+                      )}
                     </div>
 
                     <div className={styles.fieldGroup}>
@@ -718,14 +916,40 @@ export default function UnifiedAuthSurface({
                           id="reg-phone"
                           name="phone"
                           type="tel"
-                          placeholder="+254 712 345 678"
+                          placeholder="0712 345 678"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
+                          onBlur={() => setPhoneTouched(true)}
                           autoComplete="tel"
                           inputMode="tel"
-                          className={styles.textInput}
+                          aria-invalid={Boolean(phoneError) || undefined}
+                          aria-describedby="reg-phone-hint"
+                          className={`${styles.textInput} ${phoneError ? styles.textInputInvalid : ""}`}
                         />
                       </div>
+                      {phoneNormalized.ok ? (
+                        <p
+                          id="reg-phone-hint"
+                          className="mt-1 flex items-center gap-1.5 text-xs font-medium text-[var(--status-success)]"
+                          aria-live="polite"
+                        >
+                          <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span>Will save as {phoneNormalized.e164}</span>
+                        </p>
+                      ) : phoneError ? (
+                        <p
+                          id="reg-phone-hint"
+                          role="alert"
+                          className="mt-1 flex items-start gap-1.5 text-xs font-medium text-[var(--status-danger)]"
+                        >
+                          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span>{phoneError}</span>
+                        </p>
+                      ) : (
+                        <p id="reg-phone-hint" className="mt-1 text-xs text-[var(--text-tertiary)]">
+                          For refill updates and order confirmations only.
+                        </p>
+                      )}
                     </div>
 
                     <div className={styles.fieldGroup}>

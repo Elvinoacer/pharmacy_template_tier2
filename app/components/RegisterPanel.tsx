@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useActionState, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Check,
@@ -11,6 +12,7 @@ import {
   Lock,
   Mail,
   Phone,
+  RefreshCw,
   ShieldCheck,
   User,
 } from "lucide-react";
@@ -18,11 +20,29 @@ import type { AuthActionState } from "@/app/actions/auth";
 import { AtmosphericCanvas, GlimmerCard } from "@/app/components/motion";
 import { platform } from "@/app/lib/data";
 import { evaluatePassword, PASSWORD_RULES } from "@/app/lib/password";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
+import { isSafeInternalPath } from "@/app/lib/session-claim";
 
 type Props = {
   next?: string;
+  initialEmail?: string;
   action: (prev: AuthActionState, formData: FormData) => Promise<AuthActionState>;
 };
+
+function validateEmailInline(raw: string): string | null {
+  const value = raw.trim();
+  if (!value) return "Enter your email address.";
+  if (!value.includes("@")) return "Add the @ symbol, e.g. name@example.com.";
+  const [local, domain] = value.split("@");
+  if (!local) return "Add the part before @, e.g. name@example.com.";
+  if (!domain || !domain.includes(".") || domain.endsWith(".")) {
+    return "Add a valid domain after @, e.g. name@example.com.";
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    return "Enter a valid email address, such as name@example.com.";
+  }
+  return null;
+}
 
 function BrandCrossMark({ size = 18 }: { size?: number }) {
   return (
@@ -44,23 +64,71 @@ function GoogleMark() {
   );
 }
 
-export default function RegisterPanel({ action, next }: Props) {
+export default function RegisterPanel({ action, next, initialEmail = "" }: Props) {
   const [state, formAction, pending] = useActionState(action, {} as AuthActionState);
   const [csrfToken, setCsrfToken] = useState("");
   const [csrfError, setCsrfError] = useState<string | null>(null);
+  const [csrfRetrying, setCsrfRetrying] = useState(false);
+  const [csrfRetriedState, setCsrfRetriedState] = useState<AuthActionState | null>(null);
+
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState(initialEmail);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [phone, setPhone] = useState("");
+  const [phoneTouched, setPhoneTouched] = useState(false);
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [showPw, setShowPw] = useState(false);
   const [showConfirmPw, setShowConfirmPw] = useState(false);
   const [agreed, setAgreed] = useState(false);
 
+  // Sync echoed non-secret values when server action returns an error
+  const [lastSyncedState, setLastSyncedState] = useState(state);
+  if (state !== lastSyncedState) {
+    setLastSyncedState(state);
+    if (state?.values) {
+      if (state.values.firstName !== undefined) setFirstName(state.values.firstName);
+      if (state.values.lastName !== undefined) setLastName(state.values.lastName);
+      if (state.values.email !== undefined) setEmail(state.values.email);
+      if (state.values.phone !== undefined) setPhone(state.values.phone);
+    }
+  }
+
+  const safeNext = isSafeInternalPath(next) ? next : "";
+  const phoneNormalized = useMemo(() => normalizeKenyaPhone(phone), [phone]);
+  const phoneError =
+    phoneTouched && phone.trim().length > 0 && !phoneNormalized.ok
+      ? "Enter a valid Kenyan mobile number like 0712 345 678."
+      : null;
+
   const pwCheck = useMemo(() => evaluatePassword(password), [password]);
   const confirmMismatch = confirm.length > 0 && password.length > 0 && password !== confirm;
   const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
   const filledSegments = password ? Math.max(1, Math.round(pwCheck.score * 6)) : 0;
-  const canSubmit = Boolean(csrfToken) && !pending && agreed && pwCheck.ok && !confirmMismatch;
+  const canSubmit = Boolean(csrfToken) && !pending && !csrfRetrying && agreed && pwCheck.ok && !confirmMismatch;
+
+  const loadCsrf = useCallback(async () => {
+    setCsrfRetrying(true);
+    try {
+      const res = await fetch("/api/csrf", {
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      if (!res.ok) throw new Error(`CSRF endpoint returned ${res.status}`);
+      const data = (await res.json()) as { token?: string };
+      if (!data.token) throw new Error("CSRF token missing from response");
+      setCsrfToken(data.token);
+      setCsrfError(null);
+      return true;
+    } catch (error) {
+      console.error("[RegisterPanel] CSRF bootstrap failed", error);
+      setCsrfError("Could not prepare a secure session. Tap retry below to try again.");
+      return false;
+    } finally {
+      setCsrfRetrying(false);
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -79,13 +147,28 @@ export default function RegisterPanel({ action, next }: Props) {
         }
       } catch (error) {
         console.error("[RegisterPanel] CSRF bootstrap failed", error);
-        if (!cancelled) setCsrfError("Could not prepare a secure session. Please refresh the page.");
+        if (!cancelled) setCsrfError("Could not prepare a secure session. Tap retry below to try again.");
       }
     })();
     return () => {
       cancelled = true;
     };
   }, []);
+
+  const signInWithEmailHref = useMemo(() => {
+    const params = new URLSearchParams();
+    const targetEmail = (state?.values?.email || email).trim();
+    if (targetEmail) params.set("email", targetEmail);
+    if (safeNext) params.set("next", safeNext);
+    const qs = params.toString();
+    return qs ? `/login?${qs}` : "/login";
+  }, [email, safeNext, state?.values?.email]);
+
+  const showCsrfRetry = Boolean(csrfError) || state?.code === "CSRF";
+  const effectiveError =
+    state?.code === "CSRF" && csrfRetriedState === state
+      ? csrfError
+      : state?.error || csrfError;
 
   return (
     <main className="relative isolate flex min-h-[100dvh] w-full items-center justify-center overflow-x-clip bg-[var(--bg-canvas)] px-3 py-4 text-[var(--text-primary)] sm:px-6 sm:py-8">
@@ -208,12 +291,40 @@ export default function RegisterPanel({ action, next }: Props) {
               Join {platform.name} to track prescriptions and order from verified pharmacies.
             </p>
 
-            {(state?.error || csrfError) && (
+            {effectiveError && (
               <div
                 role="alert"
-                className="mt-4 rounded-[var(--radius-md)] border border-[color-mix(in_srgb,var(--status-danger)_35%,transparent)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm text-[var(--status-danger)]"
+                className="mt-4 flex flex-col gap-2.5 rounded-[var(--radius-md)] border border-[color-mix(in_srgb,var(--status-danger)_35%,transparent)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm text-[var(--status-danger)]"
               >
-                {state?.error || csrfError}
+                <div className="flex items-start gap-2">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{effectiveError}</span>
+                </div>
+                {state?.code === "EMAIL_EXISTS" && (
+                  <Link
+                    href={signInWithEmailHref}
+                    className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold text-[var(--brand-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+                  >
+                    Sign in with this email
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                )}
+                {showCsrfRetry && (
+                  <button
+                    type="button"
+                    disabled={csrfRetrying}
+                    onClick={async () => {
+                      const ok = await loadCsrf();
+                      if (ok && state?.code === "CSRF") {
+                        setCsrfRetriedState(state);
+                      }
+                    }}
+                    className="inline-flex min-h-9 w-fit items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color-mix(in_srgb,var(--status-danger)_35%,transparent)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--status-danger)] transition-colors hover:bg-[var(--bg-surface-subtle)] disabled:opacity-60"
+                  >
+                    <RefreshCw className={`h-3.5 w-3.5 ${csrfRetrying ? "animate-spin" : ""}`} aria-hidden="true" />
+                    {csrfRetrying ? "Retrying security check…" : "Retry security check"}
+                  </button>
+                )}
               </div>
             )}
             {state?.success && (
@@ -226,7 +337,7 @@ export default function RegisterPanel({ action, next }: Props) {
             )}
 
             <form action={formAction} className="mt-4 flex flex-col gap-3 sm:mt-5 sm:gap-4">
-              <input type="hidden" name="next" value={next || ""} />
+              <input type="hidden" name="next" value={safeNext} />
               <input type="hidden" name="csrfToken" value={csrfToken} />
               <input type="hidden" name="fullName" value={fullName} />
               <input type="hidden" name="dateOfBirth" value="" />
@@ -241,11 +352,58 @@ export default function RegisterPanel({ action, next }: Props) {
               </div>
 
               <FieldLabel label="Email address">
-                <TextField icon={<Mail />} name="email" type="email" placeholder="you@example.com" required autoComplete="email" />
+                <TextField
+                  icon={<Mail />}
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  invalid={Boolean(emailError)}
+                  onChange={(val) => {
+                    setEmail(val);
+                    if (emailError && !validateEmailInline(val)) setEmailError(null);
+                  }}
+                  onBlur={() => {
+                    if (email.trim().length > 0) setEmailError(validateEmailInline(email));
+                  }}
+                />
+                {emailError && (
+                  <p role="alert" className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-[var(--status-danger)]">
+                    <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{emailError}</span>
+                  </p>
+                )}
               </FieldLabel>
 
               <FieldLabel label="Phone number (optional)">
-                <TextField icon={<Phone />} name="phone" type="tel" placeholder="+254 712 345 678" autoComplete="tel" />
+                <TextField
+                  icon={<Phone />}
+                  name="phone"
+                  type="tel"
+                  placeholder="0712 345 678"
+                  autoComplete="tel"
+                  value={phone}
+                  invalid={Boolean(phoneError)}
+                  onChange={setPhone}
+                  onBlur={() => setPhoneTouched(true)}
+                />
+                {phoneNormalized.ok ? (
+                  <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--status-success)]" aria-live="polite">
+                    <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>Will save as {phoneNormalized.e164}</span>
+                  </p>
+                ) : phoneError ? (
+                  <p role="alert" className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-[var(--status-danger)]">
+                    <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{phoneError}</span>
+                  </p>
+                ) : (
+                  <p className="mt-1 text-xs text-[var(--text-tertiary)]">
+                    For refill updates and order confirmations only.
+                  </p>
+                )}
               </FieldLabel>
 
               <FieldLabel label="Password">
@@ -347,7 +505,7 @@ export default function RegisterPanel({ action, next }: Props) {
               </div>
 
               <a
-                href={next ? `/api/auth/google?next=${encodeURIComponent(next)}` : "/api/auth/google"}
+                href={safeNext ? `/api/auth/google?next=${encodeURIComponent(safeNext)}` : "/api/auth/google"}
                 className="flex min-h-10 w-full items-center justify-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)] sm:min-h-11"
               >
                 <GoogleMark />
@@ -357,7 +515,7 @@ export default function RegisterPanel({ action, next }: Props) {
               <p className="pt-1 text-center text-sm text-[var(--text-secondary)]">
                 Already have an account?{" "}
                 <Link
-                  href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"}
+                  href={signInWithEmailHref}
                   className="inline-flex min-h-11 items-center font-semibold text-[var(--brand-primary)] hover:underline"
                 >
                   Sign in
@@ -389,7 +547,9 @@ function TextField({
   required,
   autoComplete,
   value,
+  invalid,
   onChange,
+  onBlur,
 }: {
   icon: ReactNode;
   name: string;
@@ -398,7 +558,9 @@ function TextField({
   required?: boolean;
   autoComplete?: string;
   value?: string;
+  invalid?: boolean;
   onChange?: (value: string) => void;
+  onBlur?: () => void;
 }) {
   return (
     <div className="relative">
@@ -412,8 +574,14 @@ function TextField({
         required={required}
         autoComplete={autoComplete}
         value={value}
+        aria-invalid={invalid || undefined}
         onChange={(event) => onChange?.(event.target.value)}
-        className="min-h-11 w-full rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 pl-10 text-base text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] transition-colors focus:border-[var(--border-focus)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--border-focus)_22%,transparent)] sm:text-sm"
+        onBlur={onBlur}
+        className={`min-h-11 w-full rounded-[var(--radius-md)] border bg-[var(--bg-surface)] px-4 pl-10 text-base text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] transition-colors focus:ring-2 sm:text-sm ${
+          invalid
+            ? "border-[var(--status-danger)] focus:border-[var(--status-danger)] focus:ring-[color-mix(in_srgb,var(--status-danger)_22%,transparent)]"
+            : "border-[var(--border-control)] focus:border-[var(--border-focus)] focus:ring-[color-mix(in_srgb,var(--border-focus)_22%,transparent)]"
+        }`}
       />
     </div>
   );

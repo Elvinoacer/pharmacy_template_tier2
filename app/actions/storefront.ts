@@ -14,6 +14,8 @@ import { growthLimitMessage } from "@/app/lib/platform/plan-policy";
 export type StorefrontActionState = {
   error?: string;
   success?: string;
+  field?: string;
+  values?: Record<string, string>;
 };
 
 const nullableStr = (max: number) => z.string().max(max).nullable().optional();
@@ -239,10 +241,38 @@ function parseOptionalNumber(raw: FormDataEntryValue | null): number | null | un
   return Number.isFinite(n) ? n : null;
 }
 
+function storefrontFormValues(formData: FormData, keys: string[]): Record<string, string> {
+  const values: Record<string, string> = {};
+  for (const key of keys) {
+    const raw = formData.get(key);
+    if (typeof raw === "string") {
+      const trimmed = raw.trim();
+      if (trimmed) values[key] = trimmed;
+    }
+  }
+  return values;
+}
+
+const BASIC_STOREFRONT_KEYS = [
+  "tagline",
+  "about",
+  "logoUrl",
+  "deliveryNotes",
+  "deliveryFeeKes",
+  "deliveryRadiusKm",
+];
+
+const FULL_STOREFRONT_KEYS = [
+  ...BASIC_STOREFRONT_KEYS,
+  "coverImageUrl",
+  "careersEmail",
+];
+
 export async function saveBasicStorefrontAction(
   _prev: StorefrontActionState,
   formData: FormData,
 ): Promise<StorefrontActionState> {
+  const values = storefrontFormValues(formData, BASIC_STOREFRONT_KEYS);
   try {
     const user = await getSessionUser();
     requireStaff(user);
@@ -250,19 +280,29 @@ export async function saveBasicStorefrontAction(
     const tenant = await getTenant();
     const pharmacyId = tenant.pharmacyId;
     if (!pharmacyId || tenant.bypass) {
-      return { error: "No pharmacy is selected. Choose a pharmacy workspace and try again." };
+      return {
+        error: "No pharmacy is selected. Choose a pharmacy workspace and try again.",
+        values,
+      };
     }
     if (!user?.platformAdmin) {
       try {
         await assertPharmacyWorkspaceOperable(pharmacyId);
       } catch {
-        return { error: "This pharmacy workspace is paused. Restore access before changing the storefront." };
+        return {
+          error: "This pharmacy workspace is paused. Restore access before changing the storefront.",
+          values,
+        };
       }
     }
 
     const logoUrl = String(formData.get("logoUrl") || "").trim();
     if (logoUrl && !/^(https?:\/\/)\S+$/i.test(logoUrl)) {
-      return { error: "Logo URL must start with http:// or https://." };
+      return {
+        error: "Logo URL must start with http:// or https://.",
+        field: "logoUrl",
+        values,
+      };
     }
 
     await upsertPharmacySettings({
@@ -288,10 +328,16 @@ export async function saveBasicStorefrontAction(
     return { success: "Basic storefront details saved." };
   } catch (e) {
     if (e instanceof AuthError) {
-      return { error: publicErrorMessage(e, "You do not have permission to change storefront settings.") };
+      return {
+        error: publicErrorMessage(e, "You do not have permission to change storefront settings."),
+        values,
+      };
     }
     console.error("[saveBasicStorefront]", e);
-    return { error: "We couldn't save the storefront right now. Your existing settings are unchanged. Please try again." };
+    return {
+      error: "We couldn't save the storefront right now. Your existing settings are unchanged. Please try again.",
+      values,
+    };
   }
 }
 
@@ -299,6 +345,7 @@ export async function saveStorefrontAction(
   _prev: StorefrontActionState,
   formData: FormData,
 ): Promise<StorefrontActionState> {
+  const values = storefrontFormValues(formData, FULL_STOREFRONT_KEYS);
   try {
     const user = await getSessionUser();
     requireStaff(user);
@@ -306,13 +353,19 @@ export async function saveStorefrontAction(
     const tenant = await getTenant();
     const pharmacyId = tenant.pharmacyId;
     if (!pharmacyId || tenant.bypass) {
-      return { error: "No pharmacy is selected. Choose a pharmacy workspace and try again." };
+      return {
+        error: "No pharmacy is selected. Choose a pharmacy workspace and try again.",
+        values,
+      };
     }
     if (!user?.platformAdmin) {
       try {
         await assertPharmacyWorkspaceOperable(pharmacyId);
       } catch {
-        return { error: "This pharmacy workspace is paused. Restore access before changing the storefront." };
+        return {
+          error: "This pharmacy workspace is paused. Restore access before changing the storefront.",
+          values,
+        };
       }
 
       try {
@@ -322,6 +375,7 @@ export async function saveStorefrontAction(
           error:
             growthLimitMessage(error) ||
             "Advanced storefront customisation is available on Premium.",
+          values,
         };
       }
     }
@@ -344,18 +398,28 @@ export async function saveStorefrontAction(
     try {
       parsedUnknown = JSON.parse(rawJson);
     } catch {
-      return { error: "We couldn't read the storefront settings. Refresh the page and try again." };
+      return {
+        error: "We couldn't read the storefront settings. Refresh the page and try again.",
+        values,
+      };
     }
 
     const validation = storefrontDocSchema.safeParse(parsedUnknown);
     if (!validation.success) {
       const issue = validation.error.issues[0];
-      return { error: `One storefront setting needs attention: ${issue.message}` };
+      return {
+        error: `One storefront setting needs attention: ${issue.message}`,
+        field: issue.path.length ? String(issue.path.join(".")) : undefined,
+        values,
+      };
     }
 
     const pruned = pruneDoc(validation.data);
     if (!pruned || typeof pruned !== "object" || Array.isArray(pruned)) {
-      return { error: "The storefront settings are incomplete. Refresh the page and try again." };
+      return {
+        error: "The storefront settings are incomplete. Refresh the page and try again.",
+        values,
+      };
     }
 
     await prisma.pharmacySettings.upsert({
@@ -381,9 +445,15 @@ export async function saveStorefrontAction(
     return { success: "Storefront saved — your room updates live for every visitor." };
   } catch (e) {
     if (e instanceof AuthError) {
-      return { error: publicErrorMessage(e, "You do not have permission to change storefront settings.") };
+      return {
+        error: publicErrorMessage(e, "You do not have permission to change storefront settings."),
+        values,
+      };
     }
     console.error("[saveStorefront]", e);
-    return { error: "We couldn't save the storefront right now. Your existing settings are unchanged. Please try again." };
+    return {
+      error: "We couldn't save the storefront right now. Your existing settings are unchanged. Please try again.",
+      values,
+    };
   }
 }

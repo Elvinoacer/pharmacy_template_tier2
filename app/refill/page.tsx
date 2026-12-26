@@ -15,9 +15,17 @@ export const metadata = {
 export default async function RefillPage({
   searchParams,
 }: {
-  searchParams: Promise<{ inventoryId?: string }>;
+  searchParams: Promise<{
+    inventoryId?: string;
+    medicine?: string;
+    name?: string;
+    q?: string;
+    pharmacy?: string;
+  }>;
 }) {
-  const { inventoryId } = await searchParams;
+  const { inventoryId, medicine, name, q, pharmacy } = await searchParams;
+  const initialMedicineQuery = (medicine || name || q || "").trim().slice(0, 300);
+  const initialPharmacySlug = (pharmacy || "").trim().toLowerCase().slice(0, 100);
   let initialResults: CareResult[] | null = null;
   let initialError = "";
   if (inventoryId) {
@@ -79,10 +87,13 @@ export default async function RefillPage({
     .catch(() => []);
 
   return (
-    <PrescriptionFinder nearby={Boolean(origin)}
+    <PrescriptionFinder
+      nearby={Boolean(origin)}
       mode="refill"
       initialResults={initialResults}
       initialError={initialError}
+      initialMedicineQuery={initialMedicineQuery}
+      initialPharmacySlug={initialPharmacySlug}
       pharmacies={pharmacies}
     />
   );

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { Upload } from "lucide-react";
+import { useMemo, useState, type FormEvent } from "react";
+import { AlertCircle, Check, Upload } from "lucide-react";
 import TenantLink, { useTenantSlug } from "./TenantLink";
 import { FormSuccess, SelectInput, TextArea, TextInput } from "./FormField";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
 
 type CareerRole = { id: string; title: string };
 
@@ -18,17 +19,42 @@ export default function CareerForm({
 }) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [phoneTouched, setPhoneTouched] = useState(false);
+  const [role, setRole] = useState(defaultRole || "");
+  const [message, setMessage] = useState("");
   const [fileName, setFileName] = useState("");
   const tenantSlug = useTenantSlug();
   const pharmacySlug = pharmacySlugProp || tenantSlug || undefined;
   const roleOptions = roles ?? [];
 
+  const phoneNormalized = useMemo(() => normalizeKenyaPhone(phone), [phone]);
+  const phoneError =
+    phoneTouched && phone.trim().length > 0 && !phoneNormalized.ok
+      ? "Enter a valid Kenyan mobile number like 0712 345 678."
+      : null;
+
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("submitting");
     setErrorMessage("");
+
+    if (!phoneNormalized.ok) {
+      setPhoneTouched(true);
+      setErrorMessage("Enter a valid Kenyan mobile number like 0712 345 678.");
+      setStatus("error");
+      return;
+    }
+
+    setStatus("submitting");
     const form = e.currentTarget;
     const formData = new FormData(form);
+    formData.set("name", name.trim());
+    formData.set("email", email.trim());
+    formData.set("phone", phoneNormalized.e164);
+    formData.set("role", role);
+    formData.set("message", message.trim());
     if (pharmacySlug) {
       formData.set("pharmacySlug", pharmacySlug);
     }
@@ -43,6 +69,12 @@ export default function CareerForm({
         throw new Error(data.error || "Failed to submit application");
       }
       setStatus("success");
+      setName("");
+      setEmail("");
+      setPhone("");
+      setPhoneTouched(false);
+      setRole(defaultRole || "");
+      setMessage("");
       form.reset();
       setFileName("");
     } catch (err) {
@@ -61,12 +93,20 @@ export default function CareerForm({
         title="Application received"
         message="Thank you for your interest in joining the pharmacy team. Applications are reviewed regularly and shortlisted candidates will be contacted."
         actions={
-          <TenantLink
-            href="/careers"
-            className="btn-primary min-h-12 w-full justify-center text-sm sm:w-auto"
-          >
-            Back to careers
-          </TenantLink>
+          <>
+            <TenantLink
+              href="/pharmacies"
+              className="btn-primary min-h-12 w-full justify-center text-sm sm:w-auto"
+            >
+              Explore pharmacies
+            </TenantLink>
+            <TenantLink
+              href="/medicines"
+              className="btn-ghost min-h-12 w-full justify-center text-sm sm:w-auto"
+            >
+              Browse medicines
+            </TenantLink>
+          </>
         }
       />
     );
@@ -75,25 +115,76 @@ export default function CareerForm({
   return (
     <form onSubmit={onSubmit} className="min-w-0 space-y-4" noValidate={false}>
       <div className="grid min-w-0 gap-4 sm:grid-cols-2">
-        <TextInput label="Full name" id="name" required autoComplete="name" />
-        <TextInput label="Email" id="email" type="email" required autoComplete="email" />
+        <TextInput
+          label="Full name"
+          id="name"
+          required
+          autoComplete="name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <TextInput
+          label="Email"
+          id="email"
+          type="email"
+          required
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
       </div>
-      <TextInput
-        label="Phone"
-        id="phone"
-        type="tel"
-        inputMode="tel"
+      <div className="min-w-0">
+        <TextInput
+          label="Phone"
+          id="phone"
+          type="tel"
+          inputMode="tel"
+          required
+          autoComplete="tel"
+          placeholder="0712 345 678"
+          value={phone}
+          aria-invalid={Boolean(phoneError) || undefined}
+          aria-describedby="career-phone-hint"
+          onChange={(e) => setPhone(e.target.value)}
+          onBlur={() => setPhoneTouched(true)}
+        />
+        {phoneNormalized.ok ? (
+          <p
+            id="career-phone-hint"
+            className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--status-success)]"
+            aria-live="polite"
+          >
+            <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Formatted as {phoneNormalized.e164}</span>
+          </p>
+        ) : phoneError ? (
+          <p
+            id="career-phone-hint"
+            role="alert"
+            className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-[var(--status-danger)]"
+          >
+            <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{phoneError}</span>
+          </p>
+        ) : (
+          <p id="career-phone-hint" className="mt-1 text-xs text-[var(--text-tertiary)]">
+            Used only to contact shortlisted candidates about interviews.
+          </p>
+        )}
+      </div>
+      <SelectInput
+        label="Role"
+        id="role"
         required
-        autoComplete="tel"
-        placeholder="+254 700 000 000"
-      />
-      <SelectInput label="Role" id="role" required defaultValue={defaultRole || ""}>
+        value={role}
+        onChange={(e) => setRole(e.target.value)}
+      >
         <option value="" disabled>
           Select a position
         </option>
-        {roleOptions.map((role) => (
-          <option key={role.id} value={role.title}>
-            {role.title}
+        {roleOptions.map((item) => (
+          <option key={item.id} value={item.title}>
+            {item.title}
           </option>
         ))}
         <option value="General application">General application</option>
@@ -143,6 +234,8 @@ export default function CareerForm({
         id="message"
         rows={4}
         placeholder="Tell us why you would like to join."
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
       />
 
       <div className="absolute left-[-9999px]" aria-hidden="true">
@@ -151,11 +244,14 @@ export default function CareerForm({
 
       {status === "error" && (
         <p
-          className="rounded-[var(--radius-md)] border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm leading-relaxed text-[var(--status-danger)]"
+          className="flex items-start gap-2 rounded-[var(--radius-md)] border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm leading-relaxed text-[var(--status-danger)]"
           role="alert"
         >
-          {errorMessage ||
-            "Something went wrong. Please try again or email your CV directly."}
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>
+            {errorMessage ||
+              "Something went wrong. Please try again or email your CV directly."}
+          </span>
         </p>
       )}
 

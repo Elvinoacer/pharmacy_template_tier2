@@ -4,6 +4,7 @@ import { setBrowseLocation } from "@/app/actions/browse-location";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { X } from "lucide-react";
 import ListingChrome from "@/app/components/listing/ListingChrome";
 import {
   Aisle,
@@ -196,6 +197,59 @@ export default function PharmacyDirectory({
     .filter(Boolean)
     .join(" · ");
 
+  const activeFilters: Array<{ id: string; label: string; onRemove: () => void }> = [];
+  if (query.trim()) {
+    activeFilters.push({
+      id: "query",
+      label: `Search: “${query.trim()}”`,
+      onRemove: () => {
+        setQuery("");
+        syncUrl({ q: "" });
+      },
+    });
+  }
+  if (city) {
+    activeFilters.push({
+      id: "city",
+      label: `City: ${city}`,
+      onRemove: () => {
+        setCity("");
+        syncUrl({ city: "" });
+      },
+    });
+  }
+  if (county) {
+    activeFilters.push({
+      id: "county",
+      label: `County: ${county}`,
+      onRemove: () => {
+        setCounty("");
+        syncUrl({ county: "" });
+      },
+    });
+  }
+  if (category) {
+    const label = categories.find((item) => item.slug === category)?.name ?? category;
+    activeFilters.push({
+      id: "category",
+      label: `Category: ${label}`,
+      onRemove: () => {
+        setCategory("");
+        syncUrl({ category: "" });
+      },
+    });
+  }
+  if (delivery) {
+    activeFilters.push({
+      id: "delivery",
+      label: "Delivery",
+      onRemove: () => {
+        setDelivery(false);
+        syncUrl({ delivery: false });
+      },
+    });
+  }
+
   return (
     <div id="directory" className="scroll-mt-28">
       <ListingChrome
@@ -291,6 +345,35 @@ export default function PharmacyDirectory({
         onClear={reset}
       />
 
+      {activeFilters.length > 0 && (
+        <div
+          className="mb-5 flex flex-wrap items-center gap-2"
+          aria-label="Active filters"
+        >
+          {activeFilters.map((filter) => (
+            <button
+              key={filter.id}
+              type="button"
+              onClick={filter.onRemove}
+              aria-label={`Remove ${filter.label} filter`}
+              className="afyvia-focus-ring inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] shadow-[var(--elev-1)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)]"
+            >
+              <span className="max-w-[200px] truncate">{filter.label}</span>
+              <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </button>
+          ))}
+          {activeFilters.length > 1 && (
+            <button
+              type="button"
+              onClick={reset}
+              className="afyvia-focus-ring inline-flex min-h-9 cursor-pointer items-center px-2 text-xs font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline"
+            >
+              Clear all
+            </button>
+          )}
+        </div>
+      )}
+
       {viewMode === "radar" ? (
         <>
           <div className={styles.back}>
@@ -319,7 +402,7 @@ export default function PharmacyDirectory({
             <button type="button" className={styles.primary} onClick={reset}>
               Clear filters
             </button>
-            <Link href="/medicines" className={styles.ghost}>
+            <Link href={query.trim() ? `/medicines?q=${encodeURIComponent(query.trim())}` : "/medicines"} className={styles.ghost}>
               Browse medicines instead
             </Link>
           </div>

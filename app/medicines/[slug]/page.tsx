@@ -681,7 +681,7 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
               <div className="grid gap-2.5 sm:grid-cols-2 pt-1">
                 {med.prescriptionRequired ? (
                   <Link
-                    href={`${base}/refill?inventoryId=${med.id}`}
+                    href={`${base}/refill?inventoryId=${encodeURIComponent(med.id)}&medicine=${encodeURIComponent(med.slug)}&name=${encodeURIComponent(med.medicationMaster.name)}${pharmacySlug ? `&pharmacy=${encodeURIComponent(pharmacySlug)}` : ""}`}
                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--brand)] px-5 py-3 text-center text-sm font-bold text-white shadow-md transition hover:brightness-105"
                   >
                     <FileText className="h-4 w-4" />
@@ -689,7 +689,7 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
                   </Link>
                 ) : (
                   <Link
-                    href={`${base}/order?medicationId=${med.id}&slug=${encodeURIComponent(med.slug)}`}
+                    href={`${base}/order?medicationId=${encodeURIComponent(med.id)}&slug=${encodeURIComponent(med.slug)}&name=${encodeURIComponent(med.medicationMaster.name)}${pharmacySlug ? `&pharmacy=${encodeURIComponent(pharmacySlug)}` : ""}`}
                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--brand)] px-5 py-3 text-center text-sm font-bold text-white shadow-md transition hover:brightness-105"
                   >
                     <ShieldCheck className="h-4 w-4" />

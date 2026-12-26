@@ -38,7 +38,19 @@ import { StorefrontMedicineShelf, StorefrontServiceShelf } from "../StorefrontSh
 export const dynamic = "force-dynamic";
 type Props = {
   params: Promise<{ slug: string; path?: string[] }>;
-  searchParams: Promise<{ q?: string; page?: string; medicationId?: string; slug?: string; vaccine?: string; campaign?: string }>;
+  searchParams: Promise<{
+    q?: string;
+    page?: string;
+    medicationId?: string;
+    slug?: string;
+    vaccine?: string;
+    campaign?: string;
+    inventoryId?: string;
+    medicine?: string;
+    name?: string;
+    pharmacy?: string;
+    service?: string;
+  }>;
 };
 const sections = [
   ["", "Overview"],
@@ -146,7 +158,7 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pro
       </OrderLayout>
     );
   }
-  if (section === "refill") return RefillPage({ searchParams: Promise.resolve({}) });
+  if (section === "refill") return RefillPage({ searchParams: Promise.resolve({ inventoryId: search.inventoryId }) });
   if (section === "careers") return CareersPage();
   if (section === "contact") return ContactPage();
   if (section === "delivery") return DeliveryPage();

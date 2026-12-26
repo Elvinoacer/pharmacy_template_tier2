@@ -10,7 +10,11 @@ type Props = {
   required?: boolean;
   autoComplete?: string;
   placeholder?: string;
-  /** Show live requirement checklist (register / reset). */
+  /** Optional controlled value (when omitted, PasswordField manages its own state). */
+  value?: string;
+  /** Optional controlled change handler. */
+  onChange?: (value: string) => void;
+  /** Show live requirement checklist (register / reset only — never on sign-in). */
   showRequirements?: boolean;
   /** When set, live-compares this field's value against the original password. */
   matchValue?: string;
@@ -20,7 +24,7 @@ type Props = {
 
 function strengthMeta(score: number, hasInput: boolean) {
   if (!hasInput) {
-    return { label: "Enter a password", bar: "bg-[var(--border-subtle)]", text: "text-[var(--text-tertiary)]" };
+    return { label: "Optional strength guide", bar: "bg-[var(--border-subtle)]", text: "text-[var(--text-tertiary)]" };
   }
   if (score < 0.4) {
     return { label: "Weak", bar: "bg-[var(--status-danger)]", text: "text-[var(--status-danger)]" };
@@ -40,6 +44,8 @@ export default function PasswordField({
   required,
   autoComplete = "current-password",
   placeholder,
+  value: controlledValue,
+  onChange,
   showRequirements = false,
   matchValue,
   onValueChange,
@@ -47,8 +53,11 @@ export default function PasswordField({
 }: Props) {
   const id = useId();
   const listId = `${id}-reqs`;
-  const [value, setValue] = useState("");
+  const [internalValue, setInternalValue] = useState("");
   const [visible, setVisible] = useState(false);
+
+  const isControlled = controlledValue !== undefined;
+  const value = isControlled ? controlledValue : internalValue;
 
   const check = useMemo(() => evaluatePassword(value), [value]);
   const strength = strengthMeta(check.score, value.length > 0);
@@ -75,7 +84,8 @@ export default function PasswordField({
           aria-invalid={mismatch || undefined}
           onChange={(e) => {
             const next = e.target.value;
-            setValue(next);
+            if (!isControlled) setInternalValue(next);
+            onChange?.(next);
             onValueChange?.(next, evaluatePassword(next));
           }}
           className={`min-h-12 w-full rounded-[var(--radius-md)] border bg-[var(--bg-surface)] px-4 py-3 pr-14 text-base text-[var(--text-primary)] outline-none transition-colors placeholder:text-[var(--text-tertiary)] focus:ring-2 sm:text-sm ${
@@ -96,15 +106,15 @@ export default function PasswordField({
       </div>
 
       {showRequirements && (
-        <div id={listId} className="mt-3 space-y-2.5" aria-live="polite">
+        <div id={listId} className="mt-2.5 space-y-2" aria-live="polite">
           <div className="flex items-center justify-between gap-3">
-            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]">
+            <div className="h-1.5 flex-1 overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]">
               <div
                 className={`h-full rounded-full transition-all duration-200 ${strength.bar}`}
                 style={{ width: `${Math.max(value ? 12 : 0, check.score * 100)}%` }}
               />
             </div>
-            <span className={`shrink-0 text-xs font-semibold tabular-nums ${strength.text}`}>
+            <span className={`shrink-0 text-xs font-medium tabular-nums ${strength.text}`}>
               {strength.label}
               {value ? ` · ${check.passed}/${check.total}` : ""}
             </span>
@@ -117,21 +127,19 @@ export default function PasswordField({
                 className={`flex items-center gap-2 rounded-[var(--radius-sm)] border px-2.5 py-1.5 text-xs transition-colors ${
                   rule.met
                     ? "border-[color-mix(in_srgb,var(--status-success)_30%,transparent)] bg-[var(--status-success-soft)] text-[var(--status-success)]"
-                    : value
-                      ? "border-[color-mix(in_srgb,var(--status-danger)_28%,transparent)] bg-[var(--status-danger-soft)] text-[var(--status-danger)]"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]"
                 }`}
               >
                 <span
-                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
+                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full transition-colors ${
                     rule.met
                       ? "bg-[var(--status-success)] text-[var(--brand-on-primary)]"
-                      : "border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
+                      : "border border-[var(--border-control)] bg-[var(--bg-surface)]"
                   }`}
                 >
-                  {rule.met ? <Check className="h-2.5 w-2.5" strokeWidth={3} aria-hidden="true" /> : <X className="h-2.5 w-2.5" aria-hidden="true" />}
+                  {rule.met ? <Check className="h-2.5 w-2.5" strokeWidth={3} aria-hidden="true" /> : null}
                 </span>
-                <span className="font-medium">{rule.label}</span>
+                <span className={rule.met ? "font-medium" : ""}>{rule.label}</span>
               </li>
             ))}
           </ul>

@@ -1,33 +1,74 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
+import { AlertCircle, Check } from "lucide-react";
 import TenantLink, { useTenantSlug } from "./TenantLink";
 import { FormSuccess, TextArea, TextInput } from "./FormField";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
 
 export default function DeliveryForm({
   pharmacySlug: pharmacySlugProp,
 }: { pharmacySlug?: string } = {}) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [phoneTouched, setPhoneTouched] = useState(false);
+  const [area, setArea] = useState("");
+  const [message, setMessage] = useState("");
   const tenantSlug = useTenantSlug();
   const pharmacySlug = pharmacySlugProp || tenantSlug || undefined;
 
+  const phoneNormalized = useMemo(() => normalizeKenyaPhone(phone), [phone]);
+  const phoneError =
+    phoneTouched && phone.trim().length > 0 && !phoneNormalized.ok
+      ? "Enter a valid Kenyan mobile number like 0712 345 678."
+      : null;
+
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("submitting");
+    setErrorMessage(null);
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
+
+    if (!phoneNormalized.ok) {
+      setPhoneTouched(true);
+      setStatus("error");
+      setErrorMessage("Enter a valid Kenyan mobile number like 0712 345 678.");
+      return;
+    }
+
+    setStatus("submitting");
 
     try {
       const res = await fetch("/api/delivery", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, ...(pharmacySlug ? { pharmacySlug } : {}) }),
+        body: JSON.stringify({
+          ...data,
+          name: name.trim(),
+          phone: phoneNormalized.e164,
+          area: area.trim(),
+          message: message.trim(),
+          ...(pharmacySlug ? { pharmacySlug } : {}),
+        }),
       });
-      if (!res.ok) throw new Error("Failed");
+      if (!res.ok) {
+        const errPayload = await res.json().catch(() => null);
+        throw new Error(errPayload?.error || "Failed");
+      }
       setStatus("success");
+      setName("");
+      setPhone("");
+      setPhoneTouched(false);
+      setArea("");
+      setMessage("");
       form.reset();
-    } catch {
+    } catch (err) {
       setStatus("error");
+      setErrorMessage(
+        err instanceof Error && err.message !== "Failed" ? err.message : null,
+      );
     }
   }
 
@@ -39,16 +80,16 @@ export default function DeliveryForm({
         actions={
           <>
             <TenantLink
-              href="/refill"
+              href="/medicines"
               className="btn-primary min-h-12 w-full justify-center text-sm sm:w-auto"
             >
-              Request a refill
+              Browse medicines
             </TenantLink>
             <TenantLink
-              href="/contact"
+              href="/pharmacies"
               className="btn-ghost min-h-12 w-full justify-center text-sm sm:w-auto"
             >
-              Contact us
+              Find a pharmacy
             </TenantLink>
           </>
         }
@@ -65,16 +106,48 @@ export default function DeliveryForm({
           required
           autoComplete="name"
           placeholder="Your full name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
         />
-        <TextInput
-          label="Phone"
-          id="phone"
-          type="tel"
-          inputMode="tel"
-          required
-          autoComplete="tel"
-          placeholder="+254 700 000 000"
-        />
+        <div className="min-w-0">
+          <TextInput
+            label="Phone"
+            id="phone"
+            type="tel"
+            inputMode="tel"
+            required
+            autoComplete="tel"
+            placeholder="0712 345 678"
+            value={phone}
+            aria-invalid={Boolean(phoneError) || undefined}
+            aria-describedby="delivery-phone-hint"
+            onChange={(e) => setPhone(e.target.value)}
+            onBlur={() => setPhoneTouched(true)}
+          />
+          {phoneNormalized.ok ? (
+            <p
+              id="delivery-phone-hint"
+              className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--status-success)]"
+              aria-live="polite"
+            >
+              <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Formatted as {phoneNormalized.e164}</span>
+            </p>
+          ) : phoneError ? (
+            <p
+              id="delivery-phone-hint"
+              role="alert"
+              className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-[var(--status-danger)]"
+            >
+              <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{phoneError}</span>
+            </p>
+          ) : (
+            <p id="delivery-phone-hint" className="mt-1 text-xs text-[var(--text-tertiary)]">
+              For rider coordination and delivery confirmation updates.
+            </p>
+          )}
+        </div>
       </div>
       <TextInput
         label="Delivery area / neighbourhood"
@@ -82,6 +155,8 @@ export default function DeliveryForm({
         required
         autoComplete="street-address"
         placeholder="e.g. Westlands, Kasarani, Kilimani"
+        value={area}
+        onChange={(e) => setArea(e.target.value)}
       />
       <TextArea
         label="Message"
@@ -89,16 +164,19 @@ export default function DeliveryForm({
         required
         rows={4}
         placeholder="Tell us what you need and when you would prefer delivery."
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
       />
       <div className="absolute left-[-9999px]" aria-hidden="true">
         <input id="fax" name="fax" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       {status === "error" && (
         <p
-          className="rounded-[var(--radius-md)] border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm leading-relaxed text-[var(--status-danger)]"
+          className="flex items-start gap-2 rounded-[var(--radius-md)] border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm leading-relaxed text-[var(--status-danger)]"
           role="alert"
         >
-          Something went wrong. Please try again or call the pharmacy directly.
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{errorMessage || "Something went wrong. Please try again or call the pharmacy directly."}</span>
         </p>
       )}
       <button

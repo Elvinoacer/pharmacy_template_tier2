@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState, useTransition } from "react";
+import { useActionState, useCallback, useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
@@ -19,6 +19,37 @@ import styles from "@/app/components/onboard/OnboardSurface.module.css";
 import polish from "@/app/components/onboard/OnboardFormPolish.module.css";
 
 const RESEND_COOLDOWN_SECONDS = 60;
+const POLL_DELAYS_MS = [2500, 4000, 7000, 12000];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function cooldownStorageKey(email: string) {
+  return `afyvia-verify-cooldown:${email.toLowerCase()}`;
+}
+
+function readRemainingCooldown(email: string): number {
+  if (typeof window === "undefined" || !email) return 0;
+  try {
+    const raw = window.sessionStorage.getItem(cooldownStorageKey(email));
+    if (!raw) return 0;
+    const until = Number(raw);
+    if (!Number.isFinite(until)) return 0;
+    return Math.max(0, Math.ceil((until - Date.now()) / 1000));
+  } catch {
+    return 0;
+  }
+}
+
+function writeCooldown(email: string, seconds: number) {
+  if (typeof window === "undefined" || !email) return;
+  try {
+    window.sessionStorage.setItem(
+      cooldownStorageKey(email),
+      String(Date.now() + seconds * 1000),
+    );
+  } catch {
+    // Ignore storage quota / private mode failures
+  }
+}
 
 export function EmailVerificationStep({
   snapshot,
@@ -32,7 +63,9 @@ export function EmailVerificationStep({
   const [cooldown, setCooldown] = useState(RESEND_COOLDOWN_SECONDS);
   const [showChangeEmail, setShowChangeEmail] = useState(false);
   const [newEmail, setNewEmail] = useState("");
+  const [emailBlurError, setEmailBlurError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
+  const [manualFeedback, setManualFeedback] = useState<{ kind: "info" | "error"; text: string } | null>(null);
 
   const [resendState, resendAction, resendPending] = useActionState(
     resendOwnerVerificationEmailAction,
@@ -43,7 +76,18 @@ export function EmailVerificationStep({
     {} as OnboardState,
   );
 
-  // Cooldown timer for resending
+  // Restore persisted cooldown from sessionStorage on mount / email change
+  useEffect(() => {
+    const remaining = readRemainingCooldown(ownerEmail);
+    if (remaining > 0) {
+      setCooldown(remaining);
+    } else if (ownerEmail) {
+      writeCooldown(ownerEmail, RESEND_COOLDOWN_SECONDS);
+      setCooldown(RESEND_COOLDOWN_SECONDS);
+    }
+  }, [ownerEmail]);
+
+  // Cooldown countdown ticker
   useEffect(() => {
     if (cooldown <= 0) return;
     const timer = window.setInterval(() => {
@@ -52,86 +96,130 @@ export function EmailVerificationStep({
     return () => window.clearInterval(timer);
   }, [cooldown]);
 
-  // Reset cooldown on resend success
+  // Reset and persist cooldown on resend success
   useEffect(() => {
     if (resendState.success) {
+      writeCooldown(ownerEmail, RESEND_COOLDOWN_SECONDS);
       const id = requestAnimationFrame(() => {
         setCooldown(RESEND_COOLDOWN_SECONDS);
       });
       return () => cancelAnimationFrame(id);
     }
-  }, [resendState.success]);
+  }, [resendState.success, ownerEmail]);
 
-  // Reset change email form on success
+  // Keep typed email on change error; reset form on success
   useEffect(() => {
+    if (changeState.values?.newEmail) {
+      setNewEmail(changeState.values.newEmail);
+    }
     if (changeState.success) {
       const id = requestAnimationFrame(() => {
         setShowChangeEmail(false);
         setNewEmail("");
+        setEmailBlurError(null);
+        writeCooldown(ownerEmail, RESEND_COOLDOWN_SECONDS);
         setCooldown(RESEND_COOLDOWN_SECONDS);
       });
       return () => cancelAnimationFrame(id);
     }
-  }, [changeState.success]);
+  }, [changeState, ownerEmail]);
 
-  // Polling for email verification status (detects clicks in other tabs/windows)
+  const checkVerification = useCallback(async (manual = false) => {
+    if (!manual && document.visibilityState !== "visible") return false;
+    try {
+      setChecking(true);
+      if (manual) setManualFeedback(null);
+      const res = await fetch("/api/onboard/email-status", { cache: "no-store" });
+      if (!res.ok) {
+        if (manual) {
+          setManualFeedback({
+            kind: "error",
+            text: "We couldn't check verification status right now. Please try again in a moment.",
+          });
+        }
+        return false;
+      }
+      const data = await res.json().catch(() => null);
+      if (data?.verified) {
+        setVerifiedSuccess(true);
+        setManualFeedback(null);
+        startTransition(() => {
+          router.refresh();
+        });
+        return true;
+      }
+      if (manual) {
+        setManualFeedback({
+          kind: "info",
+          text: "Not verified yet. Open the link in your inbox (or spam folder), then try again.",
+        });
+      }
+      return false;
+    } catch {
+      if (manual) {
+        setManualFeedback({
+          kind: "error",
+          text: "Connection hiccup while checking your email. Please try again.",
+        });
+      }
+      return false;
+    } finally {
+      setChecking(false);
+    }
+  }, [router]);
+
+  // Visibility-aware backoff polling (2.5s -> 4s -> 7s -> 12s, resets on focus)
   useEffect(() => {
     if (verifiedSuccess) return;
 
     let active = true;
+    let attempt = 0;
+    let timerId: number | null = null;
 
-    const checkVerification = async () => {
-      if (document.visibilityState !== "visible") return;
-      try {
-        setChecking(true);
-        const res = await fetch("/api/onboard/email-status", { cache: "no-store" });
+    const scheduleNext = () => {
+      if (!active) return;
+      const delay = POLL_DELAYS_MS[Math.min(attempt, POLL_DELAYS_MS.length - 1)];
+      timerId = window.setTimeout(async () => {
         if (!active) return;
-        const data = await res.json().catch(() => null);
-        if (data?.verified) {
-          setVerifiedSuccess(true);
-          startTransition(() => {
-            router.refresh();
-          });
+        const done = await checkVerification(false);
+        if (!done && active) {
+          attempt += 1;
+          scheduleNext();
         }
-      } catch {
-        // Silently ignore network hiccups during polling
-      } finally {
-        if (active) setChecking(false);
-      }
+      }, delay);
     };
 
-    const interval = window.setInterval(checkVerification, 2800);
-    const onFocus = () => void checkVerification();
-    window.addEventListener("focus", onFocus);
-    document.addEventListener("visibilitychange", onFocus);
+    const onFocusOrVisibility = () => {
+      if (!active || document.visibilityState !== "visible") return;
+      attempt = 0;
+      if (timerId != null) window.clearTimeout(timerId);
+      void checkVerification(false).then((done) => {
+        if (!done && active) scheduleNext();
+      });
+    };
+
+    scheduleNext();
+    window.addEventListener("focus", onFocusOrVisibility);
+    document.addEventListener("visibilitychange", onFocusOrVisibility);
 
     return () => {
       active = false;
-      window.clearInterval(interval);
-      window.removeEventListener("focus", onFocus);
-      document.removeEventListener("visibilitychange", onFocus);
+      if (timerId != null) window.clearTimeout(timerId);
+      window.removeEventListener("focus", onFocusOrVisibility);
+      document.removeEventListener("visibilitychange", onFocusOrVisibility);
     };
-  }, [verifiedSuccess, router]);
+  }, [verifiedSuccess, checkVerification]);
 
   const handleManualCheck = () => {
-    setChecking(true);
-    fetch("/api/onboard/email-status", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((data) => {
-        if (data?.verified) {
-          setVerifiedSuccess(true);
-          router.refresh();
-        }
-      })
-      .finally(() => setChecking(false));
+    void checkVerification(true);
   };
 
   return (
     <div className={`${styles.form} ${polish.wizardShell}`}>
       <div className={polish.topline}>
-        <span className={polish.stepPill}>Step 2 · Verify Owner Email</span>
+        <span className={polish.stepPill}>Step 1 of 5 · Verify Owner Email</span>
         <span className={polish.securePill}>
-          <Mail className="h-3.5 w-3.5" aria-hidden /> Security Check
+          <Mail className="h-3.5 w-3.5" aria-hidden="true" /> Security Check
         </span>
       </div>
 
@@ -142,69 +230,81 @@ export function EmailVerificationStep({
         </p>
       </header>
 
-      {/* Verified banner */}
       {verifiedSuccess ? (
         <div
           role="status"
-          className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] bg-[var(--status-success-soft)] p-5 text-center transition-all animate-in fade-in"
+          className="rounded-2xl border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] bg-[var(--status-success-soft)] p-5 text-center"
         >
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--status-success)] text-[var(--brand-on-primary)] mb-2">
-            <CheckCircle2 className="h-6 w-6" />
+          <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--status-success)] text-[var(--brand-on-primary)]">
+            <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </div>
           <h3 className="text-base font-bold text-[var(--status-success)]">
-            Email verified ✓
+            Email verified
           </h3>
           <p className="mt-1 text-xs text-[var(--status-success)]">
-            Advancing your application to premises and contact details...
+            Advancing your application to premises and contact details…
           </p>
           <div className="mt-4">
             <button
               type="button"
               onClick={() => router.refresh()}
-              className="btn-primary inline-flex items-center gap-2 justify-center px-6"
+              className="btn-primary inline-flex items-center justify-center gap-2 px-6"
             >
-              Continue to pharmacy details <ArrowRight className="h-4 w-4" />
+              Continue to pharmacy details <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
       ) : (
         <div className={polish.contentStack}>
-          {/* Waiting card */}
           <section className={`${polish.waitingPanel} rounded-2xl border p-5`}>
             <div className="flex items-start gap-4">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
-                <Clock3 className="h-5 w-5" />
+                <Clock3 className="h-5 w-5" aria-hidden="true" />
               </span>
-              <div className="flex-1 min-w-0">
+              <div className="min-w-0 flex-1">
                 <h3 className={`${polish.waitingTitle} text-sm font-bold`}>
                   Waiting for verification
                 </h3>
                 <p className={`${polish.waitingCopy} mt-1 text-xs leading-relaxed`}>
-                  Open the verification email sent to <strong className={polish.emailAddress}>{ownerEmail}</strong> and tap “Verify email address”. Verification is tied to your account, not this tab. This page checks automatically and will advance when you return—even if you verified in another browser or on another device.
+                  Open the verification email sent to <strong className={polish.emailAddress}>{ownerEmail}</strong> and tap “Verify email address”. Verification is tied to your account, not this tab. This page checks automatically and advances when you return.
                 </p>
-                <div className="mt-3 flex items-center gap-2">
+                <div className="mt-3 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={handleManualCheck}
                     disabled={checking}
                     className={`${polish.manualCheck} inline-flex items-center gap-1.5 text-xs font-semibold hover:underline`}
                   >
-                    <RefreshCw className={`h-3.5 w-3.5 ${checking ? "animate-spin" : ""}`} />
-                    {checking ? "Checking..." : "I've verified my email"}
+                    <RefreshCw className={`h-3.5 w-3.5 ${checking ? "animate-spin" : ""}`} aria-hidden="true" />
+                    {checking ? "Checking…" : "I've verified my email"}
                   </button>
                 </div>
+                {manualFeedback ? (
+                  <p
+                    role={manualFeedback.kind === "error" ? "alert" : "status"}
+                    className={`mt-2 text-xs font-medium ${
+                      manualFeedback.kind === "error"
+                        ? "text-[var(--status-danger)]"
+                        : "text-[var(--text-secondary)]"
+                    }`}
+                  >
+                    {manualFeedback.text}
+                  </p>
+                ) : null}
               </div>
             </div>
           </section>
 
-          {/* Feedback messages */}
           {resendState.error ? (
             <p className={`${styles.alert} ${styles.alertError}`} role="alert">
               {resendState.error}
             </p>
           ) : null}
           {resendState.success ? (
-            <p className="rounded-xl bg-[var(--status-success-soft)] border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] p-3 text-xs font-semibold text-[var(--status-success)]">
+            <p
+              role="status"
+              className="rounded-xl border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] bg-[var(--status-success-soft)] p-3 text-xs font-semibold text-[var(--status-success)]"
+            >
               {resendState.success}
             </p>
           ) : null}
@@ -214,15 +314,17 @@ export function EmailVerificationStep({
             </p>
           ) : null}
           {changeState.success ? (
-            <p className="rounded-xl bg-[var(--status-success-soft)] border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] p-3 text-xs font-semibold text-[var(--status-success)]">
+            <p
+              role="status"
+              className="rounded-xl border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] bg-[var(--status-success-soft)] p-3 text-xs font-semibold text-[var(--status-success)]"
+            >
               {changeState.success}
             </p>
           ) : null}
 
-          {/* Secondary Actions: Resend & Change email */}
           <div className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
             <p className="mb-3 text-xs font-medium text-[var(--text-secondary)]">
-              Didn’t receive the email? Check your spam/junk folder or use the options below:
+              Didn’t receive the email? Check your spam or junk folder, or use the options below:
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -243,7 +345,7 @@ export function EmailVerificationStep({
 
               <button
                 type="button"
-                onClick={() => setShowChangeEmail(!showChangeEmail)}
+                onClick={() => setShowChangeEmail((open) => !open)}
                 className="btn-ghost inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-control)] px-3.5 text-xs font-semibold"
               >
                 <Edit2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -262,8 +364,21 @@ export function EmailVerificationStep({
                     type="email"
                     name="newEmail"
                     value={newEmail}
-                    onChange={(e) => setNewEmail(e.target.value)}
+                    onChange={(e) => {
+                      const next = e.target.value;
+                      setNewEmail(next);
+                      if (emailBlurError && (!next.trim() || EMAIL_RE.test(next.trim()))) {
+                        setEmailBlurError(null);
+                      }
+                    }}
+                    onBlur={() => {
+                      const trimmed = newEmail.trim();
+                      if (trimmed && !EMAIL_RE.test(trimmed)) {
+                        setEmailBlurError("Enter a valid email address.");
+                      }
+                    }}
                     required
+                    aria-invalid={Boolean(emailBlurError || changeState.field === "email")}
                     placeholder="new-email@pharmacy.co.ke"
                     className="input-admin min-h-12 flex-1 text-base sm:text-sm"
                   />
@@ -275,6 +390,11 @@ export function EmailVerificationStep({
                     {changePending ? "Updating…" : "Update & send link"}
                   </button>
                 </div>
+                {emailBlurError ? (
+                  <p className={`${styles.fieldError} mt-1.5`} role="alert">
+                    {emailBlurError}
+                  </p>
+                ) : null}
               </form>
             ) : null}
           </div>

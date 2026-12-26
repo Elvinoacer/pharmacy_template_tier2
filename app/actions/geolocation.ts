@@ -9,6 +9,9 @@ import { prismaUnscoped } from "@/app/lib/db";
 export type GeolocationActionState = {
   error?: string;
   success?: string;
+  fallbackToManual?: boolean;
+  latitude?: number | null;
+  longitude?: number | null;
   city?: string | null;
   county?: string | null;
   country?: string | null;
@@ -167,15 +170,22 @@ export async function saveOnboardingPharmacyLocationAction(
       };
     }
 
-    if (!reverse.city) {
+    if (!reverse.city || !reverse.county) {
+      const missingPart =
+        !reverse.city && !reverse.county
+          ? "city and county"
+          : !reverse.city
+            ? "city or town"
+            : "county";
       return {
-        error: "We captured a precise premises position but could not identify the city or town. Refresh the location with GPS enabled and try again.",
-      };
-    }
-
-    if (!reverse.county) {
-      return {
-        error: "We captured the premises position but could not resolve the Kenyan county reliably. Refresh the location and try again.",
+        fallbackToManual: true,
+        latitude,
+        longitude,
+        city: reverse.city,
+        county: reverse.county,
+        country: reverse.country || "Kenya",
+        displayName: reverse.displayName,
+        error: `We pinned your location, but automatic lookup couldn't detect the ${missingPart}. Pick a nearby hub above or enter your town and county manually.`,
       };
     }
 

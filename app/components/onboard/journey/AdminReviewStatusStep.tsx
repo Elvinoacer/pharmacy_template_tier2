@@ -17,6 +17,8 @@ import type { PharmacyOnboardingSnapshot } from "@/app/lib/services/pharmacy-onb
 import styles from "@/app/components/onboard/OnboardSurface.module.css";
 import polish from "@/app/components/onboard/OnboardFormPolish.module.css";
 
+const REVIEW_POLL_INTERVAL_MS = 30_000;
+
 export function AdminReviewStatusStep({
   snapshot,
 }: {
@@ -31,6 +33,9 @@ export function AdminReviewStatusStep({
   );
   const resubmittedRef = useRef(false);
 
+  const status = pharmacy?.status;
+  const isWaitingForReview = status === "submitted" || status === "under_review";
+
   useEffect(() => {
     if (state.success && !resubmittedRef.current) {
       resubmittedRef.current = true;
@@ -38,20 +43,43 @@ export function AdminReviewStatusStep({
     }
   }, [state.success, router]);
 
+  // Gentle visibility-aware auto-polling so approval advances automatically
+  useEffect(() => {
+    if (!isWaitingForReview) return;
+
+    const tick = () => {
+      if (document.visibilityState === "visible") {
+        router.refresh();
+      }
+    };
+
+    const interval = window.setInterval(tick, REVIEW_POLL_INTERVAL_MS);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        router.refresh();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [isWaitingForReview, router]);
+
   if (!pharmacy) return null;
 
-  const status = pharmacy.status;
   const isNeedsInfo = status === "needs_info";
   const isRejected = status === "rejected";
   const isUnderReview = status === "under_review";
 
-  // If rejected:
   if (isRejected) {
     return (
       <div className={`${styles.form} ${polish.wizardShell}`}>
         <div className={polish.topline}>
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold bg-rose-500/10 text-rose-800 dark:text-rose-200 border border-rose-500/20">
-            <XCircle className="h-3.5 w-3.5" /> Decision: Application Not Approved
+          <span className={polish.stepPill}>Step 4 of 5 · Review Decision</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/20 bg-rose-500/10 px-3 py-1 text-xs font-bold text-rose-800 dark:text-rose-200">
+            <XCircle className="h-3.5 w-3.5" aria-hidden="true" /> Not Approved
           </span>
         </div>
 
@@ -62,25 +90,25 @@ export function AdminReviewStatusStep({
           </p>
         </header>
 
-        <section className="rounded-2xl border border-rose-500/20 bg-rose-50/50 dark:bg-rose-950/20 p-4 mb-5">
+        <section className="mb-5 rounded-[var(--radius-lg)] border border-rose-500/20 bg-rose-50/50 p-4 dark:bg-rose-950/20">
           <div className="flex items-start gap-3">
-            <ShieldAlert className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
+            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" aria-hidden="true" />
             <div>
               <strong className="block text-sm font-bold text-rose-950 dark:text-rose-100">
-                Reason from Reviewer:
+                Reason from Reviewer
               </strong>
-              <p className="mt-1 text-xs text-rose-900 dark:text-rose-200 leading-relaxed">
+              <p className="mt-1 text-xs leading-relaxed text-rose-900 dark:text-rose-200">
                 {pharmacy.rejectionReason || "Please check your account email for full details."}
               </p>
             </div>
           </div>
         </section>
 
-        <div className="rounded-2xl border border-[var(--line-2)] bg-[var(--card-elev)] p-4 text-xs text-[var(--muted)]">
-          <p className="font-semibold text-[var(--foreground)] mb-1">Have questions or additional evidence?</p>
+        <div className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 text-xs text-[var(--text-secondary)]">
+          <p className="mb-1 font-semibold text-[var(--text-primary)]">Have questions or additional evidence?</p>
           <p>
             You can appeal this decision or submit supporting documentation by replying to your review email or reaching out to{" "}
-            <a href="mailto:support@afyvia.co.ke" className="text-[var(--brand)] underline">
+            <a href="mailto:support@afyvia.co.ke" className="text-[var(--brand-primary)] underline">
               support@afyvia.co.ke
             </a>.
           </p>
@@ -89,15 +117,14 @@ export function AdminReviewStatusStep({
     );
   }
 
-  // If needs information / correction:
   if (isNeedsInfo) {
     return (
       <div className={`${styles.form} ${polish.wizardShell}`} aria-busy={resubmitPending}>
         <div className={polish.topline}>
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold bg-amber-500/15 text-amber-900 dark:text-amber-100 border border-amber-500/25">
-            <AlertTriangle className="h-3.5 w-3.5" /> Correction Requested
+          <span className={polish.stepPill}>Step 4 of 5 · Review Status</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-900 dark:text-amber-100">
+            <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" /> Correction Requested
           </span>
-          <span className={polish.savedPill}>Application {pharmacy.id.slice(0, 8)}</span>
         </div>
 
         <header className={`${styles.formHead} ${polish.heading}`}>
@@ -107,15 +134,14 @@ export function AdminReviewStatusStep({
           </p>
         </header>
 
-        {/* Reviewer Note Alert */}
-        <section className="rounded-2xl border border-amber-500/30 bg-amber-50/60 dark:bg-amber-950/30 p-4 mb-5">
+        <section className="mb-5 rounded-[var(--radius-lg)] border border-amber-500/30 bg-amber-50/60 p-4 dark:bg-amber-950/30">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="h-5 w-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden="true" />
             <div>
               <strong className="block text-sm font-bold text-amber-950 dark:text-amber-100">
-                Reviewer Note:
+                Reviewer Note
               </strong>
-              <p className="mt-1 text-xs text-amber-900 dark:text-amber-200 leading-relaxed font-medium">
+              <p className="mt-1 text-xs font-medium leading-relaxed text-amber-900 dark:text-amber-200">
                 {pharmacy.verificationNotes || "Please review your verification details and provide the missing information."}
               </p>
             </div>
@@ -128,30 +154,29 @@ export function AdminReviewStatusStep({
           </p>
         ) : null}
 
-        {/* Quick jump to edit the affected areas */}
-        <div className="grid gap-3 sm:grid-cols-2 mb-6">
+        <div className="mb-6 grid gap-3 sm:grid-cols-2">
           <Link
             href={`/onboard?stage=verification&pharmacyId=${pharmacy.id}`}
-            className="rounded-2xl border border-[var(--line-2)] hover:border-[var(--brand)] bg-[var(--card-elev)] p-4 transition-all block group"
+            className="group block rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 transition-colors hover:border-[var(--brand-primary)]"
           >
-            <span className="flex items-center justify-between text-xs font-bold text-[var(--foreground)] group-hover:text-[var(--brand)] mb-1">
+            <span className="mb-1 flex items-center justify-between text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--brand-primary)]">
               <span>Update Verification Information</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <p className="text-xs text-[var(--muted)]">
+            <p className="text-xs text-[var(--text-secondary)]">
               Update PPB premises number, superintendent details, or upload documents.
             </p>
           </Link>
 
           <Link
             href={`/onboard?stage=details&pharmacyId=${pharmacy.id}`}
-            className="rounded-2xl border border-[var(--line-2)] hover:border-[var(--brand)] bg-[var(--card-elev)] p-4 transition-all block group"
+            className="group block rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 transition-colors hover:border-[var(--brand-primary)]"
           >
-            <span className="flex items-center justify-between text-xs font-bold text-[var(--foreground)] group-hover:text-[var(--brand)] mb-1">
-              <span>Update Premises & Contact</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+            <span className="mb-1 flex items-center justify-between text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--brand-primary)]">
+              <span>Update Premises &amp; Contact</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <p className="text-xs text-[var(--muted)]">
+            <p className="text-xs text-[var(--text-secondary)]">
               Update premises location map pin, town, or phone numbers.
             </p>
           </Link>
@@ -167,7 +192,7 @@ export function AdminReviewStatusStep({
               disabled={resubmitPending}
             >
               {resubmitPending ? "Resubmitting…" : "Resubmit application for review"}
-              {!resubmitPending ? <ArrowRight className="h-4 w-4" aria-hidden /> : null}
+              {!resubmitPending ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : null}
             </button>
           </div>
         </form>
@@ -175,15 +200,14 @@ export function AdminReviewStatusStep({
     );
   }
 
-  // Standard waiting on Afyvia review screen:
   return (
     <div className={`${styles.form} ${styles.status} ${polish.wizardShell}`}>
       <div className={polish.topline}>
-        <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold bg-[var(--brand-soft)] text-[var(--brand-primary)] border border-[var(--brand-soft-strong)]">
-          <Clock3 className="h-3.5 w-3.5" />
+        <span className={polish.stepPill}>Step 4 of 5 · Review Status</span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--brand-soft-strong)] bg-[var(--brand-soft)] px-3 py-1 text-xs font-bold text-[var(--brand-primary)]">
+          <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
           {isUnderReview ? "Under Review" : "Submitted for Review"}
         </span>
-        <span className={polish.savedPill}>Application {pharmacy.id.slice(0, 8)}</span>
       </div>
 
       <header className={`${styles.formHead} ${polish.heading}`}>
@@ -193,7 +217,6 @@ export function AdminReviewStatusStep({
         </p>
       </header>
 
-      {/* Progress sequence: Submitted -> In Review -> Setup Next */}
       <div className="my-6 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
         <div className="grid grid-cols-3 gap-2 text-center text-xs">
           <div className="rounded-[var(--radius-md)] bg-[var(--status-success-soft)] p-2.5 font-semibold text-[var(--status-success)]">
@@ -204,7 +227,7 @@ export function AdminReviewStatusStep({
             <Clock3 className="mx-auto mb-1 h-4 w-4" aria-hidden="true" />
             <span>{isUnderReview ? "Under Review" : "In Review"}</span>
           </div>
-          <div className="rounded-[var(--radius-md)] bg-[var(--bg-surface)] p-2.5 font-medium text-[var(--text-tertiary)] border border-[var(--border-subtle)]">
+          <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 font-medium text-[var(--text-tertiary)]">
             <span className="mb-1 block text-sm font-bold" aria-hidden="true">→</span>
             <span>Setup Next</span>
           </div>
@@ -214,7 +237,7 @@ export function AdminReviewStatusStep({
       <div className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 text-left text-sm leading-relaxed text-[var(--text-secondary)]">
         <p className="mb-1 font-semibold text-[var(--text-primary)]">What happens next?</p>
         <p>
-          You will receive an email as soon as the verification review is complete. Once approved, you will continue directly to set up your opening hours, medicines catalogue, and services.
+          This page checks automatically every 30 seconds and advances once approved. You will also receive an email immediately when the review is complete.
         </p>
       </div>
 

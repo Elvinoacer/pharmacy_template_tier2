@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { X } from "lucide-react";
 import ListingChrome from "@/app/components/listing/ListingChrome";
 import { Aisle, EmptyShelf, ServicePoster, ServiceRow } from "@/app/components/listing/pieces";
 import { joinMeta, shelfPrice } from "@/app/lib/listing-format";
@@ -11,10 +12,25 @@ import { distanceKm, distanceLabel } from "@/app/lib/proximity";
 import { setBrowseLocation } from "@/app/actions/browse-location";
 import type { NetworkServiceListing } from "@/app/lib/services/network-catalog";
 
+type ServiceSort = "near" | "price-asc" | "price-desc" | "bookable" | "name";
+
+const VALID_CATEGORIES = new Set(["screening", "vaccine", "consultation"]);
+const VALID_SORT_VALUES = new Set<string>(["near", "price-asc", "price-desc", "bookable", "name"]);
+
+const SORT_LABELS: Record<ServiceSort, string> = {
+  bookable: "Bookable first",
+  near: "Nearest",
+  "price-asc": "Price: low–high",
+  "price-desc": "Price: high–low",
+  name: "Name A–Z",
+};
+
 type Props = {
   services: NetworkServiceListing[];
   initialQuery: string;
   initialBookable: boolean;
+  initialCategory?: string;
+  initialSort?: ServiceSort;
   initialLocation?: { latitude: number; longitude: number } | null;
 };
 
@@ -36,15 +52,23 @@ function serviceMeta(service: Service) {
   ]);
 }
 
-export default function ServicesDirectory({ services, initialQuery, initialBookable, initialLocation }: Props) {
+export default function ServicesDirectory({
+  services,
+  initialQuery,
+  initialBookable,
+  initialCategory = "all",
+  initialSort,
+  initialLocation,
+}: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const defaultSort: ServiceSort = initialLocation ? "near" : "bookable";
   const [query, setQuery] = useState(initialQuery);
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [bookableOnly, setBookableOnly] = useState<boolean>(initialBookable);
-  const [sort, setSort] = useState<"near" | "price-asc" | "price-desc" | "bookable" | "name">(
-    initialLocation ? "near" : "bookable",
+  const [selectedCategory, setSelectedCategory] = useState<string>(
+    VALID_CATEGORIES.has(initialCategory) ? initialCategory : "all",
   );
+  const [bookableOnly, setBookableOnly] = useState<boolean>(initialBookable);
+  const [sort, setSort] = useState<ServiceSort>(initialSort ?? defaultSort);
   const [position, setPosition] = useState<{ lat: number; lng: number } | null>(
     initialLocation ? { lat: initialLocation.latitude, lng: initialLocation.longitude } : null,
   );
@@ -52,23 +76,37 @@ export default function ServicesDirectory({ services, initialQuery, initialBooka
   const [viewMode, setViewMode] = useState<"shelf" | "radar">("shelf");
 
   const syncUrl = useCallback(
-    (qVal: string, bookableVal: boolean) => {
+    (qVal: string, bookableVal: boolean, categoryVal: string, sortVal: ServiceSort) => {
       const params = new URLSearchParams();
       if (qVal.trim()) params.set("q", qVal.trim());
       if (bookableVal) params.set("bookable", "1");
+      if (categoryVal && categoryVal !== "all") params.set("category", categoryVal);
+      if (sortVal !== defaultSort) params.set("sort", sortVal);
       const qs = params.toString();
       router.replace(qs ? `/services?${qs}` : "/services", { scroll: false });
     },
-    [router],
+    [router, defaultSort],
   );
 
   useEffect(() => {
     const currentQ = (searchParams.get("q") || "").trim();
     const currentBookable = searchParams.get("bookable") === "1";
-    if (currentQ === query.trim() && currentBookable === bookableOnly) return;
-    const timer = window.setTimeout(() => syncUrl(query, bookableOnly), 350);
+    const rawCat = searchParams.get("category") || "all";
+    const currentCat = VALID_CATEGORIES.has(rawCat) ? rawCat : "all";
+    const rawSort = searchParams.get("sort") || "";
+    const currentSort = VALID_SORT_VALUES.has(rawSort) ? (rawSort as ServiceSort) : defaultSort;
+
+    if (
+      currentQ === query.trim() &&
+      currentBookable === bookableOnly &&
+      currentCat === selectedCategory &&
+      currentSort === sort
+    ) {
+      return;
+    }
+    const timer = window.setTimeout(() => syncUrl(query, bookableOnly, selectedCategory, sort), 350);
     return () => window.clearTimeout(timer);
-  }, [query, bookableOnly, searchParams, syncUrl]);
+  }, [query, bookableOnly, selectedCategory, sort, defaultSort, searchParams, syncUrl]);
 
   const requestLocation = useCallback(() => {
     if (!navigator.geolocation) {
@@ -171,8 +209,40 @@ export default function ServicesDirectory({ services, initialQuery, initialBooka
     setQuery("");
     setSelectedCategory("all");
     setBookableOnly(false);
-    syncUrl("", false);
+    setSort(defaultSort);
+    syncUrl("", false, "all", defaultSort);
   };
+
+  const activeFilters: Array<{ id: string; label: string; onRemove: () => void }> = [];
+  if (query.trim()) {
+    activeFilters.push({
+      id: "query",
+      label: `Search: “${query.trim()}”`,
+      onRemove: () => setQuery(""),
+    });
+  }
+  if (selectedCategory !== "all") {
+    const label = SERVICE_CATEGORIES.find((c) => c.id === selectedCategory)?.label ?? selectedCategory;
+    activeFilters.push({
+      id: "category",
+      label: `Category: ${label}`,
+      onRemove: () => setSelectedCategory("all"),
+    });
+  }
+  if (bookableOnly) {
+    activeFilters.push({
+      id: "bookable",
+      label: "Online booking",
+      onRemove: () => setBookableOnly(false),
+    });
+  }
+  if (sort !== defaultSort) {
+    activeFilters.push({
+      id: "sort",
+      label: `Sort: ${SORT_LABELS[sort]}`,
+      onRemove: () => setSort(defaultSort),
+    });
+  }
 
   const browsing = !query.trim() && selectedCategory === "all" && !bookableOnly;
   const posterTake = sorted.length <= 2 ? sorted.length : Math.min(browsing ? 6 : 3, sorted.length);
@@ -215,7 +285,7 @@ export default function ServicesDirectory({ services, initialQuery, initialBooka
           { value: "price-desc", label: "Price, high to low" },
           { value: "name", label: "Name A–Z" },
         ]}
-        onSort={(value) => setSort(value as typeof sort)}
+        onSort={(value) => setSort(value as ServiceSort)}
         toggles={[
           { id: "book", label: "Online booking", pressed: bookableOnly, onToggle: () => setBookableOnly((value) => !value) },
         ]}
@@ -229,6 +299,35 @@ export default function ServicesDirectory({ services, initialQuery, initialBooka
         summary={summary}
         onClear={resetFilters}
       />
+
+      {activeFilters.length > 0 && (
+        <div
+          className="mb-5 flex flex-wrap items-center gap-2"
+          aria-label="Active filters"
+        >
+          {activeFilters.map((filter) => (
+            <button
+              key={filter.id}
+              type="button"
+              onClick={filter.onRemove}
+              aria-label={`Remove ${filter.label} filter`}
+              className="afyvia-focus-ring inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] shadow-[var(--elev-1)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)]"
+            >
+              <span className="max-w-[200px] truncate">{filter.label}</span>
+              <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </button>
+          ))}
+          {activeFilters.length > 1 && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="afyvia-focus-ring inline-flex min-h-9 cursor-pointer items-center px-2 text-xs font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline"
+            >
+              Clear all
+            </button>
+          )}
+        </div>
+      )}
 
       {viewMode === "radar" ? (
         <>

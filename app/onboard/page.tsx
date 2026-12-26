@@ -18,6 +18,7 @@ import { ReadyToLaunchStep } from "@/app/components/onboard/journey/ReadyToLaunc
 import JoinValuePanel from "@/app/components/onboard/JoinValuePanel";
 import styles from "@/app/components/onboard/OnboardSurface.module.css";
 import { isIntasendConfigured } from "@/app/lib/services/intasend";
+import { prismaUnscoped } from "@/app/lib/db";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -33,6 +34,9 @@ type PageProps = {
     payment?: string;
     verified?: string;
     pharmacyId?: string;
+    name?: string;
+    pharmacy?: string;
+    error?: string;
   }>;
 };
 
@@ -50,10 +54,35 @@ export default async function OnboardPage({ searchParams }: PageProps) {
     params.stage,
   );
   const intasendConfigured = isIntasendConfigured();
+  const initialName = (params.name || params.pharmacy || "").trim() || undefined;
+  const initialError = params.error?.trim() || undefined;
 
   // If already live and setup complete, take owner directly to admin dashboard
   if (stage === "COMPLETE") {
     redirect("/admin");
+  }
+
+  let initialHours: Array<{ day: string; time: string }> | undefined;
+  if (stage === "POST_APPROVAL_SETUP" && snapshot.pharmacy?.id) {
+    const settings = await prismaUnscoped.pharmacySettings
+      .findUnique({
+        where: { pharmacyId: snapshot.pharmacy.id },
+        select: { hours: true },
+      })
+      .catch(() => null);
+    if (Array.isArray(settings?.hours)) {
+      initialHours = settings.hours.filter(
+        (entry): entry is { day: string; time: string } =>
+          Boolean(
+            entry &&
+              typeof entry === "object" &&
+              "day" in entry &&
+              "time" in entry &&
+              typeof (entry as { day?: unknown }).day === "string" &&
+              typeof (entry as { time?: unknown }).time === "string",
+          ),
+      );
+    }
   }
 
   // Stage 1 (New visitor with no pharmacy draft yet): calm split value panel + registration form
@@ -63,7 +92,7 @@ export default async function OnboardPage({ searchParams }: PageProps) {
         <div className={styles.split}>
           <JoinValuePanel />
           <div id="pharmacy-application" className={styles.work}>
-            <AccountStep snapshot={snapshot} />
+            <AccountStep snapshot={snapshot} initialName={initialName} />
           </div>
         </div>
       </div>
@@ -76,7 +105,7 @@ export default async function OnboardPage({ searchParams }: PageProps) {
       activeStage={stage}
       isReviewEdit={isReviewEdit}
     >
-      {stage === "ACCOUNT" ? <AccountStep snapshot={snapshot} /> : null}
+      {stage === "ACCOUNT" ? <AccountStep snapshot={snapshot} initialName={initialName} /> : null}
       {stage === "EMAIL_VERIFICATION" ? <EmailVerificationStep snapshot={snapshot} /> : null}
       {stage === "PHARMACY_DETAILS" ? (
         <PharmacyDetailsStep snapshot={snapshot} isReviewEdit={isReviewEdit} />
@@ -96,7 +125,12 @@ export default async function OnboardPage({ searchParams }: PageProps) {
         <AdminReviewStatusStep snapshot={snapshot} />
       ) : null}
       {stage === "POST_APPROVAL_SETUP" ? (
-        <PharmacySetupStep snapshot={snapshot} initialStep={params.setupStep} />
+        <PharmacySetupStep
+          snapshot={snapshot}
+          initialStep={params.setupStep}
+          initialError={initialError}
+          initialHours={initialHours}
+        />
       ) : null}
       {stage === "SERVICE_ACTIVATION" ? (
         <ServiceActivationStep snapshot={snapshot} paymentAvailable={intasendConfigured} />

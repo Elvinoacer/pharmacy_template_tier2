@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -103,6 +103,14 @@ export default function Footer({
     subscribeNewsletterAction,
     {} as NewsletterState,
   );
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [lastNewsState, setLastNewsState] = useState(newsState);
+  if (newsState !== lastNewsState) {
+    setLastNewsState(newsState);
+    if (newsState?.values?.email !== undefined) {
+      setNewsletterEmail(newsState.values.email);
+    }
+  }
 
   return (
     <footer
@@ -315,6 +323,9 @@ export default function Footer({
                         required
                         autoComplete="email"
                         placeholder="you@example.com"
+                        value={newsletterEmail}
+                        onChange={(e) => setNewsletterEmail(e.target.value)}
+                        aria-invalid={newsState?.field === "email" && Boolean(newsState?.error) ? true : undefined}
                         className="min-h-10 w-full rounded-xl border border-[#73839b] bg-[#0a0f18] px-3.5 pr-9 text-base text-[#f1f5f9] placeholder:text-[#aab9cb] outline-none transition-colors focus:border-[#96c6fc] focus:ring-2 focus:ring-[#96c6fc]/25"
                       />
                       <Mail

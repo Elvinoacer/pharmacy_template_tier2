@@ -81,6 +81,9 @@ export default async function BookVaccinationPage({ searchParams }: Props) {
             defaultPhone={defaultPhone}
             defaultEmail={defaultEmail}
             pharmacySlug={pharmacy.slug || undefined}
+            pharmacyPhone={pharmacy.phone || undefined}
+            pharmacyPhoneHref={pharmacy.phoneHref || undefined}
+            pharmacyWhatsappHref={pharmacy.whatsappHref || undefined}
           />
         </div>
       </section>

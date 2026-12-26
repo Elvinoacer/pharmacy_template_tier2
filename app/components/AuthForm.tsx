@@ -1,11 +1,37 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import {
+  createContext,
+  useActionState,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useState,
+} from "react";
 import Link from "next/link";
-import { ArrowLeft, Lock, ShieldCheck } from "lucide-react";
+import { AlertCircle, ArrowLeft, Lock, RefreshCw, ShieldCheck } from "lucide-react";
 import type { AuthActionState } from "@/app/actions/auth";
 import { AtmosphericCanvas, GlimmerCard } from "@/app/components/motion";
 import { platform } from "@/app/lib/data";
+import { isSafeInternalPath } from "@/app/lib/session-claim";
+
+const AuthStateContext = createContext<AuthActionState | null>(null);
+
+function validateEmailInline(raw: string): string | null {
+  const value = raw.trim();
+  if (!value) return "Enter your email address.";
+  if (!value.includes("@")) return "Add the @ symbol, e.g. name@example.com.";
+  const [local, domain] = value.split("@");
+  if (!local) return "Add the part before @, e.g. name@example.com.";
+  if (!domain || !domain.includes(".") || domain.endsWith(".")) {
+    return "Add a valid domain after @, e.g. name@example.com.";
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    return "Enter a valid email address, such as name@example.com.";
+  }
+  return null;
+}
 
 type Props = {
   action: (prev: AuthActionState, formData: FormData) => Promise<AuthActionState>;
@@ -51,6 +77,29 @@ export default function AuthForm({
   const [state, formAction, pending] = useActionState(action, {} as AuthActionState);
   const [csrfToken, setCsrfToken] = useState("");
   const [csrfError, setCsrfError] = useState<string | null>(null);
+  const [csrfRetrying, setCsrfRetrying] = useState(false);
+
+  const loadCsrf = useCallback(async (isRetry = false) => {
+    if (isRetry) setCsrfRetrying(true);
+    try {
+      const res = await fetch("/api/csrf", {
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      if (!res.ok) throw new Error(`CSRF endpoint returned ${res.status}`);
+      const data = (await res.json()) as { token?: string };
+      if (!data.token) throw new Error("CSRF token missing from response");
+      setCsrfToken(data.token);
+      setCsrfError(null);
+      return true;
+    } catch (e) {
+      console.error("[AuthForm] CSRF bootstrap failed", e);
+      setCsrfError("Could not prepare a secure session. Tap retry below to try again.");
+      return false;
+    } finally {
+      if (isRetry) setCsrfRetrying(false);
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -70,7 +119,7 @@ export default function AuthForm({
       } catch (e) {
         console.error("[AuthForm] CSRF bootstrap failed", e);
         if (!cancelled) {
-          setCsrfError("Could not prepare a secure session. Please refresh the page.");
+          setCsrfError("Could not prepare a secure session. Tap retry below to try again.");
         }
       }
     })();
@@ -79,7 +128,14 @@ export default function AuthForm({
     };
   }, []);
 
-  const canSubmit = Boolean(csrfToken) && !pending;
+  const canSubmit = Boolean(csrfToken) && !pending && !csrfRetrying;
+  const safeNext = isSafeInternalPath(hiddenFields?.next) ? hiddenFields.next : "";
+  const showCsrfRetry = Boolean(csrfError) || state?.code === "CSRF";
+  const [csrfRetriedAfterError, setCsrfRetriedAfterError] = useState<AuthActionState | null>(null);
+  const effectiveError =
+    state?.code === "CSRF" && csrfRetriedAfterError === state
+      ? csrfError
+      : state?.error || initialError || csrfError;
 
   return (
     <GlimmerCard className="mx-auto w-full max-w-[1040px] rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-2)]">
@@ -205,12 +261,31 @@ export default function AuthForm({
                 <input key={k} type="hidden" name={k} value={v} />
               ))}
 
-            {(state?.error || initialError || csrfError) && (
+            {(effectiveError) && (
               <div
                 role="alert"
-                className="rounded-[var(--radius-md)] border border-[color-mix(in_srgb,var(--status-danger)_35%,transparent)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm font-medium text-[var(--status-danger)]"
+                className="flex flex-col gap-2.5 rounded-[var(--radius-md)] border border-[color-mix(in_srgb,var(--status-danger)_35%,transparent)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm font-medium text-[var(--status-danger)]"
               >
-                {state?.error || initialError || csrfError}
+                <div className="flex items-start gap-2">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{effectiveError}</span>
+                </div>
+                {showCsrfRetry && (
+                  <button
+                    type="button"
+                    disabled={csrfRetrying}
+                    onClick={async () => {
+                      const ok = await loadCsrf(true);
+                      if (ok && state?.code === "CSRF") {
+                        setCsrfRetriedAfterError(state);
+                      }
+                    }}
+                    className="inline-flex min-h-9 w-fit items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color-mix(in_srgb,var(--status-danger)_35%,transparent)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--status-danger)] transition-colors hover:bg-[var(--bg-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] disabled:opacity-60"
+                  >
+                    <RefreshCw className={`h-3.5 w-3.5 ${csrfRetrying ? "animate-spin" : ""}`} aria-hidden="true" />
+                    {csrfRetrying ? "Retrying security check…" : "Retry security check"}
+                  </button>
+                )}
               </div>
             )}
             {state?.success && (
@@ -222,7 +297,9 @@ export default function AuthForm({
               </div>
             )}
 
-            {children}
+            <AuthStateContext.Provider value={state}>
+              {children}
+            </AuthStateContext.Provider>
 
             <button
               type="submit"
@@ -240,7 +317,7 @@ export default function AuthForm({
                   <span className="h-px flex-1 bg-[var(--border-subtle)]" aria-hidden="true" />
                 </div>
                 <a
-                  href={hiddenFields?.next ? `/api/auth/google?next=${encodeURIComponent(hiddenFields.next)}` : "/api/auth/google"}
+                  href={safeNext ? `/api/auth/google?next=${encodeURIComponent(safeNext)}` : "/api/auth/google"}
                   className="flex min-h-10 w-full items-center justify-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] sm:min-h-11"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -282,6 +359,10 @@ export function AuthField({
   required,
   autoComplete,
   placeholder,
+  value: controlledValue,
+  defaultValue = "",
+  onChange,
+  onBlur,
 }: {
   label: string;
   name: string;
@@ -289,18 +370,83 @@ export function AuthField({
   required?: boolean;
   autoComplete?: string;
   placeholder?: string;
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
+  onBlur?: () => void;
 }) {
+  const fieldId = useId();
+  const errorId = `${fieldId}-err`;
+  const authState = useContext(AuthStateContext);
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const [inlineError, setInlineError] = useState<string | null>(null);
+
+  const isControlled = controlledValue !== undefined;
+  const echoed = authState?.values?.[name as keyof NonNullable<AuthActionState["values"]>];
+
+  const [lastAuthState, setLastAuthState] = useState(authState);
+  if (authState !== lastAuthState) {
+    setLastAuthState(authState);
+    if (!isControlled && typeof echoed === "string") {
+      setInternalValue(echoed);
+    }
+    if (authState?.field === name && authState?.error) {
+      setInlineError(authState.error);
+    }
+  }
+
+  const value = isControlled ? controlledValue : internalValue;
+
+  const handleChange = (nextVal: string) => {
+    if (!isControlled) setInternalValue(nextVal);
+    onChange?.(nextVal);
+    if (inlineError) {
+      if (type === "email") {
+        if (!validateEmailInline(nextVal)) setInlineError(null);
+      } else if (nextVal.trim().length > 0) {
+        setInlineError(null);
+      }
+    }
+  };
+
+  const handleBlur = () => {
+    if (type === "email" && value.trim().length > 0) {
+      setInlineError(validateEmailInline(value));
+    }
+    onBlur?.();
+  };
+
+  const hasError = Boolean(inlineError);
+
   return (
-    <label className="block">
-      <span className="mb-1.5 block text-sm font-semibold text-[var(--text-primary)]">{label}</span>
+    <div className="block">
+      <label htmlFor={fieldId} className="mb-1.5 block text-sm font-semibold text-[var(--text-primary)]">
+        {label}
+      </label>
       <input
+        id={fieldId}
         name={name}
         type={type}
         required={required}
         autoComplete={autoComplete}
         placeholder={placeholder}
-        className="min-h-11 w-full rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-base text-[var(--text-primary)] outline-none transition-colors placeholder:text-[var(--text-tertiary)] focus:border-[var(--border-focus)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--border-focus)_22%,transparent)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] sm:min-h-11 sm:text-sm"
+        value={value}
+        aria-invalid={hasError || undefined}
+        aria-describedby={hasError ? errorId : undefined}
+        onChange={(e) => handleChange(e.target.value)}
+        onBlur={handleBlur}
+        className={`min-h-11 w-full rounded-[var(--radius-md)] border bg-[var(--bg-surface)] px-3.5 py-2.5 text-base text-[var(--text-primary)] outline-none transition-colors placeholder:text-[var(--text-tertiary)] focus:ring-2 disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] sm:min-h-11 sm:text-sm ${
+          hasError
+            ? "border-[var(--status-danger)] focus:border-[var(--status-danger)] focus:ring-[color-mix(in_srgb,var(--status-danger)_22%,transparent)]"
+            : "border-[var(--border-control)] focus:border-[var(--border-focus)] focus:ring-[color-mix(in_srgb,var(--border-focus)_22%,transparent)]"
+        }`}
       />
-    </label>
+      {hasError && (
+        <p id={errorId} role="alert" className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-[var(--status-danger)]">
+          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{inlineError}</span>
+        </p>
+      )}
+    </div>
   );
 }

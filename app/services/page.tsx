@@ -14,15 +14,22 @@ export const metadata = {
   alternates: { canonical: "/services" },
 };
 
+const VALID_CATEGORIES = new Set(["screening", "vaccine", "consultation"]);
+const VALID_SORT = new Set(["near", "price-asc", "price-desc", "bookable", "name"]);
+
 export default async function ServicesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; bookable?: string }>;
+  searchParams: Promise<{ q?: string; bookable?: string; category?: string; sort?: string }>;
 }) {
   const sp = await searchParams;
   const origin = await getBrowseLocation();
   const q = sp.q?.trim() || "";
   const bookable = sp.bookable === "1";
+  const category = sp.category && VALID_CATEGORIES.has(sp.category) ? sp.category : "all";
+  const sort = sp.sort && VALID_SORT.has(sp.sort)
+    ? (sp.sort as "near" | "price-asc" | "price-desc" | "bookable" | "name")
+    : undefined;
 
   const data = await listNetworkServiceListings({ q: q || undefined, origin }).catch(() => null);
   const services = data?.services || [];
@@ -45,7 +52,14 @@ export default async function ServicesPage({
               alt: "Preventive care and wellness instruments",
             }}
           />
-          <ServicesDirectory services={services} initialQuery={q} initialBookable={bookable} initialLocation={origin} />
+          <ServicesDirectory
+            services={services}
+            initialQuery={q}
+            initialBookable={bookable}
+            initialCategory={category}
+            initialSort={sort}
+            initialLocation={origin}
+          />
         </div>
       </section>
     </div>

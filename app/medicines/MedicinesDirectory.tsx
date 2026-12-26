@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { X } from "lucide-react";
 import ListingChrome from "@/app/components/listing/ListingChrome";
 import {
   Aisle,
@@ -19,6 +20,20 @@ import { brandInsight, didYouMean, scoreCatalogItem } from "@/app/lib/search/cat
 import { MATCH_QUALITY_RANK } from "@/app/lib/search/fuzzy";
 import type { NetworkCategoryOption, NetworkMedicineListing } from "@/app/lib/services/network-catalog";
 
+type MedicineSort = "relevance" | "near" | "price-asc" | "price-desc" | "stock" | "name";
+type MedicineRx = "all" | "otc" | "rx";
+
+const VALID_SORT_VALUES = new Set<string>(["relevance", "near", "price-asc", "price-desc", "stock", "name"]);
+
+const SORT_LABELS: Record<MedicineSort, string> = {
+  relevance: "Best match",
+  near: "Nearest",
+  "price-asc": "Price: low–high",
+  "price-desc": "Price: high–low",
+  stock: "In stock first",
+  name: "Name A–Z",
+};
+
 type Props = {
   initialItems: NetworkMedicineListing[];
   categories: NetworkCategoryOption[];
@@ -26,6 +41,8 @@ type Props = {
   initialQuery: string;
   initialCategory: string;
   initialInStock: boolean;
+  initialRx?: MedicineRx;
+  initialSort?: MedicineSort;
   initialLocation?: { latitude: number; longitude: number } | null;
 };
 
@@ -57,18 +74,19 @@ export default function MedicinesDirectory({
   initialQuery,
   initialCategory,
   initialInStock,
+  initialRx = "all",
+  initialSort,
   initialLocation,
 }: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const defaultSort: MedicineSort = initialLocation ? "near" : "stock";
   const [query, setQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [inStockOnly, setInStockOnly] = useState<boolean>(initialInStock);
-  const [rxRequirement, setRxRequirement] = useState<"all" | "otc" | "rx">("all");
-  const [sort, setSort] = useState<"relevance" | "near" | "price-asc" | "price-desc" | "stock" | "name">(
-    initialLocation ? "near" : "stock",
-  );
-  const [sortTouched, setSortTouched] = useState(false);
+  const [rxRequirement, setRxRequirement] = useState<MedicineRx>(initialRx);
+  const [sort, setSort] = useState<MedicineSort>(initialSort ?? defaultSort);
+  const [sortTouched, setSortTouched] = useState(Boolean(initialSort));
   const [position, setPosition] = useState<{ lat: number; lng: number } | null>(
     initialLocation ? { lat: initialLocation.latitude, lng: initialLocation.longitude } : null,
   );
@@ -76,15 +94,24 @@ export default function MedicinesDirectory({
   const [viewMode, setViewMode] = useState<"shelf" | "radar">("shelf");
 
   const syncUrl = useCallback(
-    (qVal: string, catVal: string, inStockVal: boolean) => {
+    (
+      qVal: string,
+      catVal: string,
+      inStockVal: boolean,
+      rxVal: MedicineRx,
+      sortVal: MedicineSort,
+      hasCustomSort: boolean,
+    ) => {
       const params = new URLSearchParams();
       if (qVal.trim()) params.set("q", qVal.trim());
       if (catVal) params.set("category", catVal);
       if (!inStockVal) params.set("stock", "all");
+      if (rxVal !== "all") params.set("rx", rxVal);
+      if (hasCustomSort && sortVal !== defaultSort) params.set("sort", sortVal);
       const qs = params.toString();
       router.replace(qs ? `/medicines?${qs}` : "/medicines", { scroll: false });
     },
-    [router],
+    [router, defaultSort],
   );
 
   useEffect(() => {
@@ -92,10 +119,27 @@ export default function MedicinesDirectory({
     const currentCat = (searchParams.get("category") || "").trim();
     const currentStock = searchParams.get("stock");
     const currentInStock = currentStock !== "all";
-    if (currentQ === query.trim() && currentCat === selectedCategory && currentInStock === inStockOnly) return;
-    const timer = window.setTimeout(() => syncUrl(query, selectedCategory, inStockOnly), 350);
+    const rawRx = searchParams.get("rx");
+    const currentRx: MedicineRx = rawRx === "otc" || rawRx === "rx" ? rawRx : "all";
+    const rawSort = searchParams.get("sort") || "";
+    const currentSort = VALID_SORT_VALUES.has(rawSort) ? (rawSort as MedicineSort) : defaultSort;
+    const targetSort = sortTouched ? sort : defaultSort;
+
+    if (
+      currentQ === query.trim() &&
+      currentCat === selectedCategory &&
+      currentInStock === inStockOnly &&
+      currentRx === rxRequirement &&
+      currentSort === targetSort
+    ) {
+      return;
+    }
+    const timer = window.setTimeout(
+      () => syncUrl(query, selectedCategory, inStockOnly, rxRequirement, sort, sortTouched),
+      350,
+    );
     return () => window.clearTimeout(timer);
-  }, [query, selectedCategory, inStockOnly, searchParams, syncUrl]);
+  }, [query, selectedCategory, inStockOnly, rxRequirement, sort, sortTouched, defaultSort, searchParams, syncUrl]);
 
   // While the user has a query, default the sort to relevance until they
   // deliberately pick another one. Derived (not set in an effect) so there
@@ -238,7 +282,9 @@ export default function MedicinesDirectory({
     setSelectedCategory("");
     setInStockOnly(true);
     setRxRequirement("all");
-    syncUrl("", "", true);
+    setSort(defaultSort);
+    setSortTouched(false);
+    syncUrl("", "", true, "all", defaultSort, false);
   };
 
   // Zero-result helpers: "did you mean" + brand↔generic education.
@@ -253,6 +299,46 @@ export default function MedicinesDirectory({
     () => (query.trim() && sorted.length === 0 ? brandInsight(query) : null),
     [query, sorted.length],
   );
+
+  const activeFilters: Array<{ id: string; label: string; onRemove: () => void }> = [];
+  if (query.trim()) {
+    activeFilters.push({
+      id: "query",
+      label: `Search: “${query.trim()}”`,
+      onRemove: () => setQuery(""),
+    });
+  }
+  if (selectedCategory) {
+    activeFilters.push({
+      id: "category",
+      label: `Category: ${categoryName(selectedCategory, categories)}`,
+      onRemove: () => setSelectedCategory(""),
+    });
+  }
+  if (rxRequirement !== "all") {
+    activeFilters.push({
+      id: "rx",
+      label: rxRequirement === "otc" ? "Over the counter" : "Prescription only",
+      onRemove: () => setRxRequirement("all"),
+    });
+  }
+  if (!inStockOnly) {
+    activeFilters.push({
+      id: "stock",
+      label: "Including out of stock",
+      onRemove: () => setInStockOnly(true),
+    });
+  }
+  if (sortTouched && sort !== defaultSort) {
+    activeFilters.push({
+      id: "sort",
+      label: `Sort: ${SORT_LABELS[sort]}`,
+      onRemove: () => {
+        setSort(defaultSort);
+        setSortTouched(false);
+      },
+    });
+  }
 
   const tuneCount = [selectedCategory ? 1 : 0, !inStockOnly ? 1 : 0, rxRequirement !== "all" ? 1 : 0].reduce((a, b) => a + b, 0);
   const summary = [!inStockOnly ? "Including out of stock" : null, locationState === "denied" ? "Location is off" : null]
@@ -318,7 +404,7 @@ export default function MedicinesDirectory({
         ]}
         onSort={(value) => {
           setSortTouched(true);
-          setSort(value as typeof sort);
+          setSort(value as MedicineSort);
         }}
         toggles={[
           { id: "stock", label: "In stock only", pressed: inStockOnly, onToggle: () => setInStockOnly((value) => !value) },
@@ -339,6 +425,35 @@ export default function MedicinesDirectory({
         summary={summary || null}
         onClear={resetFilters}
       />
+
+      {activeFilters.length > 0 && (
+        <div
+          className="mb-5 flex flex-wrap items-center gap-2"
+          aria-label="Active filters"
+        >
+          {activeFilters.map((filter) => (
+            <button
+              key={filter.id}
+              type="button"
+              onClick={filter.onRemove}
+              aria-label={`Remove ${filter.label} filter`}
+              className="afyvia-focus-ring inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] shadow-[var(--elev-1)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)]"
+            >
+              <span className="max-w-[200px] truncate">{filter.label}</span>
+              <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </button>
+          ))}
+          {activeFilters.length > 1 && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="afyvia-focus-ring inline-flex min-h-9 cursor-pointer items-center px-2 text-xs font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline"
+            >
+              Clear all
+            </button>
+          )}
+        </div>
+      )}
 
       {viewMode === "radar" ? (
         <>
@@ -400,11 +515,14 @@ export default function MedicinesDirectory({
             <button type="button" className={styles.primary} onClick={resetFilters}>
               Clear filters
             </button>
-            <Link href="/prescription" className={styles.ghost}>
+            <Link href={query.trim() ? `/prescription?q=${encodeURIComponent(query.trim())}` : "/prescription"} className={styles.ghost}>
               Upload a prescription
             </Link>
-            <Link href="/pharmacies" className={styles.ghost}>
+            <Link href={query.trim() ? `/pharmacies?q=${encodeURIComponent(query.trim())}` : "/pharmacies"} className={styles.ghost}>
               Find a pharmacy
+            </Link>
+            <Link href="/how-do-you-feel" className={styles.ghost}>
+              How do you feel?
             </Link>
           </div>
         </EmptyShelf>

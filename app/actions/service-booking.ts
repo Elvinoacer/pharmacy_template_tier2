@@ -8,6 +8,7 @@ import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { checkRateLimitAsync } from "@/app/lib/rate-limit";
 import { getSessionUser } from "@/app/lib/auth";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
 import {
   createServiceBooking,
   BookingValidationError,
@@ -26,6 +27,8 @@ export type ServiceBookingState = {
   phone?: string;
   serviceTitle?: string;
   status?: string;
+  field?: string;
+  values?: Record<string, string>;
 };
 
 /**
@@ -45,15 +48,34 @@ export async function bookServiceAction(
   const preferredTime = String(formData.get("preferredTime") || "").trim();
   const pushToken = String(formData.get("pushToken") || "").trim();
 
-  if (!serviceId) return { error: "Please select a service." };
-  if (!fullName || fullName.length < 2) return { error: "Your name is required." };
-  if (!phone || phone.replace(/\D/g, "").length < 9) {
+  const values: Record<string, string> = {
+    serviceId,
+    fullName,
+    phone,
+    email,
+    notes,
+    preferredDate,
+    preferredTime,
+  };
+
+  const normalizedPhone = normalizeKenyaPhone(phone);
+
+  if (!serviceId) {
+    return { error: "Please select a service.", field: "serviceId", values };
+  }
+  if (!fullName || fullName.length < 2) {
+    return { error: "Your name is required.", field: "fullName", values };
+  }
+  if (!normalizedPhone.ok) {
     return {
-      error: "A valid phone number is required so we can confirm your booking.",
+      error: "Enter a valid Kenyan mobile number like 0712 345 678",
+      field: "phone",
+      values,
     };
   }
 
-  const rateKey = `service-booking:${phone.replace(/\D/g, "").slice(-9)}`;
+  const mpesaPhone = normalizedPhone.mpesa;
+  const rateKey = `service-booking:${mpesaPhone.slice(-9)}`;
   const rl = await checkRateLimitAsync(rateKey, {
     limit: 8,
     windowMs: 60 * 60 * 1000,
@@ -62,12 +84,25 @@ export async function bookServiceAction(
   if (!rl.allowed) {
     return {
       error: `Too many booking attempts. Try again in ${rl.retryAfterSeconds}s, or call the pharmacy.`,
+      values,
     };
   }
 
-  if (!z.string().uuid().safeParse(serviceId).success) return { error: "This service link is invalid. Please open an available service listing." };
+  if (!z.string().uuid().safeParse(serviceId).success) {
+    return {
+      error: "This service link is invalid. Please open an available service listing.",
+      field: "serviceId",
+      values,
+    };
+  }
   const listing = await withPlatformBypass(() => prismaUnscoped.pharmacyService.findFirst({ where: { id: serviceId, active: true, bookable: true, pharmacy: acceptingCareRequests }, select: { pharmacyId: true } })).catch(() => null);
-  if (!listing) return { error: "This service is no longer available for online booking. Please explore the current services." };
+  if (!listing) {
+    return {
+      error: "This service is no longer available for online booking. Please explore the current services.",
+      field: "serviceId",
+      values,
+    };
+  }
   return withPharmacy(listing.pharmacyId, async () => {
   const session = await getSessionUser().catch(() => null);
 
@@ -83,7 +118,7 @@ export async function bookServiceAction(
     result = await createServiceBooking({
       serviceId,
       fullName,
-      phone,
+      phone: mpesaPhone,
       email: email || null,
       notes: notes || null,
       preferredDate: preferredDate || null,
@@ -98,6 +133,7 @@ export async function bookServiceAction(
         e instanceof BookingValidationError
           ? e.message
           : "Could not submit booking. Please try again or call us.",
+      values,
     };
   }
 

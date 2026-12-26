@@ -7,6 +7,7 @@ import { requirePermission } from "@/app/lib/platform/policy";
 import type { Permission } from "@/app/lib/platform/permissions";
 import type { SessionUser } from "@/app/lib/types";
 import { checkRateLimitAsync } from "@/app/lib/rate-limit";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
 import {
   bookVaccination,
   administerVaccination,
@@ -30,6 +31,9 @@ export type VaccinationActionState = {
   certificateCode?: string;
   outcome?: string;
   counsellingId?: string;
+  field?: string;
+  code?: "CONTRAINDICATED" | "VALIDATION" | "RATE_LIMIT" | "NOT_FOUND";
+  values?: Record<string, string>;
 };
 
 async function permissionGuard(
@@ -68,18 +72,63 @@ export async function bookVaccinationAction(
   const consenterName = String(formData.get("consenterName") || fullName).trim();
   const consenterRelationship = String(formData.get("consenterRelationship") || "").trim();
   const signatureName = String(formData.get("signatureName") || "").trim();
+  const pharmacySlug = String(formData.get("pharmacySlug") || "").trim();
   const visAcknowledged = formData.get("visAcknowledged") === "on" || formData.get("visAcknowledged") === "true";
 
-  if (!vaccineSlug) return { error: "Please choose a vaccine." };
-  if (!fullName || fullName.length < 2) return { error: "Your name is required." };
-  if (!phone || phone.replace(/\D/g, "").length < 9) {
-    return { error: "A valid phone number is required so we can confirm your appointment." };
+  const values: Record<string, string> = {
+    vaccineSlug,
+    fullName,
+    phone,
+    email,
+    dateOfBirth,
+    gender,
+    preferredDate,
+    preferredTime,
+    notes,
+    campaignSlug,
+    consentType,
+    consenterName,
+    consenterRelationship,
+    signatureName,
+    pharmacySlug,
+    ...(visAcknowledged ? { visAcknowledged: "true" } : {}),
+  };
+  for (const q of PRE_VACCINATION_QUESTIONS) {
+    const raw = String(formData.get(`q_${q.id}`) || "").trim();
+    if (raw) values[`q_${q.id}`] = raw;
+  }
+
+  const normalizedPhone = normalizeKenyaPhone(phone);
+
+  if (!vaccineSlug) {
+    return { error: "Please choose a vaccine.", field: "vaccineSlug", code: "VALIDATION", values };
+  }
+  if (!fullName || fullName.length < 2) {
+    return { error: "Your name is required.", field: "fullName", code: "VALIDATION", values };
+  }
+  if (!normalizedPhone.ok) {
+    return {
+      error: "Enter a valid Kenyan mobile number like 0712 345 678",
+      field: "phone",
+      code: "VALIDATION",
+      values,
+    };
   }
   if (!visAcknowledged) {
-    return { error: "Please confirm you have read the vaccine information." };
+    return {
+      error: "Please confirm you have read the vaccine information.",
+      field: "visAcknowledged",
+      code: "VALIDATION",
+      values,
+    };
   }
   if (!signatureName) {
-    return { error: "Type your name to sign the consent." };
+    return {
+      error: "Type your name to sign the consent.",
+      field: "signatureName",
+      code: "VALIDATION",
+      values,
+    };
   }
 
   const answers: CatalogAnswers = {};
@@ -88,18 +137,28 @@ export async function bookVaccinationAction(
     if (raw === "yes" || raw === "no" || raw === "unsure") {
       answers[q.id] = raw;
     } else {
-      return { error: `Please answer the screening question: "${q.prompt}"` };
+      return {
+        error: `Please answer the screening question: "${q.prompt}"`,
+        field: `q_${q.id}`,
+        code: "VALIDATION",
+        values,
+      };
     }
   }
 
-  const rateKey = `vaccination-book:${phone.replace(/\D/g, "").slice(-9)}`;
+  const mpesaPhone = normalizedPhone.mpesa;
+  const rateKey = `vaccination-book:${mpesaPhone.slice(-9)}`;
   const rl = await checkRateLimitAsync(rateKey, {
     limit: 8,
     windowMs: 60 * 60 * 1000,
     failClosed: true,
   });
   if (!rl.allowed) {
-    return { error: `Too many booking attempts. Try again in ${rl.retryAfterSeconds}s, or call the pharmacy.` };
+    return {
+      error: `Too many booking attempts. Try again in ${rl.retryAfterSeconds}s, or call the pharmacy.`,
+      code: "RATE_LIMIT",
+      values,
+    };
   }
 
   const session = await getSessionUser().catch(() => null);
@@ -108,7 +167,6 @@ export async function bookVaccinationAction(
   // clinical appointment to that customer's longitudinal record.
   const customerId = session?.customerId ?? null;
 
-  const pharmacySlug = String(formData.get("pharmacySlug") || "").trim();
   let targetPharmacy = pharmacySlug ? await findPharmacyBySlug(pharmacySlug) : null;
   if (!targetPharmacy) {
     const tenant = await getTenant();
@@ -117,7 +175,12 @@ export async function bookVaccinationAction(
     }
   }
   if (!targetPharmacy) {
-    return { error: "Please select an active pharmacy to book your vaccination." };
+    return {
+      error: "Please select an active pharmacy to book your vaccination.",
+      field: "pharmacySlug",
+      code: "NOT_FOUND",
+      values,
+    };
   }
 
   try {
@@ -128,7 +191,7 @@ export async function bookVaccinationAction(
           pharmacyId: targetPharmacy.id,
           vaccineSlug,
           fullName,
-          phone,
+          phone: mpesaPhone,
           email: email || null,
           dateOfBirth: dateOfBirth || null,
           gender: gender || null,
@@ -155,7 +218,7 @@ export async function bookVaccinationAction(
           result.evaluation.outcome === "eligible"
             ? "New vaccination booking"
             : `Vaccination ${result.evaluation.outcome}`,
-        body: `${fullName} (${phone}) — ${result.vaccine.name}. Screening: ${result.evaluation.outcome}.`,
+        body: `${fullName} (${normalizedPhone.display}) — ${result.vaccine.name}. Screening: ${result.evaluation.outcome}.`,
         severity: result.evaluation.outcome === "eligible" ? "info" : "warning",
         relatedType: "immunization_appointment",
         relatedId: result.appointment.id,
@@ -171,7 +234,8 @@ export async function bookVaccinationAction(
     if (result.evaluation.outcome === "contraindicated") {
       return {
         appointmentId: result.appointment.id,
-        outcome: result.evaluation.outcome,
+        outcome: "contraindicated",
+        code: "CONTRAINDICATED",
         error: `We cannot administer this vaccine based on your screening: ${result.evaluation.reason} Please speak with a clinician. Your request has been logged.`,
       };
     }
@@ -186,18 +250,19 @@ export async function bookVaccinationAction(
       return {
         appointmentId: result.appointment.id,
         outcome: result.evaluation.outcome,
-        success: `A pharmacist will review before vaccinating: ${result.evaluation.reason} We'll contact you on ${phone}.`,
+        success: `A pharmacist will review before vaccinating: ${result.evaluation.reason} We'll contact you on ${normalizedPhone.display}.`,
       };
     }
     return {
       appointmentId: result.appointment.id,
       outcome: result.evaluation.outcome,
-      success: `You're booked for ${result.vaccine.name}. We'll confirm timing on ${phone}. Please arrive a few minutes early and bring photo ID.`,
+      success: `You're booked for ${result.vaccine.name}. We'll confirm timing on ${normalizedPhone.display}. Please arrive a few minutes early and bring photo ID.`,
     };
   } catch (e) {
     console.error("[bookVaccinationAction]", e);
     return {
       error: e instanceof Error ? e.message : "Could not submit booking. Please try again or call us.",
+      values,
     };
   }
 }
@@ -341,10 +406,44 @@ export async function bookCounsellingAction(
   const topic = String(formData.get("topic") || "").trim();
   const patientName = String(formData.get("patientName") || "").trim();
   const phone = String(formData.get("patientPhone") || "").trim();
-  if (!topic) return { error: "Choose a counselling topic." };
-  if (!patientName) return { error: "Your name is required." };
-
+  const format = String(formData.get("format") || "in_person").trim();
+  const preferredDate = String(formData.get("preferredDate") || "").trim();
+  const preferredTime = String(formData.get("preferredTime") || "").trim();
+  const notes = String(formData.get("notes") || "").trim();
   const pharmacySlug = String(formData.get("pharmacySlug") || "").trim();
+
+  const values: Record<string, string> = {
+    topic,
+    patientName,
+    patientPhone: phone,
+    format,
+    preferredDate,
+    preferredTime,
+    notes,
+    pharmacySlug,
+  };
+
+  if (!topic) {
+    return { error: "Choose a counselling topic.", field: "topic", code: "VALIDATION", values };
+  }
+  if (!patientName) {
+    return { error: "Your name is required.", field: "patientName", code: "VALIDATION", values };
+  }
+
+  let normalizedPhoneMpesa: string | null = null;
+  if (phone) {
+    const normalizedPhone = normalizeKenyaPhone(phone);
+    if (!normalizedPhone.ok) {
+      return {
+        error: "Enter a valid Kenyan mobile number like 0712 345 678",
+        field: "patientPhone",
+        code: "VALIDATION",
+        values,
+      };
+    }
+    normalizedPhoneMpesa = normalizedPhone.mpesa;
+  }
+
   let targetPharmacy = pharmacySlug ? await findPharmacyBySlug(pharmacySlug) : null;
   if (!targetPharmacy) {
     const tenant = await getTenant();
@@ -353,7 +452,12 @@ export async function bookCounsellingAction(
     }
   }
   if (!targetPharmacy) {
-    return { error: "Please select a pharmacy for your preventive counselling session." };
+    return {
+      error: "Please select a pharmacy for your preventive counselling session.",
+      field: "pharmacySlug",
+      code: "NOT_FOUND",
+      values,
+    };
   }
 
   const session = await getSessionUser().catch(() => null);
@@ -365,14 +469,14 @@ export async function bookCounsellingAction(
           pharmacyId: targetPharmacy.id,
           customerId: session?.customerId ?? null,
           topic,
-          format: String(formData.get("format") || "in_person"),
+          format,
           patientName,
-          patientPhone: phone || null,
-          preferredDate: String(formData.get("preferredDate") || "").trim() || null,
-          preferredTime: String(formData.get("preferredTime") || "").trim() || null,
+          patientPhone: normalizedPhoneMpesa,
+          preferredDate: preferredDate || null,
+          preferredTime: preferredTime || null,
           status: "requested",
           source: session?.customerId ? "portal" : "online",
-          summary: String(formData.get("notes") || "").trim() || null,
+          summary: notes || null,
         }),
       targetPharmacy.slug,
     );
@@ -399,7 +503,10 @@ export async function bookCounsellingAction(
       counsellingId: row.id,
     };
   } catch (e) {
-    return { error: e instanceof Error ? e.message : "Could not book counselling." };
+    return {
+      error: e instanceof Error ? e.message : "Could not book counselling.",
+      values,
+    };
   }
 }
 

@@ -254,12 +254,29 @@ export default async function GuestOrderPage({
                 and dose reminders.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Link href="/login" className="btn-primary min-h-10 px-4 text-sm sm:min-h-11 sm:px-5">
-                  Sign in
-                </Link>
-                <Link href="/register" className="btn-ghost min-h-10 w-auto px-4 text-sm sm:min-h-11 sm:px-5">
-                  Register
-                </Link>
+                {(() => {
+                  const params = new URLSearchParams();
+                  if (pharmacy.slug) params.set("pharmacy", pharmacy.slug);
+                  if (preselected?.id || sp.medicationId) {
+                    params.set("medicationId", preselected?.id || sp.medicationId || "");
+                  }
+                  if (preselected?.slug || sp.slug) {
+                    params.set("slug", preselected?.slug || sp.slug || "");
+                  }
+                  const qs = params.toString();
+                  const nextPath = `/order${qs ? `?${qs}` : ""}`;
+                  const encodedNext = encodeURIComponent(nextPath);
+                  return (
+                    <>
+                      <Link href={`/login?next=${encodedNext}`} className="btn-primary min-h-10 px-4 text-sm sm:min-h-11 sm:px-5">
+                        Sign in
+                      </Link>
+                      <Link href={`/register?next=${encodedNext}`} className="btn-ghost min-h-10 w-auto px-4 text-sm sm:min-h-11 sm:px-5">
+                        Register
+                      </Link>
+                    </>
+                  );
+                })()}
               </div>
             </div>
           </aside>

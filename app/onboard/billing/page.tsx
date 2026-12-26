@@ -273,8 +273,8 @@ export default async function PharmacyBillingPage(props: PageProps) {
               <span><strong>IntaSend Multi-Rail:</strong> M-PESA STK prompt, Card, or Bank transfer.</span>
             </li>
           </ul>
-          <p className="mt-2 rounded-lg bg-[var(--brand-soft)] p-2 text-[11px] font-semibold text-[var(--brand)]">
-            💰 Paid once. Secure verified badge for life.
+          <p className="mt-2 rounded-lg bg-[var(--brand-soft)] p-2 text-[11px] font-semibold text-[var(--brand-primary)]">
+            Paid once. Secure verified badge for life.
           </p>
         </section>
 

@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
+import { AlertCircle, Check } from "lucide-react";
 import TenantLink from "./TenantLink";
 import { FormSuccess, SelectInput, TextArea, TextInput } from "./FormField";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
 
 export default function ContactForm({
   pharmacySlug,
@@ -16,10 +18,21 @@ export default function ContactForm({
   const [selectedSlug, setSelectedSlug] = useState<string>(
     pharmacySlug || (pharmacies[0]?.slug ?? ""),
   );
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [phoneTouched, setPhoneTouched] = useState(false);
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+
+  const phoneNormalized = useMemo(() => normalizeKenyaPhone(phone), [phone]);
+  const phoneError =
+    phoneTouched && phone.trim().length > 0 && !phoneNormalized.ok
+      ? "Enter a valid Kenyan mobile number like 0712 345 678."
+      : null;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("submitting");
     setErrorMessage(null);
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
@@ -31,17 +44,54 @@ export default function ContactForm({
       return;
     }
 
+    if (!phoneNormalized.ok) {
+      setPhoneTouched(true);
+      setStatus("error");
+      setErrorMessage("Enter a valid Kenyan mobile number like 0712 345 678.");
+      return;
+    }
+
+    if (message.trim().length < 10) {
+      setStatus("error");
+      setErrorMessage("Please include at least 10 characters in your message so the pharmacist can help.");
+      return;
+    }
+
+    setStatus("submitting");
+
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, pharmacySlug: targetSlug }),
+        body: JSON.stringify({
+          ...data,
+          name: name.trim(),
+          phone: phoneNormalized.mpesa,
+          email: email.trim(),
+          subject,
+          message: message.trim(),
+          pharmacySlug: targetSlug,
+        }),
       });
       if (!res.ok) {
         const errPayload = await res.json().catch(() => null);
-        throw new Error(errPayload?.error || "Failed");
+        const firstFieldErr = errPayload?.fields
+          ? (Object.values(errPayload.fields).flat()[0] as string | undefined)
+          : undefined;
+        const friendly =
+          firstFieldErr ||
+          (errPayload?.error === "validation_failed"
+            ? "Please check the highlighted fields and try again."
+            : errPayload?.error);
+        throw new Error(friendly || "Failed");
       }
       setStatus("success");
+      setName("");
+      setPhone("");
+      setPhoneTouched(false);
+      setEmail("");
+      setSubject("");
+      setMessage("");
       form.reset();
     } catch (err) {
       setStatus("error");
@@ -59,16 +109,16 @@ export default function ContactForm({
         actions={
           <>
             <TenantLink
-              href="/"
+              href="/medicines"
               className="btn-primary min-h-12 w-full justify-center text-sm sm:w-auto"
             >
-              Back to home
+              Browse medicines
             </TenantLink>
             <TenantLink
-              href="/faq"
+              href="/pharmacies"
               className="btn-ghost min-h-12 w-full justify-center text-sm sm:w-auto"
             >
-              Browse FAQ
+              Find a pharmacy
             </TenantLink>
           </>
         }
@@ -104,16 +154,48 @@ export default function ContactForm({
           required
           autoComplete="name"
           placeholder="Jane Doe"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
         />
-        <TextInput
-          label="Phone"
-          id="phone"
-          type="tel"
-          inputMode="tel"
-          required
-          autoComplete="tel"
-          placeholder="+254 700 000 000"
-        />
+        <div className="min-w-0">
+          <TextInput
+            label="Phone"
+            id="phone"
+            type="tel"
+            inputMode="tel"
+            required
+            autoComplete="tel"
+            placeholder="0712 345 678"
+            value={phone}
+            aria-invalid={Boolean(phoneError) || undefined}
+            aria-describedby="contact-phone-hint"
+            onChange={(e) => setPhone(e.target.value)}
+            onBlur={() => setPhoneTouched(true)}
+          />
+          {phoneNormalized.ok ? (
+            <p
+              id="contact-phone-hint"
+              className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--status-success)]"
+              aria-live="polite"
+            >
+              <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Formatted as {phoneNormalized.e164}</span>
+            </p>
+          ) : phoneError ? (
+            <p
+              id="contact-phone-hint"
+              role="alert"
+              className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-[var(--status-danger)]"
+            >
+              <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{phoneError}</span>
+            </p>
+          ) : (
+            <p id="contact-phone-hint" className="mt-1 text-xs text-[var(--text-tertiary)]">
+              Used only so the pharmacy can call you back about this enquiry.
+            </p>
+          )}
+        </div>
       </div>
       <TextInput
         label="Email"
@@ -122,8 +204,16 @@ export default function ContactForm({
         required
         autoComplete="email"
         placeholder="you@example.com"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
       />
-      <SelectInput label="Subject" id="subject" required defaultValue="">
+      <SelectInput
+        label="Subject"
+        id="subject"
+        required
+        value={subject}
+        onChange={(e) => setSubject(e.target.value)}
+      >
         <option value="" disabled>
           Select a topic
         </option>
@@ -133,13 +223,23 @@ export default function ContactForm({
         <option value="services">Services</option>
         <option value="other">Other</option>
       </SelectInput>
-      <TextArea
-        label="Message"
-        id="message"
-        required
-        rows={5}
-        placeholder="How can we help?"
-      />
+      <div className="min-w-0">
+        <TextArea
+          label="Message"
+          id="message"
+          required
+          minLength={10}
+          rows={5}
+          placeholder="How can we help?"
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+        />
+        <p className="mt-1 text-xs text-[var(--text-tertiary)]">
+          {message.trim().length < 10
+            ? `At least 10 characters (${message.trim().length}/10).`
+            : "Thanks — that gives our team enough detail to respond."}
+        </p>
+      </div>
       {/* Honeypot spam protection */}
       <div className="absolute left-[-9999px]" aria-hidden="true">
         <label htmlFor="company">Company</label>
@@ -147,10 +247,11 @@ export default function ContactForm({
       </div>
       {status === "error" && (
         <p
-          className="rounded-[var(--radius-md)] border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm leading-relaxed text-[var(--status-danger)]"
+          className="flex items-start gap-2 rounded-[var(--radius-md)] border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm leading-relaxed text-[var(--status-danger)]"
           role="alert"
         >
-          {errorMessage || "Something went wrong. Please try again or call us directly."}
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{errorMessage || "Something went wrong. Please try again or call us directly."}</span>
         </p>
       )}
       <button

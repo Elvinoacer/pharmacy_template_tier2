@@ -19,7 +19,7 @@ export async function createCareerAction(formData: FormData) {
   const rawRequirements = String(formData.get("requirements") || "").trim();
 
   if (!title || !department || !summary) {
-    throw new Error("Title, department, and summary are required.");
+    throw new Error("Add a role title, department, and short summary before publishing.");
   }
 
   const requirements = rawRequirements

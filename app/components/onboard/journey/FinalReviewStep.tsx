@@ -46,16 +46,16 @@ export function FinalReviewStep({ snapshot }: { snapshot: PharmacyOnboardingSnap
   return (
     <div className={`${styles.form} ${polish.wizardShell}`} aria-busy={pending}>
       <div className={polish.topline}>
-        <span className={polish.stepPill}>Step 6 · Final Review</span>
+        <span className={polish.stepPill}>Step 3 of 5 · Check &amp; Submit</span>
         <span className={polish.savedPill}>
-          <ShieldCheck className="h-3.5 w-3.5" aria-hidden /> Ready for review
+          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> Ready for review
         </span>
       </div>
 
       <header className={`${styles.formHead} ${polish.heading}`}>
         <h2>Review your application</h2>
         <p>
-          Confirm your details before submitting to the Afyvia review team. You can edit any section below.
+          Confirm your details before submitting to the Afyvia review team. Most applications are reviewed within 1 business day, and we’ll email you immediately.
         </p>
       </header>
 
@@ -67,133 +67,135 @@ export function FinalReviewStep({ snapshot }: { snapshot: PharmacyOnboardingSnap
 
       <div className={polish.contentStack}>
         {/* 1. Owner Account */}
-        <section className="rounded-2xl border border-[var(--line-2)] bg-[var(--card-elev)] p-4">
-          <div className="flex items-center justify-between gap-3 mb-2">
-            <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-              <UserRound className="h-4 w-4 text-[var(--brand)]" /> Owner Account
+        <section className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+              <UserRound className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" /> Owner Account
             </span>
             <span className="flex items-center gap-1 text-xs font-semibold text-[var(--status-success)]">
-              <CheckCircle2 className="h-3.5 w-3.5" /> Verified
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> Verified
             </span>
           </div>
-          <div className="grid gap-1 sm:grid-cols-2 text-xs">
+          <div className="grid gap-1 text-xs sm:grid-cols-2">
             <div>
-              <span className="text-[var(--muted)] block">Email:</span>
-              <strong className="text-[var(--foreground)]">{user?.email}</strong>
+              <span className="block text-[var(--text-secondary)]">Email</span>
+              <strong className="text-[var(--text-primary)]">{user?.email}</strong>
             </div>
             {user?.fullName ? (
               <div>
-                <span className="text-[var(--muted)] block">Name:</span>
-                <strong className="text-[var(--foreground)]">{user.fullName}</strong>
+                <span className="block text-[var(--text-secondary)]">Name</span>
+                <strong className="text-[var(--text-primary)]">{user.fullName}</strong>
               </div>
             ) : null}
           </div>
         </section>
 
         {/* 2. Pharmacy Identity & Contact */}
-        <section className="rounded-2xl border border-[var(--line-2)] bg-[var(--card-elev)] p-4">
-          <div className="flex items-center justify-between gap-3 mb-2">
-            <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-              <Building2 className="h-4 w-4 text-[var(--brand)]" /> Pharmacy Identity & Premises
+        <section className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+              <Building2 className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" /> Pharmacy Identity &amp; Premises
             </span>
             <Link
-              href={`/onboard?stage=details&pharmacyId=${pharmacy.id}`}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--brand)] hover:underline"
+              href={`/onboard?stage=details&pharmacyId=${pharmacy.id}&from=review`}
+              aria-label="Edit pharmacy identity and premises"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--brand-primary)] hover:underline"
             >
-              <Edit2 className="h-3 w-3" /> Edit
+              <Edit2 className="h-3 w-3" aria-hidden="true" /> Edit
             </Link>
           </div>
-          <div className="grid gap-2 sm:grid-cols-2 text-xs">
+          <div className="grid gap-2 text-xs sm:grid-cols-2">
             <div>
-              <span className="text-[var(--muted)] block">Trading Name:</span>
-              <strong className="text-[var(--foreground)]">{pharmacy.name}</strong>
+              <span className="block text-[var(--text-secondary)]">Trading Name</span>
+              <strong className="text-[var(--text-primary)]">{pharmacy.name}</strong>
             </div>
             <div>
-              <span className="text-[var(--muted)] block">Public URL:</span>
-              <strong className="text-[var(--foreground)]">/p/{pharmacy.slug}</strong>
+              <span className="block text-[var(--text-secondary)]">Public URL</span>
+              <strong className="text-[var(--text-primary)]">/p/{pharmacy.slug}</strong>
             </div>
             <div>
-              <span className="text-[var(--muted)] block">Premises Area:</span>
-              <strong className="text-[var(--foreground)]">
-                {[pharmacy.city, pharmacy.county].filter(Boolean).join(", ")}
+              <span className="block text-[var(--text-secondary)]">Premises Area</span>
+              <strong className="text-[var(--text-primary)]">
+                {[pharmacy.city, pharmacy.county].filter(Boolean).join(", ") || "Not provided"}
               </strong>
             </div>
             <div>
-              <span className="text-[var(--muted)] block">Patient Phone:</span>
-              <strong className="text-[var(--foreground)]">{pharmacy.phone}</strong>
+              <span className="block text-[var(--text-secondary)]">Patient Phone</span>
+              <strong className="text-[var(--text-primary)]">{pharmacy.phone || "Not provided"}</strong>
             </div>
             {pharmacy.latitude != null && pharmacy.longitude != null ? (
-              <div className="sm:col-span-2 flex items-center gap-1.5 text-[var(--status-success)] font-medium">
-                <MapPin className="h-3.5 w-3.5" /> Premises GPS map pin securely captured
+              <div className="flex items-center gap-1.5 font-medium text-[var(--status-success)] sm:col-span-2">
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> Premises GPS pin captured
               </div>
             ) : null}
           </div>
         </section>
 
         {/* 3. Verification Information */}
-        <section className="rounded-2xl border border-[var(--line-2)] bg-[var(--card-elev)] p-4">
-          <div className="flex items-center justify-between gap-3 mb-2">
-            <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-              <ShieldCheck className="h-4 w-4 text-[var(--brand)]" /> Verification Information
+        <section className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+              <ShieldCheck className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" /> Verification Information
             </span>
             <Link
-              href={`/onboard?stage=verification&pharmacyId=${pharmacy.id}`}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--brand)] hover:underline"
+              href={`/onboard?stage=verification&pharmacyId=${pharmacy.id}&from=review`}
+              aria-label="Edit verification information and documents"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--brand-primary)] hover:underline"
             >
-              <Edit2 className="h-3 w-3" /> Edit
+              <Edit2 className="h-3 w-3" aria-hidden="true" /> Edit
             </Link>
           </div>
-          <div className="grid gap-2 sm:grid-cols-2 text-xs">
+          <div className="grid gap-2 text-xs sm:grid-cols-2">
             <div>
-              <span className="text-[var(--muted)] block">PPB Premises Number:</span>
-              <strong className="text-[var(--foreground)]">
-                {pharmacy.ppbPremisesNumber || "Pending / Provided later"}
+              <span className="block text-[var(--text-secondary)]">PPB Premises Number</span>
+              <strong className="text-[var(--text-primary)]">
+                {pharmacy.ppbPremisesNumber || "Not provided"}
               </strong>
             </div>
             <div>
-              <span className="text-[var(--muted)] block">Superintendent:</span>
-              <strong className="text-[var(--foreground)]">
-                {profile?.superintendentName || "Pending / Provided later"}
+              <span className="block text-[var(--text-secondary)]">Superintendent</span>
+              <strong className="text-[var(--text-primary)]">
+                {profile?.superintendentName || "Not provided"}
               </strong>
             </div>
             <div>
-              <span className="text-[var(--muted)] block">Ownership Type:</span>
-              <strong className="text-[var(--foreground)]">
-                {profile?.ownershipType || "Sole Proprietorship"}
+              <span className="block text-[var(--text-secondary)]">Ownership Type</span>
+              <strong className="text-[var(--text-primary)]">
+                {profile?.ownershipType || "Not provided"}
               </strong>
             </div>
             <div>
-              <span className="text-[var(--muted)] block">Licence Upload:</span>
-              <strong className="text-[var(--foreground)]">
-                {hasLicenseDoc ? "Uploaded (Private R2) ✓" : "None attached (Intake optional)"}
+              <span className="block text-[var(--text-secondary)]">Licence Document</span>
+              <strong className={hasLicenseDoc ? "text-[var(--status-success)]" : "text-[var(--text-primary)]"}>
+                {hasLicenseDoc ? "Uploaded securely" : "Not provided"}
               </strong>
             </div>
             <div>
-              <span className="text-[var(--muted)] block">Business Document:</span>
-              <strong className="text-[var(--foreground)]">
-                {hasBusinessDoc ? "Uploaded (Private R2) ✓" : "None attached (Intake optional)"}
+              <span className="block text-[var(--text-secondary)]">Business Document</span>
+              <strong className={hasBusinessDoc ? "text-[var(--status-success)]" : "text-[var(--text-primary)]"}>
+                {hasBusinessDoc ? "Uploaded securely" : "Not provided"}
               </strong>
             </div>
             <div>
-              <span className="text-[var(--muted)] block">Authority Declaration:</span>
+              <span className="block text-[var(--text-secondary)]">Authority Declaration</span>
               <strong className="text-[var(--status-success)]">
-                Confirmed by applicant ✓
+                Confirmed by applicant
               </strong>
             </div>
           </div>
         </section>
 
         {/* 4. Verification Payment */}
-        <section className="rounded-2xl border border-[var(--line-2)] bg-[var(--card-elev)] p-4">
-          <div className="flex items-center justify-between gap-3 mb-2">
-            <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-              <CheckCircle2 className="h-4 w-4 text-[var(--status-success)]" /> Verification Fee
+        <section className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+              <CheckCircle2 className="h-4 w-4 text-[var(--status-success)]" aria-hidden="true" /> Verification Fee
             </span>
             <span className="flex items-center gap-1 text-xs font-semibold text-[var(--status-success)]">
-              {payment.waived ? "Waived by promo ✓" : payment.isBundlePaid ? "Paid (Bundle) ✓" : "Paid ✓"}
+              {payment.waived ? "Waived by promo" : payment.isBundlePaid ? "Paid (Bundle)" : "Paid"}
             </span>
           </div>
-          <p className="text-xs text-[var(--muted)]">
+          <p className="text-xs text-[var(--text-secondary)]">
             {payment.hasPrepaidBundleCredit
               ? "Your KES 600 bundle payment is confirmed. First month platform service is prepaid."
               : "Your KES 100 verification fee has been settled."}
@@ -211,7 +213,7 @@ export function FinalReviewStep({ snapshot }: { snapshot: PharmacyOnboardingSnap
             disabled={pending}
           >
             {pending ? "Submitting application…" : "Submit application for review"}
-            {!pending ? <ArrowRight className="h-4 w-4" aria-hidden /> : null}
+            {!pending ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : null}
           </button>
         </div>
       </form>

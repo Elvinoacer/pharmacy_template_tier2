@@ -7,7 +7,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/app/lib/db";
 import { checkRateLimitAsync } from "@/app/lib/rate-limit";
 import { getSessionUser } from "@/app/lib/auth";
-import { formatMpesaPhone } from "@/app/lib/services/daraja";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
 import { pharmacySupportsDelivery, sellableAvailable } from "@/app/lib/inventory-availability";
 import { buildPublicInventoryWhere } from "@/app/lib/services/public-medication-visibility";
 
@@ -22,6 +22,8 @@ export type GuestOrderState = {
   /** Soft prompt after success — account is optional */
   suggestAccount?: boolean;
   onlinePaymentsEnabled?: boolean;
+  field?: string;
+  values?: Record<string, string>;
 };
 
 /**
@@ -39,7 +41,8 @@ export async function guestCreateOrderAction(
   const medicationId = String(formData.get("medicationId") || "").trim();
   const submittedPharmacyId = String(formData.get("pharmacyId") || "").trim();
   const submittedPharmacySlug = String(formData.get("pharmacySlug") || "").trim().toLowerCase();
-  const quantity = Number(formData.get("quantity") || 1);
+  const rawQuantity = String(formData.get("quantity") || "1").trim();
+  const quantity = Number(rawQuantity || 1);
   const fullName = String(formData.get("fullName") || "").trim();
   const phone = String(formData.get("phone") || "").trim();
   const email = String(formData.get("email") || "").trim().toLowerCase();
@@ -50,21 +53,54 @@ export async function guestCreateOrderAction(
   // client opens STK panel after success when payNow is set.
   const payNow = formData.get("payNow") === "on" || formData.get("payNow") === "true";
 
-  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) return { error: "Choose a whole quantity between 1 and 20." };
-  if (!/^254[17]\d{8}$/.test(formatMpesaPhone(phone))) return { error: "Enter a valid Kenyan mobile number." };
-  if (email && !z.email().max(254).safeParse(email).success) return { error: "Enter a valid email address." };
-  if (!["pickup", "delivery"].includes(pickupPreference)) return { error: "Choose pickup or delivery." };
-  if (fullName.length > 120 || notes.length > 1500 || reason.length > 1500) return { error: "Please shorten your order details." };
-  if (!medicationId) return { error: "Please select a product." };
-  if (!fullName || fullName.length < 2) return { error: "Your name is required." };
-  if (!phone || phone.replace(/\D/g, "").length < 9) {
-    return { error: "A valid phone number is required so we can confirm your order." };
+  const values: Record<string, string> = {
+    medicationId,
+    pharmacyId: submittedPharmacyId,
+    pharmacySlug: submittedPharmacySlug,
+    quantity: rawQuantity || "1",
+    fullName,
+    phone,
+    email,
+    notes,
+    reason,
+    pickupPreference,
+    ...(payNow ? { payNow: "true" } : {}),
+  };
+
+  const normalizedPhone = normalizeKenyaPhone(phone);
+
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+    return { error: "Choose a whole quantity between 1 and 20.", field: "quantity", values };
+  }
+  if (!normalizedPhone.ok) {
+    return { error: "Enter a valid Kenyan mobile number like 0712 345 678", field: "phone", values };
+  }
+  if (email && !z.email().max(254).safeParse(email).success) {
+    return { error: "Enter a valid email address, such as name@example.com.", field: "email", values };
+  }
+  if (!["pickup", "delivery"].includes(pickupPreference)) {
+    return { error: "Choose pickup or delivery.", field: "pickupPreference", values };
+  }
+  if (fullName.length > 120 || notes.length > 1500 || reason.length > 1500) {
+    const field = fullName.length > 120 ? "fullName" : reason.length > 1500 ? "reason" : "notes";
+    return { error: "Please shorten your order details.", field, values };
+  }
+  if (!medicationId) {
+    return { error: "Please select a product.", field: "medicationId", values };
+  }
+  if (!fullName || fullName.length < 2) {
+    return { error: "Your name is required.", field: "fullName", values };
   }
   if (!reason) {
-    return { error: "Please tell us why you need this medication so our pharmacist can review." };
+    return {
+      error: "Please tell us why you need this medication so our pharmacist can review.",
+      field: "reason",
+      values,
+    };
   }
 
-  const rateKey = `guest-order:${phone.replace(/\D/g, "").slice(-9)}`;
+  const mpesaPhone = normalizedPhone.mpesa;
+  const rateKey = `guest-order:${mpesaPhone.slice(-9)}`;
   const rl = await checkRateLimitAsync(rateKey, {
     limit: 5,
     windowMs: 60 * 60 * 1000,
@@ -75,6 +111,7 @@ export async function guestCreateOrderAction(
       error: rl.degraded
         ? "Security service temporarily unavailable. Please try again shortly."
         : `Too many orders from this number. Try again in ${rl.retryAfterSeconds}s, or call the pharmacy.`,
+      values,
     };
   }
 
@@ -103,15 +140,15 @@ export async function guestCreateOrderAction(
   }
 
   if (!trustedPharmacyId) {
-    return { error: "Please select a pharmacy before placing your order." };
+    return { error: "Please select a pharmacy before placing your order.", field: "pharmacyId", values };
   }
 
   // Cross-tenant verification: if client submitted a different pharmacy, fail closed
   if (submittedPharmacyId && submittedPharmacyId !== trustedPharmacyId) {
-    return { error: "The selected product does not belong to the active pharmacy storefront." };
+    return { error: "The selected product does not belong to the active pharmacy storefront.", field: "medicationId", values };
   }
   if (submittedPharmacySlug && trustedPharmacySlug && submittedPharmacySlug.toLowerCase() !== trustedPharmacySlug.toLowerCase()) {
-    return { error: "The selected product does not belong to the active pharmacy storefront." };
+    return { error: "The selected product does not belong to the active pharmacy storefront.", field: "medicationId", values };
   }
 
   const med = await prisma.pharmacyInventory.findFirst({
@@ -132,13 +169,13 @@ export async function guestCreateOrderAction(
     },
   });
   if (!med) {
-    return { error: "This product is not available for online guest order from the selected pharmacy." };
+    return { error: "This product is not available for online guest order from the selected pharmacy.", field: "medicationId", values };
   }
   if (med.pharmacyId !== trustedPharmacyId) {
-    return { error: "This product does not belong to the selected pharmacy." };
+    return { error: "This product does not belong to the selected pharmacy.", field: "medicationId", values };
   }
   if (trustedPharmacySlug && med.pharmacy?.slug && med.pharmacy.slug !== trustedPharmacySlug) {
-    return { error: "This product does not belong to the selected pharmacy." };
+    return { error: "This product does not belong to the selected pharmacy.", field: "medicationId", values };
   }
 
   const reservedAgg = await prisma.inventoryReservation.aggregate({
@@ -154,6 +191,8 @@ export async function guestCreateOrderAction(
         availableStock > 0
           ? `Only ${availableStock} unit(s) available right now.`
           : "This product is currently out of stock.",
+      field: "quantity",
+      values,
     };
   }
 
@@ -162,6 +201,8 @@ export async function guestCreateOrderAction(
     if (!supportsDelivery) {
       return {
         error: "Home delivery is not currently offered by this pharmacy. Please choose in-store pickup.",
+        field: "pickupPreference",
+        values,
       };
     }
   }
@@ -174,9 +215,10 @@ export async function guestCreateOrderAction(
 
   const capability = await getPharmacyPaymentCapability(trustedPharmacyId);
   const unitPrice = Number(med.price);
-  if (!Number.isFinite(unitPrice) || unitPrice <= 0) return { error: "This product has no valid selling price. Please contact the pharmacy." };
+  if (!Number.isFinite(unitPrice) || unitPrice <= 0) {
+    return { error: "This product has no valid selling price. Please contact the pharmacy.", values };
+  }
   const total = Math.max(0, unitPrice * quantity);
-  const mpesaPhone = formatMpesaPhone(phone);
   const fulfillment = pickupPreference === "delivery" ? "delivery" : "reserve";
   // Logistics envelope only — clinical reason is stored on Order.reason
   // so staff can query/filter it and it is never overwritten by contact lines.
@@ -296,10 +338,15 @@ export async function guestCreateOrderAction(
           avail > 0
             ? `Only ${avail} unit(s) available right now.`
             : "This product was just reserved by another customer and is now out of stock.",
+        field: "quantity",
+        values,
       };
     }
     console.error("[guestCreateOrderAction]", e);
-    return { error: "Could not place order. Please try again or call the pharmacy." };
+    return {
+      error: "Could not place order. Please try again or call the pharmacy.",
+      values,
+    };
   }
 
   const { recordAdminNotification } = await import("@/app/lib/services/admin-notifications");

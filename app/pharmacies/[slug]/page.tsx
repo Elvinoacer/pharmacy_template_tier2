@@ -229,7 +229,7 @@ export default async function PharmacyProfilePage({
               Full Storefront
             </Link>
             <Link
-              href={`/p/${slug}/order`}
+              href={`/p/${slug}/order?pharmacy=${encodeURIComponent(slug)}`}
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[color-mix(in_srgb,var(--foreground)_48%,var(--card))] bg-[var(--card-elev)] px-4 py-2 text-xs font-semibold text-[var(--foreground)] shadow-sm transition hover:border-[var(--brand)] active:scale-95"
             >
               <ShoppingBag size={15} aria-hidden />

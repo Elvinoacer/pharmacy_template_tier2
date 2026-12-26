@@ -19,14 +19,44 @@ import { buildOnboardingRateLimitKeys } from "@/app/lib/onboarding-rate-limit";
 import { emailVerificationBody, sendDelivery } from "@/app/lib/services/delivery";
 import { loadOwnerSubmissionReadiness } from "@/app/lib/services/pharmacy-verification";
 import { submitApplicationForReview } from "@/app/lib/services/pharmacy-application-submission";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
 
 export type OnboardState = {
   error?: string;
   success?: string;
   pharmacyId?: string;
   slug?: string;
-  field?: "name" | "slug" | "legalName" | "licenseNumber" | "city" | "phone" | "location" | "general" | "email";
+  code?: "EMAIL_EXISTS" | "RATE_LIMIT" | "VALIDATION";
+  field?:
+    | "name"
+    | "slug"
+    | "legalName"
+    | "licenseNumber"
+    | "city"
+    | "county"
+    | "phone"
+    | "whatsapp"
+    | "location"
+    | "general"
+    | "email"
+    | "fullName"
+    | "password";
+  values?: Record<string, string>;
 };
+
+const KENYA_LANDLINE_RE = /^(?:0|\+?254)?([2456]\d{7,8})$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function normalizePharmacyPhone(raw: string, { allowLandline }: { allowLandline: boolean }): string | null {
+  const mobile = normalizeKenyaPhone(raw);
+  if (mobile.ok) return mobile.e164;
+  if (allowLandline) {
+    const compact = raw.replace(/[\s().-]+/g, "");
+    const match = KENYA_LANDLINE_RE.exec(compact);
+    if (match) return `+254${match[1]}`;
+  }
+  return null;
+}
 
 async function requireOwnerSession() {
   const user = await getSessionUser();
@@ -43,29 +73,46 @@ function validateSlug(slug: string) {
 }
 
 export async function createPharmacyDraftAction(_prev: OnboardState, formData: FormData): Promise<OnboardState> {
+  const email = String(formData.get("email") || "").toLowerCase().trim();
+  const password = String(formData.get("password") || "");
+  const fullName = String(formData.get("fullName") || "").trim();
+  const name = String(formData.get("name") || "").trim();
+  const legalName = String(formData.get("legalName") || "").trim();
+  let slug = String(formData.get("slug") || "").trim().toLowerCase();
+  const values: Record<string, string> = {
+    fullName,
+    email,
+    name,
+    legalName,
+    slug,
+  };
+
   try {
     let user = await getSessionUser();
-    const email = String(formData.get("email") || "").toLowerCase().trim();
-    const password = String(formData.get("password") || "");
-    const fullName = String(formData.get("fullName") || "").trim();
-    const name = String(formData.get("name") || "").trim();
-    const legalName = String(formData.get("legalName") || "").trim();
-    let slug = String(formData.get("slug") || "").trim().toLowerCase();
 
     // Do not consume an onboarding attempt for basic client-correctable validation
     // failures. Rate limiting is for valid creation attempts, not form typos.
-    if (!name) return { error: "Enter the pharmacy trading name.", field: "name" };
-    if (!slug) slug = slugifyPharmacyName(name);
-    const slugError = validateSlug(slug);
-    if (slugError) return { error: slugError, field: "slug" };
-
     if (!user) {
-      if (!email || !password || !fullName) {
-        return { error: "Create an owner account (name, email, password) or sign in first.", field: "general" };
+      if (!fullName) {
+        return { error: "Enter your full name.", field: "fullName", code: "VALIDATION", values };
+      }
+      if (!email || !EMAIL_RE.test(email)) {
+        return { error: "Enter a valid work email address.", field: "email", code: "VALIDATION", values };
+      }
+      if (!password) {
+        return { error: "Create a password for your owner account.", field: "password", code: "VALIDATION", values };
       }
       const passwordError = validatePassword(password);
-      if (passwordError) return { error: passwordError, field: "general" };
+      if (passwordError) {
+        return { error: passwordError, field: "password", code: "VALIDATION", values };
+      }
     }
+
+    if (!name) return { error: "Enter the pharmacy trading name.", field: "name", code: "VALIDATION", values };
+    if (!slug) slug = slugifyPharmacyName(name);
+    values.slug = slug;
+    const slugError = validateSlug(slug);
+    if (slugError) return { error: slugError, field: "slug", code: "VALIDATION", values };
 
     const meta = await getRequestMeta();
     const { principalKey, ipKey } = buildOnboardingRateLimitKeys({
@@ -109,12 +156,21 @@ export async function createPharmacyDraftAction(_prev: OnboardState, formData: F
       return {
         error: `Too many pharmacy registration attempts. Please try again in ${retryAfterSeconds}s.`,
         field: "general",
+        code: "RATE_LIMIT",
+        values,
       };
     }
 
     if (!user) {
       const existing = await prismaUnscoped.user.findUnique({ where: { email } });
-      if (existing) return { error: "That email already has an account. Sign in, then continue onboarding.", field: "general" };
+      if (existing) {
+        return {
+          error: "That email already has an Afyvia account. Sign in to resume your application.",
+          field: "email",
+          code: "EMAIL_EXISTS",
+          values,
+        };
+      }
 
       const passwordHash = await hashPassword(password);
       const created = await prismaUnscoped.user.create({
@@ -171,7 +227,14 @@ export async function createPharmacyDraftAction(_prev: OnboardState, formData: F
     if (!user) return { error: "We couldn't finish signing you in. Please sign in again and continue.", field: "general" };
 
     const taken = await prismaUnscoped.pharmacy.findUnique({ where: { slug } });
-    if (taken) return { error: "That public URL is already taken. Try a different URL.", field: "slug" };
+    if (taken) {
+      return {
+        error: "That public URL is already taken. Try a different URL.",
+        field: "slug",
+        code: "VALIDATION",
+        values,
+      };
+    }
 
     const pharmacy = await prismaUnscoped.pharmacy.create({
       data: {
@@ -220,39 +283,57 @@ export async function createPharmacyDraftAction(_prev: OnboardState, formData: F
         "We couldn't create the pharmacy profile right now. Your details were not submitted. Please try again.",
       ),
       field: "general",
+      values,
     };
   }
 }
 
 export async function updatePharmacyDraftAction(_prev: OnboardState, formData: FormData): Promise<OnboardState> {
+  const rawCity = formData.get("city");
+  const rawCounty = formData.get("county");
+  const rawCountry = formData.get("country");
+  const rawLat = formData.get("latitude");
+  const rawLng = formData.get("longitude");
+  const rawPhone = String(formData.get("phone") || "").trim();
+  const rawWhatsapp = String(formData.get("whatsapp") || "").trim();
+  const rawPublicEmail = String(formData.get("publicEmail") || "").trim();
+  const rawTagline = String(formData.get("tagline") || "").trim();
+  const rawDescription = String(formData.get("description") || "").trim();
+  const values: Record<string, string> = {
+    name: String(formData.get("name") || "").trim(),
+    legalName: String(formData.get("legalName") || "").trim(),
+    slug: String(formData.get("slug") || "").trim().toLowerCase(),
+    city: rawCity !== null ? String(rawCity).trim() : "",
+    county: rawCounty !== null ? String(rawCounty).trim() : "",
+    phone: rawPhone,
+    whatsapp: rawWhatsapp,
+    publicEmail: rawPublicEmail,
+    tagline: rawTagline,
+    description: rawDescription,
+  };
+
   try {
     const user = await requireOwnerSession();
     const pharmacyId = String(formData.get("pharmacyId") || "");
     const pharmacy = await prismaUnscoped.pharmacy.findUnique({ where: { id: pharmacyId } });
-    if (!pharmacy) return { error: "We couldn't find this pharmacy application. Refresh the page and try again.", field: "general" };
-    if (pharmacy.ownerUserId !== user.id && !user.platformAdmin) return { error: "You do not have permission to edit this application.", field: "general" };
-    if (!["draft", "needs_info"].includes(pharmacy.status)) return { error: "This application can no longer be edited.", field: "general" };
+    if (!pharmacy) return { error: "We couldn't find this pharmacy application. Refresh the page and try again.", field: "general", values };
+    if (pharmacy.ownerUserId !== user.id && !user.platformAdmin) return { error: "You do not have permission to edit this application.", field: "general", values };
+    if (!["draft", "needs_info"].includes(pharmacy.status)) return { error: "This application can no longer be edited.", field: "general", values };
 
-    const name = String(formData.get("name") || pharmacy.name).trim() || pharmacy.name;
-    const legalName = String(formData.get("legalName") || pharmacy.legalName || "").trim() || name;
-    const slug = String(formData.get("slug") || pharmacy.slug).trim().toLowerCase();
+    const name = values.name || pharmacy.name;
+    const legalName = values.legalName || pharmacy.legalName || name;
+    const slug = values.slug || pharmacy.slug;
     const licenseNumber = String(formData.get("licenseNumber") || pharmacy.licenseNumber || "").trim();
     const ppbPremisesNumber = String(formData.get("ppbPremisesNumber") || formData.get("licenseNumber") || pharmacy.ppbPremisesNumber || "").trim();
 
-    if (!name) return { error: "Enter the pharmacy trading name.", field: "name" };
+    if (!name) return { error: "Enter the pharmacy trading name.", field: "name", code: "VALIDATION", values };
     const slugError = validateSlug(slug);
-    if (slugError) return { error: slugError, field: "slug" };
+    if (slugError) return { error: slugError, field: "slug", code: "VALIDATION", values };
 
     if (slug !== pharmacy.slug) {
       const taken = await prismaUnscoped.pharmacy.findUnique({ where: { slug } });
-      if (taken && taken.id !== pharmacy.id) return { error: "That public URL is already taken. Try a different URL.", field: "slug" };
+      if (taken && taken.id !== pharmacy.id) return { error: "That public URL is already taken. Try a different URL.", field: "slug", code: "VALIDATION", values };
     }
-
-    const rawCity = formData.get("city");
-    const rawCounty = formData.get("county");
-    const rawCountry = formData.get("country");
-    const rawLat = formData.get("latitude");
-    const rawLng = formData.get("longitude");
 
     const city = rawCity !== null ? String(rawCity).trim() || null : pharmacy.city;
     const county = rawCounty !== null ? String(rawCounty).trim() || null : pharmacy.county;
@@ -266,17 +347,78 @@ export async function updatePharmacyDraftAction(_prev: OnboardState, formData: F
         ? Number(rawLng)
         : pharmacy.longitude;
 
+    if (!city) {
+      return {
+        error: "Select a Kenyan hub or enter your pharmacy town before continuing.",
+        field: "city",
+        code: "VALIDATION",
+        values,
+      };
+    }
+
+    let normalizedPhone: string | null = null;
+    if (rawPhone) {
+      normalizedPhone = normalizePharmacyPhone(rawPhone, { allowLandline: true });
+      if (!normalizedPhone) {
+        return {
+          error: "Enter a valid Kenyan phone number (e.g. 0712 345 678, 0110 123 456, or 020 123 4567).",
+          field: "phone",
+          code: "VALIDATION",
+          values,
+        };
+      }
+    } else if (!pharmacy.phone) {
+      return {
+        error: "Enter a patient telephone number so customers can reach your pharmacy.",
+        field: "phone",
+        code: "VALIDATION",
+        values,
+      };
+    } else {
+      normalizedPhone = pharmacy.phone;
+    }
+
+    let normalizedWhatsapp: string | null = null;
+    if (rawWhatsapp) {
+      normalizedWhatsapp = normalizePharmacyPhone(rawWhatsapp, { allowLandline: false });
+      if (!normalizedWhatsapp) {
+        return {
+          error: "Enter a valid Kenyan WhatsApp mobile number (e.g. 0712 345 678 or 0110 123 456).",
+          field: "whatsapp",
+          code: "VALIDATION",
+          values,
+        };
+      }
+    }
+
+    const useSameWhatsapp = formData.get("whatsappSameAsPhone") === "on" || formData.get("whatsappSameAsPhone") === "true";
+    if (!normalizedWhatsapp && useSameWhatsapp && normalizedPhone) {
+      const mobileCheck = normalizeKenyaPhone(normalizedPhone);
+      if (mobileCheck.ok) {
+        normalizedWhatsapp = mobileCheck.e164;
+      }
+    }
+
+    if (rawPublicEmail && !EMAIL_RE.test(rawPublicEmail)) {
+      return {
+        error: "Enter a valid public email address or leave it blank.",
+        field: "email",
+        code: "VALIDATION",
+        values,
+      };
+    }
+
     const data = {
       slug,
       name,
       legalName,
-      tagline: String(formData.get("tagline") || "").trim() || null,
-      description: String(formData.get("description") || "").trim() || null,
+      tagline: rawTagline || null,
+      description: rawDescription || null,
       licenseNumber: licenseNumber || null,
       ppbPremisesNumber: ppbPremisesNumber || null,
-      phone: String(formData.get("phone") || "").trim() || null,
-      whatsapp: String(formData.get("whatsapp") || "").trim() || null,
-      email: String(formData.get("publicEmail") || "").trim() || pharmacy.email,
+      phone: normalizedPhone,
+      whatsapp: normalizedWhatsapp,
+      email: rawPublicEmail || pharmacy.email,
       city,
       county,
       country,
@@ -311,6 +453,7 @@ export async function updatePharmacyDraftAction(_prev: OnboardState, formData: F
         "We couldn't save these pharmacy details right now. Your previous information is unchanged. Please try again.",
       ),
       field: "general",
+      values,
     };
   }
 }
@@ -394,28 +537,29 @@ export async function changeOwnerEmailAction(
   _prev: OnboardState,
   formData: FormData,
 ): Promise<OnboardState> {
+  const newEmail = String(formData.get("newEmail") || "").toLowerCase().trim();
+  const values: Record<string, string> = { newEmail };
   try {
     const user = await requireOwnerSession();
-    const newEmail = String(formData.get("newEmail") || "").toLowerCase().trim();
-    if (!newEmail || !newEmail.includes("@")) {
-      return { error: "Enter a valid email address.", field: "email" };
+    if (!newEmail || !EMAIL_RE.test(newEmail)) {
+      return { error: "Enter a valid email address.", field: "email", code: "VALIDATION", values };
     }
 
     const current = await prismaUnscoped.user.findUnique({
       where: { id: user.id },
       select: { email: true, emailVerified: true },
     });
-    if (!current) return { error: "Account not found.", field: "general" };
+    if (!current) return { error: "Account not found.", field: "general", values };
     if (current.emailVerified) {
-      return { error: "Your email address is already verified.", field: "general" };
+      return { error: "Your email address is already verified.", field: "general", values };
     }
     if (current.email.toLowerCase() === newEmail) {
-      return { error: "That is already your current email address.", field: "email" };
+      return { error: "That is already your current email address.", field: "email", code: "VALIDATION", values };
     }
 
     const taken = await prismaUnscoped.user.findUnique({ where: { email: newEmail } });
     if (taken && taken.id !== user.id) {
-      return { error: "That email address is already registered to another account.", field: "email" };
+      return { error: "That email address is already registered to another account.", field: "email", code: "EMAIL_EXISTS", values };
     }
 
     await prismaUnscoped.user.update({
@@ -438,11 +582,11 @@ export async function changeOwnerEmailAction(
         body: emailVerificationBody(verificationToken),
       }, { platformSender: true });
       if (delivery.status === "failed") {
-        return { error: delivery.error || "We couldn't send the verification email right now. Please try again shortly.", field: "email" };
+        return { error: delivery.error || "We couldn't send the verification email right now. Please try again shortly.", field: "email", values };
       }
     } catch (e) {
       console.error("[onboard] send new verification email error", e);
-      return { error: "We couldn't send the verification email right now. Please try again shortly.", field: "email" };
+      return { error: "We couldn't send the verification email right now. Please try again shortly.", field: "email", values };
     }
 
     revalidatePath("/onboard");
@@ -452,6 +596,7 @@ export async function changeOwnerEmailAction(
     return {
       error: publicErrorMessage(err, "We couldn't update your email right now. Please try again."),
       field: "general",
+      values,
     };
   }
 }

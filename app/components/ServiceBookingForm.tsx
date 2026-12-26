@@ -1,13 +1,15 @@
 "use client";
 
-import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { useActionState, useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   bookServiceAction,
   type ServiceBookingState,
 } from "@/app/actions/service-booking";
 import { toast } from "@/app/components/Toaster";
 import { MpesaPayButton } from "@/app/components/portal/MpesaPayButton";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
 import {
+  AlertCircle,
   Bell,
   Calendar,
   Check,
@@ -54,12 +56,65 @@ export function ServiceBookingForm({
     bookServiceAction,
     {} as ServiceBookingState,
   );
+  const [fullName, setFullName] = useState(defaultName);
+  const [phone, setPhone] = useState(defaultPhone);
+  const [email, setEmail] = useState(defaultEmail);
+  const [preferredDate, setPreferredDate] = useState("");
+  const [preferredTime, setPreferredTime] = useState("");
+  const [notes, setNotes] = useState("");
+  const [phoneTouched, setPhoneTouched] = useState(false);
+  const [lastState, setLastState] = useState<ServiceBookingState>(state);
   const [pushToken, setPushToken] = useState("");
   const [pushStatus, setPushStatus] = useState<
     "idle" | "requesting" | "on" | "denied" | "unsupported"
   >("idle");
   const askedRef = useRef(false);
+  const prefilledRef = useRef(false);
   const requiresPayment = paymentPolicy === "ONLINE_REQUIRED";
+
+  // Sync echoed non-secret values when server action returns an error
+  if (state !== lastState) {
+    setLastState(state);
+    if (state?.error && state.values) {
+      const v = state.values;
+      if (v.fullName !== undefined) setFullName(v.fullName);
+      if (v.phone !== undefined) setPhone(v.phone);
+      if (v.email !== undefined) setEmail(v.email);
+      if (v.preferredDate !== undefined) setPreferredDate(v.preferredDate);
+      if (v.preferredTime !== undefined) setPreferredTime(v.preferredTime);
+      if (v.notes !== undefined) setNotes(v.notes);
+    }
+  }
+
+  // Safely read ?name= and ?service= URL prefills on client mount without overwriting defaults
+  useEffect(() => {
+    if (prefilledRef.current) return;
+    prefilledRef.current = true;
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const nameParam = params.get("name")?.trim();
+    const serviceParam = params.get("service")?.trim();
+    if (!nameParam && !serviceParam) return;
+    queueMicrotask(() => {
+      if (nameParam && !defaultName) {
+        setFullName((current) => current || nameParam.slice(0, 120));
+      }
+      if (
+        serviceParam &&
+        serviceParam.toLowerCase() !== serviceTitle.toLowerCase()
+      ) {
+        setNotes((current) =>
+          current ? current : `Enquiry regarding: ${serviceParam.slice(0, 120)}`,
+        );
+      }
+    });
+  }, [defaultName, serviceTitle]);
+
+  const normalizedPhone = useMemo(() => normalizeKenyaPhone(phone), [phone]);
+  const phoneInvalid =
+    (phoneTouched || state?.field === "phone") &&
+    phone.trim().length > 0 &&
+    !normalizedPhone.ok;
 
   useEffect(() => {
     if (state?.success) toast.success(state.success);
@@ -228,7 +283,9 @@ export function ServiceBookingForm({
           name="fullName"
           required
           autoComplete="name"
-          defaultValue={defaultName}
+          value={fullName}
+          onChange={(e) => setFullName(e.target.value)}
+          aria-invalid={state?.field === "fullName" ? "true" : undefined}
           placeholder="Jane Wanjiku"
           className={fieldClass}
         />
@@ -246,15 +303,34 @@ export function ServiceBookingForm({
           inputMode="tel"
           required
           autoComplete="tel"
-          defaultValue={defaultPhone}
-          placeholder="+254 700 000 000"
-          className={fieldClass}
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          onBlur={() => setPhoneTouched(true)}
+          aria-invalid={phoneInvalid ? "true" : undefined}
+          aria-describedby={phoneInvalid ? `${fieldPrefix}-phone-error` : `${fieldPrefix}-phone-hint`}
+          placeholder="07XX XXX XXX"
+          className={`${fieldClass} ${phoneInvalid ? "border-[var(--status-danger)] focus:border-[var(--status-danger)] focus:ring-[var(--status-danger-soft)]" : ""}`}
         />
-        <p className="mt-1.5 text-xs leading-4 text-[var(--text-secondary)]">
-          {requiresPayment
-            ? "We’ll STK-push M-Pesa to this number to confirm your booking."
-            : "We’ll call or WhatsApp this number about your visit."}
-        </p>
+        {phoneInvalid ? (
+          <p id={`${fieldPrefix}-phone-error`} className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--status-danger)]">
+            <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            Enter a valid Kenyan mobile number (e.g. 0712 345 678).
+          </p>
+        ) : normalizedPhone.ok ? (
+          <p id={`${fieldPrefix}-phone-hint`} className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--status-success)]">
+            <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            Will use <span className="clinical-num font-semibold">{normalizedPhone.display}</span> ({normalizedPhone.e164}).{" "}
+            <span className="text-[var(--text-tertiary)]">
+              {requiresPayment ? "For M-Pesa confirmation only." : "For visit updates only."}
+            </span>
+          </p>
+        ) : (
+          <p id={`${fieldPrefix}-phone-hint`} className="mt-1.5 text-xs leading-4 text-[var(--text-secondary)]">
+            {requiresPayment
+              ? "We’ll STK-push M-Pesa to this number to confirm your booking. Never shared for marketing."
+              : "We’ll call or WhatsApp this number about your visit. Never shared for marketing."}
+          </p>
+        )}
       </div>
 
       <div className="min-w-0">
@@ -267,7 +343,9 @@ export function ServiceBookingForm({
           name="email"
           type="email"
           autoComplete="email"
-          defaultValue={defaultEmail}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          aria-invalid={state?.field === "email" ? "true" : undefined}
           placeholder="you@example.com"
           className={fieldClass}
         />
@@ -276,23 +354,29 @@ export function ServiceBookingForm({
       <div className="grid min-w-0 gap-4 sm:grid-cols-2">
         <div className="min-w-0">
           <label htmlFor={`${fieldPrefix}-date`} className={labelClass}>
-            <Calendar className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" /> Preferred date
+            <Calendar className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" /> Preferred date{" "}
+            <span className="text-xs font-normal text-[var(--text-secondary)]">(optional)</span>
           </label>
           <input
             id={`${fieldPrefix}-date`}
             name="preferredDate"
             type="date"
+            value={preferredDate}
+            onChange={(e) => setPreferredDate(e.target.value)}
             className={fieldClass}
           />
         </div>
         <div className="min-w-0">
           <label htmlFor={`${fieldPrefix}-time`} className={labelClass}>
-            <Clock className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" /> Preferred time
+            <Clock className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" /> Preferred time{" "}
+            <span className="text-xs font-normal text-[var(--text-secondary)]">(optional)</span>
           </label>
           <input
             id={`${fieldPrefix}-time`}
             name="preferredTime"
             type="text"
+            value={preferredTime}
+            onChange={(e) => setPreferredTime(e.target.value)}
             placeholder="e.g. Morning, 2pm"
             className={fieldClass}
           />
@@ -308,6 +392,8 @@ export function ServiceBookingForm({
           id={`${fieldPrefix}-notes`}
           name="notes"
           rows={3}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
           placeholder="Anything we should know before your visit…"
           className={`${fieldClass} resize-y`}
         />

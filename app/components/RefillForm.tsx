@@ -2,7 +2,18 @@
 
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { CheckCircle2, FileText, Loader2, MapPin, Pill, ShieldCheck, UserRound } from "lucide-react";
+import {
+  AlertCircle,
+  Check,
+  CheckCircle2,
+  FileText,
+  Loader2,
+  MapPin,
+  Pill,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
 import { FormSuccess, TextArea, TextInput } from "./FormField";
 import { UploadFeedback } from "@/app/components/prescription/UploadFeedback";
 import { refillStatusMeta } from "@/app/lib/types";
@@ -29,20 +40,43 @@ export default function RefillForm({
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [result, setResult] = useState<RefillResult | null>(null);
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const [phone, setPhone] = useState("");
+  const [phoneTouched, setPhoneTouched] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
-  // Pickup guard rails: can't choose a past date, and one-tap Today / Tomorrow.
+  // Pickup guard rails: can't choose a past date, and one-tap Today / Tomorrow / This week.
   const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const tomorrow = useMemo(() => {
     const d = new Date();
     d.setDate(d.getDate() + 1);
     return d.toISOString().slice(0, 10);
   }, []);
+  const thisWeek = useMemo(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 3);
+    return d.toISOString().slice(0, 10);
+  }, []);
   const [pickupDate, setPickupDate] = useState("");
-  const pickupChip = pickupDate === today ? "today" : pickupDate === tomorrow ? "tomorrow" : null;
+  const pickupChip =
+    pickupDate === today
+      ? "today"
+      : pickupDate === tomorrow
+        ? "tomorrow"
+        : pickupDate === thisWeek
+          ? "this week"
+          : null;
+
+  const normalizedPhone = useMemo(() => normalizeKenyaPhone(phone), [phone]);
+  const phoneInvalid = phoneTouched && phone.trim().length > 0 && !normalizedPhone.ok;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setPhoneTouched(true);
+    if (phone.trim() && !normalizedPhone.ok) {
+      setErrorMessage("Enter a valid Kenyan mobile number like 0712 345 678.");
+      setStatus("error");
+      return;
+    }
     setStatus("submitting");
     setErrorMessage("");
     const form = e.currentTarget;
@@ -51,6 +85,7 @@ export default function RefillForm({
     try {
       const payload: Record<string, unknown> = {
         ...data,
+        ...(normalizedPhone.ok ? { phone: normalizedPhone.mpesa } : {}),
         ...(inventoryIds?.length ? { inventoryIds } : pharmacySlug ? { pharmacySlug } : {}),
         ...(uploadedPhoto ? { prescriptionPhoto: uploadedPhoto } : {}),
       };
@@ -79,6 +114,8 @@ export default function RefillForm({
         duplicate: Boolean(body.duplicate),
       });
       setStatus("success");
+      setPhone("");
+      setPhoneTouched(false);
       form.reset();
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : "Something went wrong. Please try again.");
@@ -143,7 +180,37 @@ export default function RefillForm({
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <TextInput label="Full name" id="fullName" required autoComplete="name" placeholder="Your full name" />
-          <TextInput label="Phone number" id="phone" type="tel" inputMode="tel" required autoComplete="tel" placeholder="07XX XXX XXX" />
+          <div className="min-w-0">
+            <TextInput
+              label="Phone number"
+              id="phone"
+              type="tel"
+              inputMode="tel"
+              required
+              autoComplete="tel"
+              placeholder="07XX XXX XXX"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              onBlur={() => setPhoneTouched(true)}
+              aria-invalid={phoneInvalid ? "true" : undefined}
+              aria-describedby={phoneInvalid ? "refill-phone-error" : "refill-phone-hint"}
+            />
+            {phoneInvalid ? (
+              <p id="refill-phone-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--status-danger)]">
+                <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                Enter a valid Kenyan mobile number (e.g. 0712 345 678).
+              </p>
+            ) : normalizedPhone.ok ? (
+              <p id="refill-phone-hint" className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--status-success)]">
+                <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                Will use <span className="clinical-num font-semibold">{normalizedPhone.display}</span> ({normalizedPhone.e164}).
+              </p>
+            ) : (
+              <p id="refill-phone-hint" className="mt-1.5 text-xs text-[var(--text-tertiary)]">
+                Used for stock &amp; pickup confirmation only.
+              </p>
+            )}
+          </div>
         </div>
         <div className="mt-4">
           <TextInput label="Email" id="email" type="email" autoComplete="email" placeholder="you@example.com (optional)" />
@@ -209,6 +276,7 @@ export default function RefillForm({
           {([
             { value: today, label: "Today" },
             { value: tomorrow, label: "Tomorrow" },
+            { value: thisWeek, label: "This week" },
           ] as const).map((chip) => (
             <button
               key={chip.value}

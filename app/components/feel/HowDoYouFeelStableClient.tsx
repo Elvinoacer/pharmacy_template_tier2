@@ -5,16 +5,20 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEven
 import {
   AlertTriangle,
   ArrowLeft,
+  ArrowUpRight,
   Baby,
   Bandage,
   Brain,
   CheckCircle2,
   Clock3,
   Droplets,
+  FileUp,
   Flower2,
   Loader2,
+  MapPin,
   MessageCircle,
   MessageSquarePlus,
+  Pill,
   Send,
   ShieldCheck,
   Smile,
@@ -38,6 +42,17 @@ const FALLBACK_CATEGORIES = [
   { id: "women_baby", label: "Feminine & Baby Care", description: "Menstrual discomfort, thrush, colic or diaper rash." },
   { id: "other", label: "Something Else", description: "Describe what you are feeling in your own words." },
 ] as const;
+
+const CATEGORY_SEARCH_QUERY: Record<string, string> = {
+  headache: "paracetamol",
+  cold_flu: "cough",
+  allergy: "allergy",
+  stomach: "antacid",
+  skin: "hydrocortisone",
+  first_aid: "antiseptic",
+  oral: "mouthwash",
+  women_baby: "ibuprofen",
+};
 
 const SYMPTOM_ICON_MAP: Record<string, { Icon: LucideIcon; badgeClass: string }> = {
   headache: { Icon: Brain, badgeClass: "bg-[var(--brand-soft)] text-[var(--brand-primary)]" },
@@ -472,9 +487,35 @@ export default function HowDoYouFeelStableClient({
 
         {error && (
           <div role="alert" className="rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm text-[var(--text-primary)]">
-            {error}
+            <p>{error}</p>
+            <div className="mt-2.5 flex flex-wrap gap-3 text-xs font-semibold">
+              <Link href="/medicines" className="text-[var(--brand-primary)] underline underline-offset-2">
+                Browse medicines
+              </Link>
+              <Link href="/prescription" className="text-[var(--brand-primary)] underline underline-offset-2">
+                Upload a prescription
+              </Link>
+              <Link href={activeSlug ? `/p/${activeSlug}` : "/pharmacies"} className="text-[var(--brand-primary)] underline underline-offset-2">
+                Find a pharmacy
+              </Link>
+            </div>
           </div>
         )}
+
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs text-[var(--text-secondary)]">
+          <span className="font-semibold text-[var(--text-primary)]">Already know what you need?</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/medicines" className="inline-flex items-center gap-1 font-semibold text-[var(--brand-primary)] hover:underline">
+              <Pill className="h-3.5 w-3.5" aria-hidden="true" /> Browse medicines
+            </Link>
+            <Link href="/prescription" className="inline-flex items-center gap-1 font-semibold text-[var(--brand-primary)] hover:underline">
+              <FileUp className="h-3.5 w-3.5" aria-hidden="true" /> Upload prescription
+            </Link>
+            <Link href={activeSlug ? `/p/${activeSlug}` : "/pharmacies"} className="inline-flex items-center gap-1 font-semibold text-[var(--brand-primary)] hover:underline">
+              <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> Find a pharmacy
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }
@@ -592,6 +633,56 @@ export default function HowDoYouFeelStableClient({
               <Stethoscope className="h-4 w-4 text-[var(--status-warning)]" aria-hidden="true" /> Talk to a pharmacist
             </button>
           )}
+        </div>
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--text-secondary)] shadow-[var(--elev-1)]">
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">Next steps</p>
+          <p className="mt-1.5 text-xs leading-5">
+            Ready to compare stock or share a script? Jump straight in with your topic prefilled.
+          </p>
+          {(() => {
+            const q =
+              (session.category && CATEGORY_SEARCH_QUERY[session.category]) ||
+              session.provisionalLabel ||
+              session.chiefComplaint ||
+              "";
+            const medsHref = q ? `/medicines?q=${encodeURIComponent(q)}` : "/medicines";
+            const rxHref = q ? `/prescription?q=${encodeURIComponent(q)}` : "/prescription";
+            const pharmacyHref = activeSlug ? `/p/${activeSlug}` : "/pharmacies";
+            return (
+              <div className="mt-3 flex flex-col gap-2">
+                <Link
+                  href={medsHref}
+                  className="inline-flex min-h-10 items-center justify-between gap-2 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
+                >
+                  <span className="inline-flex items-center gap-2 truncate">
+                    <Pill className="h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                    <span className="truncate">{q ? `Medicines for ${q}` : "Browse medicines"}</span>
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)]" aria-hidden="true" />
+                </Link>
+                <Link
+                  href={rxHref}
+                  className="inline-flex min-h-10 items-center justify-between gap-2 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <FileUp className="h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                    Upload a prescription
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)]" aria-hidden="true" />
+                </Link>
+                <Link
+                  href={pharmacyHref}
+                  className="inline-flex min-h-10 items-center justify-between gap-2 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                    {activeSlug ? "Visit pharmacy" : "Find a pharmacy"}
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)]" aria-hidden="true" />
+                </Link>
+              </div>
+            );
+          })()}
         </div>
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--text-secondary)] shadow-[var(--elev-1)]">
           <p className="flex items-center gap-2 font-semibold text-[var(--text-primary)]">

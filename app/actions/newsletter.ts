@@ -9,20 +9,32 @@ export type NewsletterState = {
   success?: boolean;
   message?: string;
   error?: string;
+  field?: string;
+  values?: { email?: string };
 };
 
-const EmailSchema = z.string().trim().email("Please enter a valid email address.").max(254);
+const EmailSchema = z
+  .string()
+  .trim()
+  .email("Enter a valid email address, such as name@example.com.")
+  .max(254);
 
 export async function subscribeNewsletterAction(
   _prev: NewsletterState,
   formData: FormData,
 ): Promise<NewsletterState> {
   const rawEmail = String(formData.get("email") || "");
+  const trimmedEmail = rawEmail.trim();
+  const values = trimmedEmail ? { email: trimmedEmail } : undefined;
   const pharmacySlug = String(formData.get("pharmacySlug") || "").trim() || null;
 
   const parsed = EmailSchema.safeParse(rawEmail);
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message || "Invalid email address." };
+    return {
+      error: parsed.error.issues[0]?.message || "Enter a valid email address, such as name@example.com.",
+      field: "email",
+      values,
+    };
   }
   const email = parsed.data.toLowerCase();
 
@@ -33,7 +45,10 @@ export async function subscribeNewsletterAction(
     failClosed: true,
   });
   if (!rl.allowed) {
-    return { error: "Too many subscription attempts. Please try again later." };
+    return {
+      error: "Too many subscription attempts. Please try again in a few minutes.",
+      values,
+    };
   }
 
   try {
@@ -84,6 +99,9 @@ export async function subscribeNewsletterAction(
     };
   } catch (err) {
     console.error("[subscribeNewsletterAction]", err);
-    return { error: "Unable to process subscription. Please try again later." };
+    return {
+      error: "We couldn't save your subscription right now. Please try again shortly.",
+      values,
+    };
   }
 }

@@ -99,12 +99,29 @@ export function WaiverRequestForm({
   latestRequest?: { status: string; requestedAmountKes: number | null; decisionNote?: string | null } | null;
 }) {
   const [state, action, pending] = useActionState(submitWaiverRequestAction, {});
+  const [requestedAmount, setRequestedAmount] = useState("");
+  const [reason, setReason] = useState("");
   const pendingRequest = latestRequest?.status === "pending";
+
+  useEffect(() => {
+    if (state.values) {
+      if (typeof state.values.requestedAmount === "string") {
+        setRequestedAmount(state.values.requestedAmount);
+      }
+      if (typeof state.values.reason === "string") {
+        setReason(state.values.reason);
+      }
+    }
+    if (state.success) {
+      setRequestedAmount("");
+      setReason("");
+    }
+  }, [state]);
 
   return (
     <section className="rounded-2xl border border-amber-500/25 bg-amber-50/40 p-4 dark:bg-amber-950/15">
-      <h3 className="text-sm font-semibold text-[var(--foreground)]">Need help with the fee?</h3>
-      <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">
+      <h3 className="text-sm font-semibold text-[var(--text-primary)]">Need help with the fee?</h3>
+      <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
         Ask the platform billing team for a partial subsidy or a full waiver. Applying does not pause a payment already in progress.
       </p>
       {pendingRequest ? (
@@ -114,13 +131,38 @@ export function WaiverRequestForm({
       ) : (
         <form action={action} className="mt-3 grid gap-3 sm:grid-cols-2">
           <input type="hidden" name="pharmacyId" value={pharmacyId} />
-          <label className="text-xs font-semibold text-[var(--foreground)]">
+          <label className="text-xs font-semibold text-[var(--text-primary)]">
             Amount requested (optional)
-            <input className={input} name="requestedAmount" type="number" min={1} max={60000} placeholder="Leave blank for full waiver" />
+            <input
+              className={input}
+              name="requestedAmount"
+              type="number"
+              min={1}
+              max={60000}
+              value={requestedAmount}
+              onChange={(e) => setRequestedAmount(e.target.value)}
+              aria-invalid={state.field === "requestedAmount" || undefined}
+              placeholder="Leave blank for full waiver"
+            />
           </label>
-          <label className="text-xs font-semibold text-[var(--foreground)] sm:col-span-2">
-            Why do you need assistance?
-            <textarea className={`${input} min-h-24 py-3`} name="reason" minLength={20} maxLength={1000} required placeholder="Briefly explain your circumstances and the support that would help." />
+          <label className="text-xs font-semibold text-[var(--text-primary)] sm:col-span-2">
+            <span className="flex items-center justify-between gap-2">
+              <span>Why do you need assistance? (required)</span>
+              <span className="font-normal tabular-nums text-[var(--text-tertiary)]">
+                {reason.trim().length}/20 min
+              </span>
+            </span>
+            <textarea
+              className={`${input} min-h-24 py-3`}
+              name="reason"
+              minLength={20}
+              maxLength={1000}
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+              aria-invalid={state.field === "reason" || undefined}
+              required
+              placeholder="Briefly explain your circumstances and the support that would help."
+            />
           </label>
           <button className="btn-primary min-h-11 justify-center sm:w-fit" disabled={pending}>
             {pending ? "Submitting…" : "Request fee waiver"}
@@ -128,13 +170,15 @@ export function WaiverRequestForm({
         </form>
       )}
       {latestRequest && latestRequest.status !== "pending" ? (
-        <p className="mt-3 text-xs text-[var(--muted)]">
+        <p className="mt-3 text-xs text-[var(--text-secondary)]">
           Last request: <strong className="capitalize">{latestRequest.status}</strong>{latestRequest.decisionNote ? ` — ${latestRequest.decisionNote}` : ""}
         </p>
       ) : null}
-      <p role={state.error ? "alert" : "status"} className={`mt-2 text-xs font-medium ${state.error ? "text-rose-700 dark:text-rose-300" : "text-[var(--status-success)]"}`}>
-        {state.error || state.success}
-      </p>
+      {state.error || state.success ? (
+        <p role={state.error ? "alert" : "status"} className={`mt-2 text-xs font-medium ${state.error ? "text-rose-700 dark:text-rose-300" : "text-[var(--status-success)]"}`}>
+          {state.error || state.success}
+        </p>
+      ) : null}
     </section>
   );
 }

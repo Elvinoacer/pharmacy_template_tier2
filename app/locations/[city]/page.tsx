@@ -13,10 +13,39 @@ import listStyles from "@/app/components/listing/listing.module.css";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ city: string }> };
+const KENYA_HUB_MAP = new Map<string, string>([
+  ["nairobi", "Nairobi"],
+  ["mombasa", "Mombasa"],
+  ["kisumu", "Kisumu"],
+  ["nakuru", "Nakuru"],
+  ["eldoret", "Eldoret"],
+  ["kilifi", "Kilifi"],
+  ["kiambu", "Kiambu"],
+  ["machakos", "Machakos"],
+]);
+
+function resolveHubName(rawCity: string): string | null {
+  let decoded = rawCity;
+  try {
+    decoded = decodeURIComponent(rawCity);
+  } catch {}
+  return KENYA_HUB_MAP.get(decoded.trim().toLowerCase()) ?? null;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city } = await params;
   const data = await getLocalDiscovery(city);
-  if (!data) return { title: "Location not found", robots: { index: false } };
+  if (!data) {
+    const hub = resolveHubName(city);
+    if (hub) {
+      return {
+        title: `Pharmacies & medicines in ${hub}`,
+        description: `Browse verified Afyvia pharmacies and medicine availability in ${hub}, Kenya.`,
+        robots: { index: false },
+      };
+    }
+    return { title: "Location not found", robots: { index: false } };
+  }
   const title = `Pharmacies, medicines & health services in ${data.city}`;
   const description = `Find ${data.pharmacies.length} verified Afyvia pharmacy listings in ${data.city}. Compare medicine listings and available services, and see nearby providers with your location.`;
   return { title, description, alternates: { canonical: locationPath(data.city) }, openGraph: { title, description, url: locationPath(data.city) } };
@@ -24,7 +53,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LocalPage({ params }: Props) {
   const { city } = await params;
   const [data, origin] = await Promise.all([getLocalDiscovery(city), getBrowseLocation()]);
-  if (!data) notFound();
+  if (!data) {
+    const hub = resolveHubName(city);
+    if (!hub) notFound();
+    return (
+      <div className="mx-auto w-full max-w-6xl overflow-x-clip px-4 pb-28 pt-[var(--public-header-offset)] sm:px-6">
+        <PageHead
+          kicker="By town"
+          title={hub}
+          lede="Live town counts are temporarily unavailable. Jump directly to the pharmacy or medicine directory."
+          aside={<Link className={listStyles.textLink} href="/locations">All towns</Link>}
+        />
+        <EmptyShelf title={`Explore care in ${hub}`}>
+          <p>
+            Search verified pharmacies serving {hub} or browse medicines and clinical services across the Afyvia network.
+          </p>
+          <div className={listStyles.emptyActions}>
+            <Link href={`/pharmacies?city=${encodeURIComponent(hub)}`} className={listStyles.primary}>
+              Pharmacies in {hub}
+            </Link>
+            <Link href="/medicines" className={listStyles.ghost}>
+              Browse medicines
+            </Link>
+            <Link href="/locations" className={listStyles.ghost}>
+              All Kenya hubs
+            </Link>
+          </div>
+        </EmptyShelf>
+      </div>
+    );
+  }
   if (city !== data.city.trim().toLowerCase()) permanentRedirect(locationPath(data.city));
   const pharmacies = data.pharmacies.map(p => ({ ...p, distanceKm: origin ? distanceKm(origin, p) : null })).sort((a, b) => proximityOrder(a, b) || a.name.localeCompare(b.name));
   const distances = new Map(pharmacies.map(p => [p.id, p.distanceKm]));

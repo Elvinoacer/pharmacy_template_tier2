@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useMemo, useState } from "react";
 import TenantLink from "./TenantLink";
 import Link from "next/link";
 import {
@@ -10,6 +10,7 @@ import {
 } from "@/app/actions/guest-order";
 import { toast } from "@/app/components/Toaster";
 import { MpesaPayButton } from "@/app/components/portal/MpesaPayButton";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
 import { rankCatalog } from "@/app/lib/search/catalog-search";
 import {
   AlertCircle,
@@ -25,7 +26,6 @@ import {
   Smartphone,
   Store,
   User,
-  X,
 } from "lucide-react";
 
 type Med = { id: string; name: string; price: number; stockQty: number; slug: string };
@@ -37,6 +37,23 @@ const REASON_OPTIONS = [
   { value: "self care", label: "Self-care for a symptom", hint: "Minor symptom I understand" },
   { value: "other", label: "Other", hint: "I will explain in the notes" },
 ] as const;
+
+function buildOrderReturnPath({
+  pharmacySlug,
+  medicationId,
+  slug,
+}: {
+  pharmacySlug?: string;
+  medicationId?: string;
+  slug?: string;
+}): string {
+  const params = new URLSearchParams();
+  if (pharmacySlug) params.set("pharmacy", pharmacySlug);
+  if (medicationId) params.set("medicationId", medicationId);
+  if (slug) params.set("slug", slug);
+  const qs = params.toString();
+  return `/order${qs ? `?${qs}` : ""}`;
+}
 
 export function GuestOrderForm({
   medications,
@@ -67,13 +84,58 @@ export function GuestOrderForm({
   const [catalog, setCatalog] = useState(medications);
   const [quantity, setQuantity] = useState(1);
   const [payNow, setPayNow] = useState(onlinePaymentsEnabled);
-  const [showLoginNudge, setShowLoginNudge] = useState(!isLoggedIn);
   const [reason, setReason] = useState("");
   const [pickup, setPickup] = useState<"pickup" | "delivery">("pickup");
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [notes, setNotes] = useState("");
+  const [phoneTouched, setPhoneTouched] = useState(false);
+  const [lastState, setLastState] = useState<GuestOrderState>(state);
+
+  // Sync echoed non-secret values when server action returns an error (React 19 render-time sync)
+  if (state !== lastState) {
+    setLastState(state);
+    if (state?.error && state.values) {
+      const v = state.values;
+      if (v.fullName !== undefined) setFullName(v.fullName);
+      if (v.phone !== undefined) setPhone(v.phone);
+      if (v.email !== undefined) setEmail(v.email);
+      if (v.notes !== undefined) setNotes(v.notes);
+      if (v.medicationId) setMedicationId(v.medicationId);
+      if (v.reason !== undefined) setReason(v.reason);
+      if (v.pickupPreference === "pickup" || v.pickupPreference === "delivery") {
+        setPickup(v.pickupPreference);
+      }
+      if (v.quantity) {
+        const parsedQty = Number(v.quantity);
+        if (Number.isFinite(parsedQty) && parsedQty >= 1) {
+          setQuantity(Math.min(20, Math.round(parsedQty)));
+        }
+      }
+      if (onlinePaymentsEnabled) {
+        setPayNow(v.payNow === "true");
+      }
+    }
+  }
+
+  const normalizedPhone = useMemo(() => normalizeKenyaPhone(phone), [phone]);
+  const phoneInvalid =
+    (phoneTouched || state?.field === "phone") &&
+    phone.trim().length > 0 &&
+    !normalizedPhone.ok;
 
   const selected = catalog.find((m) => m.id === medicationId) || medications.find((m) => m.id === medicationId);
   const total = selected ? selected.price * quantity : 0;
   const maxQty = selected ? Math.max(1, Math.min(20, selected.stockQty || 1)) : 1;
+
+  const returnPath = buildOrderReturnPath({
+    pharmacySlug,
+    medicationId: medicationId || defaultMedicationId,
+    slug: selected?.slug,
+  });
+  const loginHref = `/login?next=${encodeURIComponent(returnPath)}`;
+  const registerHref = `/register?next=${encodeURIComponent(returnPath)}`;
 
   useEffect(() => {
     setCatalog(medications);
@@ -174,7 +236,7 @@ export function GuestOrderForm({
               medication reminders — your reservation already stands without one.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Link href="/register" className="btn-primary min-h-11 px-5 text-sm">
+              <Link href={registerHref} className="btn-primary min-h-11 px-5 text-sm">
                 Create free account
               </Link>
               <TenantLink href="/medicines" className="btn-ghost min-h-11 px-5 text-sm">
@@ -230,27 +292,6 @@ export function GuestOrderForm({
     <form action={formAction} className="space-y-6 text-[var(--text-primary)]">
       {pharmacyId ? <input type="hidden" name="pharmacyId" value={pharmacyId} /> : null}
       {pharmacySlug ? <input type="hidden" name="pharmacySlug" value={pharmacySlug} /> : null}
-
-      {showLoginNudge && !isLoggedIn && (
-        <div className="relative rounded-xl border border-[var(--border-subtle)] bg-[var(--brand-soft)] px-4 py-3 pr-12 text-sm text-[var(--text-primary)]">
-          <button
-            type="button"
-            onClick={() => setShowLoginNudge(false)}
-            className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]"
-            aria-label="Dismiss"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <p className="text-xs leading-relaxed">
-            <Bell className="mr-1 inline h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" />
-            <span className="font-semibold">No account needed</span> to reserve.{" "}
-            <Link href="/login?next=/order" className="font-semibold text-[var(--brand-primary)] underline underline-offset-2">
-              Sign in
-            </Link>{" "}
-            only if you want dose reminders and order history — takes a few seconds.
-          </p>
-        </div>
-      )}
 
       {state?.error && (
         <div
@@ -398,6 +439,9 @@ export function GuestOrderForm({
                 id="guest-full-name"
                 name="fullName"
                 required
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                aria-invalid={state?.field === "fullName" ? "true" : undefined}
                 className="input-premium min-h-12 pl-10 text-base md:text-sm"
                 placeholder="Jane Wanjiku"
                 autoComplete="name"
@@ -416,10 +460,30 @@ export function GuestOrderForm({
                   required
                   inputMode="tel"
                   autoComplete="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  onBlur={() => setPhoneTouched(true)}
+                  aria-invalid={phoneInvalid ? "true" : undefined}
+                  aria-describedby={phoneInvalid ? "guest-phone-error" : "guest-phone-hint"}
                   className="input-premium min-h-12 pl-10 text-base md:text-sm"
                   placeholder="07XX XXX XXX"
                 />
               </div>
+              {phoneInvalid ? (
+                <p id="guest-phone-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--status-danger)]">
+                  <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  Enter a valid Kenyan mobile number (e.g. 0712 345 678).
+                </p>
+              ) : normalizedPhone.ok ? (
+                <p id="guest-phone-hint" className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--status-success)]">
+                  <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  Will use <span className="clinical-num font-semibold">{normalizedPhone.display}</span> ({normalizedPhone.e164}).
+                </p>
+              ) : (
+                <p id="guest-phone-hint" className="mt-1.5 text-xs text-[var(--text-tertiary)]">
+                  For M-Pesa PIN prompt &amp; order updates — never shared for marketing.
+                </p>
+              )}
             </div>
             <div>
               <label htmlFor="guest-email" className="label-premium">Email (optional)</label>
@@ -429,6 +493,9 @@ export function GuestOrderForm({
                   id="guest-email"
                   name="email"
                   type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  aria-invalid={state?.field === "email" ? "true" : undefined}
                   className="input-premium min-h-12 pl-10 text-base md:text-sm"
                   placeholder="you@email.com"
                   autoComplete="email"
@@ -533,6 +600,9 @@ export function GuestOrderForm({
           id="guest-notes"
           name="notes"
           rows={2}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          aria-invalid={state?.field === "notes" ? "true" : undefined}
           className="input-premium text-base md:text-sm"
           placeholder={
             reason === "other"
@@ -586,6 +656,16 @@ export function GuestOrderForm({
           </>
         )}
       </button>
+
+      {!isLoggedIn && (
+        <p className="text-center text-xs text-[var(--text-tertiary)]">
+          Already have an account?{" "}
+          <Link href={loginHref} className="font-semibold text-[var(--brand-primary)] underline underline-offset-2">
+            Sign in
+          </Link>{" "}
+          to save this order to your history.
+        </p>
+      )}
     </form>
   );
 }

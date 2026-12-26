@@ -381,7 +381,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             <div className={styles.talkCard}>
               Prefer to talk first?{" "}
               <a href={pharmacy.phoneHref}>Call {pharmacy.phone}</a> or{" "}
-              <Link href="/contact">send a message</Link>.
+              <Link href={`/contact?${pharmacy.slug ? `pharmacy=${encodeURIComponent(pharmacy.slug)}&` : ""}service=${encodeURIComponent(service.slug)}`}>send a message</Link>.
             </div>
           </aside>
         </div>

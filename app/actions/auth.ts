@@ -20,35 +20,97 @@ import {
 } from "@/app/lib/auth";
 import { recordAudit } from "@/app/lib/platform/audit";
 import { validatePassword } from "@/app/lib/password";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
 import { resolvePostLoginPath } from "@/app/lib/session-claim";
+
+export type AuthActionCode =
+  | "EMAIL_EXISTS"
+  | "INVALID_CREDENTIALS"
+  | "CSRF"
+  | "RATE_LIMIT"
+  | "VALIDATION";
+
+export type AuthActionValues = {
+  email?: string;
+  fullName?: string;
+  firstName?: string;
+  lastName?: string;
+  phone?: string;
+};
 
 export type AuthActionState = {
   error?: string;
   success?: string;
+  code?: AuthActionCode;
+  field?: string;
+  values?: AuthActionValues;
 };
+
+function safeAuthValues(formData: FormData): AuthActionValues {
+  const values: AuthActionValues = {};
+  const email = String(formData.get("email") || "").trim();
+  const fullName = String(formData.get("fullName") || "").trim();
+  const firstName = String(formData.get("firstName") || "").trim();
+  const lastName = String(formData.get("lastName") || "").trim();
+  const phone = String(formData.get("phone") || "").trim();
+  if (email) values.email = email;
+  if (fullName) values.fullName = fullName;
+  if (firstName) values.firstName = firstName;
+  if (lastName) values.lastName = lastName;
+  if (phone) values.phone = phone;
+  return values;
+}
 
 export async function registerAction(
   _prev: AuthActionState,
   formData: FormData,
 ): Promise<AuthActionState> {
+  const values = safeAuthValues(formData);
   const csrfToken = String(formData.get("csrfToken") || "");
   try {
     await validateCsrfToken(csrfToken);
   } catch {
-    return { error: "This form has expired. Refresh the page and try again." };
+    return {
+      error: "This form has expired. Refresh the page and try again.",
+      code: "CSRF",
+      values,
+    };
   }
 
-  const email = String(formData.get("email") || "").trim();
+  const email = values.email || "";
   const password = String(formData.get("password") || "");
-  const fullName = String(formData.get("fullName") || "").trim();
-  const phone = String(formData.get("phone") || "").trim();
+  const fullName = values.fullName || "";
+  const rawPhone = values.phone || "";
   const dateOfBirth = String(formData.get("dateOfBirth") || "").trim();
 
   if (!email || !password || !fullName) {
-    return { error: "Name, email, and password are required." };
+    const field = !fullName ? "fullName" : !email ? "email" : "password";
+    return {
+      error: "Name, email, and password are required.",
+      code: "VALIDATION",
+      field,
+      values,
+    };
   }
+
+  let normalizedPhoneE164: string | undefined;
+  if (rawPhone) {
+    const normalizedPhone = normalizeKenyaPhone(rawPhone);
+    if (!normalizedPhone.ok) {
+      return {
+        error: "Enter a valid Kenyan mobile number like 0712 345 678.",
+        code: "VALIDATION",
+        field: "phone",
+        values,
+      };
+    }
+    normalizedPhoneE164 = normalizedPhone.e164;
+  }
+
   const passwordError = validatePassword(password);
-  if (passwordError) return { error: passwordError };
+  if (passwordError) {
+    return { error: passwordError, code: "VALIDATION", field: "password", values };
+  }
 
   const meta = await getRequestMeta();
   const limited = await checkRateLimitAsync(`register:${meta.ip}:${email.toLowerCase()}`, {
@@ -61,6 +123,8 @@ export async function registerAction(
       error: limited.degraded
         ? "Registration is temporarily unavailable. Please try again shortly."
         : `Too many registration attempts. Try again in ${limited.retryAfterSeconds} seconds.`,
+      code: "RATE_LIMIT",
+      values,
     };
   }
 
@@ -70,7 +134,7 @@ export async function registerAction(
       email,
       password,
       fullName,
-      phone: phone || undefined,
+      phone: normalizedPhoneE164,
       dateOfBirth: dateOfBirth || undefined,
     });
     userId = created.userId;
@@ -89,10 +153,20 @@ export async function registerAction(
   } catch (e) {
     if (isRedirectError(e)) throw e;
     if (e instanceof AuthError) {
-      return { error: publicErrorMessage(e, "We couldn't create your account. Check the details and try again.") };
+      const isExistingEmail =
+        e.status === 409 || /already exists/i.test(e.message);
+      return {
+        error: publicErrorMessage(e, "We couldn't create your account. Check the details and try again."),
+        code: isExistingEmail ? "EMAIL_EXISTS" : "VALIDATION",
+        ...(isExistingEmail ? { field: "email" } : {}),
+        values,
+      };
     }
     console.error("[registerAction]", e);
-    return { error: "We couldn't create your account right now. Please try again." };
+    return {
+      error: "We couldn't create your account right now. Please try again.",
+      values,
+    };
   }
 
   redirect(resolvePostLoginPath({ role: "customer", customerId: userId }, String(formData.get("next") || "")));
@@ -102,18 +176,30 @@ export async function loginAction(
   _prev: AuthActionState,
   formData: FormData,
 ): Promise<AuthActionState> {
+  const email = String(formData.get("email") || "").trim();
+  const values: AuthActionValues = email ? { email } : {};
   const csrfToken = String(formData.get("csrfToken") || "");
   try {
     await validateCsrfToken(csrfToken);
   } catch {
-    return { error: "This sign-in form has expired. Refresh the page and try again." };
+    return {
+      error: "This sign-in form has expired. Refresh the page and try again.",
+      code: "CSRF",
+      values,
+    };
   }
 
-  const email = String(formData.get("email") || "").trim();
   const password = String(formData.get("password") || "");
   const next = String(formData.get("next") || "").trim();
 
-  if (!email || !password) return { error: "Email and password are required." };
+  if (!email || !password) {
+    return {
+      error: "Email and password are required.",
+      code: "VALIDATION",
+      field: !email ? "email" : "password",
+      values,
+    };
+  }
 
   const meta = await getRequestMeta();
   const ipLimit = await checkRateLimitAsync(`login:ip:${meta.ip}`, {
@@ -132,6 +218,8 @@ export async function loginAction(
       error: degraded
         ? "Sign-in is temporarily unavailable. Please try again shortly."
         : "Too many sign-in attempts. Please wait before trying again.",
+      code: "RATE_LIMIT",
+      values,
     };
   }
 
@@ -163,10 +251,17 @@ export async function loginAction(
   } catch (e) {
     if (isRedirectError(e)) throw e;
     if (e instanceof AuthError) {
-      return { error: publicErrorMessage(e, "We couldn't sign you in. Check your email and password and try again.") };
+      return {
+        error: publicErrorMessage(e, "We couldn't sign you in. Check your email and password and try again."),
+        ...(e.status === 401 ? { code: "INVALID_CREDENTIALS" as const } : {}),
+        values,
+      };
     }
     console.error("[loginAction]", e);
-    return { error: "We couldn't sign you in right now. Please try again." };
+    return {
+      error: "We couldn't sign you in right now. Please try again.",
+      values,
+    };
   }
 
   redirect(postLoginPath ?? "/portal");
@@ -181,15 +276,27 @@ export async function forgotPasswordAction(
   _prev: AuthActionState,
   formData: FormData,
 ): Promise<AuthActionState> {
+  const email = String(formData.get("email") || "").trim();
+  const values: AuthActionValues = email ? { email } : {};
   const csrfToken = String(formData.get("csrfToken") || "");
   try {
     await validateCsrfToken(csrfToken);
   } catch {
-    return { error: "This form has expired. Refresh the page and try again." };
+    return {
+      error: "This form has expired. Refresh the page and try again.",
+      code: "CSRF",
+      values,
+    };
   }
 
-  const email = String(formData.get("email") || "").trim();
-  if (!email) return { error: "Email is required." };
+  if (!email) {
+    return {
+      error: "Email is required.",
+      code: "VALIDATION",
+      field: "email",
+      values,
+    };
+  }
 
   const meta = await getRequestMeta();
   const limited = await checkRateLimitAsync(`forgot:${meta.ip}:${email.toLowerCase()}`, {
@@ -202,6 +309,8 @@ export async function forgotPasswordAction(
       error: limited.degraded
         ? "Password recovery is temporarily unavailable. Please try again shortly."
         : "Too many reset requests. Please wait before trying again.",
+      code: "RATE_LIMIT",
+      values,
     };
   }
 
@@ -227,17 +336,30 @@ export async function resetPasswordAction(
   try {
     await validateCsrfToken(csrfToken);
   } catch {
-    return { error: "This form has expired. Refresh the page and try again." };
+    return {
+      error: "This form has expired. Refresh the page and try again.",
+      code: "CSRF",
+    };
   }
 
   const token = String(formData.get("token") || "");
   const password = String(formData.get("password") || "");
   const confirm = String(formData.get("confirm") || "");
 
-  if (!token || !password) return { error: "The reset link and a new password are required." };
-  if (password !== confirm) return { error: "Passwords do not match." };
+  if (!token || !password) {
+    return {
+      error: "The reset link and a new password are required.",
+      code: "VALIDATION",
+      field: !password ? "password" : "token",
+    };
+  }
+  if (password !== confirm) {
+    return { error: "Passwords do not match.", code: "VALIDATION", field: "confirm" };
+  }
   const passwordError = validatePassword(password);
-  if (passwordError) return { error: passwordError };
+  if (passwordError) {
+    return { error: passwordError, code: "VALIDATION", field: "password" };
+  }
 
   const meta = await getRequestMeta();
   const limited = await checkRateLimitAsync(`reset:${meta.ip}`, {
@@ -250,11 +372,18 @@ export async function resetPasswordAction(
       error: limited.degraded
         ? "Password reset is temporarily unavailable. Please try again shortly."
         : "Too many reset attempts. Please wait before trying again.",
+      code: "RATE_LIMIT",
     };
   }
 
   const ok = await resetPasswordWithToken(token, password);
-  if (!ok) return { error: "This reset link is invalid or has expired. Request a new one." };
+  if (!ok) {
+    return {
+      error: "This reset link is invalid or has expired. Request a new one.",
+      code: "VALIDATION",
+      field: "token",
+    };
+  }
 
   return { success: "Password updated. You can sign in now." };
 }

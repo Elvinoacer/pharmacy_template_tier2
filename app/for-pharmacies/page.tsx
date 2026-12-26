@@ -21,6 +21,7 @@ import {
 } from "@/app/components/motion";
 import PharmacyDemo from "@/app/components/onboard/PharmacyDemo";
 import PharmacyRoiCalculator from "@/app/components/onboard/PharmacyRoiCalculator";
+import PharmacyQuickStart from "./PharmacyQuickStart";
 
 export const metadata = {
   title: "Pharmacy platform in Kenya — online storefront, medicines & services",
@@ -190,8 +191,8 @@ export default function ForPharmaciesPage() {
             </Link>
           </div>
 
-          <div className="grid items-center gap-7 pt-6 sm:gap-9 sm:pt-8 lg:grid-cols-12 lg:gap-12">
-            <div className="min-w-0 lg:col-span-5">
+          <div className="grid items-center gap-7 pt-6 sm:gap-9 sm:pt-8 lg:grid-cols-12 lg:gap-10">
+            <div className="min-w-0 lg:col-span-6">
               <h1
                 className="text-[clamp(2.15rem,5vw,3.75rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#f1f5f9]"
                 style={{ fontFamily: "var(--font-display), Georgia, serif" }}
@@ -205,35 +206,30 @@ export default function ForPharmaciesPage() {
                 KES 100 review.
               </p>
 
-              <div className="mt-5 inline-flex flex-wrap items-center gap-2.5 sm:mt-6">
-                <Link
-                  href="/onboard"
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-10 w-auto items-center justify-center gap-2 rounded-full bg-[#96c6fc] px-5 text-sm font-semibold text-[#0b1524] transition-colors hover:bg-[#b8d9fd] sm:min-h-11 sm:px-6"
-                >
-                  Start application
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <a
-                  href="#pricing"
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-10 w-auto items-center justify-center gap-2 rounded-full border border-[#5b718e] bg-transparent px-4 text-sm font-semibold text-[#f1f5f9] transition-colors hover:bg-white/10 sm:min-h-11 sm:px-5"
-                >
-                  View pricing
-                </a>
+              <div className="mt-5 sm:mt-6">
+                <PharmacyQuickStart variant="dark" idPrefix="hero-quick-start" />
               </div>
 
-              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[#c8d2de]">
-                <li className="inline-flex items-center gap-1.5">
+              <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#c8d2de]">
+                <a
+                  href="#pricing"
+                  className="afyvia-focus-ring inline-flex min-h-8 items-center gap-1 font-semibold text-[#96c6fc] underline-offset-4 hover:underline"
+                >
+                  View pricing
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="h-4 w-4 text-[#ebb387]" aria-hidden="true" />
                   Manual licence review
-                </li>
-                <li className="inline-flex items-center gap-1.5">
+                </span>
+                <span className="inline-flex items-center gap-1.5">
                   <Smartphone className="h-4 w-4 text-[#96c6fc]" aria-hidden="true" />
                   Direct M-Pesa payouts
-                </li>
-              </ul>
+                </span>
+              </div>
             </div>
 
-            <div className="min-w-0 lg:col-span-7">
+            <div className="min-w-0 lg:col-span-6">
               <SculptedStage3D
                 float
                 vignette
@@ -523,7 +519,7 @@ export default function ForPharmaciesPage() {
               Ready to open your digital counter?
             </h2>
             <p className="mt-2 max-w-[42ch] text-sm leading-relaxed text-[#c8d2de]">
-              Save your draft at your own pace. Free monthly launch tier.
+              About 4 minutes to apply. Save your draft at your own pace, free monthly launch tier.
             </p>
 
             <div className="mt-5 inline-flex flex-wrap items-center gap-2.5">

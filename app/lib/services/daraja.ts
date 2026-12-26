@@ -1,5 +1,6 @@
 import "server-only";
 
+import { kenyaPhoneLast9, normalizeKenyaPhone } from "@/app/lib/phone";
 import {
   resolveDarajaCredentials,
   type DarajaCredentials,
@@ -82,6 +83,8 @@ function resolveCallbackUrl(input: StkPushInput, creds: DarajaCredentials): stri
 }
 
 export function formatMpesaPhone(phone: string): string {
+  const normalized = normalizeKenyaPhone(phone);
+  if (normalized.ok) return normalized.mpesa;
   let p = phone.replace(/\D/g, "");
   if (p.startsWith("0")) p = "254" + p.slice(1);
   if (p.startsWith("254")) return p;
@@ -90,7 +93,7 @@ export function formatMpesaPhone(phone: string): string {
 }
 
 export function phoneLast9(phone: string): string {
-  return formatMpesaPhone(phone).slice(-9);
+  return kenyaPhoneLast9(formatMpesaPhone(phone));
 }
 
 /**

@@ -10,7 +10,19 @@ export const metadata = {
     "Upload a prescription photo, review medicine names and compare pharmacy availability.",
 };
 
-export default async function PrescriptionPage() {
+export default async function PrescriptionPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    medicine?: string;
+    name?: string;
+    q?: string;
+    pharmacy?: string;
+  }>;
+}) {
+  const { medicine, name, q, pharmacy } = await searchParams;
+  const initialMedicineQuery = (medicine || name || q || "").trim().slice(0, 300);
+  const initialPharmacySlug = (pharmacy || "").trim().toLowerCase().slice(0, 100);
   const origin = await getBrowseLocation();
   const pharmacies = await withPlatformBypass(() =>
     prismaUnscoped.pharmacy.findMany({
@@ -40,6 +52,8 @@ export default async function PrescriptionPage() {
   return (
     <PrescriptionFinder
       nearby={Boolean(origin)}
+      initialMedicineQuery={initialMedicineQuery}
+      initialPharmacySlug={initialPharmacySlug}
       pharmacies={pharmacies}
     />
   );

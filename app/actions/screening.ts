@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { Prisma } from "@/app/generated/prisma/client";
 import { getSessionUser } from "@/app/lib/auth";
 import { publicErrorMessage } from "@/app/lib/public-error";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
 import { requirePermission } from "@/app/lib/platform/policy";
 import {
   recordHealthScreening,
@@ -18,30 +19,106 @@ export type ScreeningActionState = {
   success?: string;
   recordId?: string;
   referralCode?: string;
+  field?: string;
+  values?: Record<string, string>;
 };
 
 async function clinicalStaff() {
   return requirePermission(await getSessionUser(), "prescriptions.dispense");
 }
 
+function screeningFormValues(formData: FormData, keys: string[]): Record<string, string> {
+  const values: Record<string, string> = {};
+  for (const key of keys) {
+    const raw = formData.get(key);
+    if (typeof raw === "string") {
+      const trimmed = raw.trim();
+      if (trimmed) values[key] = trimmed;
+    }
+  }
+  return values;
+}
+
+const SCREENING_ECHO_KEYS = [
+  "patientName",
+  "customerId",
+  "screeningType",
+  "patientPhone",
+  "patientEmail",
+  "patientAge",
+  "patientGender",
+  "systolicBp",
+  "diastolicBp",
+  "pulseRate",
+  "bloodGlucose",
+  "glucoseUnit",
+  "fastingStatus",
+  "weightKg",
+  "heightCm",
+  "waistCircumferenceCm",
+  "temperatureC",
+  "spO2Percent",
+  "poctType",
+  "poctResult",
+  "notes",
+  "equipmentUsed",
+  "referralUrgency",
+];
+
+const REFERRAL_ECHO_KEYS = [
+  "patientName",
+  "destinationType",
+  "facilityName",
+  "facilityContact",
+  "specialistType",
+  "urgency",
+  "reason",
+  "clinicalSummary",
+  "pharmacistRecommendations",
+  "screeningId",
+  "customerId",
+  "patientPhone",
+  "patientEmail",
+  "patientGender",
+];
+
 export async function recordScreeningAction(
   _prev: ScreeningActionState,
   formData: FormData,
 ): Promise<ScreeningActionState> {
+  const values = screeningFormValues(formData, SCREENING_ECHO_KEYS);
+
   let user;
   try {
     user = await clinicalStaff();
   } catch {
-    return { error: "You need licensed clinical staff access to record a screening." };
+    return {
+      error: "You need licensed clinical staff access to record a screening.",
+      values,
+    };
   }
 
   const patientName = String(formData.get("patientName") || "").trim();
-  if (!patientName) return { error: "Patient name is required." };
+  if (!patientName) {
+    return { error: "Patient name is required.", field: "patientName", values };
+  }
 
   const customerIdRaw = String(formData.get("customerId") || "").trim();
   const customerId = customerIdRaw && customerIdRaw !== "walkin" ? customerIdRaw : null;
   const screeningType = String(formData.get("screeningType") || "wellness_check").trim();
-  const patientPhone = String(formData.get("patientPhone") || "").trim() || null;
+  const rawPatientPhone = String(formData.get("patientPhone") || "").trim();
+  let patientPhone: string | null = null;
+  if (rawPatientPhone) {
+    const normalizedPhone = normalizeKenyaPhone(rawPatientPhone);
+    if (!normalizedPhone.ok) {
+      return {
+        error: "Enter a valid Kenyan mobile number like 0712 345 678",
+        field: "patientPhone",
+        values,
+      };
+    }
+    patientPhone = normalizedPhone.e164;
+  }
   const patientEmail = String(formData.get("patientEmail") || "").trim() || null;
   const patientAgeRaw = String(formData.get("patientAge") || "").trim();
   const patientAge = patientAgeRaw ? parseInt(patientAgeRaw, 10) : null;
@@ -83,7 +160,11 @@ export async function recordScreeningAction(
         poctValues = parsed as Prisma.InputJsonObject;
       }
     } catch {
-      return { error: "Point-of-care test values are not valid JSON." };
+      return {
+        error: "Point-of-care test values are not valid JSON.",
+        field: "poctValuesJson",
+        values,
+      };
     }
   }
 
@@ -172,6 +253,7 @@ export async function recordScreeningAction(
         error,
         "We couldn't save this screening right now. Check the details and try again.",
       ),
+      values,
     };
   }
 }
@@ -180,33 +262,58 @@ export async function issueReferralAction(
   _prev: ScreeningActionState,
   formData: FormData,
 ): Promise<ScreeningActionState> {
+  const values = screeningFormValues(formData, REFERRAL_ECHO_KEYS);
+
   let user;
   try {
     user = await clinicalStaff();
   } catch {
-    return { error: "You need licensed clinical staff access to create a referral." };
+    return {
+      error: "You need licensed clinical staff access to create a referral.",
+      values,
+    };
   }
 
   const patientName = String(formData.get("patientName") || "").trim();
-  if (!patientName) return { error: "Patient name is required." };
+  if (!patientName) {
+    return { error: "Patient name is required.", field: "patientName", values };
+  }
 
   const destinationType = String(formData.get("destinationType") || "clinic") as ReferralDestination;
   const facilityName = String(formData.get("facilityName") || "").trim();
-  if (!facilityName) return { error: "Facility name is required." };
+  if (!facilityName) {
+    return { error: "Facility name is required.", field: "facilityName", values };
+  }
 
   const facilityContact = String(formData.get("facilityContact") || "").trim() || null;
   const specialistType = String(formData.get("specialistType") || "").trim() || null;
   const urgency = String(formData.get("urgency") || "routine") as ReferralUrgency;
   const reason = String(formData.get("reason") || "").trim();
-  if (!reason) return { error: "Reason for referral is required." };
+  if (!reason) {
+    return { error: "Reason for referral is required.", field: "reason", values };
+  }
 
   const clinicalSummary = String(formData.get("clinicalSummary") || "").trim();
-  if (!clinicalSummary) return { error: "Clinical findings summary is required." };
+  if (!clinicalSummary) {
+    return { error: "Clinical findings summary is required.", field: "clinicalSummary", values };
+  }
 
   const recommendations = String(formData.get("pharmacistRecommendations") || "").trim() || null;
   const screeningId = String(formData.get("screeningId") || "").trim() || null;
   const customerId = String(formData.get("customerId") || "").trim() || null;
-  const patientPhone = String(formData.get("patientPhone") || "").trim() || null;
+  const rawPatientPhone = String(formData.get("patientPhone") || "").trim();
+  let patientPhone: string | null = null;
+  if (rawPatientPhone) {
+    const normalizedPhone = normalizeKenyaPhone(rawPatientPhone);
+    if (!normalizedPhone.ok) {
+      return {
+        error: "Enter a valid Kenyan mobile number like 0712 345 678",
+        field: "patientPhone",
+        values,
+      };
+    }
+    patientPhone = normalizedPhone.e164;
+  }
   const patientEmail = String(formData.get("patientEmail") || "").trim() || null;
   const patientGender = String(formData.get("patientGender") || "").trim() || null;
 
@@ -246,6 +353,7 @@ export async function issueReferralAction(
         error,
         "We couldn't generate the referral right now. Review the details and try again.",
       ),
+      values,
     };
   }
 }

@@ -36,11 +36,13 @@ import { roleHasPermission } from "@/app/lib/platform/permissions";
 export type BillingState = {
   error?: string;
   success?: string;
+  field?: string;
   checkoutUrl?: string;
   waived?: boolean;
   settled?: boolean;
   discount?: string;
   generatedCode?: string;
+  values?: Record<string, string>;
 };
 
 async function resolveOwnedBillingInvoice(pharmacyId: string, form: FormData) {
@@ -138,8 +140,26 @@ export async function pharmacyBillingAction(
       const code = String(
         form.get("code") || form.get("promoCode") || "",
       ).trim();
-      if (!code) throw new Error("Enter a promotion or coupon code.");
-      const result = await applyPromoCode(pharmacyId, code, user.id);
+      if (!code) {
+        return {
+          error: "Enter a promotion or coupon code.",
+          field: "code",
+          values: { code: "" },
+        };
+      }
+      let result: Awaited<ReturnType<typeof applyPromoCode>>;
+      try {
+        result = await applyPromoCode(pharmacyId, code, user.id);
+      } catch (promoError) {
+        return {
+          error: publicErrorMessage(
+            promoError,
+            "That promotion code could not be applied. Check the spelling and try again.",
+          ),
+          field: "code",
+          values: { code: code.toUpperCase() },
+        };
+      }
 
       const promo = result.promotion;
       const discounts = grantFeeDiscounts(result.grant);
@@ -638,24 +658,36 @@ export async function submitWaiverRequestAction(
   _: BillingState,
   form: FormData,
 ): Promise<BillingState> {
+  const reason = String(form.get("reason") || "").trim();
+  const rawAmount = String(form.get("requestedAmount") || "").trim();
+  const values: Record<string, string> = {
+    requestedAmount: rawAmount,
+    reason,
+  };
   try {
     const user = await getSessionUser();
-    if (!user) throw new Error("Sign in to request a fee waiver.");
+    if (!user) return { error: "Sign in to request a fee waiver.", values };
     const pharmacyId = String(form.get("pharmacyId") || "").trim();
     const pharmacy = await db.pharmacy.findFirst({
       where: { id: pharmacyId, ownerUserId: user.id },
       select: { id: true },
     });
-    if (!pharmacy) throw new Error("Only the pharmacy owner can request a waiver.");
+    if (!pharmacy) return { error: "Only the pharmacy owner can request a waiver.", values };
 
-    const reason = String(form.get("reason") || "").trim();
-    const rawAmount = String(form.get("requestedAmount") || "").trim();
     const requestedAmountKes = rawAmount ? Number(rawAmount) : null;
     if (reason.length < 20 || reason.length > 1000) {
-      throw new Error("Briefly explain the need in 20–1,000 characters.");
+      return {
+        error: "Briefly explain the need in 20–1,000 characters.",
+        field: "reason",
+        values,
+      };
     }
     if (requestedAmountKes !== null && (!Number.isFinite(requestedAmountKes) || requestedAmountKes <= 0 || requestedAmountKes > 60000)) {
-      throw new Error("Enter a requested amount between KES 1 and KES 60,000, or leave it blank for a full waiver request.");
+      return {
+        error: "Enter a requested amount between KES 1 and KES 60,000, or leave it blank for a full waiver request.",
+        field: "requestedAmount",
+        values,
+      };
     }
 
     await withPharmacy(pharmacyId, async () => {
@@ -670,11 +702,14 @@ export async function submitWaiverRequestAction(
     });
     revalidatePath("/onboard");
     revalidatePath("/onboard/billing");
-      revalidatePath("/admin/billing");
+    revalidatePath("/admin/billing");
     revalidatePath("/platform/billing");
     return { success: "Waiver request submitted. A platform billing admin will review it." };
   } catch (error) {
-    return { error: publicErrorMessage(error, "We couldn't submit the waiver request right now.") };
+    return {
+      error: publicErrorMessage(error, "We couldn't submit the waiver request right now."),
+      values,
+    };
   }
 }
 

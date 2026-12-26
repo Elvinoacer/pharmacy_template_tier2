@@ -99,11 +99,17 @@ function range(open: string, close: string) {
   return `${formatClock(open)} – ${formatClock(close)}`;
 }
 
-function setupError(step: string, message: string, source?: string): never {
+function setupError(step: string, message: string, source?: string, pharmacyId?: string): never {
   if (source === "onboard") {
-    redirect(`/onboard?stage=setup&setupStep=${step}&error=${encodeURIComponent(message)}`);
+    const query = new URLSearchParams({
+      stage: "setup",
+      setupStep: step,
+      error: message,
+    });
+    if (pharmacyId) query.set("pharmacyId", pharmacyId);
+    redirect(`/onboard?${query.toString()}`);
   }
-  redirect(`/admin/setup?step=${step}&error=${encodeURIComponent(message)}`);
+  redirect(`/admin/setup?step=${encodeURIComponent(step)}&error=${encodeURIComponent(message)}`);
 }
 
 export async function saveSetupHoursAction(formData: FormData) {
@@ -115,10 +121,10 @@ export async function saveSetupHoursAction(formData: FormData) {
   const sunday = range(clean(formData, "sundayOpen"), clean(formData, "sundayClose"));
 
   if (!weekday || weekday === "Closed") {
-    setupError("hours", "Add your normal Monday to Friday opening hours.", source);
+    setupError("hours", "Add your normal Monday to Friday opening hours.", source, pharmacy.id);
   }
   if (!saturday || !sunday) {
-    setupError("hours", "For weekend hours, enter both opening and closing time or leave both blank.", source);
+    setupError("hours", "For weekend hours, enter both opening and closing time or leave both blank.", source, pharmacy.id);
   }
 
   await syncVerifiedIdentity(pharmacy);
@@ -184,6 +190,7 @@ export async function deferSetupMedicinesAction(formData?: FormData) {
 }
 
 export async function deferSetupServicesAction(formData: FormData) {
+  const source = clean(formData, "source");
   const pharmacy = await loadSetupPharmacy(clean(formData, "pharmacyId"));
   const user = await getSessionUser();
   if (!user) redirect("/login?next=/onboard");
@@ -197,7 +204,10 @@ export async function deferSetupServicesAction(formData: FormData) {
   });
   revalidatePath("/onboard");
   revalidatePath("/admin/setup");
-  redirect(`/onboard?stage=setup&setupStep=profile&pharmacyId=${pharmacy.id}`);
+  if (source === "onboard") {
+    redirect(`/onboard?stage=setup&setupStep=profile&pharmacyId=${pharmacy.id}`);
+  }
+  redirect("/admin/setup?step=profile");
 }
 
 export async function saveSetupServiceAction(formData: FormData) {
@@ -209,10 +219,10 @@ export async function saveSetupServiceAction(formData: FormData) {
   const priceRaw = clean(formData, "price");
   const price = priceRaw ? Number(priceRaw) : null;
 
-  if (title.length < 3) setupError("services", "Enter a service name.", source);
-  if (description.length < 12) setupError("services", "Add a short description of the service.", source);
+  if (title.length < 3) setupError("services", "Enter a service name.", source, pharmacy.id);
+  if (description.length < 12) setupError("services", "Add a short description of the service.", source, pharmacy.id);
   if (price != null && (!Number.isFinite(price) || price <= 0)) {
-    setupError("services", "Enter a valid price or leave it blank.", source);
+    setupError("services", "Enter a valid price or leave it blank.", source, pharmacy.id);
   }
 
   const short = description.length > 120 ? `${description.slice(0, 117).trimEnd()}…` : description;
@@ -238,6 +248,7 @@ export async function saveSetupServiceAction(formData: FormData) {
         "We couldn't save this service right now. Review the details and try again.",
       ),
       source,
+      pharmacy.id,
     );
   }
 
@@ -258,7 +269,7 @@ export async function saveSetupProfileAction(formData: FormData) {
   const tagline = clean(formData, "tagline");
 
   if (about.length < 50) {
-    setupError("profile", "Tell patients a little more about the pharmacy — at least 50 characters.", source);
+    setupError("profile", "Tell patients a little more about the pharmacy — at least 50 characters.", source, pharmacy.id);
   }
 
   await syncVerifiedIdentity(pharmacy);
@@ -273,8 +284,5 @@ export async function saveSetupProfileAction(formData: FormData) {
   revalidatePath("/onboard");
   revalidatePath("/admin/setup");
   revalidatePath(`/p/${pharmacy.slug}`);
-  if (source === "onboard") {
-    redirect(`/onboard?stage=launch&pharmacyId=${pharmacy.id}`);
-  }
-  redirect("/onboard?stage=launch");
+  redirect(`/onboard?stage=launch&pharmacyId=${pharmacy.id}`);
 }

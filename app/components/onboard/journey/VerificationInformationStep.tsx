@@ -17,19 +17,21 @@ import {
   Save,
   ShieldCheck,
   UploadCloud,
+  UserCheck,
   UserRound,
-  Zap,
 } from "lucide-react";
 import {
   savePharmacyVerificationProfileAction,
   type VerificationActionState,
 } from "@/app/actions/pharmacy-verification";
 import type { PharmacyOnboardingSnapshot } from "@/app/lib/services/pharmacy-onboarding-journey";
-import { cinematicAudio } from "@/app/components/onboard/cinema/CinematicAudio";
 import styles from "@/app/components/onboard/OnboardSurface.module.css";
 import polish from "@/app/components/onboard/OnboardFormPolish.module.css";
 
 type DocumentKind = "license" | "business";
+
+const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
 const FACILITY_TYPES = [
   "Retail Pharmacy / Community Chemist",
@@ -75,13 +77,13 @@ function SectionHeading({
   subtitle: string;
 }) {
   return (
-    <div className="flex items-start gap-3 mb-3 pt-2">
+    <div className="mb-3 flex items-start gap-3">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
         {icon}
       </span>
       <div>
-        <h3 className="text-sm font-bold text-[var(--foreground)]">{title}</h3>
-        <p className="text-xs text-[var(--muted)]">{subtitle}</p>
+        <h3 className="text-sm font-bold text-[var(--text-primary)]">{title}</h3>
+        <p className="text-xs text-[var(--text-secondary)]">{subtitle}</p>
       </div>
     </div>
   );
@@ -124,7 +126,6 @@ export function VerificationInformationStep({
     Boolean(profile?.applicantAuthorityConfirmed),
   );
 
-  // Field states
   const [ppbPremisesNumber, setPpbPremisesNumber] = useState(
     pharmacy?.ppbPremisesNumber || pharmacy?.licenseNumber || "",
   );
@@ -154,9 +155,28 @@ export function VerificationInformationStep({
   );
   const [kraPin, setKraPin] = useState(pharmacy?.kraPin || "");
 
-  const hasAtLeastOneDoc = Boolean(licenseDocumentUrl || businessDocumentUrl);
-  const [subStep, setSubStep] = useState<1 | 2 | 3>(hasAtLeastOneDoc ? 2 : 1);
   const hasSavedRef = useRef(false);
+
+  // Sync echoed non-secret values on validation / save failure
+  useEffect(() => {
+    if (!state.values) return;
+    if (typeof state.values.ppbPremisesNumber === "string") setPpbPremisesNumber(state.values.ppbPremisesNumber);
+    if (typeof state.values.facilityType === "string" && state.values.facilityType) setFacilityType(state.values.facilityType);
+    if (typeof state.values.physicalAddress === "string") setPhysicalAddress(state.values.physicalAddress);
+    if (typeof state.values.licenseExpiryDate === "string") setLicenseExpiryDate(state.values.licenseExpiryDate);
+    if (typeof state.values.superintendentName === "string") setSuperintendentName(state.values.superintendentName);
+    if (typeof state.values.superintendentRegistrationNumber === "string") {
+      setSuperintendentRegistrationNumber(state.values.superintendentRegistrationNumber);
+    }
+    if (typeof state.values.superintendentPracticeLicenseNumber === "string") {
+      setSuperintendentPracticeLicenseNumber(state.values.superintendentPracticeLicenseNumber);
+    }
+    if (typeof state.values.ownershipType === "string" && state.values.ownershipType) setOwnershipType(state.values.ownershipType);
+    if (typeof state.values.businessRegistrationNumber === "string") {
+      setBusinessRegistrationNumber(state.values.businessRegistrationNumber);
+    }
+    if (typeof state.values.kraPin === "string") setKraPin(state.values.kraPin.toUpperCase());
+  }, [state.values]);
 
   useEffect(() => {
     if (state.success && !hasSavedRef.current) {
@@ -171,7 +191,31 @@ export function VerificationInformationStep({
 
   if (!pharmacy) return null;
 
+  const hasAtLeastOneDoc = Boolean(licenseDocumentUrl || businessDocumentUrl);
+  const hasOptionalDetails = Boolean(
+    ppbPremisesNumber.trim() ||
+      licenseExpiryDate.trim() ||
+      superintendentName.trim() ||
+      superintendentRegistrationNumber.trim() ||
+      superintendentPracticeLicenseNumber.trim() ||
+      businessRegistrationNumber.trim() ||
+      kraPin.trim(),
+  );
+  const requiredReadyCount = (hasAtLeastOneDoc ? 1 : 0) + (authorityConfirmed ? 1 : 0);
+  const isOwnerSuperintendent = Boolean(
+    user?.fullName && superintendentName.trim().toLowerCase() === user.fullName.trim().toLowerCase(),
+  );
+
   async function handleFileUpload(file: File, kind: DocumentKind) {
+    if (!ALLOWED_TYPES.has(file.type)) {
+      setUploadError("Please choose a JPEG, PNG, or WebP image file.");
+      return;
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setUploadError("File is larger than 10 MB. Choose a smaller photo or scan.");
+      return;
+    }
+
     setUploading(kind);
     setUploadError(null);
     try {
@@ -182,10 +226,9 @@ export function VerificationInformationStep({
       const res = await fetch("/api/onboard/verification-documents", { method: "POST", body });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.reference) {
-        throw new Error(data.message || "Document upload failed.");
+        throw new Error(data.message || "Document upload failed. Please try again.");
       }
       const v = Date.now();
-      cinematicAudio.playClick();
       if (kind === "license") {
         setLicenseDocumentUrl(data.reference);
         setLicensePreviewVersion(v);
@@ -194,124 +237,75 @@ export function VerificationInformationStep({
         setBusinessPreviewVersion(v);
       }
     } catch (err) {
-      setUploadError(err instanceof Error ? err.message : "Document upload failed.");
+      setUploadError(err instanceof Error ? err.message : "Document upload failed. Please try again.");
     } finally {
       setUploading(null);
     }
   }
 
-  function handleUseOwnerForSuperintendent() {
-    if (user?.fullName) {
+  function handleToggleOwnerSuperintendent(checked: boolean) {
+    if (!user?.fullName) return;
+    if (checked) {
       setSuperintendentName(user.fullName);
-      cinematicAudio.playClick();
+    } else if (isOwnerSuperintendent) {
+      setSuperintendentName("");
     }
-  }
-
-  // Encouragement copy
-  let subStepEncouragement = "";
-  if (subStep === 1) {
-    subStepEncouragement = hasAtLeastOneDoc
-      ? "✨ Verification document on file! PPB numbers are optional — our staff will verify details."
-      : "📄 Step 1 of 3: Upload at least 1 document (PPB Licence or Business Registration) to qualify.";
-  } else if (subStep === 2) {
-    subStepEncouragement = superintendentName.trim()
-      ? "👨‍⚕️ Pharmacist registered! All licensing fields here are optional if visible on your uploaded doc."
-      : "👨‍⚕️ Step 2 of 3: Who is the superintendent pharmacist in charge? (Tap 1-click pre-fill if it's you).";
-  } else {
-    subStepEncouragement = authorityConfirmed
-      ? "🚀 Authority confirmed! Ready to submit verification and proceed."
-      : "🛡️ Step 3 of 3: Confirm your authority to represent this pharmacy to finish.";
   }
 
   return (
     <div className={`${styles.form} ${polish.wizardShell}`} aria-busy={pending}>
       <div className={polish.topline}>
         <span className={polish.stepPill}>Step 3 of 5 · Verification Evidence</span>
-        <span className={hasAtLeastOneDoc ? polish.savedPill : polish.securePill}>
-          {hasAtLeastOneDoc ? (
+        <span className={requiredReadyCount === 2 ? polish.savedPill : polish.securePill}>
+          {requiredReadyCount === 2 ? (
             <>
-              <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-success)]" aria-hidden="true" /> Document on file
+              <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-success)]" aria-hidden="true" /> Ready to continue
             </>
           ) : (
             <>
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> 1 document recommended
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> {requiredReadyCount} of 2 required items ready
             </>
           )}
         </span>
       </div>
 
       <header className={`${styles.formHead} ${polish.heading}`}>
-        <h2>Share what you have — we’ll review the rest</h2>
+        <h2>Upload verification evidence</h2>
         <p>
-          Upload at least one document image (PPB Licence or Business Registration). Missing license numbers or certificates won’t stop you — our team extracts and verifies the rest.
+          Upload at least one document photo (PPB Licence or Business Registration / CR12) and confirm your authority below. Reference numbers are optional — our reviewers can read them from your document.
         </p>
       </header>
 
-      {/* Progressive Sub-Step Interactive Tracker */}
-      <div className={polish.subStepTracker}>
-        <div className={polish.subStepHeaderRow}>
-          <span className={polish.subStepLabel}>
-            Part {subStep} of 3 · {subStep === 1 ? "Official Documents" : subStep === 2 ? "Pharmacist & Business" : "Authority Declaration"}
-          </span>
-          <span className={polish.subStepProgressText}>
-            {subStep === 1 ? "33% Complete" : subStep === 2 ? "66% Complete" : "Almost Done"}
-          </span>
-        </div>
-        <div className={polish.subStepProgressBarTrack}>
-          <div
-            className={polish.subStepProgressBarFill}
-            style={{ width: subStep === 1 ? "33%" : subStep === 2 ? "66%" : "100%" }}
-          />
-        </div>
-        <div className={polish.subStepTabs}>
-          <button
-            type="button"
-            onClick={() => {
-              cinematicAudio.playClick();
-              setSubStep(1);
-            }}
-            className={`${polish.subStepTab} ${subStep === 1 ? polish.subStepTabActive : hasAtLeastOneDoc ? polish.subStepTabDone : ""}`}
-          >
-            <UploadCloud size={12} />
-            <span>1. Documents {hasAtLeastOneDoc ? "✓" : ""}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              if (hasAtLeastOneDoc) {
-                cinematicAudio.playClick();
-                setSubStep(2);
-              }
-            }}
-            disabled={!hasAtLeastOneDoc}
-            className={`${polish.subStepTab} ${subStep === 2 ? polish.subStepTabActive : ""}`}
-          >
-            <UserRound size={12} />
-            <span>2. Pharmacist & Org</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              if (hasAtLeastOneDoc) {
-                cinematicAudio.playClick();
-                setSubStep(3);
-              }
-            }}
-            disabled={!hasAtLeastOneDoc}
-            className={`${polish.subStepTab} ${subStep === 3 ? polish.subStepTabActive : authorityConfirmed ? polish.subStepTabDone : ""}`}
-          >
-            <ShieldCheck size={12} />
-            <span>3. Authority Sign-off</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Energetic Milestone Encouragement Banner */}
-      <div className={polish.energeticBanner} role="status">
-        <span className={polish.energeticIcon}>
-          <ShieldCheck className="h-4 w-4" aria-hidden />
+      {/* Compact live required checklist */}
+      <div
+        role="status"
+        className="mb-4 flex flex-wrap items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3.5 py-2.5 text-xs"
+      >
+        <span className="font-semibold text-[var(--text-primary)]">
+          {requiredReadyCount} of 2 required items ready:
         </span>
-        <span className={polish.energeticText}>{subStepEncouragement}</span>
+        <span
+          className={`inline-flex items-center gap-1.5 font-medium ${
+            hasAtLeastOneDoc ? "text-[var(--status-success)]" : "text-[var(--text-secondary)]"
+          }`}
+        >
+          <CheckCircle2
+            className={`h-3.5 w-3.5 ${hasAtLeastOneDoc ? "text-[var(--status-success)]" : "text-[var(--text-tertiary)]"}`}
+            aria-hidden="true"
+          />
+          1 document image
+        </span>
+        <span
+          className={`inline-flex items-center gap-1.5 font-medium ${
+            authorityConfirmed ? "text-[var(--status-success)]" : "text-[var(--text-secondary)]"
+          }`}
+        >
+          <CheckCircle2
+            className={`h-3.5 w-3.5 ${authorityConfirmed ? "text-[var(--status-success)]" : "text-[var(--text-tertiary)]"}`}
+            aria-hidden="true"
+          />
+          Authority declaration
+        </span>
       </div>
 
       {state.error ? (
@@ -327,7 +321,6 @@ export function VerificationInformationStep({
       ) : null}
 
       <form action={formAction}>
-        {/* Core hidden values for full form payload across all sub-steps */}
         <input type="hidden" name="pharmacyId" value={pharmacy.id} />
         <input type="hidden" name="licenseDocumentUrl" value={licenseDocumentUrl} />
         <input type="hidden" name="businessDocumentUrl" value={businessDocumentUrl} />
@@ -344,73 +337,43 @@ export function VerificationInformationStep({
         <input type="hidden" name="kraPin" value={kraPin} />
 
         <div className={polish.contentStack}>
-          {/* =========================================================================
-              SUB-STEP 1: OFFICIAL DOCUMENTS & PREMISES DETAILS
-              ========================================================================= */}
-          {subStep === 1 && (
-            <div className={polish.subStepCard}>
-              <div className="mb-4 p-3.5 rounded-xl bg-[var(--brand-soft)] border border-[var(--brand-soft-strong)]">
-                <span className="flex items-center gap-1.5 text-xs font-bold text-[var(--brand-primary)]">
-                  <ShieldCheck size={14} className="text-[var(--brand-primary)]" />
-                  Upload at least 1 document to qualify
+          {/* 1. Dual document uploaders (Required: at least one) */}
+          <section className={polish.panel}>
+            <SectionHeading
+              icon={<UploadCloud className="h-5 w-5" aria-hidden="true" />}
+              title="1. Official document image (required — upload at least 1)"
+              subtitle="Provide your PPB Licence OR your Business Registration / CR12. Both are stored privately and never shown publicly."
+            />
+
+            <div className="grid gap-4 md:grid-cols-2">
+              {/* Option A: PPB Licence */}
+              <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3.5">
+                <span className="mb-1 block text-xs font-bold text-[var(--text-primary)]">
+                  Option A: PPB Licence photo or scan
                 </span>
-                <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">
-                  Provide either your <strong>PPB Premises / Practice Licence</strong> OR your <strong>Business Registration Certificate / CR12</strong>. Both are accepted! Numbers will be extracted by our intake reviewers if left blank.
+                <p className="mb-3 text-xs text-[var(--text-secondary)]">
+                  Annual practice licence or premises certificate.
                 </p>
-              </div>
 
-              {/* Dual Document Uploaders */}
-              <div className="grid gap-4 md:grid-cols-2">
-                {/* 1. PPB Licence Upload */}
-                <div className="p-3.5 rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_15%,var(--card-elev))] bg-[var(--card)]">
-                  <span className="block text-xs font-bold text-[var(--foreground)] mb-1">
-                    Option A: PPB Licence Photo / Scan
-                  </span>
-                  <p className="text-[11px] text-[var(--muted)] mb-3">
-                    Annual practice licence or premises certificate.
-                  </p>
-
-                  {licenseDocumentUrl ? (
-                    <div className="flex items-center gap-2.5 rounded-xl border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] bg-[var(--status-success-soft)] p-2.5">
-                      <div className="relative h-12 w-12 overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--status-success)_28%,transparent)] bg-black/5 shrink-0">
-                        <img
-                          src={previewSrc(pharmacy.id, "license", licensePreviewVersion)}
-                          alt="Licence preview"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <span className="flex items-center gap-1 text-xs font-bold text-[var(--status-success)]">
-                          <FileCheck2 size={13} className="text-[var(--status-success)]" /> Uploaded
-                        </span>
-                        <span className="text-[10px] text-[var(--text-secondary)] block truncate">
-                          Secure private storage
-                        </span>
-                      </div>
-                      <label className="btn-ghost cursor-pointer text-xs min-h-8 px-2.5 shrink-0">
-                        Replace
-                        <input
-                          type="file"
-                          accept="image/jpeg,image/png,image/webp"
-                          className="sr-only"
-                          onChange={(e) => {
-                            const f = e.target.files?.[0];
-                            if (f) handleFileUpload(f, "license");
-                          }}
-                        />
-                      </label>
+                {licenseDocumentUrl ? (
+                  <div className="flex items-center gap-2.5 rounded-[var(--radius-md)] border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] bg-[var(--status-success-soft)] p-2.5">
+                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--status-success)_28%,transparent)] bg-[var(--bg-surface)]">
+                      <img
+                        src={previewSrc(pharmacy.id, "license", licensePreviewVersion)}
+                        alt="PPB licence preview"
+                        className="h-full w-full object-cover"
+                      />
                     </div>
-                  ) : (
-                    <label className="flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-[color-mix(in_srgb,var(--foreground)_25%,var(--card-elev))] hover:border-[var(--brand)] p-4 text-center cursor-pointer transition-colors bg-[var(--card-elev)]/50">
-                      {uploading === "license" ? (
-                        <Loader2 className="h-5 w-5 animate-spin text-[var(--brand)]" />
-                      ) : (
-                        <UploadCloud className="h-5 w-5 text-[var(--muted)]" />
-                      )}
-                      <span className="text-xs font-semibold text-[var(--foreground)]">
-                        {uploading === "license" ? "Uploading licence securely..." : "Upload PPB Licence"}
+                    <div className="min-w-0 flex-1">
+                      <span className="flex items-center gap-1 text-xs font-bold text-[var(--status-success)]">
+                        <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" /> Uploaded
                       </span>
-                      <span className="text-[10px] text-[var(--muted)]">JPEG, PNG, WebP up to 10MB</span>
+                      <span className="block truncate text-[11px] text-[var(--text-secondary)]">
+                        Stored securely
+                      </span>
+                    </div>
+                    <label className="btn-ghost min-h-9 shrink-0 cursor-pointer px-2.5 text-xs">
+                      Replace
                       <input
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
@@ -418,197 +381,191 @@ export function VerificationInformationStep({
                         className="sr-only"
                         onChange={(e) => {
                           const f = e.target.files?.[0];
-                          if (f) handleFileUpload(f, "license");
+                          if (f) void handleFileUpload(f, "license");
                         }}
                       />
                     </label>
-                  )}
-                </div>
-
-                {/* 2. Business Registration Upload */}
-                <div className="p-3.5 rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_15%,var(--card-elev))] bg-[var(--card)]">
-                  <span className="block text-xs font-bold text-[var(--foreground)] mb-1">
-                    Option B: Business Registration / CR12
-                  </span>
-                  <p className="text-[11px] text-[var(--muted)] mb-3">
-                    Certificate of registration, CR12, or business permit.
-                  </p>
-
-                  {businessDocumentUrl ? (
-                    <div className="flex items-center gap-2.5 rounded-xl border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] bg-[var(--status-success-soft)] p-2.5">
-                      <div className="relative h-12 w-12 overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--status-success)_28%,transparent)] bg-black/5 shrink-0">
-                        <img
-                          src={previewSrc(pharmacy.id, "business", businessPreviewVersion)}
-                          alt="Business doc preview"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <span className="flex items-center gap-1 text-xs font-bold text-[var(--status-success)]">
-                          <FileCheck2 size={13} className="text-[var(--status-success)]" /> Uploaded
-                        </span>
-                        <span className="text-[10px] text-[var(--text-secondary)] block truncate">
-                          Secure private storage
-                        </span>
-                      </div>
-                      <label className="btn-ghost cursor-pointer text-xs min-h-8 px-2.5 shrink-0">
-                        Replace
-                        <input
-                          type="file"
-                          accept="image/jpeg,image/png,image/webp"
-                          className="sr-only"
-                          onChange={(e) => {
-                            const f = e.target.files?.[0];
-                            if (f) handleFileUpload(f, "business");
-                          }}
-                        />
-                      </label>
-                    </div>
-                  ) : (
-                    <label className="flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-[color-mix(in_srgb,var(--foreground)_25%,var(--card-elev))] hover:border-[var(--brand)] p-4 text-center cursor-pointer transition-colors bg-[var(--card-elev)]/50">
-                      {uploading === "business" ? (
-                        <Loader2 className="h-5 w-5 animate-spin text-[var(--brand)]" />
-                      ) : (
-                        <UploadCloud className="h-5 w-5 text-[var(--muted)]" />
-                      )}
-                      <span className="text-xs font-semibold text-[var(--foreground)]">
-                        {uploading === "business" ? "Uploading document securely..." : "Upload Business Cert"}
-                      </span>
-                      <span className="text-[10px] text-[var(--muted)]">JPEG, PNG, WebP up to 10MB</span>
-                      <input
-                        type="file"
-                        accept="image/jpeg,image/png,image/webp"
-                        disabled={uploading !== null}
-                        className="sr-only"
-                        onChange={(e) => {
-                          const f = e.target.files?.[0];
-                          if (f) handleFileUpload(f, "business");
-                        }}
-                      />
-                    </label>
-                  )}
-                </div>
-              </div>
-
-              {/* Optional Regulatory Fields (Kept Non-Scary) */}
-              <section className={`${polish.panel} mt-4`}>
-                <SectionHeading
-                  icon={<Building2 className="h-5 w-5" />}
-                  title="Facility details (Optional)"
-                  subtitle="Help reviewers classify your premises."
-                />
-
-                <div className="mb-3">
-                  <span className={`${styles.fieldLabel} ${polish.fieldLabel}`}>Facility Type:</span>
-                  <div className={polish.chipGroup}>
-                    {FACILITY_TYPES.map((type) => (
-                      <button
-                        key={type}
-                        type="button"
-                        onClick={() => {
-                          setFacilityType(type);
-                          cinematicAudio.playClick();
-                        }}
-                        className={`${polish.chipBtn} ${facilityType === type ? polish.chipBtnActive : ""}`}
-                      >
-                        {type}
-                      </button>
-                    ))}
                   </div>
-                </div>
-
-                <div className={polish.fieldsGrid}>
-                  <Field
-                    label="PPB Premises / Licence Number"
-                    hint="Optional — our staff will verify from your upload if left blank."
-                  >
+                ) : (
+                  <label className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[var(--radius-md)] border-2 border-dashed border-[var(--border-control)] bg-[var(--bg-surface)] p-4 text-center transition-colors hover:border-[var(--brand-primary)]">
+                    {uploading === "license" ? (
+                      <Loader2 className="h-5 w-5 animate-spin text-[var(--brand-primary)]" aria-hidden="true" />
+                    ) : (
+                      <UploadCloud className="h-5 w-5 text-[var(--text-tertiary)]" aria-hidden="true" />
+                    )}
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">
+                      {uploading === "license" ? "Uploading securely…" : "Upload PPB Licence"}
+                    </span>
+                    <span className="text-[11px] text-[var(--text-tertiary)]">JPEG, PNG, or WebP · max 10 MB</span>
                     <input
-                      name="ppbPremisesNumberInput"
-                      value={ppbPremisesNumber}
-                      onChange={(e) => setPpbPremisesNumber(e.target.value)}
-                      className="input-admin"
-                      placeholder="e.g. PPB/PREM/2024/1234"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      disabled={uploading !== null}
+                      className="sr-only"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) void handleFileUpload(f, "license");
+                      }}
                     />
-                  </Field>
+                  </label>
+                )}
+              </div>
 
-                  <Field label="Physical Address / Landmark" hint="Building, street, or nearby landmark.">
+              {/* Option B: Business Registration / CR12 */}
+              <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3.5">
+                <span className="mb-1 block text-xs font-bold text-[var(--text-primary)]">
+                  Option B: Business Registration / CR12
+                </span>
+                <p className="mb-3 text-xs text-[var(--text-secondary)]">
+                  Certificate of registration, CR12, or business permit.
+                </p>
+
+                {businessDocumentUrl ? (
+                  <div className="flex items-center gap-2.5 rounded-[var(--radius-md)] border border-[color-mix(in_srgb,var(--status-success)_35%,transparent)] bg-[var(--status-success-soft)] p-2.5">
+                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--status-success)_28%,transparent)] bg-[var(--bg-surface)]">
+                      <img
+                        src={previewSrc(pharmacy.id, "business", businessPreviewVersion)}
+                        alt="Business registration preview"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span className="flex items-center gap-1 text-xs font-bold text-[var(--status-success)]">
+                        <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" /> Uploaded
+                      </span>
+                      <span className="block truncate text-[11px] text-[var(--text-secondary)]">
+                        Stored securely
+                      </span>
+                    </div>
+                    <label className="btn-ghost min-h-9 shrink-0 cursor-pointer px-2.5 text-xs">
+                      Replace
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        disabled={uploading !== null}
+                        className="sr-only"
+                        onChange={(e) => {
+                          const f = e.target.files?.[0];
+                          if (f) void handleFileUpload(f, "business");
+                        }}
+                      />
+                    </label>
+                  </div>
+                ) : (
+                  <label className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[var(--radius-md)] border-2 border-dashed border-[var(--border-control)] bg-[var(--bg-surface)] p-4 text-center transition-colors hover:border-[var(--brand-primary)]">
+                    {uploading === "business" ? (
+                      <Loader2 className="h-5 w-5 animate-spin text-[var(--brand-primary)]" aria-hidden="true" />
+                    ) : (
+                      <UploadCloud className="h-5 w-5 text-[var(--text-tertiary)]" aria-hidden="true" />
+                    )}
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">
+                      {uploading === "business" ? "Uploading securely…" : "Upload Business Cert"}
+                    </span>
+                    <span className="text-[11px] text-[var(--text-tertiary)]">JPEG, PNG, or WebP · max 10 MB</span>
                     <input
-                      name="physicalAddressInput"
-                      value={physicalAddress}
-                      onChange={(e) => setPhysicalAddress(e.target.value)}
-                      className="input-admin"
-                      placeholder="e.g. Ground Floor, Biashara Street"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      disabled={uploading !== null}
+                      className="sr-only"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) void handleFileUpload(f, "business");
+                      }}
                     />
-                  </Field>
-
-                  <Field label="Licence Expiry Date" hint="Optional — current annual licence expiry date.">
-                    <input
-                      type="date"
-                      name="licenseExpiryDateInput"
-                      value={licenseExpiryDate}
-                      onChange={(e) => setLicenseExpiryDate(e.target.value)}
-                      className="input-admin"
-                    />
-                  </Field>
-                </div>
-              </section>
-
-              <div className={polish.navigationButtons}>
-                <button
-                  type="submit"
-                  name="intent"
-                  value="draft"
-                  disabled={pending}
-                  className={polish.backBtn}
-                  title="Save draft progress"
-                >
-                  <Save size={13} />
-                  <span>Save Draft</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    cinematicAudio.playClick();
-                    setSubStep(2);
-                  }}
-                  disabled={!hasAtLeastOneDoc}
-                  className={polish.nextBtn}
-                >
-                  <span>Next: Pharmacist & Org Details</span>
-                  <ArrowRight size={14} />
-                </button>
+                  </label>
+                )}
               </div>
             </div>
-          )}
+          </section>
 
-          {/* =========================================================================
-              SUB-STEP 2: SUPERINTENDENT PHARMACIST & BUSINESS REGISTRATION
-              ========================================================================= */}
-          {subStep === 2 && (
-            <div className={polish.subStepCard}>
-              {/* Superintendent Pharmacist */}
-              <section className={polish.panel}>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <SectionHeading
-                    icon={<UserRound className="h-5 w-5" />}
-                    title="Superintendent Pharmacist / In-Charge"
-                    subtitle="Licensed professional responsible for this premises."
-                  />
-                  {user?.fullName && (
+          {/* 2. Optional regulatory & pharmacist metadata (collapsed by default) */}
+          <details
+            className={`${styles.optional} ${polish.optionalPanel}`}
+            open={hasOptionalDetails || state.field === "ppbPremisesNumber"}
+          >
+            <summary>
+              <span className="inline-flex items-center gap-2 !ml-0 !text-sm !font-semibold !text-[var(--text-primary)]">
+                <Building2 className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" />
+                Add licence number, superintendent &amp; KRA PIN
+              </span>
+              <span>Optional</span>
+            </summary>
+            <div className={polish.optionalBody}>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Adding these now speeds up review, or leave them blank and our team will read them from your uploaded document.
+              </p>
+
+              {/* Facility classification */}
+              <div>
+                <span className={`${styles.fieldLabel} ${polish.fieldLabel}`}>Facility type (optional)</span>
+                <div className={polish.chipGroup}>
+                  {FACILITY_TYPES.map((type) => (
                     <button
+                      key={type}
                       type="button"
-                      onClick={handleUseOwnerForSuperintendent}
-                      className={`${polish.prefillBtn} shrink-0`}
-                      title="Set yourself as the superintendent"
+                      onClick={() => setFacilityType(type)}
+                      className={`${polish.chipBtn} ${facilityType === type ? polish.chipBtnActive : ""}`}
                     >
-                      <Zap size={11} />
-                      I am the Superintendent
+                      {type}
                     </button>
-                  )}
+                  ))}
+                </div>
+              </div>
+
+              <div className={polish.fieldsGrid}>
+                <Field label="PPB premises / licence number (optional)" hint="e.g. PPB/PREM/2024/1234">
+                  <input
+                    name="ppbPremisesNumberInput"
+                    value={ppbPremisesNumber}
+                    onChange={(e) => setPpbPremisesNumber(e.target.value)}
+                    className="input-admin"
+                    placeholder="e.g. PPB/PREM/2024/1234"
+                  />
+                </Field>
+                <Field label="Physical address / landmark (optional)" hint="Building, street, or nearby landmark.">
+                  <input
+                    name="physicalAddressInput"
+                    value={physicalAddress}
+                    onChange={(e) => setPhysicalAddress(e.target.value)}
+                    className="input-admin"
+                    placeholder="e.g. Ground Floor, Biashara Street"
+                  />
+                </Field>
+                <Field label="Licence expiry date (optional)" hint="Current annual licence expiry date.">
+                  <input
+                    type="date"
+                    name="licenseExpiryDateInput"
+                    value={licenseExpiryDate}
+                    onChange={(e) => setLicenseExpiryDate(e.target.value)}
+                    className="input-admin"
+                  />
+                </Field>
+              </div>
+
+              {/* Superintendent pharmacist */}
+              <div className="border-t border-[var(--border-subtle)] pt-4">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <SectionHeading
+                    icon={<UserRound className="h-4 w-4" aria-hidden="true" />}
+                    title="Superintendent pharmacist (optional)"
+                    subtitle="Licensed professional responsible for these premises."
+                  />
+                  {user?.fullName ? (
+                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)]">
+                      <input
+                        type="checkbox"
+                        checked={isOwnerSuperintendent}
+                        onChange={(e) => handleToggleOwnerSuperintendent(e.target.checked)}
+                        className="h-3.5 w-3.5 accent-[var(--brand-primary)]"
+                      />
+                      <UserCheck className="h-3.5 w-3.5 text-[var(--brand-primary)]" aria-hidden="true" />
+                      I am the Superintendent Pharmacist
+                    </label>
+                  ) : null}
                 </div>
 
                 <div className={polish.fieldsGrid}>
-                  <Field label="Superintendent Pharmacist Name" hint="Registered full name.">
+                  <Field label="Superintendent full name (optional)">
                     <input
                       name="superintendentNameInput"
                       value={superintendentName}
@@ -617,8 +574,7 @@ export function VerificationInformationStep({
                       placeholder="e.g. Dr. Jane Mwangi"
                     />
                   </Field>
-
-                  <Field label="PPB Registration Number" hint="Optional at intake.">
+                  <Field label="PPB registration number (optional)">
                     <input
                       name="superintendentRegistrationNumberInput"
                       value={superintendentRegistrationNumber}
@@ -627,8 +583,7 @@ export function VerificationInformationStep({
                       placeholder="e.g. REG-4321"
                     />
                   </Field>
-
-                  <Field label="Practice Licence Number" hint="Optional — annual retention or licence serial.">
+                  <Field label="Practice licence number (optional)">
                     <input
                       name="superintendentPracticeLicenseNumberInput"
                       value={superintendentPracticeLicenseNumber}
@@ -638,27 +593,23 @@ export function VerificationInformationStep({
                     />
                   </Field>
                 </div>
-              </section>
+              </div>
 
-              {/* Ownership & Tax */}
-              <section className={`${polish.panel} mt-4`}>
+              {/* Business ownership & tax */}
+              <div className="border-t border-[var(--border-subtle)] pt-4">
                 <SectionHeading
-                  icon={<BriefcaseBusiness className="h-5 w-5" />}
-                  title="Business entity & tax (Optional)"
-                  subtitle="Structure and company registration."
+                  icon={<BriefcaseBusiness className="h-4 w-4" aria-hidden="true" />}
+                  title="Business entity & tax (optional)"
+                  subtitle="Ownership structure and registration references."
                 />
-
                 <div className="mb-3">
-                  <span className={`${styles.fieldLabel} ${polish.fieldLabel}`}>Ownership Structure:</span>
+                  <span className={`${styles.fieldLabel} ${polish.fieldLabel}`}>Ownership structure (optional)</span>
                   <div className={polish.chipGroup}>
                     {OWNERSHIP_TYPES.map((type) => (
                       <button
                         key={type}
                         type="button"
-                        onClick={() => {
-                          setOwnershipType(type);
-                          cinematicAudio.playClick();
-                        }}
+                        onClick={() => setOwnershipType(type)}
                         className={`${polish.chipBtn} ${ownershipType === type ? polish.chipBtnActive : ""}`}
                       >
                         {type}
@@ -666,9 +617,8 @@ export function VerificationInformationStep({
                     ))}
                   </div>
                 </div>
-
                 <div className={polish.fieldsGrid}>
-                  <Field label="Business Registration Number" hint="BRS or certificate number.">
+                  <Field label="Business registration number (optional)">
                     <input
                       name="businessRegistrationNumberInput"
                       value={businessRegistrationNumber}
@@ -677,8 +627,7 @@ export function VerificationInformationStep({
                       placeholder="e.g. BN-ABCD1234 or CPR/2022/..."
                     />
                   </Field>
-
-                  <Field label="KRA PIN" hint="Tax PIN registered for this business.">
+                  <Field label="KRA PIN (optional)">
                     <input
                       name="kraPinInput"
                       value={kraPin}
@@ -688,170 +637,68 @@ export function VerificationInformationStep({
                     />
                   </Field>
                 </div>
-              </section>
-
-              <div className={polish.navigationButtons}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    cinematicAudio.playClick();
-                    setSubStep(1);
-                  }}
-                  className={polish.backBtn}
-                >
-                  <ArrowLeft size={14} />
-                  <span>Back to Documents</span>
-                </button>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="submit"
-                    name="intent"
-                    value="draft"
-                    disabled={pending}
-                    className={polish.backBtn}
-                    title="Save current progress as draft"
-                  >
-                    <Save size={13} />
-                    <span>Save Draft</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      cinematicAudio.playClick();
-                      setSubStep(3);
-                    }}
-                    className={polish.nextBtn}
-                  >
-                    <span>Next: Authority Sign-off</span>
-                    <ArrowRight size={14} />
-                  </button>
-                </div>
               </div>
             </div>
-          )}
+          </details>
 
-          {/* =========================================================================
-              SUB-STEP 3: AUTHORITY SIGN-OFF & LAUNCH
-              ========================================================================= */}
-          {subStep === 3 && (
-            <div className={polish.subStepCard}>
-              {/* Summary Checklist of Verification Progress */}
-              <div className="mb-4 p-4 rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_15%,var(--card-elev))] bg-[var(--card)]">
-                <span className="text-xs font-bold text-[var(--foreground)] uppercase tracking-wider block mb-2">
-                  Verification Intake Summary
-                </span>
-                <div className="grid gap-2 text-xs">
-                  <div className="flex items-center justify-between py-1 border-b border-[color-mix(in_srgb,var(--foreground)_8%,var(--card-elev))]">
-                    <span className="text-[var(--muted)]">Premises Licence Doc:</span>
-                    <span className="font-semibold">
-                      {licenseDocumentUrl ? (
-                        <span className="text-[var(--status-success)] flex items-center gap-1">
-                          <CheckCircle2 size={12} /> Document on file
-                        </span>
-                      ) : (
-                        <span className="text-[var(--muted)]">Not provided (Business doc attached)</span>
-                      )}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between py-1 border-b border-[color-mix(in_srgb,var(--foreground)_8%,var(--card-elev))]">
-                    <span className="text-[var(--muted)]">Business Registration Doc:</span>
-                    <span className="font-semibold">
-                      {businessDocumentUrl ? (
-                        <span className="text-[var(--status-success)] flex items-center gap-1">
-                          <CheckCircle2 size={12} /> Document on file
-                        </span>
-                      ) : (
-                        <span className="text-[var(--muted)]">Not provided (Licence doc attached)</span>
-                      )}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between py-1">
-                    <span className="text-[var(--muted)]">Superintendent Pharmacist:</span>
-                    <span className="font-semibold text-[var(--foreground)]">
-                      {superintendentName || "Pending reviewer review"}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Mandatory Authority Declaration */}
-              <section className="rounded-2xl border border-[var(--brand-soft-strong)] bg-[var(--brand-soft)] p-4">
-                <label className="flex items-start gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name="applicantAuthorityConfirmed"
-                    checked={authorityConfirmed}
-                    onChange={(e) => {
-                      setAuthorityConfirmed(e.target.checked);
-                      if (e.target.checked) cinematicAudio.playSuccess();
-                    }}
-                    required
-                    className="mt-1 h-4 w-4 rounded border-[color-mix(in_srgb,var(--foreground)_55%,var(--card-elev))] text-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)] focus:ring-offset-2"
-                  />
-                  <div className="text-xs leading-relaxed text-[var(--foreground)]">
-                    <strong className="block text-sm font-bold text-[var(--brand-primary)]">
-                      Applicant Authority Declaration (Required)
-                    </strong>
-                    I confirm that I am authorised to register and represent this pharmacy on the Afyvia Network, and that the information provided is accurate to the best of my knowledge.
-                  </div>
-                </label>
-              </section>
-
-              <div className={polish.navigationButtons}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    cinematicAudio.playClick();
-                    setSubStep(2);
-                  }}
-                  className={polish.backBtn}
-                >
-                  <ArrowLeft size={14} />
-                  <span>Back to Pharmacist & Org</span>
-                </button>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="submit"
-                    name="intent"
-                    value="draft"
-                    disabled={pending}
-                    className={polish.backBtn}
-                    title="Save current progress as draft"
-                  >
-                    <Save size={13} />
-                    <span>Save Draft</span>
-                  </button>
-
-                  <button
-                    className={`btn-primary justify-center ${polish.primaryAction}`}
-                    type="submit"
-                    disabled={pending || !authorityConfirmed || !hasAtLeastOneDoc}
-                  >
-                    {pending ? "Saving verification details…" : isReviewEdit ? "Save & return to review" : "Save & continue to payment"}
-                    {!pending ? <ArrowRight className="h-4 w-4" aria-hidden /> : null}
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
+          {/* 3. Required authority declaration */}
+          <section className={polish.authorityCard}>
+            <label className="flex cursor-pointer items-start gap-3">
+              <input
+                type="checkbox"
+                name="applicantAuthorityConfirmed"
+                checked={authorityConfirmed}
+                onChange={(e) => setAuthorityConfirmed(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 rounded border-[var(--border-control)] accent-[var(--brand-primary)]"
+              />
+              <span className="text-xs leading-relaxed text-[var(--text-primary)]">
+                <strong className="mb-0.5 block text-sm font-bold text-[var(--brand-primary)]">
+                  Applicant Authority Declaration (required)
+                </strong>
+                I confirm that I am authorised to register and represent this pharmacy on the Afyvia Network, and that the information provided is accurate to the best of my knowledge.
+              </span>
+            </label>
+          </section>
         </div>
 
-        {isReviewEdit && subStep !== 3 ? (
-          <div className="mt-4 flex justify-start">
+        <div className={`${styles.actions} ${polish.actionsBar} mt-5`}>
+          <div className="flex flex-wrap items-center gap-2">
+            {isReviewEdit ? (
+              <button
+                type="button"
+                onClick={() => router.push(`/onboard?stage=review&pharmacyId=${pharmacy.id}`)}
+                className={`btn-ghost justify-center ${polish.secondaryAction}`}
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Cancel
+              </button>
+            ) : null}
+
             <button
-              type="button"
-              onClick={() => router.push(`/onboard?stage=review&pharmacyId=${pharmacy.id}`)}
+              type="submit"
+              name="intent"
+              value="draft"
+              disabled={pending}
               className={`btn-ghost justify-center ${polish.secondaryAction}`}
             >
-              <ArrowLeft className="h-4 w-4" aria-hidden /> Cancel
+              <Save className="h-4 w-4" aria-hidden="true" />
+              Save draft
             </button>
           </div>
-        ) : null}
+
+          <button
+            className={`btn-primary justify-center ${polish.primaryAction}`}
+            type="submit"
+            disabled={pending || !hasAtLeastOneDoc || !authorityConfirmed}
+          >
+            {pending
+              ? "Saving verification details…"
+              : isReviewEdit
+                ? "Save & return to review"
+                : "Save & continue to payment"}
+            {!pending ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : null}
+          </button>
+        </div>
       </form>
     </div>
   );
 }
-

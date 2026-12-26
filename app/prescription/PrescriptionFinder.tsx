@@ -3,6 +3,7 @@ import NearbyLocation from "@/app/components/location/NearbyLocation";
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -19,6 +20,7 @@ import {
   ShieldCheck,
   Split,
 } from "lucide-react";
+import { normalizeKenyaPhone } from "@/app/lib/phone";
 import { AtmosphericCanvas, EditorialReveal, GlimmerCard } from "@/app/components/motion";
 import RefillForm from "@/app/components/RefillForm";
 import CareHero from "@/app/components/care/CareHero";
@@ -42,16 +44,24 @@ import {
 import pageStyles from "@/app/components/care/CarePages.module.css";
 import styles from "./PrescriptionFinder.module.css";
 
+const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const ALLOWED_IMAGE_EXT = /\.(?:jpe?g|png|webp)$/i;
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+
 export default function PrescriptionFinder({
   mode = "prescription",
   initialResults = null,
   initialError = "",
+  initialMedicineQuery = "",
+  initialPharmacySlug = "",
   nearby = false,
   pharmacies = [],
 }: {
   mode?: "prescription" | "refill";
   initialResults?: CareResult[] | null;
   initialError?: string;
+  initialMedicineQuery?: string;
+  initialPharmacySlug?: string;
   nearby?: boolean;
   pharmacies?: Array<{
     id: string;
@@ -62,12 +72,17 @@ export default function PrescriptionFinder({
     distanceKm?: number | null;
   }>;
 }) {
+  const defaultPharmacySlug =
+    (initialPharmacySlug &&
+      pharmacies.find((p) => p.slug.toLowerCase() === initialPharmacySlug.toLowerCase())?.slug) ||
+    pharmacies[0]?.slug ||
+    "";
   const [names, setNames] = useState(
-    initialResults?.map((r) => r.name).join("\n") || "",
+    initialResults?.map((r) => r.name).join("\n") || initialMedicineQuery || "",
   );
   const [area, setArea] = useState("");
   const [showTypeForm, setShowTypeForm] = useState(
-    mode === "refill" || Boolean(initialResults?.length || initialError),
+    mode === "refill" || Boolean(initialResults?.length || initialError || initialMedicineQuery),
   );
   const [busy, setBusy] = useState<"reading" | "searching" | null>(null);
   const [feedback, setFeedback] = useState<UploadFeedbackModel | null>(
@@ -91,7 +106,8 @@ export default function PrescriptionFinder({
   const [showReferral, setShowReferral] = useState(false);
   const [referralName, setReferralName] = useState("");
   const [referralPhone, setReferralPhone] = useState("");
-  const [referralPharmacySlug, setReferralPharmacySlug] = useState(pharmacies[0]?.slug || "");
+  const [referralPhoneTouched, setReferralPhoneTouched] = useState(false);
+  const [referralPharmacySlug, setReferralPharmacySlug] = useState(defaultPharmacySlug);
   const [pharmacyQuery, setPharmacyQuery] = useState("");
   const [referralBusy, setReferralBusy] = useState(false);
   const [referralSuccess, setReferralSuccess] = useState<string | null>(null);
@@ -101,6 +117,12 @@ export default function PrescriptionFinder({
   const fileInput = useRef<HTMLInputElement>(null);
   const cameraInput = useRef<HTMLInputElement>(null);
   const referralSection = useRef<HTMLElement>(null);
+  const normalizedReferralPhone = useMemo(
+    () => normalizeKenyaPhone(referralPhone),
+    [referralPhone],
+  );
+  const referralPhoneInvalid =
+    referralPhoneTouched && referralPhone.trim().length > 0 && !normalizedReferralPhone.ok;
   const filteredPharmacies = useMemo(() => {
     const needle = pharmacyQuery.trim().toLowerCase();
     if (!needle) return pharmacies;
@@ -145,20 +167,32 @@ export default function PrescriptionFinder({
 
   async function readPhoto(file?: File) {
     if (!file) return;
-    setResults(null);
-    setRequest(null);
     if (file.size === 0) {
       setFeedback(photoReadFeedback({ code: "missing_file" }));
       return;
     }
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-      setFeedback(photoReadFeedback({ code: "invalid_type" }));
+    const typeOk =
+      ALLOWED_IMAGE_TYPES.has(file.type) ||
+      (!file.type && ALLOWED_IMAGE_EXT.test(file.name));
+    if (!typeOk) {
+      const base = photoReadFeedback({ code: "invalid_type" });
+      setFeedback({
+        ...base,
+        message: `“${file.name}” isn’t a supported image format. Choose a JPEG, PNG or WebP photo up to 5 MB — anything you typed below has been kept.`,
+      });
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      setFeedback(photoReadFeedback({ code: "file_too_large" }));
+    if (file.size > MAX_UPLOAD_BYTES) {
+      const mb = (file.size / (1024 * 1024)).toFixed(1);
+      const base = photoReadFeedback({ code: "file_too_large" });
+      setFeedback({
+        ...base,
+        message: `“${file.name}” is ${mb} MB (maximum 5 MB). Take a closer crop or pick a smaller photo — anything you typed below has been kept.`,
+      });
       return;
     }
+    setResults(null);
+    setRequest(null);
     setBusy("reading");
     setFeedback(photoReadFeedback({ code: "reading" }));
     const reader = new FileReader();
@@ -864,9 +898,27 @@ export default function PrescriptionFinder({
                         required
                         value={referralPhone}
                         onChange={(e) => setReferralPhone(e.target.value)}
+                        onBlur={() => setReferralPhoneTouched(true)}
+                        aria-invalid={referralPhoneInvalid ? "true" : undefined}
+                        aria-describedby={referralPhoneInvalid ? "referral-phone-error" : "referral-phone-hint"}
                         placeholder="07XX XXX XXX"
                         className="input-premium min-h-12 text-base md:text-sm"
                       />
+                      {referralPhoneInvalid ? (
+                        <p id="referral-phone-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--status-danger)]">
+                          <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          Use a Kenyan mobile number like 0712 345 678.
+                        </p>
+                      ) : normalizedReferralPhone.ok ? (
+                        <p id="referral-phone-hint" className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--status-success)]">
+                          <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          Will use <span className="clinical-num font-semibold">{normalizedReferralPhone.display}</span> ({normalizedReferralPhone.e164}).
+                        </p>
+                      ) : (
+                        <p id="referral-phone-hint" className="mt-1.5 text-xs text-[var(--text-tertiary)]">
+                          Used by the pharmacist to confirm stock only.
+                        </p>
+                      )}
                     </div>
                   </div>
                   <div>

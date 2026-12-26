@@ -16,6 +16,9 @@ export const metadata = {
 
 const INITIAL_PAGE_SIZE = 48;
 
+const VALID_RX = new Set(["otc", "rx"]);
+const VALID_SORT = new Set(["relevance", "near", "price-asc", "price-desc", "stock", "name"]);
+
 export default async function MedicinesPage({
   searchParams,
 }: {
@@ -24,6 +27,8 @@ export default async function MedicinesPage({
     category?: string;
     page?: string;
     stock?: string;
+    rx?: string;
+    sort?: string;
   }>;
 }) {
   const sp = await searchParams;
@@ -31,6 +36,10 @@ export default async function MedicinesPage({
   const q = sp.q?.trim() || "";
   const category = sp.category?.trim() || "";
   const inStock = sp.stock !== "all";
+  const rx = sp.rx && VALID_RX.has(sp.rx) ? (sp.rx as "otc" | "rx") : "all";
+  const sort = sp.sort && VALID_SORT.has(sp.sort)
+    ? (sp.sort as "relevance" | "near" | "price-asc" | "price-desc" | "stock" | "name")
+    : undefined;
 
   const data = await listNetworkMedicineListings({
     q: q || undefined,
@@ -69,6 +78,8 @@ export default async function MedicinesPage({
             initialQuery={q}
             initialCategory={category}
             initialInStock={inStock}
+            initialRx={rx}
+            initialSort={sort}
             initialLocation={origin}
           />
         </div>
