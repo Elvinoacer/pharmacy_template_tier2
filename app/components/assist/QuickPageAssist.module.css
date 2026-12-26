@@ -19,8 +19,9 @@
   cursor: pointer;
   transition:
     background-color var(--dur-fast, 160ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
-    opacity var(--dur-fast, 160ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
-    transform var(--dur-instant, 100ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1));
+    opacity var(--dur-base, 220ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--dur-base, 220ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)),
+    visibility var(--dur-base, 220ms) var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 @media (hover: hover) {
@@ -41,8 +42,9 @@
 .robotLauncher[data-state="open"],
 .robotLauncher[data-hidden="true"] {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transform: translateY(0.75rem);
+  transform: translate3d(0, 12px, 0) scale(0.94);
 }
 
 .launcherIcon,

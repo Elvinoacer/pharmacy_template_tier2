@@ -4,6 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Lock, ShieldCheck } from "lucide-react";
 import type { AuthActionState } from "@/app/actions/auth";
+import { AtmosphericCanvas, GlimmerCard } from "@/app/components/motion";
 import { platform } from "@/app/lib/data";
 
 type Props = {
@@ -81,24 +82,26 @@ export default function AuthForm({
   const canSubmit = Boolean(csrfToken) && !pending;
 
   return (
-    <div className="mx-auto grid w-full max-w-[1040px] overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-2)] lg:grid-cols-[5fr_7fr]">
-      {/* Desktop Left Art Panel — Architectural Obsidian + Bespoke Studio Art */}
-      <aside className="relative hidden min-h-[560px] flex-col justify-between overflow-hidden border-r border-[#273140] bg-[#0b0f14] p-9 text-[#f1f5f9] lg:flex">
-        <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-          <img
-            src="/images/studio/auth-obsidian-art.webp"
-            alt=""
-            className="h-full w-full object-cover object-center opacity-75"
+    <GlimmerCard className="mx-auto w-full max-w-[1040px] rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-2)]">
+      <div className="grid overflow-hidden rounded-[calc(var(--radius-xl)-1px)] lg:grid-cols-[5fr_7fr]">
+        {/* Desktop Left Art Panel — Architectural Obsidian + Bespoke Studio Art */}
+        <aside className="group relative isolate hidden min-h-[560px] flex-col justify-between overflow-hidden border-r border-[#273140] bg-[#0b0f14] p-9 text-[#f1f5f9] lg:flex">
+          <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+            <img
+              src="/images/studio/auth-obsidian-art.webp"
+              alt=""
+              className="h-full w-full object-cover object-center opacity-75 transition-transform duration-700 ease-out motion-safe:lg:group-hover:scale-[1.022]"
+            />
+          </div>
+          <AtmosphericCanvas variant="vault" twinkle className="z-0 opacity-90" />
+          <div
+            className="pointer-events-none absolute inset-0 z-[1]"
+            aria-hidden="true"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(11,15,20,0.9) 0%, rgba(11,15,20,0.38) 38%, rgba(11,15,20,0.45) 62%, rgba(11,15,20,0.95) 100%)",
+            }}
           />
-        </div>
-        <div
-          className="pointer-events-none absolute inset-0 z-[1]"
-          aria-hidden="true"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(11,15,20,0.9) 0%, rgba(11,15,20,0.38) 38%, rgba(11,15,20,0.45) 62%, rgba(11,15,20,0.95) 100%)",
-          }}
-        />
 
         <div className="relative z-[2]">
           <Link
@@ -162,8 +165,8 @@ export default function AuthForm({
       </aside>
 
       {/* Right Form Panel — Solid --bg-surface */}
-      <div className="flex min-w-0 flex-col justify-center bg-[var(--bg-surface)] p-5 sm:p-8 lg:p-10">
-        <div className="mb-5 flex items-center justify-between border-b border-[var(--border-subtle)] pb-4 lg:hidden">
+      <div className="flex min-w-0 flex-col justify-center bg-[var(--bg-surface)] px-4 py-5 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--brand-primary)_12%,transparent)] sm:p-8 lg:p-10">
+        <div className="mb-4 flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 lg:hidden">
           <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 text-[var(--text-primary)]">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)]">
               <BrandCrossIcon size={16} />
@@ -224,7 +227,7 @@ export default function AuthForm({
             <button
               type="submit"
               disabled={!canSubmit}
-              className="flex min-h-12 w-full items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-[var(--brand-on-primary)] transition-colors hover:bg-[var(--brand-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-surface)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)]"
+              className="flex min-h-10 w-full items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--brand-on-primary)] transition-colors hover:bg-[var(--brand-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-surface)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] sm:min-h-11"
             >
               {pending ? "Please wait…" : !csrfToken ? "Preparing secure form…" : submitLabel}
             </button>
@@ -238,7 +241,7 @@ export default function AuthForm({
                 </div>
                 <a
                   href={hiddenFields?.next ? `/api/auth/google?next=${encodeURIComponent(hiddenFields.next)}` : "/api/auth/google"}
-                  className="flex min-h-12 w-full items-center justify-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+                  className="flex min-h-10 w-full items-center justify-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] sm:min-h-11"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path
@@ -264,10 +267,11 @@ export default function AuthForm({
             )}
           </form>
 
-          {footer && <div className="mt-6 space-y-2 text-center text-sm text-[var(--text-secondary)]">{footer}</div>}
+          {footer && <div className="mt-5 space-y-2 text-center text-sm text-[var(--text-secondary)] sm:mt-6">{footer}</div>}
         </div>
       </div>
-    </div>
+      </div>
+    </GlimmerCard>
   );
 }
 
@@ -295,7 +299,7 @@ export function AuthField({
         required={required}
         autoComplete={autoComplete}
         placeholder={placeholder}
-        className="min-h-12 w-full rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-3 text-base text-[var(--text-primary)] outline-none transition-colors placeholder:text-[var(--text-tertiary)] focus:border-[var(--border-focus)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--border-focus)_22%,transparent)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] sm:text-sm"
+        className="min-h-11 w-full rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-base text-[var(--text-primary)] outline-none transition-colors placeholder:text-[var(--text-tertiary)] focus:border-[var(--border-focus)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--border-focus)_22%,transparent)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] sm:min-h-11 sm:text-sm"
       />
     </label>
   );

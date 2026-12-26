@@ -346,7 +346,7 @@ export default function PharmacyDirectory({
           />
           {windows.length > 0 ? (
             <Aisle title="Along the way">
-              <div className={styles.windowRail}>
+              <div className={styles.windowRail} data-lenis-prevent-horizontal>
                 {windows.map((pharmacy, index) => (
                   <PharmacyWindow
                     key={pharmacy.id}

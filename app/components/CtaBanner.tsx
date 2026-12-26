@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
 import { useTenantHref } from "./TenantLink";
+import { AtmosphericCanvas } from "@/app/components/motion";
 
 export default function CtaBanner({
   eyebrow = "Get in touch",
@@ -25,35 +26,36 @@ export default function CtaBanner({
   const secondary = useTenantHref(secondaryHref);
 
   return (
-    <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <section className="px-4 py-9 sm:px-6 sm:py-14 lg:px-8">
       <Reveal>
-        <div className="mx-auto max-w-6xl rounded-2xl border border-[#273140] bg-[var(--surface-dark-band,#0d1624)] px-6 py-10 text-[#f1f5f9] shadow-[var(--elev-2),inset_0_1px_0_rgba(255,255,255,0.06)] sm:rounded-3xl sm:px-10 sm:py-12 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:px-12 lg:py-14">
-          <div className="max-w-xl">
+        <div className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-2xl border border-[#273140] bg-[var(--surface-dark-band,#0d1624)] px-5 py-8 text-[#f1f5f9] shadow-[var(--elev-2),inset_0_1px_0_rgba(255,255,255,0.06)] sm:rounded-3xl sm:px-10 sm:py-11 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:px-12 lg:py-13">
+          <AtmosphericCanvas variant="vault" twinkle />
+          <div className="relative z-10 max-w-xl">
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#ebb387]">
               <span className="h-px w-5 bg-[#ebb387]/70" aria-hidden="true" />
               {eyebrow}
             </p>
             <h2
-              className="mt-3 text-balance text-[clamp(1.6rem,3.3vw,2.35rem)] font-medium leading-[1.1] tracking-[-0.026em] text-[#f1f5f9]"
+              className="mt-2.5 text-balance text-[clamp(1.55rem,3.3vw,2.35rem)] font-medium leading-[1.1] tracking-[-0.026em] text-[#f1f5f9]"
               style={{ fontFamily: "var(--font-display), serif" }}
             >
               {title}
             </h2>
-            <p className="mt-3 max-w-[52ch] text-base leading-relaxed text-[#c8d2de]">
+            <p className="mt-2.5 max-w-[52ch] text-[15px] leading-relaxed text-[#c8d2de] sm:text-base">
               {description}
             </p>
           </div>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-0 lg:shrink-0">
+          <div className="relative z-10 mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3 lg:mt-0 lg:shrink-0">
             <Link
               href={primary}
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#96c6fc] px-6 py-3 text-sm font-semibold text-[#0b1524] transition-colors hover:bg-[#b8d9fd] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc] active:scale-[0.98] sm:w-auto"
+              className="inline-flex min-h-10 w-auto items-center justify-center rounded-xl bg-[#96c6fc] px-5 py-2.5 text-sm font-semibold text-[#0b1524] transition-colors hover:bg-[#b8d9fd] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc] active:scale-[0.98] sm:min-h-11 sm:px-6"
             >
               {primaryLabel}
             </Link>
             <Link
               href={secondary}
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-[#425066] bg-transparent px-6 py-3 text-sm font-semibold text-[#f1f5f9] transition-colors hover:border-[#96c6fc] hover:bg-[#1a2638] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc] active:scale-[0.98] sm:w-auto"
+              className="inline-flex min-h-10 w-auto items-center justify-center rounded-xl border border-[#425066] bg-transparent px-5 py-2.5 text-sm font-semibold text-[#f1f5f9] transition-colors hover:border-[#96c6fc] hover:bg-[#1a2638] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96c6fc] active:scale-[0.98] sm:min-h-11 sm:px-6"
             >
               {secondaryLabel}
             </Link>

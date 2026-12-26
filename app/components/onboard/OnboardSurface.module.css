@@ -6,16 +6,17 @@
 
 .page {
   position: relative;
+  isolation: isolate;
   min-width: 0;
   min-height: 100dvh;
   overflow-x: clip;
-  padding: var(--public-header-offset) 0.875rem 2.5rem;
+  padding: var(--public-header-offset) 0.75rem 2rem;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
 }
 
 .onboardPage {
-  padding-top: 1rem;
+  padding-top: 0.75rem;
 }
 
 .frame {
@@ -897,7 +898,7 @@
 .page :global(.input-admin),
 .form :global(.input-admin),
 .field :global(.input-admin) {
-  min-height: 48px;
+  min-height: 44px;
   width: 100%;
   min-width: 0;
   border: 1px solid var(--border-control);
@@ -906,7 +907,7 @@
   color: var(--text-primary);
   font-size: 1rem;
   line-height: 1.4;
-  padding: 0.7rem 0.9rem;
+  padding: 0.55rem 0.85rem;
   box-shadow: none;
   transition: border-color var(--dur-fast) var(--ease-out-ui),
     box-shadow var(--dur-fast) var(--ease-out-ui);
@@ -938,13 +939,13 @@
 }
 
 .page :global(textarea.input-admin) {
-  min-height: 112px;
+  min-height: 104px;
   resize: vertical;
 }
 
 .page :global(.btn-primary),
 .page :global(.btn-ghost) {
-  min-height: 48px;
+  min-height: 40px;
   touch-action: manipulation;
 }
 
@@ -953,7 +954,7 @@
 }
 
 .form :global(input[name="password"]) {
-  min-height: 48px;
+  min-height: 44px;
   border-color: var(--border-control);
   background-color: var(--bg-surface);
   color: var(--text-primary);
@@ -993,7 +994,7 @@
 
 .heroActions a {
   display: inline-flex;
-  min-height: 48px;
+  min-height: 40px;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
@@ -1297,8 +1298,16 @@
   .page {
     padding: var(--public-header-offset) 1.25rem 2.5rem;
   }
+  .onboardPage {
+    padding-top: 1rem;
+  }
   .form {
     padding: 1.5rem;
+  }
+  .page :global(.btn-primary),
+  .page :global(.btn-ghost),
+  .heroActions a {
+    min-height: 44px;
   }
   .fieldsTwo {
     grid-template-columns: 1fr 1fr;
@@ -1393,10 +1402,10 @@
     display: none;
   }
   .form {
-    padding: 1rem;
+    padding: 0.875rem;
   }
   .section {
-    padding: 0.85rem;
+    padding: 0.75rem;
   }
   .actions {
     position: sticky;

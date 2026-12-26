@@ -83,7 +83,7 @@ export default function MedicineCatalogCard({
         </div>
       </TenantLink>
 
-      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
+      <div className="flex flex-1 flex-col p-3 sm:p-3.5">
         <div className="flex items-center justify-between gap-2">
           <span className="truncate text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
             {master.category?.replace(/[-_]+/g, " ") || "Medicine"}
@@ -108,7 +108,7 @@ export default function MedicineCatalogCard({
           </p>
         )}
 
-        <div className="mt-2.5 flex items-center gap-1.5 text-xs font-medium">
+        <div className="mt-2 flex items-center gap-1.5 text-xs font-medium">
           <span
             className={`h-2 w-2 shrink-0 rounded-full ${
               inStock
@@ -131,7 +131,7 @@ export default function MedicineCatalogCard({
         {item.pharmacy && (
           <Link
             href={`/pharmacies/${item.pharmacy.slug}`}
-            className="mt-2 inline-flex min-h-8 items-center gap-1 truncate text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-primary)]"
+            className="mt-1.5 inline-flex min-h-8 items-center gap-1 truncate text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-primary)]"
           >
             <span className="truncate">{item.pharmacy.name}</span>
             <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -140,13 +140,13 @@ export default function MedicineCatalogCard({
 
         <TenantLink
           href={href}
-          className="mt-auto flex min-h-11 items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[var(--text-primary)]"
+          className="mt-auto flex min-h-10 items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-2.5 text-[var(--text-primary)]"
         >
           <strong className="clinical-num text-sm font-semibold tracking-tight sm:text-base">
             KES {formatPrice(Number(item.price))}
           </strong>
-          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:bg-[var(--brand-primary)] group-hover:text-[var(--brand-on-primary)]">
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-primary)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:bg-[var(--brand-primary)] group-hover:text-[var(--brand-on-primary)]">
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
         </TenantLink>
       </div>

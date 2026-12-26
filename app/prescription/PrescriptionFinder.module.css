@@ -53,14 +53,29 @@
   border-color: var(--brand-primary);
 }
 
+.workspaceWrap {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: var(--radius-xl);
+}
+
 .workspace {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.38fr 0.92fr;
   gap: 24px;
   align-items: start;
 }
 
-.upload,
+.uploadGlimmer {
+  border-radius: var(--radius-lg);
+  border-color: var(--border-strong);
+  box-shadow: var(--elev-2);
+  min-width: 0;
+}
+
 .form,
 .offer,
 .request {
@@ -73,12 +88,11 @@
 }
 
 .upload {
+  padding: 28px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  background-color: var(--bg-surface);
-  border-color: var(--border-strong);
-  box-shadow: var(--elev-2);
+  min-width: 0;
 }
 
 .dropzoneTop {
@@ -211,8 +225,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px;
-  padding: 12px 20px;
+  min-height: 40px;
+  padding: 10px 16px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-control);
   background-color: var(--bg-surface);
@@ -223,8 +237,8 @@
 }
 
 .fileLabel {
-  min-height: 48px;
-  padding: 12px 16px;
+  min-height: 40px;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -244,6 +258,13 @@
     transform var(--dur-instant) var(--ease-out-ui),
     border-color var(--dur-fast) var(--ease-out-ui),
     background-color var(--dur-fast) var(--ease-out-ui);
+}
+
+@media (min-width: 640px) {
+  .secondaryBtn,
+  .fileLabel {
+    min-height: 44px;
+  }
 }
 
 .fileLabelPrimary {
@@ -765,21 +786,23 @@
   .form,
   .offer,
   .request {
-    padding: 20px;
+    padding: 16px;
   }
 
   .uploadIcon {
-    height: 44px;
-    width: 44px;
+    height: 40px;
+    width: 40px;
   }
 
   .dropzoneBox {
-    padding: 18px 14px;
+    padding: 14px 12px;
   }
 
   .steps {
     gap: 10px;
     justify-content: space-between;
+    padding: 12px 0;
+    margin: 0 0 18px;
   }
 
   .steps li {

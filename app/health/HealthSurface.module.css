@@ -12,29 +12,45 @@
 }
 
 .categorySection {
-  padding: 1rem 1rem 1.25rem;
+  padding: 0.75rem 1rem 0.75rem;
 }
 
 .categoryRow {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   max-width: 72rem;
   margin: 0 auto;
   gap: 0.375rem;
   padding: 0.25rem 0;
 }
 
+.categoryRow::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .categoryRow {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    max-width: 80rem;
+  }
+}
+
 .categoryChip {
   display: inline-flex;
   align-items: center;
-  min-height: 2.5rem;
+  flex-shrink: 0;
+  min-height: 2.25rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);
   background-color: var(--bg-surface);
-  padding: 0.375rem 0.7rem;
+  padding: 0.35rem 0.7rem;
   color: var(--text-secondary);
   font-size: 0.8125rem;
-  line-height: 1.25;
+  line-height: 1.2;
   font-weight: 600;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -42,12 +58,6 @@
     border-color var(--dur-fast) var(--ease-out-ui),
     background-color var(--dur-fast) var(--ease-out-ui),
     color var(--dur-fast) var(--ease-out-ui);
-}
-
-@media (max-width: 767px) {
-  .categoryChip {
-    min-height: 2.75rem;
-  }
 }
 
 @media (hover: hover) {
@@ -73,40 +83,45 @@
 }
 
 .articleSection {
-  padding: 0.5rem 1rem 4rem;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: 0.75rem 1rem 2.5rem;
 }
 
 .articleWrap {
+  position: relative;
+  z-index: 1;
   max-width: 72rem;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
+}
+
+.leadCardGlimmer {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+@media (hover: hover) {
+  .leadCardGlimmer {
+    transition:
+      transform var(--dur-fast) var(--ease-out-ui),
+      box-shadow var(--dur-fast) var(--ease-out-ui);
+  }
+
+  .leadCardGlimmer:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--elev-2);
+  }
 }
 
 .leadCard {
   display: grid;
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  background-color: var(--bg-surface);
+  border-radius: inherit;
   color: var(--text-primary);
-  box-shadow: var(--elev-1);
-}
-
-@media (hover: hover) {
-  .leadCard {
-    transition:
-      transform var(--dur-fast) var(--ease-out-ui),
-      border-color var(--dur-fast) var(--ease-out-ui),
-      box-shadow var(--dur-fast) var(--ease-out-ui);
-  }
-
-  .leadCard:hover {
-    transform: translateY(-2px);
-    border-color: var(--border-strong);
-    box-shadow: var(--elev-2);
-  }
 }
 
 .leadCardImage {
@@ -262,10 +277,15 @@
 }
 
 .articlePage {
-  padding: 0.5rem 1rem 4rem;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: 1rem 1rem 2.5rem;
 }
 
 .articleMain {
+  position: relative;
+  z-index: 1;
   max-width: 48rem;
   margin: 0 auto;
   padding: 1rem;
@@ -393,8 +413,10 @@
 }
 
 .moreSection {
+  position: relative;
+  z-index: 1;
   max-width: 72rem;
-  margin: 2.5rem auto 0;
+  margin: 2rem auto 0;
 }
 
 .moreTitle {

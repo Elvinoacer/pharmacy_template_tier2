@@ -15,6 +15,7 @@ import {
   User,
 } from "lucide-react";
 import type { AuthActionState } from "@/app/actions/auth";
+import { AtmosphericCanvas, GlimmerCard } from "@/app/components/motion";
 import { platform } from "@/app/lib/data";
 import { evaluatePassword, PASSWORD_RULES } from "@/app/lib/password";
 
@@ -87,16 +88,19 @@ export default function RegisterPanel({ action, next }: Props) {
   }, []);
 
   return (
-    <main className="flex min-h-[100dvh] w-full items-center justify-center bg-[var(--bg-canvas)] px-3 py-4 text-[var(--text-primary)] sm:px-6 sm:py-8">
-      <div className="mx-auto grid w-full max-w-[1080px] overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-2)] lg:grid-cols-[5fr_7fr]">
-        <aside className="relative hidden min-h-[620px] flex-col justify-between overflow-hidden border-r border-[#273140] bg-[#0b0f14] p-9 text-[#f1f5f9] lg:flex">
+    <main className="relative isolate flex min-h-[100dvh] w-full items-center justify-center overflow-x-clip bg-[var(--bg-canvas)] px-3 py-4 text-[var(--text-primary)] sm:px-6 sm:py-8">
+      <AtmosphericCanvas variant="subtle" />
+      <GlimmerCard className="mx-auto w-full max-w-[1080px] rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-2)]">
+        <div className="grid overflow-hidden rounded-[calc(var(--radius-xl)-1px)] lg:grid-cols-[5fr_7fr]">
+        <aside className="group relative isolate hidden min-h-[620px] flex-col justify-between overflow-hidden border-r border-[#273140] bg-[#0b0f14] p-9 text-[#f1f5f9] lg:flex">
           <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
             <img
               src="/images/studio/auth-obsidian-art.webp"
               alt=""
-              className="h-full w-full object-cover object-center opacity-75"
+              className="h-full w-full object-cover object-center opacity-75 transition-transform duration-700 ease-out motion-safe:lg:group-hover:scale-[1.022]"
             />
           </div>
+          <AtmosphericCanvas variant="vault" twinkle className="z-0 opacity-90" />
           <div
             className="pointer-events-none absolute inset-0 z-[1]"
             aria-hidden="true"
@@ -174,8 +178,8 @@ export default function RegisterPanel({ action, next }: Props) {
           </div>
         </aside>
 
-        <section className="bg-[var(--bg-surface)] p-5 sm:p-8 lg:p-10">
-          <div className="mb-5 flex items-center justify-between border-b border-[var(--border-subtle)] pb-4 lg:hidden">
+        <section className="bg-[var(--bg-surface)] px-4 py-5 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--brand-primary)_12%,transparent)] sm:p-8 lg:p-10">
+          <div className="mb-4 flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 lg:hidden">
             <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 text-[var(--text-primary)]">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)]">
                 <BrandCrossMark size={16} />
@@ -221,13 +225,13 @@ export default function RegisterPanel({ action, next }: Props) {
               </div>
             )}
 
-            <form action={formAction} className="mt-5 flex flex-col gap-4">
+            <form action={formAction} className="mt-4 flex flex-col gap-3 sm:mt-5 sm:gap-4">
               <input type="hidden" name="next" value={next || ""} />
               <input type="hidden" name="csrfToken" value={csrfToken} />
               <input type="hidden" name="fullName" value={fullName} />
               <input type="hidden" name="dateOfBirth" value="" />
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                 <FieldLabel label="First name">
                   <TextField icon={<User />} name="firstName" placeholder="Jane" value={firstName} onChange={setFirstName} required autoComplete="given-name" />
                 </FieldLabel>
@@ -330,7 +334,7 @@ export default function RegisterPanel({ action, next }: Props) {
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-[var(--brand-on-primary)] transition-colors hover:bg-[var(--brand-primary-hover)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)]"
+                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--brand-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--brand-on-primary)] transition-colors hover:bg-[var(--brand-primary-hover)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] sm:min-h-11"
               >
                 <span>{pending ? "Creating account…" : !csrfToken ? "Preparing secure form…" : "Create account"}</span>
                 {!pending && csrfToken ? <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" /> : null}
@@ -344,7 +348,7 @@ export default function RegisterPanel({ action, next }: Props) {
 
               <a
                 href={next ? `/api/auth/google?next=${encodeURIComponent(next)}` : "/api/auth/google"}
-                className="flex min-h-12 w-full items-center justify-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)]"
+                className="flex min-h-10 w-full items-center justify-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)] sm:min-h-11"
               >
                 <GoogleMark />
                 Continue with Google
@@ -362,7 +366,8 @@ export default function RegisterPanel({ action, next }: Props) {
             </form>
           </div>
         </section>
-      </div>
+        </div>
+      </GlimmerCard>
     </main>
   );
 }
@@ -408,7 +413,7 @@ function TextField({
         autoComplete={autoComplete}
         value={value}
         onChange={(event) => onChange?.(event.target.value)}
-        className="min-h-12 w-full rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 pl-10 text-base text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] transition-colors focus:border-[var(--border-focus)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--border-focus)_22%,transparent)] sm:text-sm"
+        className="min-h-11 w-full rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 pl-10 text-base text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] transition-colors focus:border-[var(--border-focus)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--border-focus)_22%,transparent)] sm:text-sm"
       />
     </div>
   );
@@ -450,7 +455,7 @@ function RegisterPasswordField({
         onChange={(event) => onChange(event.target.value)}
         autoComplete={autoComplete}
         aria-invalid={mismatch || undefined}
-        className={`min-h-12 w-full rounded-[var(--radius-md)] border bg-[var(--bg-surface)] px-10 pr-14 text-base text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] transition-colors focus:ring-2 sm:text-sm ${
+        className={`min-h-11 w-full rounded-[var(--radius-md)] border bg-[var(--bg-surface)] px-10 pr-14 text-base text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] transition-colors focus:ring-2 sm:text-sm ${
           mismatch
             ? "border-[var(--status-danger)] focus:border-[var(--status-danger)] focus:ring-[color-mix(in_srgb,var(--status-danger)_22%,transparent)]"
             : "border-[var(--border-control)] focus:border-[var(--border-focus)] focus:ring-[color-mix(in_srgb,var(--border-focus)_22%,transparent)]"

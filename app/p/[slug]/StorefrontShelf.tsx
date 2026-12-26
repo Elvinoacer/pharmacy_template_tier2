@@ -245,7 +245,7 @@ export function StorefrontMedicineShelf({
               title={aisle.name}
               aside={<span className={styles.aisleCount}>{aisle.items.length}</span>}
             >
-              <div className={styles.rail}>
+              <div className={styles.rail} data-lenis-prevent-horizontal>
                 {aisle.items.slice(0, 8).map((item) => (
                   <MedicineTile
                     key={item.id}
@@ -263,7 +263,7 @@ export function StorefrontMedicineShelf({
           ))}
           {groups.loose.length > 0 ? (
             <Aisle title="More medicines">
-              <div className={styles.rail}>
+              <div className={styles.rail} data-lenis-prevent-horizontal>
                 {groups.loose.map((item) => (
                   <MedicineTile
                     key={item.id}
@@ -404,7 +404,7 @@ export function StorefrontServiceShelf({
       ) : (
         <>
           <h2 className={styles.sr}>Care at {pharmacyName}</h2>
-          <div className={styles.posterRail}>
+          <div className={styles.posterRail} data-lenis-prevent-horizontal>
             {posters.map((service, index) => (
               <ServicePoster
                 key={service.id}

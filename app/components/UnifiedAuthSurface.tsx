@@ -19,6 +19,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import type { AuthActionState } from "@/app/actions/auth";
+import { AtmosphericCanvas, GlimmerCard } from "@/app/components/motion";
 import { platform } from "@/app/lib/data";
 import { evaluatePassword } from "@/app/lib/password";
 import styles from "./UnifiedAuthSurface.module.css";
@@ -264,8 +265,9 @@ export default function UnifiedAuthSurface({
 
   return (
     <div className={styles.authRoot}>
-      <main className={styles.mainContainer}>
-        <div className={styles.contentGrid}>
+      <AtmosphericCanvas variant="subtle" />
+      <GlimmerCard className={styles.mainContainer}>
+        <main className={styles.contentGrid}>
           {/* Desktop Left Panel: Architectural Obsidian art panel with bespoke studio artwork */}
           <aside className={styles.storyColumn} aria-label={`${platform.name} trust and benefits`}>
             <div className={styles.storyArtLayer} aria-hidden="true">
@@ -275,6 +277,7 @@ export default function UnifiedAuthSurface({
                 className={styles.storyArtImage}
               />
             </div>
+            <AtmosphericCanvas variant="vault" twinkle className={styles.storyAtmoLayer} />
             <div className={styles.storyScrim} aria-hidden="true" />
 
             <div className={styles.storyTopContent}>
@@ -456,14 +459,14 @@ export default function UnifiedAuthSurface({
                   aria-labelledby={tabLoginId}
                   className={styles.panelAnimated}
                 >
-                  <div className="mb-5">
+                  <div className="mb-4 sm:mb-5">
                     <h1 className={styles.formHeading}>Welcome back</h1>
                     <p className={styles.formSubheading}>
                       Sign in to manage prescriptions, refills, and pharmacy services.
                     </p>
                   </div>
 
-                  <form action={runLoginAction} className="flex flex-col gap-4">
+                  <form action={runLoginAction} className="flex flex-col gap-3 sm:gap-4">
                     <input type="hidden" name="csrfToken" value={csrfToken} />
                     <input type="hidden" name="next" value={next} />
 
@@ -621,20 +624,20 @@ export default function UnifiedAuthSurface({
                   aria-labelledby={tabRegisterId}
                   className={styles.panelAnimated}
                 >
-                  <div className="mb-5">
+                  <div className="mb-4 sm:mb-5">
                     <h1 className={styles.formHeading}>Create your account</h1>
                     <p className={styles.formSubheading}>
                       Join {platform.name} to track prescriptions and order from verified pharmacies.
                     </p>
                   </div>
 
-                  <form action={runRegisterAction} className="flex flex-col gap-4">
+                  <form action={runRegisterAction} className="flex flex-col gap-3 sm:gap-4">
                     <input type="hidden" name="csrfToken" value={csrfToken} />
                     <input type="hidden" name="next" value={next} />
                     <input type="hidden" name="fullName" value={fullName} />
                     <input type="hidden" name="dateOfBirth" value="" />
 
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                       <div className={styles.fieldGroup}>
                         <label htmlFor="reg-first-name" className={styles.fieldLabel}>
                           First name
@@ -946,8 +949,8 @@ export default function UnifiedAuthSurface({
               </div>
             </div>
           </section>
-        </div>
-      </main>
+        </main>
+      </GlimmerCard>
     </div>
   );
 }

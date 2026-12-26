@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { CheckCircle2, PhoneCall, ShieldCheck } from "lucide-react";
+import { AtmosphericCanvas } from "@/app/components/motion";
 import { pharmacy } from "@/app/lib/data";
 
 type DosingSchedule =
@@ -200,8 +201,9 @@ export default function MissedDoseCalculator() {
 
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]">
-      <div className="bg-[var(--surface-dark-band)] p-5 text-[#f1f5f9] sm:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="relative isolate overflow-hidden bg-[var(--surface-dark-band)] p-5 text-[#f1f5f9] sm:p-7">
+        <AtmosphericCanvas variant="vault" twinkle />
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
           <div>
             <span className="inline-flex rounded-full border border-[#273140] bg-[#16263b] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#96c6fc]">
               Clinical Safety Tool

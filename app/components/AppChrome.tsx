@@ -17,6 +17,7 @@ import CareMobileNav from "./care/CareMobileNav";
 import careStyles from "./care/CareExperience.module.css";
 import publicChromeStyles from "./landing/PublicChromeTheme.module.css";
 import contrastStyles from "./landing/PublicChromeContrast.module.css";
+import { SmoothScrollProvider } from "@/app/components/motion";
 
 const AiChatbot = dynamic(() => import("./AiChatbot"), { ssr: false });
 const LiveAlertCenter = dynamic(
@@ -98,46 +99,48 @@ export default function AppChrome({
   const hasMobileCareDock = shouldShowMobileCareDock(pathname);
 
   return (
-    <TenantBrandProvider
-      value={{
-        name: brand.name,
-        network: platform.legalName,
-        slug: brand.slug,
-      }}
-    >
-      <div
-        className={`relative flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] ${isCarePage ? careStyles.experience : ""} ${publicChromeStyles.publicChrome} ${
-          isLandingPage
-            ? `${publicChromeStyles.landingChrome} ${contrastStyles.landingContrast}`
-            : ""
-        }`}
+    <SmoothScrollProvider>
+      <TenantBrandProvider
+        value={{
+          name: brand.name,
+          network: platform.legalName,
+          slug: brand.slug,
+        }}
       >
-        <NavbarNavigationFix />
-        <Navbar
-          sessionUser={sessionUser}
-          pharmacySlug={surface === "storefront" ? brand.slug : null}
-          surface={surface}
-          brand={brand}
-        />
-        <a href="#main-content" className="skip-link">Skip to content</a>
-        <main
-          id="main-content"
-          tabIndex={-1}
-          className="public-main min-w-0 flex-1"
+        <div
+          className={`relative flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] ${isCarePage ? careStyles.experience : ""} ${publicChromeStyles.publicChrome} ${
+            isLandingPage
+              ? `${publicChromeStyles.landingChrome} ${contrastStyles.landingContrast}`
+              : ""
+          }`}
         >
-          <div key={pathname} className={isCarePage ? careStyles.enter : undefined}>
-            {children}
+          <NavbarNavigationFix />
+          <Navbar
+            sessionUser={sessionUser}
+            pharmacySlug={surface === "storefront" ? brand.slug : null}
+            surface={surface}
+            brand={brand}
+          />
+          <a href="#main-content" className="skip-link">Skip to content</a>
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="public-main min-w-0 flex-1"
+          >
+            <div key={pathname} className={isCarePage ? careStyles.enter : undefined}>
+              {children}
+            </div>
+          </main>
+          <div id="site-footer" className="shrink-0">
+            <Footer surface={surface} brand={brand} clearMobileActionBar={hasMobileCareDock} />
           </div>
-        </main>
-        <div id="site-footer" className="shrink-0">
-          <Footer surface={surface} brand={brand} clearMobileActionBar={hasMobileCareDock} />
+          {surface === "storefront" ? <AiChatbot /> : null}
+          {surface === "storefront" ? <LiveAlertCenter audience="public" /> : null}
+          {!isSymptomCheckIn && !isPharmacyRoute ? <QuickPageAssist /> : null}
+          {!isLandingPage && isCarePage ? <CareMobileNav /> : !isLandingPage && hasMobileCareDock ? <MobileCareDock /> : null}
+          {sessionUser ? <VerificationStatusModal /> : null}
         </div>
-        {surface === "storefront" ? <AiChatbot /> : null}
-        {surface === "storefront" ? <LiveAlertCenter audience="public" /> : null}
-        {!isSymptomCheckIn && !isPharmacyRoute ? <QuickPageAssist /> : null}
-        {!isLandingPage && isCarePage ? <CareMobileNav /> : !isLandingPage && hasMobileCareDock ? <MobileCareDock /> : null}
-        {sessionUser ? <VerificationStatusModal /> : null}
-      </div>
-    </TenantBrandProvider>
+      </TenantBrandProvider>
+    </SmoothScrollProvider>
   );
 }

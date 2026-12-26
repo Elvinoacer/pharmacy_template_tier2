@@ -121,7 +121,7 @@ export default function CounsellingSearchClient({
             <span className="text-xs text-[var(--text-secondary)]">12-pillar guides</span>
           </div>
 
-          <div className="max-h-[640px] space-y-2 overflow-y-auto pr-1">
+          <div data-lenis-prevent className="max-h-[640px] space-y-2 overflow-y-auto overscroll-contain pr-1">
             {filteredMeds.map((med) => {
               const isSelected = selectedMedSlug === med.slug;
               return (

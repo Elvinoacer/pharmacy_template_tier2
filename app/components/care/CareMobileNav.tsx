@@ -14,6 +14,7 @@ const items = [
 export default function CareMobileNav() {
   const path = usePathname() || "/";
   const [visible, setVisible] = useState(false);
+  const [formFocused, setFormFocused] = useState(false);
   const lastScrollY = useRef(0);
 
   useEffect(() => {
@@ -51,12 +52,14 @@ export default function CareMobileNav() {
 
     const onFocusIn = () => {
       formControlFocused = isFormControl();
+      setFormFocused(formControlFocused);
       sync();
     };
 
     const onFocusOut = () => {
       window.setTimeout(() => {
         formControlFocused = isFormControl();
+        setFormFocused(formControlFocused);
         sync();
       }, 0);
     };
@@ -92,6 +95,7 @@ export default function CareMobileNav() {
       className={styles.nav}
       data-care-mobile-nav="true"
       data-visible={visible ? "true" : "false"}
+      data-form-focused={formFocused ? "true" : "false"}
       aria-label="Your care shortcuts"
       aria-hidden={!visible}
     >

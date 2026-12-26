@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { tenantHref, useTenantSlug } from "./TenantLink";
+import { AtmosphericCanvas } from "@/app/components/motion";
 
 type Crumb = { label: string; href?: string };
 
@@ -22,10 +23,11 @@ export default function PageHero({
   const homeHref = tenantHref(slug, "/");
 
   return (
-    <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 pb-10 pt-24 text-[var(--text-primary)] sm:px-6 sm:pb-14 sm:pt-32 lg:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section className="relative isolate overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 pb-8 pt-20 text-[var(--text-primary)] sm:px-6 sm:pb-12 sm:pt-28 lg:px-8">
+      <AtmosphericCanvas variant="hero" />
+      <div className="relative z-10 mx-auto max-w-6xl">
         {crumbs && crumbs.length > 0 ? (
-          <nav aria-label="Breadcrumb" className="mb-4 sm:mb-5">
+          <nav aria-label="Breadcrumb" className="mb-3.5 sm:mb-4">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-secondary)]">
               <li>
                 <Link
@@ -69,19 +71,19 @@ export default function PageHero({
         ) : null}
 
         <h1
-          className="mt-2.5 max-w-3xl text-balance text-[clamp(2.1rem,4.6vw,3.35rem)] font-medium leading-[1.06] tracking-[-0.028em] text-[var(--text-primary)]"
+          className="mt-2 max-w-3xl text-balance text-[clamp(2rem,4.5vw,3.35rem)] font-medium leading-[1.06] tracking-[-0.028em] text-[var(--text-primary)]"
           style={{ fontFamily: "var(--font-display), serif" }}
         >
           {title}
         </h1>
 
         {description ? (
-          <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-[var(--text-secondary)]">
+          <p className="mt-3 max-w-[56ch] text-[15px] leading-relaxed text-[var(--text-secondary)] sm:text-base">
             {description}
           </p>
         ) : null}
 
-        {actions ? <div className="mt-6">{actions}</div> : null}
+        {actions ? <div className="mt-5">{actions}</div> : null}
       </div>
     </section>
   );

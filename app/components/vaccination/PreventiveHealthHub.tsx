@@ -82,7 +82,12 @@ export function PreventiveHealthHub({
         })}
       </div>
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Preventive health sections">
+      <div
+        data-lenis-prevent-horizontal
+        className="flex flex-nowrap gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-x-visible"
+        role="tablist"
+        aria-label="Preventive health sections"
+      >
         {(
           [
             ["counselling", "Counselling", HeartPulse],
@@ -96,7 +101,7 @@ export function PreventiveHealthHub({
             role="tab"
             aria-selected={tab === id}
             onClick={() => setTab(id)}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+            className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition sm:min-h-10 sm:gap-2 sm:px-4 sm:text-sm ${
               tab === id
                 ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
                 : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
@@ -221,7 +226,7 @@ export function PreventiveHealthHub({
                     </p>
                   )}
 
-                  <button type="submit" disabled={pending} className="btn-primary min-h-12 w-full justify-center text-sm">
+                  <button type="submit" disabled={pending} className="btn-primary min-h-[42px] w-full justify-center text-sm sm:min-h-11">
                     {pending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <MessageCircle className="h-4 w-4" aria-hidden="true" />}
                     {pending ? "Sending…" : "Request counselling"}
                   </button>

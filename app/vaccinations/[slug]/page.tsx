@@ -65,9 +65,9 @@ export default async function VaccineInfoPage({ params }: Props) {
           { label: v.name },
         ]}
       />
-      <section className="px-4 pb-16 sm:px-6">
-        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <article className="space-y-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)] sm:p-8">
+      <section className="px-4 py-6 sm:px-6 sm:py-10">
+        <div className="mx-auto grid max-w-6xl gap-5 sm:gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <article className="space-y-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:space-y-6 sm:p-8">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-primary)]">
               {VACCINE_CATEGORY_LABELS[v.category as VaccineCategory] || v.category}
               {v.travelRelated ? " · Travel" : ""}
@@ -91,7 +91,7 @@ export default async function VaccineInfoPage({ params }: Props) {
               </div>
             )}
           </article>
-          <aside className="h-fit space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)] lg:sticky lg:top-28">
+          <aside className="h-fit space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-6 lg:sticky lg:top-28">
             <dl className="space-y-3 text-sm">
               <Row k="Antigen" val={v.antigen} />
               <Row k="Route" val={v.route} />
@@ -107,14 +107,14 @@ export default async function VaccineInfoPage({ params }: Props) {
               bookable && v.pharmacyAdministered ? (
                 <Link
                   href={`${base}/vaccinations/book?vaccine=${v.slug}`}
-                  className="btn-primary mt-2 inline-flex min-h-12 w-full justify-center text-sm"
+                  className="btn-primary mt-2 inline-flex min-h-10 w-full justify-center text-sm sm:min-h-11"
                 >
                   Book this vaccine
                 </Link>
               ) : (
                 <Link
                   href={`${base}/preventive`}
-                  className="btn-primary mt-2 inline-flex min-h-12 w-full justify-center text-sm"
+                  className="btn-primary mt-2 inline-flex min-h-10 w-full justify-center text-sm sm:min-h-11"
                 >
                   Request counselling / referral
                 </Link>
@@ -122,7 +122,7 @@ export default async function VaccineInfoPage({ params }: Props) {
             ) : (
               <Link
                 href="/pharmacies"
-                className="btn-primary mt-2 inline-flex min-h-12 w-full justify-center text-sm"
+                className="btn-primary mt-2 inline-flex min-h-10 w-full justify-center text-sm sm:min-h-11"
               >
                 Choose a pharmacy
               </Link>
@@ -130,7 +130,7 @@ export default async function VaccineInfoPage({ params }: Props) {
 
             <Link
               href={pharmacy ? `${base}/vaccinations` : "/vaccinations"}
-              className="flex min-h-11 items-center justify-center rounded-xl text-center text-sm font-semibold text-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
+              className="flex min-h-10 items-center justify-center rounded-xl text-center text-sm font-semibold text-[var(--brand-primary)] hover:bg-[var(--brand-soft)] sm:min-h-11"
             >
               All vaccines
             </Link>

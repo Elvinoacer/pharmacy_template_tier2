@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { resetPasswordAction } from "@/app/actions/auth";
 import AuthForm from "@/app/components/AuthForm";
+import { AtmosphericCanvas } from "@/app/components/motion";
 import ResetPasswordFields from "@/app/components/ResetPasswordFields";
 
 export const metadata = { title: "Set new password" };
@@ -14,7 +15,8 @@ export default async function ResetPasswordPage({
   const token = sp.token || "";
 
   return (
-    <div className="flex min-h-[100dvh] items-center justify-center bg-[var(--bg-canvas)] px-4 py-8 text-[var(--text-primary)] sm:py-12">
+    <div className="relative isolate flex min-h-[100dvh] items-center justify-center overflow-x-clip bg-[var(--bg-canvas)] px-3 py-5 text-[var(--text-primary)] sm:px-6 sm:py-12">
+      <AtmosphericCanvas variant="subtle" />
       <AuthForm
         action={resetPasswordAction}
         title="Choose a new password"

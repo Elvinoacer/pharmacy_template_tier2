@@ -365,7 +365,7 @@ export default function MedicinesDirectory({
             <p className="mb-3">
               <button
                 type="button"
-                className="rounded-full border border-[var(--brand)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-bold text-[var(--brand)] shadow-sm transition hover:bg-[var(--brand-tint)]"
+                className="inline-flex min-h-10 w-auto items-center rounded-full border border-[var(--brand)] bg-[var(--bg-surface)] px-4 py-1.5 text-sm font-bold text-[var(--brand)] shadow-sm transition hover:bg-[var(--brand-tint)]"
                 onClick={() => {
                   setQuery(noMatchSuggestion);
                   setSortTouched(false);
@@ -425,7 +425,7 @@ export default function MedicinesDirectory({
                 )
               }
             >
-              <div className={styles.rail}>
+              <div className={styles.rail} data-lenis-prevent-horizontal>
                 {aisle.items.slice(0, 8).map((item) => (
                   <MedicineTile
                     key={item.id}
@@ -443,7 +443,7 @@ export default function MedicinesDirectory({
           ))}
           {shelf.loose.length > 0 ? (
             <Aisle title="More medicines" aside={<span className={styles.aisleCount}>{shelf.loose.length}</span>}>
-              <div className={styles.rail}>
+              <div className={styles.rail} data-lenis-prevent-horizontal>
                 {shelf.loose.map((item) => (
                   <MedicineTile
                     key={item.id}

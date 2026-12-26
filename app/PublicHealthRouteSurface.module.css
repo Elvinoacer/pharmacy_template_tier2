@@ -48,10 +48,17 @@
 
 .surface :global(.btn-primary),
 .surface :global(.btn-ghost) {
-  min-height: 44px;
+  min-height: 40px;
   max-width: 100%;
   white-space: normal;
   justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .surface :global(.btn-primary),
+  .surface :global(.btn-ghost) {
+    min-height: 44px;
+  }
 }
 
 .surface :global(a:focus-visible),

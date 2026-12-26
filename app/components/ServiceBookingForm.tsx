@@ -355,7 +355,7 @@ export function ServiceBookingForm({
       <button
         type="submit"
         disabled={pending}
-        className="btn-primary min-h-12 w-full"
+        className="btn-primary min-h-[42px] w-full sm:min-h-11"
       >
         {pending ? (
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

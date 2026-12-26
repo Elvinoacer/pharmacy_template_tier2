@@ -108,10 +108,7 @@ export default function LandingMobileActionBar() {
   const animationFrame = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!eligible) {
-      setVisible(false);
-      return;
-    }
+    if (!eligible) return;
 
     const revealAfter = 120;
     lastScrollY.current = window.scrollY;
@@ -196,14 +193,15 @@ export default function LandingMobileActionBar() {
   }, [eligible, pathname]);
 
   if (!eligible) return null;
+  const isVisible = eligible && visible;
 
   return (
     <nav
       data-mobile-care-dock="true"
       aria-label="Browse Afyvia"
-      aria-hidden={!visible}
+      aria-hidden={!isVisible}
       className={`fixed inset-x-2 z-50 grid grid-cols-5 gap-1 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/95 p-1.5 shadow-[var(--elev-3)] backdrop-blur-md transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none lg:hidden ${
-        visible
+        isVisible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-[calc(100%+1rem)] opacity-0"
       }`}
@@ -218,8 +216,8 @@ export default function LandingMobileActionBar() {
             key={action.key}
             href={action.href}
             aria-current={active ? "page" : undefined}
-            tabIndex={visible ? undefined : -1}
-            className={`group relative flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[11px] font-semibold leading-tight transition-[transform,background-color,color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus,var(--brand-primary))] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-surface-elevated)] ${
+            tabIndex={isVisible ? undefined : -1}
+            className={`group relative flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-center text-[11px] font-semibold leading-tight transition-[transform,background-color,color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus,var(--brand-primary))] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-surface-elevated)] ${
               active
                 ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)]"

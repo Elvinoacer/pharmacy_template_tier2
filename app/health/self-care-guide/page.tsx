@@ -25,10 +25,10 @@ export default function SelfCareGuidePage() {
         ]}
       />
 
-      <section className="px-4 pb-16 sm:px-6">
+      <section className="px-4 py-6 sm:px-6 sm:py-10">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-10 grid gap-5 md:grid-cols-3">
-            <div className="rounded-2xl border border-[var(--status-success)] bg-[var(--status-success-soft)] p-6 shadow-[var(--elev-1)]">
+          <div className="mb-8 grid gap-4 md:grid-cols-3 md:gap-5 sm:mb-10">
+            <div className="rounded-2xl border border-[var(--status-success)] bg-[var(--status-success-soft)] p-5 shadow-[var(--elev-1)] sm:p-6">
               <div className="flex items-center gap-2.5 text-[var(--status-success)]">
                 <span className="clinical-num flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--status-success)] text-xs font-bold text-[var(--brand-on-primary)]">1</span>
                 <h3 className="font-bold text-[var(--text-primary)]">Self-Care Appropriate</h3>
@@ -38,7 +38,7 @@ export default function SelfCareGuidePage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] p-6 shadow-[var(--elev-1)]">
+            <div className="rounded-2xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] p-5 shadow-[var(--elev-1)] sm:p-6">
               <div className="flex items-center gap-2.5 text-[var(--status-warning)]">
                 <span className="clinical-num flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--status-warning)] text-xs font-bold text-[var(--brand-on-primary)]">2</span>
                 <h3 className="font-bold text-[var(--text-primary)]">Pharmacist / GP Review</h3>
@@ -48,7 +48,7 @@ export default function SelfCareGuidePage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] p-6 shadow-[var(--elev-1)]">
+            <div className="rounded-2xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] p-5 shadow-[var(--elev-1)] sm:p-6">
               <div className="flex items-center gap-2.5 text-[var(--status-danger)]">
                 <span className="clinical-num flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--status-danger)] text-xs font-bold text-[var(--brand-on-primary)]">3</span>
                 <h3 className="font-bold text-[var(--text-primary)]">Emergency Red Flags</h3>
@@ -64,34 +64,34 @@ export default function SelfCareGuidePage() {
 
           <SelfCareTriageClient />
 
-          <div className="mt-14 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)] sm:p-8">
+          <div className="mt-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:mt-14 sm:p-8">
             <h2 className="text-xl font-bold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display), serif" }}>
               The 4 Golden Rules of Safe OTC Self-Care
             </h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5">
+            <div className="mt-5 grid gap-3.5 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 sm:p-5">
                 <h3 className="font-semibold text-[var(--text-primary)]">Always Check Labels</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">Check active ingredients to avoid accidental double-dosing (e.g. taking paracetamol cold sachets alongside paracetamol pain tablets).</p>
               </div>
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 sm:p-5">
                 <h3 className="font-semibold text-[var(--text-primary)]">Respect Time Limits</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">OTC products are meant for short-term relief. If symptoms do not improve within 3–7 days, stop and consult our pharmacist or doctor.</p>
               </div>
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 sm:p-5">
                 <h3 className="font-semibold text-[var(--text-primary)]">Weight-Based Pediatric Dosing</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">Always dose children by weight, never by age alone. Use oral measuring syringes, never household tablespoons.</p>
               </div>
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 sm:p-5">
                 <h3 className="font-semibold text-[var(--text-primary)]">Ask About Interactions</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">Certain OTC medicines interact with blood pressure, diabetes, and blood-thinning prescriptions. Tell us what you take.</p>
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-5 sm:mt-8 sm:pt-6">
               <p className="text-sm text-[var(--text-secondary)]">Need personalised guidance? Our licensed pharmacists are available during open hours.</p>
-              <div className="flex flex-wrap gap-3">
-                <Link href="/medicines" className="btn-primary min-h-11 px-5 text-sm">Browse OTC Catalog</Link>
-                <Link href="/how-do-you-feel" className="btn-ghost min-h-11 px-5 text-sm">Try Symptom Check</Link>
+              <div className="flex flex-wrap gap-2.5">
+                <Link href="/medicines" className="btn-primary min-h-10 px-4 text-sm sm:min-h-11 sm:px-5">Browse OTC Catalog</Link>
+                <Link href="/how-do-you-feel" className="btn-ghost min-h-10 w-auto px-4 text-sm sm:min-h-11 sm:px-5">Try Symptom Check</Link>
               </div>
             </div>
           </div>

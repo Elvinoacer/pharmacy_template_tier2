@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Building2, CheckCircle2, ChevronDown, ChevronUp, ShieldCheck, Smartphone } from "lucide-react";
+import { AtmosphericCanvas, GlimmerCard } from "@/app/components/motion";
 import StorefrontPreview from "./StorefrontPreview";
 import styles from "./OnboardSurface.module.css";
 
@@ -69,12 +70,12 @@ export default function JoinValuePanel({
       </ul>
 
       {/* Mobile collapsible storefront preview (<1024px) keeps form above the fold */}
-      <div className="mt-4 lg:hidden">
+      <div className="mt-3 lg:hidden">
         <button
           type="button"
           onClick={() => setMobilePreviewOpen((prev) => !prev)}
           aria-expanded={mobilePreviewOpen}
-          className="flex min-h-11 w-full items-center justify-between rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
+          className="flex min-h-10 w-full items-center justify-between rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)] sm:min-h-11"
         >
           <span className="flex items-center gap-2">
             <Smartphone className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" />
@@ -98,20 +99,46 @@ export default function JoinValuePanel({
         ) : null}
       </div>
 
-      {/* Desktop editorial flagship visual + live storefront preview */}
+      {/* Desktop obsidian beacon highlight + live storefront preview */}
       <div className="mt-5 hidden space-y-4 lg:block">
-        <figure className="afyvia-media-plate overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[#0b0f14] shadow-[var(--elev-1)]">
-          <img
-            src="/images/studio/partner-pharmacy.webp"
-            alt="Architectural dusk view of a licensed modern pharmacy flagship"
-            className="aspect-[16/9] w-full object-cover object-center"
-          />
-        </figure>
-        <div className={styles.joinPreview}>
+        <GlimmerCard
+          featured
+          className="rounded-[var(--radius-xl)] border-[#273140] bg-[#0b0f14] text-[#f1f5f9] shadow-[var(--elev-2)]"
+        >
+          <div className="relative isolate overflow-hidden rounded-[calc(var(--radius-xl)-1px)]">
+            <AtmosphericCanvas variant="vault" twinkle className="z-0 opacity-85" />
+            <figure className="relative z-[1]">
+              <img
+                src="/images/studio/conduit-3d-beacon.webp"
+                alt="Sculptural light conduit representing verified pharmacy onboarding, M-Pesa payouts, and live patient referrals"
+                className="aspect-[16/9] w-full object-cover object-center"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(11,15,20,0.12) 0%, rgba(11,15,20,0.22) 52%, rgba(11,15,20,0.9) 100%)",
+                }}
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#ebb387]">
+                  Verified care conduit
+                </p>
+                <p className="mt-0.5 text-sm font-medium leading-snug text-[#f1f5f9]">
+                  PPB review, M-Pesa payouts &amp; live refills in one calm workspace.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </GlimmerCard>
+
+        <GlimmerCard className={`${styles.joinPreview} rounded-[var(--radius-xl)] border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3`}>
           <StorefrontPreview
             name={pharmacyName}
             city={city}
             slug={slug}
+            flush
             mode="reactive-card"
             defaultAutoPlay={false}
             showControls={false}
@@ -119,7 +146,7 @@ export default function JoinValuePanel({
           <p className="mt-2 text-center text-xs text-[var(--text-tertiary)]">
             Live preview updates as you enter your pharmacy name
           </p>
-        </div>
+        </GlimmerCard>
       </div>
 
       <p className={styles.trust}>

@@ -461,3 +461,944 @@
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   5. AtmosphericCanvas — Calibrated Sapphire & Amber-Copper Radial Pools
+   Pure CSS Modules (zero :global() selectors). Zero animated filter: blur().
+   ========================================================================== */
+
+.atmoRoot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+}
+
+.atmoPool {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+}
+
+.atmoHeroCool {
+  top: -26%;
+  right: -12%;
+  width: min(68vw, 760px);
+  height: min(68vw, 760px);
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--motion-aurora-cool) 0%,
+    var(--motion-aurora-cool-mid) 36%,
+    transparent 70%
+  );
+}
+
+.atmoHeroWarm {
+  bottom: -30%;
+  left: -14%;
+  width: min(58vw, 640px);
+  height: min(58vw, 640px);
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--motion-aurora-warm) 0%,
+    transparent 68%
+  );
+}
+
+/* Vault variant always uses obsidian-band sapphire/copper calibration */
+.atmoVaultCool {
+  top: -32%;
+  left: 8%;
+  width: min(74vw, 820px);
+  height: min(60vw, 620px);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(150, 198, 252, 0.135) 0%,
+    rgba(27, 58, 99, 0.08) 42%,
+    transparent 72%
+  );
+}
+
+.atmoVaultWarm {
+  bottom: -36%;
+  right: 4%;
+  width: min(62vw, 680px);
+  height: min(54vw, 560px);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(235, 179, 135, 0.095) 0%,
+    rgba(143, 66, 36, 0.045) 40%,
+    transparent 70%
+  );
+}
+
+.atmoSubtleCool {
+  top: -28%;
+  left: 50%;
+  width: min(82vw, 900px);
+  height: min(46vw, 480px);
+  transform: translate3d(-50%, 0, 0);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    var(--motion-aurora-subtle) 0%,
+    transparent 70%
+  );
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .atmoDriftA {
+    animation: afyvia-aurora-drift-a 24s ease-in-out infinite;
+  }
+
+  .atmoDriftB {
+    animation: afyvia-aurora-drift-b 29s ease-in-out infinite;
+  }
+
+  .atmoPaused .atmoDriftA,
+  .atmoPaused .atmoDriftB {
+    animation-play-state: paused;
+  }
+}
+
+/* ==========================================================================
+   6. TwinkleField — Deterministic Micro-Glint Starfield (<= 28 points)
+   Pure opacity + transform shimmer; zero Math.random hydration risk.
+   ========================================================================== */
+
+.twinkleRoot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.twinkleDot {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: var(--twinkle-rest, 0.24);
+  pointer-events: none;
+}
+
+.twinkleDotSpark {
+  border-radius: 1px;
+  background: transparent;
+}
+
+.twinkleDotSpark::before,
+.twinkleDotSpark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  background: currentColor;
+}
+
+.twinkleDotSpark::before {
+  width: 100%;
+  height: 1px;
+}
+
+.twinkleDotSpark::after {
+  width: 1px;
+  height: 100%;
+}
+
+.twinkleToneDark {
+  --twinkle-cool: rgba(150, 198, 252, 0.92);
+  --twinkle-warm: rgba(235, 179, 135, 0.84);
+  --twinkle-peak: rgba(241, 245, 249, 0.95);
+  --twinkle-rest: 0.28;
+}
+
+.twinkleToneLight {
+  --twinkle-cool: rgba(27, 58, 99, 0.52);
+  --twinkle-warm: rgba(143, 66, 36, 0.44);
+  --twinkle-peak: rgba(27, 58, 99, 0.68);
+  --twinkle-rest: 0.2;
+}
+
+.twinkleToneAuto {
+  --twinkle-cool: var(--motion-glint-cool);
+  --twinkle-warm: var(--motion-glint-warm);
+  --twinkle-peak: var(--motion-glint-peak);
+  --twinkle-rest: var(--motion-glint-rest);
+}
+
+.twinkleColorCool {
+  background-color: var(--twinkle-cool);
+  color: var(--twinkle-cool);
+}
+
+.twinkleColorWarm {
+  background-color: var(--twinkle-warm);
+  color: var(--twinkle-warm);
+}
+
+.twinkleColorPeak {
+  background-color: var(--twinkle-peak);
+  color: var(--twinkle-peak);
+}
+
+.twinkleDotSpark.twinkleColorCool,
+.twinkleDotSpark.twinkleColorWarm,
+.twinkleDotSpark.twinkleColorPeak {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .twinkleGroupA {
+    animation: afyvia-twinkle 4.3s ease-in-out infinite;
+  }
+
+  .twinkleGroupB {
+    animation: afyvia-twinkle-soft 5.9s ease-in-out infinite;
+  }
+
+  .twinkleGroupC {
+    animation: afyvia-twinkle 7.1s ease-in-out infinite;
+  }
+
+  .twinklePaused .twinkleGroupA,
+  .twinklePaused .twinkleGroupB,
+  .twinklePaused .twinkleGroupC {
+    animation-play-state: paused;
+  }
+}
+
+/* ==========================================================================
+   7. ScrollStoryConduit — Neon Scroll-Drawn Vertical Light Beam + Mobile Tabs
+   ========================================================================== */
+
+.conduitSection {
+  position: relative;
+  width: 100%;
+}
+
+/* Mobile / Tablet compact tabbed switcher (<1024px) */
+.conduitMobile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.conduitTabShell {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-subtle);
+  padding: 0.25rem;
+}
+
+.conduitTabList {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  z-index: 1;
+}
+
+.conduitTab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 40px;
+  padding: 0.375rem 0.5rem;
+  border-radius: calc(var(--radius-lg) - 4px);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast, 180ms) var(--ease-out-ui),
+    background-color var(--dur-fast, 180ms) var(--ease-out-ui),
+    border-color var(--dur-fast, 180ms) var(--ease-out-ui),
+    box-shadow var(--dur-fast, 180ms) var(--ease-out-ui);
+}
+
+.conduitTab::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.conduitTab:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
+}
+
+.conduitTabActive {
+  color: var(--brand-primary);
+  background-color: var(--bg-surface);
+  border-color: color-mix(in srgb, var(--brand-primary) 24%, var(--border-subtle));
+  box-shadow: var(--elev-1);
+}
+
+.conduitTabIdx {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--accent-warm);
+}
+
+.conduitTabLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conduitMobileTrack {
+  position: relative;
+  height: 2px;
+  margin-top: 0.25rem;
+  border-radius: 9999px;
+  background-color: var(--border-subtle);
+  overflow: hidden;
+}
+
+.conduitMobileFill {
+  height: 100%;
+  width: 100%;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, var(--brand-primary), var(--accent-warm));
+  transition: transform var(--dur-base, 260ms) var(--ease-editorial);
+}
+
+.conduitMobilePanel {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: var(--elev-1);
+  animation: afyvia-fade-up 240ms var(--ease-out-ui) both;
+}
+
+.conduitMobileMedia {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-surface-subtle);
+}
+
+.conduitMobileMediaVignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--motion-stage-vignette-opacity);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(11, 15, 20, 0) 44%,
+    rgba(11, 15, 20, 0.36) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--motion-stage-ring),
+    inset 0 -48px 72px -34px rgba(8, 11, 16, 0.56);
+}
+
+.conduitMobileImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: var(--motion-stage-img-filter);
+}
+
+.conduitMobileBody {
+  padding: 1.125rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Desktop scroll-drawn vertical light conduit (>=1024px) */
+.conduitDesktop {
+  display: none;
+}
+
+.conduitRailList {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-left: 2.25rem;
+}
+
+.conduitTrack {
+  position: absolute;
+  left: 0.5625rem;
+  top: 2rem;
+  bottom: 2rem;
+  width: 2px;
+  border-radius: 9999px;
+  background-color: var(--border-subtle);
+  pointer-events: none;
+}
+
+.conduitBeam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: top center;
+  transform: scaleY(var(--beam-progress, 0));
+  background: linear-gradient(
+    to bottom,
+    var(--brand-primary) 0%,
+    var(--brand-primary) 72%,
+    var(--accent-warm) 100%
+  );
+  will-change: transform;
+}
+
+.conduitSpark {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  margin-top: -6px;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: var(--spark-opacity, 0);
+  transform: translate3d(0, calc(var(--beam-progress, 0) * var(--conduit-h, 0px)), 0);
+  background: radial-gradient(
+    circle,
+    var(--brand-primary) 0%,
+    var(--motion-conduit-glow) 38%,
+    transparent 74%
+  );
+  will-change: transform, opacity;
+}
+
+.conduitChapter {
+  position: relative;
+  min-height: 40vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem 0;
+  opacity: 0.38;
+  cursor: pointer;
+  transition: opacity var(--dur-base, 260ms) var(--ease-editorial);
+}
+
+.conduitChapter:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 6px;
+  border-radius: var(--radius-sm);
+}
+
+.conduitChapterLit {
+  opacity: 0.78;
+}
+
+.conduitChapterActive {
+  opacity: 1;
+}
+
+.conduitNode {
+  position: absolute;
+  left: -2.25rem;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.conduitNodeCore {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-canvas);
+  transition:
+    border-color var(--dur-base, 260ms) var(--ease-out-ui),
+    background-color var(--dur-base, 260ms) var(--ease-out-ui),
+    transform var(--dur-base, 260ms) var(--ease-out-ui);
+}
+
+.conduitNodeHalo {
+  position: absolute;
+  inset: -7px;
+  border-radius: 9999px;
+  opacity: 0;
+  transform: scale(0.58);
+  background: radial-gradient(
+    circle,
+    var(--motion-conduit-halo) 0%,
+    var(--motion-conduit-warm-halo) 42%,
+    transparent 72%
+  );
+  transition:
+    opacity var(--dur-base, 260ms) var(--ease-out-ui),
+    transform var(--dur-base, 260ms) var(--ease-out-ui);
+}
+
+.conduitNodeLit .conduitNodeCore {
+  border-color: var(--brand-primary);
+  background-color: color-mix(in srgb, var(--brand-primary) 28%, var(--bg-canvas));
+}
+
+.conduitNodeActive .conduitNodeCore {
+  border-color: var(--brand-primary);
+  background-color: var(--brand-primary);
+  transform: scale(1.08);
+}
+
+.conduitNodeActive .conduitNodeHalo {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.conduitStageFrame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--motion-stage-border);
+  background-color: var(--bg-surface-subtle);
+  box-shadow: var(--motion-stage-shadow);
+}
+
+.conduitStageVignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--motion-stage-vignette-opacity);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(11, 15, 20, 0) 46%,
+    rgba(11, 15, 20, 0.38) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--motion-stage-ring),
+    inset 0 -64px 88px -40px rgba(8, 11, 16, 0.58);
+}
+
+.conduitStageImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: var(--motion-stage-img-filter);
+}
+
+@media (min-width: 1024px) {
+  .conduitMobile {
+    display: none;
+  }
+
+  .conduitDesktop {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .conduitNarrativeCol {
+    grid-column: span 5 / span 5;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .conduitMediaCol {
+    grid-column: span 7 / span 7;
+    position: sticky;
+    top: 6.5rem;
+  }
+
+  .conduitMediaLeft .conduitMediaCol {
+    order: 1;
+  }
+
+  .conduitMediaLeft .conduitNarrativeCol {
+    order: 2;
+  }
+}
+
+/* ==========================================================================
+   8. GuidedReadingStatement — Scroll-Scrubbed Word Illumination
+   SSR base opacity is 1 (crisp & SEO/no-JS safe); JS scrubs via direct DOM.
+   ========================================================================== */
+
+.readingSection {
+  position: relative;
+  width: 100%;
+}
+
+.readingEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: 1rem;
+}
+
+.readingStatement {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.625rem, 3.8vw, 3rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+  color: var(--text-primary);
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.readingWord {
+  display: inline;
+  opacity: 1;
+  will-change: opacity;
+}
+
+.readingWordAccent {
+  color: var(--brand-primary);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   9. GlimmerCard — 1px Pointer-Tracking Border Glimmer (mask-composite)
+   ========================================================================== */
+
+.glimmerCard {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--elev-1);
+}
+
+.glimmerCard::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    var(--motion-glimmer-core),
+    var(--motion-glimmer-warm) 38%,
+    transparent 72%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--dur-fast, 180ms) var(--ease-out-ui);
+}
+
+.glimmerCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    var(--motion-glimmer-wash),
+    transparent 66%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-fast, 180ms) var(--ease-out-ui);
+}
+
+.glimmerCardInner {
+  position: relative;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.glimmerFeaturedRing {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.glimmerFeaturedSpinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190%;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 215deg,
+    var(--motion-glimmer-core) 278deg,
+    var(--motion-glimmer-warm) 316deg,
+    transparent 356deg
+  );
+  transform: translate3d(-50%, -50%, 0) rotate(0deg);
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glimmerFeaturedSpinner {
+    animation: afyvia-border-glimmer 9.5s linear infinite;
+  }
+
+  .glimmerPaused .glimmerFeaturedSpinner {
+    animation-play-state: paused;
+  }
+}
+
+.glimmerCard:focus-within::before,
+.glimmerCard:focus-visible::before {
+  opacity: 0.85;
+}
+
+.glimmerCard:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glimmerCard[data-hovering="true"]::before,
+  .glimmerCard[data-hovering="true"]::after {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   10. SculptedStage3D — Resend-Style Floating 3D Perspective Stage
+   Clamped ±4.5deg fine-pointer tilt + drifting glass specular highlight.
+   ========================================================================== */
+
+.stage3dOuter {
+  position: relative;
+  isolation: isolate;
+  transform-style: preserve-3d;
+}
+
+.stage3dFloat {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage3dFloat {
+    animation: afyvia-stage-float 7.2s ease-in-out infinite;
+  }
+
+  .stage3dPaused.stage3dFloat {
+    animation-play-state: paused;
+  }
+}
+
+.stage3dFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--motion-stage-border);
+  background-color: var(--surface-dark-band);
+  box-shadow: var(--motion-stage-shadow);
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform 360ms var(--ease-out-ui);
+}
+
+.stage3dFrame[data-tilting="true"] {
+  transition: transform 80ms linear;
+  will-change: transform;
+}
+
+.stage3dInner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.stage3dVignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--motion-stage-vignette-opacity);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(11, 15, 20, 0) 44%,
+    rgba(11, 15, 20, 0.34) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--motion-stage-ring),
+    inset 0 -54px 76px -34px rgba(8, 11, 16, 0.52);
+}
+
+.stage3dSpecular {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.stage3dSheen {
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  left: 0;
+  width: 44%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, var(--motion-specular-alpha)) 48%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: translate3d(-135%, 0, 0) skewX(-18deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage3dSheen {
+    animation: afyvia-specular-sweep 11s var(--ease-editorial) infinite;
+  }
+
+  .stage3dPaused .stage3dSheen {
+    animation-play-state: paused;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stage3dPointerGlow {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity var(--dur-fast, 180ms) var(--ease-out-ui);
+    background: radial-gradient(
+      360px circle at var(--gx, 50%) var(--gy, 50%),
+      rgba(150, 198, 252, 0.14),
+      transparent 65%
+    );
+  }
+
+  .stage3dFrame[data-tilting="true"] .stage3dPointerGlow {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion & Forced Colors safety for all new primitives */
+@media (prefers-reduced-motion: reduce) {
+  .atmoDriftA,
+  .atmoDriftB,
+  .twinkleGroupA,
+  .twinkleGroupB,
+  .twinkleGroupC,
+  .glimmerFeaturedSpinner,
+  .stage3dFloat,
+  .stage3dSheen {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .conduitBeam {
+    transform: scaleY(1) !important;
+  }
+
+  .conduitSpark {
+    opacity: 0 !important;
+  }
+
+  .conduitChapter {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .conduitMobilePanel {
+    animation: none !important;
+  }
+
+  .conduitMobileFill,
+  .conduitNodeCore,
+  .conduitNodeHalo,
+  .conduitTab {
+    transition: none !important;
+  }
+
+  .readingWord {
+    opacity: 1 !important;
+  }
+
+  .glimmerCard::before,
+  .glimmerCard::after,
+  .stage3dFrame,
+  .stage3dPointerGlow {
+    transition: none !important;
+  }
+
+  .stage3dFrame {
+    transform: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .atmoRoot,
+  .twinkleRoot,
+  .glimmerCard::before,
+  .glimmerCard::after,
+  .glimmerFeaturedRing,
+  .stage3dSpecular,
+  .stage3dPointerGlow,
+  .conduitSpark,
+  .conduitNodeHalo {
+    display: none !important;
+  }
+
+  .glimmerCard {
+    border: 1px solid CanvasText;
+  }
+}

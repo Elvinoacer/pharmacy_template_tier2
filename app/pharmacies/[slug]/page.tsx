@@ -368,7 +368,7 @@ export default async function PharmacyProfilePage({
           }
         >
           {inventoryData.items.length > 0 ? (
-            <div className={listStyles.rail}>
+            <div className={listStyles.rail} data-lenis-prevent-horizontal>
               {inventoryData.items.map((item) => (
                 <MedicineTile
                   key={item.id}
@@ -410,7 +410,7 @@ export default async function PharmacyProfilePage({
           }
         >
           {servicesData.services.length > 0 ? (
-            <div className={listStyles.posterRail}>
+            <div className={listStyles.posterRail} data-lenis-prevent-horizontal>
               {servicesData.services.slice(0, 6).map((service, index) => (
                 <ServicePoster
                   key={service.id}

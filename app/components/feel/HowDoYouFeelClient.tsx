@@ -650,6 +650,7 @@ export default function HowDoYouFeelClient({
         <div
           ref={listRef}
           id={listId}
+          data-lenis-prevent
           className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5"
           role="log"
           aria-live="polite"

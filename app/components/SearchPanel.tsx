@@ -180,14 +180,14 @@ export default function SearchPanel({
           setTouched(true);
           commitSearch(query);
         }}
-        className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 shadow-[var(--elev-1)] sm:p-4"
+        className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 shadow-[var(--elev-1)] sm:p-3.5"
       >
-        <div className="flex min-w-0 flex-col gap-2.5 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 flex-row items-center gap-2">
           <div className="relative min-w-0 flex-1">
             <svg
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)]"
-              width="18"
-              height="18"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)]"
+              width="16"
+              height="16"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -215,8 +215,8 @@ export default function SearchPanel({
                   setTouched(true);
                 }
               }}
-              placeholder="Search medicines, brands (Panadol, Brufen), services…"
-              className="min-h-12 w-full min-w-0 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] py-3 pl-10 pr-12 text-base text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] sm:text-sm"
+              placeholder="Search medicines, brands, services…"
+              className="min-h-10 w-full min-w-0 rounded-[var(--radius-md)] border border-[var(--border-control)] bg-[var(--bg-surface)] py-2 pl-9 pr-3 text-base text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] sm:pr-10 sm:text-sm"
               aria-label={base ? "Search this pharmacy" : "Search medicines, services, and vaccines"}
             />
             <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-1.5 py-0.5 font-mono text-xs font-semibold text-[var(--text-tertiary)] sm:block" aria-hidden>
@@ -225,7 +225,7 @@ export default function SearchPanel({
           </div>
           <button
             type="submit"
-            className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)] sm:w-auto"
+            className="inline-flex min-h-10 w-auto shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
           >
             Search
           </button>
@@ -237,23 +237,23 @@ export default function SearchPanel({
           {recent.length > 0 && (
             <div className="mb-3">
               <p className="text-xs leading-5 text-[var(--text-secondary)]">Your recent searches</p>
-              <div className="mt-2 flex flex-wrap gap-2">
+              <div className="mt-2 flex flex-wrap gap-1.5">
                 {recent.map((entry) => (
                   <span
                     key={entry}
-                    className="group inline-flex min-h-11 items-center overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+                    className="group inline-flex min-h-9 items-center overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
                   >
                     <button
                       type="button"
                       onClick={() => applySuggestion(entry)}
-                      className="min-h-11 px-3.5 text-xs font-semibold text-[var(--text-primary)] transition hover:bg-[var(--brand-soft)]"
+                      className="min-h-9 px-3 text-xs font-semibold text-[var(--text-primary)] transition hover:bg-[var(--brand-soft)]"
                     >
                       {entry}
                     </button>
                     <button
                       type="button"
                       onClick={() => setRecent(forgetRecentSearch(entry))}
-                      className="flex h-full min-h-11 min-w-11 items-center justify-center text-sm text-[var(--text-secondary)] transition hover:bg-[var(--brand-soft)] hover:text-[var(--text-primary)]"
+                      className="flex h-full min-h-9 min-w-9 items-center justify-center text-sm text-[var(--text-secondary)] transition hover:bg-[var(--brand-soft)] hover:text-[var(--text-primary)]"
                       aria-label={`Remove ${entry} from recent searches`}
                     >
                       ×
@@ -270,7 +270,7 @@ export default function SearchPanel({
                       /* ignore */
                     }
                   }}
-                  className="min-h-11 px-2 text-xs font-semibold text-[var(--text-secondary)] underline-offset-2 hover:text-[var(--brand-primary)] hover:underline"
+                  className="min-h-9 px-2 text-xs font-semibold text-[var(--text-secondary)] underline-offset-2 hover:text-[var(--brand-primary)] hover:underline"
                 >
                   Clear all
                 </button>
@@ -278,13 +278,16 @@ export default function SearchPanel({
             </div>
           )}
           <p className="text-xs leading-5 text-[var(--text-secondary)]">Popular searches</p>
-          <div className="mt-2 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div
+            data-lenis-prevent-horizontal
+            className="mt-2 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
             {suggestions.map((suggestion) => (
               <button
                 key={suggestion}
                 type="button"
                 onClick={() => applySuggestion(suggestion)}
-                className="min-h-11 shrink-0 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-xs font-semibold capitalize text-[var(--text-primary)] transition hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
+                className="min-h-9 shrink-0 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold capitalize text-[var(--text-primary)] transition hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
               >
                 {suggestion}
               </button>
@@ -532,7 +535,7 @@ function ResultCard({
   return (
     <Link
       href={href}
-      className="afyvia-hover-card group block min-w-0 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] transition hover:border-[var(--brand-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] sm:p-5"
+      className="afyvia-hover-card group block min-w-0 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 shadow-[var(--elev-1)] transition hover:border-[var(--brand-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] sm:p-4"
     >
       <div className="flex min-w-0 items-start justify-between gap-3">
         {imageKind && (

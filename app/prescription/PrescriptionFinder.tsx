@@ -19,7 +19,7 @@ import {
   ShieldCheck,
   Split,
 } from "lucide-react";
-import { EditorialReveal } from "@/app/components/motion";
+import { AtmosphericCanvas, EditorialReveal, GlimmerCard } from "@/app/components/motion";
 import RefillForm from "@/app/components/RefillForm";
 import CareHero from "@/app/components/care/CareHero";
 import { UploadFeedback } from "@/app/components/prescription/UploadFeedback";
@@ -445,8 +445,11 @@ export default function PrescriptionFinder({
       ) : (
         <>
           <EditorialReveal immediate offsetY={10}>
-            <div className={styles.workspace}>
-              <section className={styles.upload} aria-labelledby="upload-heading">
+            <div className={styles.workspaceWrap}>
+              <AtmosphericCanvas variant="subtle" />
+              <div className={styles.workspace}>
+                <GlimmerCard featured className={styles.uploadGlimmer}>
+                  <section className={styles.upload} aria-labelledby="upload-heading">
                 <div className={styles.dropzoneTop}>
                   <span className={styles.uploadIcon}>
                     <FileUp size={26} aria-hidden />
@@ -534,7 +537,8 @@ export default function PrescriptionFinder({
                     or type names instead <ChevronDown size={15} aria-hidden />
                   </button>
                 )}
-              </section>
+                  </section>
+                </GlimmerCard>
               <form
                 className={`${styles.form} ${showTypeForm ? styles.formExpanded : styles.formRail}`}
                 onSubmit={search}
@@ -617,6 +621,7 @@ export default function PrescriptionFinder({
                   <ArrowRight size={16} aria-hidden />
                 </button>
               </form>
+              </div>
             </div>
           </EditorialReveal>
           {feedback && (
@@ -777,7 +782,7 @@ export default function PrescriptionFinder({
                               setRequest(planOffer);
                               window.scrollTo({ top: 0, behavior: "instant" });
                             }}
-                            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-xs font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)]"
+                            className="inline-flex min-h-10 w-auto items-center gap-1.5 rounded-xl bg-[var(--brand-primary)] px-3.5 py-2 text-xs font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] sm:min-h-11 sm:px-4"
                           >
                             Request {planOffer.lines.length} med{planOffer.lines.length === 1 ? "" : "s"} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                           </button>
@@ -903,7 +908,7 @@ export default function PrescriptionFinder({
                     <button
                       type="submit"
                       disabled={referralBusy}
-                      className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] disabled:cursor-not-allowed disabled:border disabled:border-[var(--border-control)] disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] sm:w-auto"
+                      className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] disabled:cursor-not-allowed disabled:border disabled:border-[var(--border-control)] disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] sm:min-h-11 sm:w-auto"
                     >
                       {referralBusy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
                       {referralBusy ? "Submitting referral…" : "Submit prescription to pharmacy"}

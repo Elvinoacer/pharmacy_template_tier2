@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTenantHref } from "../TenantLink";
 import Link from "next/link";
+import { AtmosphericCanvas } from "@/app/components/motion";
 import {
   Activity,
   Heart,
@@ -146,17 +147,17 @@ export function HealthScreeningHub() {
               Accessible walk-in vital checks, metabolic screening, and authorized point-of-care rapid tests conducted by licensed pharmacists using calibrated medical devices.
             </p>
           </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <Link href={screeningHref} className="btn-primary min-h-12 px-5 text-sm">
+          <div className="flex shrink-0 flex-wrap gap-2.5 sm:gap-3">
+            <Link href={screeningHref} className="btn-primary min-h-10 px-4 text-sm sm:min-h-11 sm:px-5">
               <CalendarCheck className="h-4 w-4" aria-hidden="true" /> Book a Screening
             </Link>
-            <Link href={contactHref} className="btn-ghost min-h-12 px-5 text-sm">
+            <Link href={contactHref} className="btn-ghost min-h-10 w-auto px-4 text-sm sm:min-h-11 sm:px-5">
               <PhoneCall className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" /> Call {brand.name}
             </Link>
           </div>
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-3 border-t border-[var(--border-subtle)] pt-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[var(--border-subtle)] pt-5 text-sm sm:mt-7 sm:pt-6 lg:grid-cols-4">
           {[
             { icon: Heart, title: "Blood Pressure", sub: "Walk-in 5-min check" },
             { icon: Activity, title: "Glucose & HbA1c", sub: "Instant capillary POCT" },
@@ -165,13 +166,13 @@ export function HealthScreeningHub() {
           ].map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.title} className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+              <div key={item.title} className="flex items-center gap-2.5 sm:gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)] sm:h-10 sm:w-10">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </div>
-                <div>
-                  <p className="font-semibold text-[var(--text-primary)]">{item.title}</p>
-                  <p className="text-xs text-[var(--text-secondary)]">{item.sub}</p>
+                <div className="min-w-0">
+                  <p className="truncate font-semibold text-[var(--text-primary)]">{item.title}</p>
+                  <p className="truncate text-xs text-[var(--text-secondary)]">{item.sub}</p>
                 </div>
               </div>
             );
@@ -180,7 +181,12 @@ export function HealthScreeningHub() {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] pb-4" role="tablist" aria-label="Screening sections">
+      <div
+        data-lenis-prevent-horizontal
+        className="flex flex-nowrap items-center gap-2 overflow-x-auto border-b border-[var(--border-subtle)] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-x-visible"
+        role="tablist"
+        aria-label="Screening sections"
+      >
         {([
           ["services", `Screening Services (${AUTHORIZED_KENYAN_POCT_SERVICES.length})`, Activity],
           ["calculator", "Interactive Vitals Screener", Gauge],
@@ -193,7 +199,7 @@ export function HealthScreeningHub() {
             role="tab"
             aria-selected={activeTab === id}
             onClick={() => setActiveTab(id)}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-xs font-semibold transition sm:text-sm ${
+            className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-xs font-semibold transition sm:min-h-10 sm:gap-2 sm:px-4 sm:text-sm ${
               activeTab === id
                 ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
                 : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
@@ -215,7 +221,10 @@ export function HealthScreeningHub() {
                 Conducted under Kenyan Pharmacy &amp; Poisons Board (PPB) Good Pharmacy Practice standards.
               </p>
             </div>
-            <div className="flex flex-wrap gap-1.5 rounded-xl bg-[var(--bg-surface-subtle)] p-1">
+            <div
+              data-lenis-prevent-horizontal
+              className="flex flex-nowrap gap-1.5 overflow-x-auto rounded-xl bg-[var(--bg-surface-subtle)] p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap"
+            >
               {([
                 ["all", "All Services"],
                 ["vitals", "Core Vitals"],
@@ -227,7 +236,7 @@ export function HealthScreeningHub() {
                   type="button"
                   aria-pressed={selectedServiceCategory === id}
                   onClick={() => setSelectedServiceCategory(id)}
-                  className={`min-h-11 rounded-lg px-3.5 text-xs font-semibold transition ${
+                  className={`min-h-9 shrink-0 whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition sm:min-h-10 sm:px-3.5 ${
                     selectedServiceCategory === id
                       ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
@@ -287,8 +296,9 @@ export function HealthScreeningHub() {
             ))}
           </div>
 
-          <div className="rounded-2xl border border-[#273140] bg-[var(--surface-dark-band)] p-6 text-[#f1f5f9] sm:p-8">
-            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="relative isolate overflow-hidden rounded-2xl border border-[#273140] bg-[var(--surface-dark-band)] p-5 text-[#f1f5f9] sm:p-8">
+            <AtmosphericCanvas variant="vault" twinkle />
+            <div className="relative z-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-6">
               <div className="max-w-2xl space-y-2">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#273140] bg-[#16263b] px-3 py-0.5 text-xs font-semibold text-[#96c6fc]">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> Staff Qualifications &amp; Calibration
@@ -300,7 +310,7 @@ export function HealthScreeningHub() {
               </div>
               <Link
                 href={screeningHref}
-                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#96c6fc] px-6 text-sm font-bold text-[#0b1524] transition hover:bg-[#b8d9fd]"
+                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-[#96c6fc] px-5 text-sm font-bold text-[#0b1524] transition hover:bg-[#b8d9fd] sm:min-h-11 sm:px-6"
               >
                 <CalendarCheck className="h-4 w-4" aria-hidden="true" /> Book Screening Session
               </Link>

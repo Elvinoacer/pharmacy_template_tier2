@@ -426,7 +426,7 @@ export default function SelfCareTriageClient() {
                   No conditions match &ldquo;{searchTerm}&rdquo;. Try clearing your search or use the quiz above.
                 </div>
               ) : (
-                <div className="max-h-[720px] space-y-2.5 overflow-y-auto pr-1">
+                <div data-lenis-prevent className="max-h-[720px] space-y-2.5 overflow-y-auto overscroll-contain pr-1">
                   {filteredConditions.map((cond) => {
                     const isActive = activeCondition?.id === cond.id;
                     return (

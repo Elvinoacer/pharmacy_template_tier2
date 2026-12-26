@@ -9,6 +9,11 @@
   isolation: isolate;
 }
 
+/* Override globals.css html { scroll-behavior: smooth } only while Lenis owns the viewport */
+html.lenis {
+  scroll-behavior: auto !important;
+}
+
 @keyframes afyvia-fade-up {
   from {
     opacity: 0;
@@ -117,6 +122,202 @@
   animation: afyvia-shimmer 1.4s ease-in-out infinite;
 }
 
+/* ==========================================================================
+   Theme-Calibrated Motion Atmosphere & Specular Tokens
+   Consumed directly by pure CSS Modules (zero :global() dark overrides needed).
+   Caps strictly enforce WCAG 2.2 AA+ contrast at brightest animation frame:
+   - Light wash <= 8% brand / warm alpha over #faf8f4
+   - Dark wash  <= 14% brand / <= 10% warm alpha over #0b0f14 / #111a28
+   ========================================================================== */
+
+:root,
+[data-theme="light"],
+[data-admin-theme="light"] {
+  --motion-aurora-cool: color-mix(in srgb, var(--brand-primary) 7%, transparent);
+  --motion-aurora-cool-mid: color-mix(in srgb, var(--brand-soft) 50%, transparent);
+  --motion-aurora-warm: color-mix(in srgb, var(--accent-warm) 6%, transparent);
+  --motion-aurora-subtle: color-mix(in srgb, var(--brand-primary) 4.5%, transparent);
+  --motion-glint-cool: rgba(27, 58, 99, 0.52);
+  --motion-glint-warm: rgba(143, 66, 36, 0.45);
+  --motion-glint-peak: rgba(27, 58, 99, 0.68);
+  --motion-glint-rest: 0.2;
+  --motion-glimmer-core: color-mix(in srgb, var(--brand-primary) 68%, transparent);
+  --motion-glimmer-warm: color-mix(in srgb, var(--accent-warm) 38%, transparent);
+  --motion-glimmer-wash: color-mix(in srgb, var(--brand-primary) 6.5%, transparent);
+  --motion-stage-border: var(--border-subtle);
+  --motion-stage-shadow: var(--elev-2);
+  --motion-stage-vignette-opacity: 0;
+  --motion-stage-ring: rgba(20, 24, 31, 0.05);
+  --motion-stage-img-filter: none;
+  --motion-specular-alpha: 0.2;
+  --motion-conduit-glow: color-mix(in srgb, var(--brand-primary) 34%, transparent);
+  --motion-conduit-halo: color-mix(in srgb, var(--brand-primary) 36%, transparent);
+  --motion-conduit-warm-halo: color-mix(in srgb, var(--accent-warm) 28%, transparent);
+}
+
+:root[data-theme="dark"],
+:root.dark,
+[data-theme="dark"],
+[data-admin-theme="dark"] {
+  --motion-aurora-cool: color-mix(in srgb, var(--brand-primary) 13.5%, transparent);
+  --motion-aurora-cool-mid: color-mix(in srgb, var(--brand-primary) 6.5%, transparent);
+  --motion-aurora-warm: color-mix(in srgb, var(--accent-warm) 9.5%, transparent);
+  --motion-aurora-subtle: color-mix(in srgb, var(--brand-primary) 8%, transparent);
+  --motion-glint-cool: rgba(150, 198, 252, 0.92);
+  --motion-glint-warm: rgba(235, 179, 135, 0.85);
+  --motion-glint-peak: rgba(241, 245, 249, 0.96);
+  --motion-glint-rest: 0.28;
+  --motion-glimmer-core: color-mix(in srgb, var(--brand-primary) 80%, transparent);
+  --motion-glimmer-warm: color-mix(in srgb, var(--accent-warm) 46%, transparent);
+  --motion-glimmer-wash: color-mix(in srgb, var(--brand-primary) 11%, transparent);
+  --motion-stage-border: var(--border-strong);
+  --motion-stage-shadow: var(--elev-3);
+  --motion-stage-vignette-opacity: 1;
+  --motion-stage-ring: rgba(255, 255, 255, 0.08);
+  --motion-stage-img-filter: brightness(0.94) contrast(1.03);
+  --motion-specular-alpha: 0.12;
+  --motion-conduit-glow: color-mix(in srgb, var(--brand-primary) 50%, transparent);
+  --motion-conduit-halo: color-mix(in srgb, var(--brand-primary) 44%, transparent);
+  --motion-conduit-warm-halo: color-mix(in srgb, var(--accent-warm) 36%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-admin-theme="light"]) {
+    --motion-aurora-cool: color-mix(in srgb, var(--brand-primary) 13.5%, transparent);
+    --motion-aurora-cool-mid: color-mix(in srgb, var(--brand-primary) 6.5%, transparent);
+    --motion-aurora-warm: color-mix(in srgb, var(--accent-warm) 9.5%, transparent);
+    --motion-aurora-subtle: color-mix(in srgb, var(--brand-primary) 8%, transparent);
+    --motion-glint-cool: rgba(150, 198, 252, 0.92);
+    --motion-glint-warm: rgba(235, 179, 135, 0.85);
+    --motion-glint-peak: rgba(241, 245, 249, 0.96);
+    --motion-glint-rest: 0.28;
+    --motion-glimmer-core: color-mix(in srgb, var(--brand-primary) 80%, transparent);
+    --motion-glimmer-warm: color-mix(in srgb, var(--accent-warm) 46%, transparent);
+    --motion-glimmer-wash: color-mix(in srgb, var(--brand-primary) 11%, transparent);
+    --motion-stage-border: var(--border-strong);
+    --motion-stage-shadow: var(--elev-3);
+    --motion-stage-vignette-opacity: 1;
+    --motion-stage-ring: rgba(255, 255, 255, 0.08);
+    --motion-stage-img-filter: brightness(0.94) contrast(1.03);
+    --motion-specular-alpha: 0.12;
+    --motion-conduit-glow: color-mix(in srgb, var(--brand-primary) 50%, transparent);
+    --motion-conduit-halo: color-mix(in srgb, var(--brand-primary) 44%, transparent);
+    --motion-conduit-warm-halo: color-mix(in srgb, var(--accent-warm) 36%, transparent);
+  }
+}
+
+/* Slow atmospheric aurora drift (transform + opacity only, zero filter blur) */
+@keyframes afyvia-aurora-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes afyvia-aurora-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.82;
+  }
+  50% {
+    transform: translate3d(-16px, 12px, 0) scale(1.035);
+    opacity: 0.96;
+  }
+}
+
+/* Staggered micro-glint opacity shimmer (calm 0.15 -> 0.55 range) */
+@keyframes afyvia-twinkle {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes afyvia-twinkle-soft {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.06);
+  }
+}
+
+/* Slow 1px glimmer border sweep via compositor-only transform rotation */
+@keyframes afyvia-border-glimmer {
+  from {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(-50%, -50%, 0) rotate(360deg);
+  }
+}
+
+/* Gentle 3D sculptural idle float */
+@keyframes afyvia-stage-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Calm drifting glass specular highlight sweep */
+@keyframes afyvia-specular-sweep {
+  0%,
+  18% {
+    transform: translate3d(-135%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  42% {
+    opacity: 1;
+  }
+  68%,
+  100% {
+    transform: translate3d(235%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.afyvia-aurora-drift-a {
+  animation: afyvia-aurora-drift-a 24s ease-in-out infinite;
+}
+
+.afyvia-aurora-drift-b {
+  animation: afyvia-aurora-drift-b 29s ease-in-out infinite;
+}
+
+.afyvia-twinkle {
+  animation: afyvia-twinkle 5.3s ease-in-out infinite;
+}
+
+.afyvia-border-glimmer {
+  animation: afyvia-border-glimmer 9.5s linear infinite;
+}
+
+.afyvia-stage-float {
+  animation: afyvia-stage-float 7.2s ease-in-out infinite;
+}
+
+.afyvia-specular-sweep {
+  animation: afyvia-specular-sweep 11s var(--ease-editorial) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .afyvia-animate-in,
   .afyvia-hero-settle,
@@ -124,7 +325,14 @@
   .afyvia-dialog-enter,
   .afyvia-drawer-enter-right,
   .afyvia-drawer-enter-left,
-  .afyvia-shimmer {
+  .afyvia-shimmer,
+  .afyvia-aurora-drift-a,
+  .afyvia-aurora-drift-b,
+  .afyvia-twinkle,
+  .afyvia-border-glimmer,
+  .afyvia-stage-float,
+  .afyvia-specular-sweep {
+    animation: none !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transform: none !important;

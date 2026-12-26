@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/app/components/PageHero";
 import { GuestOrderForm } from "@/app/components/GuestOrderForm";
-import { EditorialReveal } from "@/app/components/motion";
+import { AtmosphericCanvas, EditorialReveal, GlimmerCard } from "@/app/components/motion";
 import { prisma } from "@/app/lib/db";
 import { platform } from "@/app/lib/data";
 import { formatPrice } from "@/app/lib/format";
@@ -111,10 +111,11 @@ export default async function GuestOrderPage({
         crumbs={[{ label: "Order OTC" }]}
       />
 
-      <section className="px-4 pb-20 pt-8 sm:px-6">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_0.85fr]">
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-8">
-            <div className="mb-6 flex items-start gap-3">
+      <section className="relative isolate overflow-clip px-4 py-6 sm:px-6 sm:py-10">
+        <AtmosphericCanvas variant="subtle" />
+        <div className="relative z-10 mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1fr_0.85fr] lg:gap-8">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-8">
+            <div className="mb-5 flex items-start gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                 <ShoppingBag className="h-5 w-5" aria-hidden="true" />
               </span>
@@ -177,28 +178,30 @@ export default async function GuestOrderPage({
             />
           </div>
 
-          <aside className="space-y-5">
+          <aside className="space-y-4 sm:space-y-5">
             <EditorialReveal immediate offsetY={10}>
-              <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]">
-                <div className="afyvia-media-plate relative aspect-[4/3] w-full overflow-hidden">
-                  <Image
-                    src="/images/studio/story-mpesa-delivery.webp"
-                    alt="Sealed matte alabaster pharmacy care parcel and smartphone on sunlit travertine"
-                    fill
-                    priority
-                    sizes="(max-width: 1023px) 100vw, 38vw"
-                    className="object-cover"
-                  />
-                </div>
-                <figcaption className="flex items-center justify-between gap-2 px-4 py-3 text-xs font-medium text-[var(--text-secondary)]">
-                  <span className="inline-flex items-center gap-1.5 text-[var(--accent-warm)] font-semibold">
-                    <BadgeCheck className="h-4 w-4" aria-hidden="true" /> Direct dispatch
-                  </span>
-                  <span>M-Pesa or pay at collection</span>
-                </figcaption>
-              </figure>
+              <GlimmerCard className="overflow-hidden rounded-2xl">
+                <figure className="overflow-hidden">
+                  <div className="afyvia-media-plate relative aspect-[4/3] w-full overflow-hidden">
+                    <Image
+                      src="/images/studio/story-mpesa-delivery.webp"
+                      alt="Sealed matte alabaster pharmacy care parcel and smartphone on sunlit travertine"
+                      fill
+                      priority
+                      sizes="(max-width: 1023px) 100vw, 38vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="flex items-center justify-between gap-2 px-4 py-3 text-xs font-medium text-[var(--text-secondary)]">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--accent-warm)]">
+                      <BadgeCheck className="h-4 w-4" aria-hidden="true" /> Direct dispatch
+                    </span>
+                    <span>M-Pesa or pay at collection</span>
+                  </figcaption>
+                </figure>
+              </GlimmerCard>
             </EditorialReveal>
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)]">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-6">
               <h3
                 className="flex items-center gap-2 text-lg font-semibold text-[var(--text-primary)]"
                 style={{ fontFamily: "var(--font-display), serif" }}
@@ -239,7 +242,7 @@ export default async function GuestOrderPage({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)]">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-6">
               <h3
                 className="flex items-center gap-2 text-lg font-semibold text-[var(--text-primary)]"
                 style={{ fontFamily: "var(--font-display), serif" }}
@@ -251,10 +254,10 @@ export default async function GuestOrderPage({
                 and dose reminders.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Link href="/login" className="btn-primary min-h-11 px-5 text-sm">
+                <Link href="/login" className="btn-primary min-h-10 px-4 text-sm sm:min-h-11 sm:px-5">
                   Sign in
                 </Link>
-                <Link href="/register" className="btn-ghost min-h-11 px-5 text-sm">
+                <Link href="/register" className="btn-ghost min-h-10 w-auto px-4 text-sm sm:min-h-11 sm:px-5">
                   Register
                 </Link>
               </div>

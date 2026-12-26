@@ -215,7 +215,7 @@ export default function RefillForm({
               type="button"
               onClick={() => setPickupDate(chip.value)}
               aria-pressed={pickupChip === chip.label.toLowerCase()}
-              className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
+              className={`min-h-9 rounded-full border px-3.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] sm:min-h-10 sm:px-4 ${
                 pickupDate === chip.value
                   ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
                   : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
@@ -278,7 +278,7 @@ export default function RefillForm({
 
       <button
         type="submit"
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-5 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-1)] transition hover:bg-[var(--brand-primary-hover)] active:scale-[0.985] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] disabled:border disabled:border-[var(--border-control)]"
+        className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-5 text-sm font-semibold text-[var(--brand-on-primary)] shadow-[var(--elev-1)] transition hover:bg-[var(--brand-primary-hover)] active:scale-[0.985] disabled:cursor-not-allowed disabled:border disabled:border-[var(--border-control)] disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] sm:min-h-11"
         disabled={status === "submitting"}
       >
         {status === "submitting" ? (

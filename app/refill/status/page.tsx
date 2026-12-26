@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BadgeCheck, CheckCircle2, Clock3, FileText, Package, PhoneCall, ShieldCheck, XCircle } from "lucide-react";
+import { AtmosphericCanvas } from "@/app/components/motion";
 import { prisma } from "@/app/lib/db";
 import { withPharmacy } from "@/app/lib/tenant-context";
 import { verifyRefillTrackingToken } from "@/app/lib/refill-tracking";
@@ -45,16 +46,17 @@ export default async function RefillStatusPage({
 
   if (!claims) {
     return (
-      <main className="mx-auto w-full max-w-2xl px-4 py-16 sm:px-6 sm:py-20">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)] sm:p-8">
+      <main className="relative isolate mx-auto w-full max-w-2xl overflow-clip px-4 py-6 sm:px-6 sm:py-10">
+        <AtmosphericCanvas variant="subtle" />
+        <div className="relative z-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-8">
           <ShieldCheck className="h-9 w-9 text-[var(--text-tertiary)]" aria-hidden="true" />
-          <h1 className="mt-5 text-2xl font-bold text-[var(--text-primary)]">This tracking link is invalid or expired</h1>
+          <h1 className="mt-4 text-2xl font-bold text-[var(--text-primary)]">This tracking link is invalid or expired</h1>
           <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
             For privacy, guest refill tracking links expire automatically. Contact the pharmacy or sign in to view refills linked to your account.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/login" className="btn-primary min-h-12 px-5">Sign in</Link>
-            <Link href="/pharmacies" className="btn-ghost min-h-12 px-5">Find a pharmacy</Link>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <Link href="/login" className="btn-primary min-h-10 px-4 text-sm sm:min-h-11 sm:px-5">Sign in</Link>
+            <Link href="/pharmacies" className="btn-ghost min-h-10 w-auto px-4 text-sm sm:min-h-11 sm:px-5">Find a pharmacy</Link>
           </div>
         </div>
       </main>
@@ -85,16 +87,17 @@ export default async function RefillStatusPage({
 
   if (!result.refill) {
     return (
-      <main className="mx-auto w-full max-w-2xl px-4 py-16 sm:px-6 sm:py-20">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)] sm:p-8">
+      <main className="relative isolate mx-auto w-full max-w-2xl overflow-clip px-4 py-6 sm:px-6 sm:py-10">
+        <AtmosphericCanvas variant="subtle" />
+        <div className="relative z-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-8">
           <FileText className="h-9 w-9 text-[var(--text-tertiary)]" aria-hidden="true" />
-          <h1 className="mt-5 text-2xl font-bold text-[var(--text-primary)]">Refill request unavailable</h1>
+          <h1 className="mt-4 text-2xl font-bold text-[var(--text-primary)]">Refill request unavailable</h1>
           <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
             This request may have been removed under the pharmacy&apos;s retention policy. Contact the pharmacy if you still need help.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/refill" className="btn-primary min-h-12 px-5">Start a new refill</Link>
-            <Link href="/pharmacies" className="btn-ghost min-h-12 px-5">Find a pharmacy</Link>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <Link href="/refill" className="btn-primary min-h-10 px-4 text-sm sm:min-h-11 sm:px-5">Start a new refill</Link>
+            <Link href="/pharmacies" className="btn-ghost min-h-10 w-auto px-4 text-sm sm:min-h-11 sm:px-5">Find a pharmacy</Link>
           </div>
         </div>
       </main>
@@ -107,11 +110,12 @@ export default async function RefillStatusPage({
   const pharmacyHref = result.pharmacy?.slug ? `/p/${result.pharmacy.slug}` : "/pharmacies";
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-14 sm:px-6 sm:py-20">
-      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-8">
+    <main className="relative isolate mx-auto w-full max-w-2xl overflow-clip px-4 py-6 sm:px-6 sm:py-10">
+      <AtmosphericCanvas variant="subtle" />
+      <div className="relative z-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-8">
         <div className="flex items-start gap-4">
-          <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${meta.color}`}>
-            <StatusIcon className="h-6 w-6" aria-hidden="true" />
+          <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl sm:h-12 sm:w-12 ${meta.color}`}>
+            <StatusIcon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
           </div>
           <div className="min-w-0">
             <p className="clinical-num text-sm font-semibold text-[var(--brand-primary)]">{reference(refill.id)}</p>
@@ -120,12 +124,12 @@ export default async function RefillStatusPage({
           </div>
         </div>
 
-        <dl className="mt-8 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+        <dl className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3.5 sm:p-4">
             <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Medicine</dt>
             <dd className="mt-1.5 text-sm font-semibold text-[var(--text-primary)]">{refill.medicineName}</dd>
           </div>
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3.5 sm:p-4">
             <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Status</dt>
             <dd className="mt-2">
               <span
@@ -137,14 +141,14 @@ export default async function RefillStatusPage({
               </span>
             </dd>
           </div>
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3.5 sm:p-4">
             <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Collection</dt>
             <dd className="mt-1.5 text-sm text-[var(--text-primary)]">
               {refill.pickupPreference === "delivery" ? "Delivery" : "Pickup"}
               {refill.preferredDate ? ` · ${refill.preferredDate.toLocaleDateString("en-KE")}` : ""}
             </dd>
           </div>
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3.5 sm:p-4">
             <dt className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">
               <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
               Last updated
@@ -153,17 +157,17 @@ export default async function RefillStatusPage({
           </div>
         </dl>
 
-        <p className="mt-6 text-xs leading-5 text-[var(--text-secondary)]">
+        <p className="mt-5 text-xs leading-5 text-[var(--text-secondary)]">
           This link only reveals the minimum information needed to track this refill and expires automatically. It does not provide access to your wider health record.
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href={pharmacyHref} className="btn-primary min-h-12 px-5">Pharmacy home</Link>
-          <Link href="/login" className="btn-ghost min-h-12 px-5">Sign in for full history</Link>
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          <Link href={pharmacyHref} className="btn-primary min-h-10 px-4 text-sm sm:min-h-11 sm:px-5">Pharmacy home</Link>
+          <Link href="/login" className="btn-ghost min-h-10 w-auto px-4 text-sm sm:min-h-11 sm:px-5">Sign in for full history</Link>
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-xs text-[var(--text-primary)]">
+      <div className="relative z-10 mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-xs text-[var(--text-primary)]">
         <PhoneCall className="h-4 w-4 shrink-0 text-[var(--status-danger)]" aria-hidden="true" />
         <span>
           Urgent symptoms? Do not wait for a refill update — call{" "}

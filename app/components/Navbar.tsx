@@ -637,6 +637,7 @@ export default function Navbar({
         <>
           <button
             type="button"
+            data-lenis-prevent
             className="fixed inset-0 top-14 z-40 cursor-default bg-[var(--bg-overlay,rgba(11,15,20,0.56))] sm:top-16 lg:hidden"
             onClick={() => setMenuOpen(false)}
             aria-label="Close navigation menu"
@@ -644,17 +645,18 @@ export default function Navbar({
 
           <nav
             id="mobile-site-navigation"
+            data-lenis-prevent
             aria-label="Mobile navigation"
-            className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-b border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 text-[var(--text-primary)] shadow-[var(--elev-3)] sm:max-h-[calc(100dvh-4rem)] sm:px-6 sm:pt-4 lg:hidden"
+            className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-b border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-2.5 text-[var(--text-primary)] shadow-[var(--elev-3)] sm:max-h-[calc(100dvh-4rem)] sm:px-6 sm:pt-3.5 lg:hidden"
           >
             {/* Primary quick actions */}
-            <div className="mb-4 grid grid-cols-1 gap-2 min-[340px]:grid-cols-2">
+            <div className="mb-3 grid grid-cols-1 gap-2 min-[340px]:grid-cols-2">
               {isPlatform ? (
                 <>
                   <Link
                     href="/medicines"
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-3 py-2.5 text-sm font-semibold text-[var(--brand-on-primary)] transition-colors hover:bg-[var(--brand-primary-hover)]"
+                    className="flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-3 py-2 text-sm font-semibold text-[var(--brand-on-primary)] transition-colors hover:bg-[var(--brand-primary-hover)]"
                   >
                     <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Search stock</span>
@@ -662,7 +664,7 @@ export default function Navbar({
                   <Link
                     href="/prescription"
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[var(--border-control,var(--border-strong))] bg-[var(--bg-surface)] px-3 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)]"
+                    className="flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[var(--border-control,var(--border-strong))] bg-[var(--bg-surface)] px-3 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)]"
                   >
                     <Camera className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
                     <span>Upload Rx</span>
@@ -673,7 +675,7 @@ export default function Navbar({
                   <Link
                     href={withBase("/refill")}
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-3 py-2.5 text-sm font-semibold text-[var(--brand-on-primary)]"
+                    className="flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-3 py-2 text-sm font-semibold text-[var(--brand-on-primary)]"
                   >
                     <RotateCw className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Request refill</span>
@@ -681,7 +683,7 @@ export default function Navbar({
                   <Link
                     href={withBase("/order")}
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[var(--border-control,var(--border-strong))] bg-[var(--bg-surface)] px-3 py-2.5 text-sm font-semibold text-[var(--text-primary)]"
+                    className="flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[var(--border-control,var(--border-strong))] bg-[var(--bg-surface)] px-3 py-2 text-sm font-semibold text-[var(--text-primary)]"
                   >
                     <ShoppingBag className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
                     <span>Order OTC</span>
@@ -691,16 +693,16 @@ export default function Navbar({
             </div>
 
             {/* Theme switcher row on compact phones */}
-            <div className="mb-4 flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3.5 py-2 sm:hidden">
+            <div className="mb-3 flex min-h-10 items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-1.5 sm:hidden">
               <span className="text-sm font-medium text-[var(--text-primary)]">Appearance</span>
-              <div className="[&_.theme-toggle]:inline-flex [&_.theme-toggle]:h-11 [&_.theme-toggle]:w-11 [&_.theme-toggle]:items-center [&_.theme-toggle]:justify-center [&_.theme-toggle]:rounded-xl [&_.theme-toggle]:border [&_.theme-toggle]:border-[var(--border-control,var(--border-strong))] [&_.theme-toggle]:bg-[var(--bg-surface)] [&_.theme-toggle]:text-[var(--text-primary)]">
+              <div className="[&_.theme-toggle]:inline-flex [&_.theme-toggle]:h-10 [&_.theme-toggle]:w-10 [&_.theme-toggle]:items-center [&_.theme-toggle]:justify-center [&_.theme-toggle]:rounded-xl [&_.theme-toggle]:border [&_.theme-toggle]:border-[var(--border-control,var(--border-strong))] [&_.theme-toggle]:bg-[var(--bg-surface)] [&_.theme-toggle]:text-[var(--text-primary)]">
                 <ThemeToggle compact />
               </div>
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-3.5">
               {/* Find care */}
-              <section className="space-y-1">
+              <section className="space-y-0.5">
                 <h2 className="px-2 pb-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-tertiary)]">
                   Find care
                 </h2>
@@ -720,17 +722,17 @@ export default function Navbar({
                         key={sub.href}
                         href={withBase(sub.href)}
                         onClick={() => setMenuOpen(false)}
-                        className={`flex min-h-12 min-w-0 items-center gap-3 rounded-xl px-2.5 py-2.5 transition-colors ${
+                        className={`flex min-h-10 min-w-0 items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors ${
                           active
                             ? "bg-[var(--brand-soft)] text-[var(--brand-primary)]"
                             : "text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
                         }`}
                       >
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                           <SubIcon className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-semibold">{sub.label}</span>
+                          <span className="block truncate text-sm font-semibold leading-tight">{sub.label}</span>
                           <span className="block truncate text-xs text-[var(--text-secondary)]">
                             {sub.desc}
                           </span>
@@ -743,17 +745,17 @@ export default function Navbar({
               </section>
 
               {/* My account */}
-              <section className="space-y-1 border-t border-[var(--border-subtle)] pt-4">
+              <section className="space-y-0.5 border-t border-[var(--border-subtle)] pt-3">
                 <h2 className="px-2 pb-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-tertiary)]">
                   My account
                 </h2>
                 <Link
                   href={portalCta.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex min-h-12 items-center justify-between gap-3 rounded-xl px-2.5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)]"
+                  className="flex min-h-10 items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)]"
                 >
-                  <span className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                       <PortalIcon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span className="truncate">{portalCta.label}</span>
@@ -764,10 +766,10 @@ export default function Navbar({
                   <Link
                     href="/register"
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-12 items-center justify-between gap-3 rounded-xl px-2.5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)]"
+                    className="flex min-h-10 items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)]"
                   >
-                    <span className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand-primary)]">
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                         <User className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <span>Create patient account</span>
@@ -779,7 +781,7 @@ export default function Navbar({
 
               {/* For pharmacy owners (platform only) */}
               {isPlatform ? (
-                <section className="space-y-1 border-t border-[var(--border-subtle)] pt-4">
+                <section className="space-y-0.5 border-t border-[var(--border-subtle)] pt-3">
                   <h2 className="px-2 pb-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-tertiary)]">
                     For pharmacy owners
                   </h2>
@@ -791,13 +793,13 @@ export default function Navbar({
                           key={sub.href}
                           href={sub.href}
                           onClick={() => setMenuOpen(false)}
-                          className="flex min-h-12 min-w-0 items-center gap-3 rounded-xl px-2.5 py-2.5 text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)]"
+                          className="flex min-h-10 min-w-0 items-center gap-2.5 rounded-xl px-2.5 py-2 text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)]"
                         >
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]">
                             <SubIcon className="h-4 w-4" aria-hidden="true" />
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-semibold">{sub.label}</span>
+                            <span className="block truncate text-sm font-semibold leading-tight">{sub.label}</span>
                             <span className="block truncate text-xs text-[var(--text-secondary)]">
                               {sub.desc}
                             </span>
@@ -811,7 +813,7 @@ export default function Navbar({
               ) : null}
 
               {/* Support & legal */}
-              <section className="space-y-1 border-t border-[var(--border-subtle)] pt-4">
+              <section className="space-y-0.5 border-t border-[var(--border-subtle)] pt-3">
                 <h2 className="px-2 pb-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-tertiary)]">
                   Support &amp; legal
                 </h2>
@@ -821,7 +823,7 @@ export default function Navbar({
                       key={sub.href}
                       href={withBase(sub.href)}
                       onClick={() => setMenuOpen(false)}
-                      className="flex min-h-11 items-center rounded-xl px-2.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
+                      className="flex min-h-10 items-center rounded-xl px-2.5 py-1.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
                     >
                       {sub.label}
                     </Link>
@@ -829,14 +831,14 @@ export default function Navbar({
                   <Link
                     href={withBase("/privacy")}
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-11 items-center rounded-xl px-2.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
+                    className="flex min-h-10 items-center rounded-xl px-2.5 py-1.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
                   >
                     Privacy
                   </Link>
                   <Link
                     href={withBase("/terms")}
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-11 items-center rounded-xl px-2.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
+                    className="flex min-h-10 items-center rounded-xl px-2.5 py-1.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
                   >
                     Terms
                   </Link>
@@ -845,8 +847,8 @@ export default function Navbar({
             </div>
 
             {/* Emergency & direct phone strip */}
-            <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3.5">
-              <div className="flex flex-col gap-2.5 min-[380px]:flex-row min-[380px]:items-center min-[380px]:justify-between">
+            <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3">
+              <div className="flex flex-col gap-2 min-[380px]:flex-row min-[380px]:items-center min-[380px]:justify-between">
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-[var(--text-primary)]">
                     Need help with a prescription?
@@ -864,7 +866,7 @@ export default function Navbar({
                 </div>
                 <a
                   href={brand.phoneHref}
-                  className="clinical-num inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)]"
+                  className="clinical-num inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)]"
                 >
                   <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Call</span>

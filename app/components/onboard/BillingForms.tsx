@@ -363,6 +363,7 @@ function PromotionStepUpDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="promotion-step-up-title"
+      data-lenis-prevent
     >
       <div className="w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-[#11161e] shadow-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4">

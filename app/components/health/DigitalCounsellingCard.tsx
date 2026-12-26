@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { AtmosphericCanvas } from "@/app/components/motion";
 import type { MedicationCounsellingProfile } from "@/app/lib/medication-counselling";
 import {
   SPECIAL_DOSAGE_FORM_GUIDES,
@@ -117,8 +118,9 @@ export default function DigitalCounsellingCard({
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--elev-1)] print:border-none print:shadow-none">
       {/* Header Band */}
-      <div className="bg-[var(--surface-dark-band)] p-5 text-[#f1f5f9] sm:p-8">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="relative isolate overflow-hidden bg-[var(--surface-dark-band)] p-5 text-[#f1f5f9] sm:p-8">
+        <AtmosphericCanvas variant="vault" twinkle />
+        <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full border border-[#273140] bg-[#16263b] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#96c6fc]">

@@ -69,6 +69,7 @@ export default async function TopicalTreatmentsPage() {
         <div className="mx-auto max-w-6xl">
           <nav
             aria-label="Topical treatments sections"
+            data-lenis-prevent-horizontal
             className="mb-4 flex max-w-full gap-2 overflow-x-auto pb-1 text-xs font-semibold"
           >
             <a

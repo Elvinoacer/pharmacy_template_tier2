@@ -37,9 +37,9 @@ const VARIANT_STYLES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_STYLES: Record<ButtonSize, string> = {
-  sm: "min-h-11 sm:min-h-9 px-3.5 text-xs gap-1.5 rounded-[var(--radius-sm)] tracking-[-0.005em]",
-  md: "min-h-12 sm:min-h-10 px-4 text-sm gap-2 rounded-[var(--radius-md)] tracking-[-0.008em]",
-  lg: "min-h-12 px-6 text-sm sm:text-base gap-2.5 rounded-[var(--radius-md)] tracking-[-0.01em]",
+  sm: "min-h-9 px-3.5 text-xs gap-1.5 rounded-[var(--radius-sm)] tracking-[-0.005em]",
+  md: "min-h-10 px-4 text-sm gap-2 rounded-[var(--radius-md)] tracking-[-0.008em]",
+  lg: "min-h-11 px-5 sm:px-6 text-sm sm:text-base gap-2.5 rounded-[var(--radius-md)] tracking-[-0.01em]",
 };
 
 export function Button({

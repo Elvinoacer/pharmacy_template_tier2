@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Smartphone,
 } from "lucide-react";
+import { GlimmerCard } from "@/app/components/motion";
 import styles from "./LandingEditorial.module.css";
 
 interface SampleListing {
@@ -93,7 +94,7 @@ const SCENARIOS: ReadonlyArray<Scenario> = [
     label: "Prescription Refill",
     subtitle: "Pharmacist check before dispensing",
     ctaLabel: "Upload a prescription",
-    ctaHref: "/prescription",
+    ctaHref: "/refill",
     listings: [
       {
         pharmacy: "Upper Hill Dispensing",
@@ -129,9 +130,8 @@ function statusClasses(status: SampleListing["status"]): string {
 
 /**
  * Tactile editorial price & care preview on `/`.
- * Show-don't-tell interactive tabs demonstrating KES pricing, live stock status,
- * and M-Pesa pickup/delivery timing without backend latency.
- * Clearly labeled as illustrative sample data.
+ * Wrapped in a featured GlimmerCard with compact horizontal scrollable tabs
+ * demonstrating KES pricing, live stock status, and M-Pesa fulfillment.
  */
 export default function InteractivePricePreview() {
   const [activeId, setActiveId] = useState<string>(SCENARIOS[0].id);
@@ -164,7 +164,7 @@ export default function InteractivePricePreview() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-xl">
           <p
             className={`${styles.eyebrowRule} text-xs font-semibold uppercase tracking-[0.09em] text-[var(--accent-warm)]`}
@@ -172,7 +172,7 @@ export default function InteractivePricePreview() {
             Live preview
           </p>
           <h2
-            className="mt-3 text-[clamp(1.75rem,3.6vw,2.65rem)] font-medium leading-[1.08] tracking-[-0.026em] text-[var(--text-primary)]"
+            className="mt-2.5 text-[clamp(1.65rem,3.6vw,2.6rem)] font-medium leading-[1.08] tracking-[-0.026em] text-[var(--text-primary)]"
             style={{ fontFamily: "var(--font-display), Georgia, serif" }}
           >
             Clear prices before you{" "}
@@ -183,11 +183,12 @@ export default function InteractivePricePreview() {
           </h2>
         </div>
 
-        {/* Segmented scenario switcher */}
+        {/* Compact horizontal scrollable segmented switcher */}
         <div
           role="tablist"
           aria-label="Care scenarios"
-          className="inline-flex w-full flex-wrap gap-1.5 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-[var(--elev-1)] sm:w-auto sm:flex-nowrap sm:rounded-full"
+          data-lenis-prevent-horizontal
+          className="inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 shadow-[var(--elev-1)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:w-auto"
         >
           {SCENARIOS.map((scenario, index) => {
             const isActive = scenario.id === active.id;
@@ -202,7 +203,7 @@ export default function InteractivePricePreview() {
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => setActiveId(scenario.id)}
                 onKeyDown={(e) => onTabKeyDown(index, e)}
-                className={`afyvia-focus-ring min-h-11 flex-1 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-semibold transition-colors sm:flex-none sm:text-[13px] ${
+                className={`afyvia-focus-ring min-h-10 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 text-xs font-semibold transition-colors sm:px-4 sm:text-[13px] ${
                   isActive
                     ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-[var(--elev-1)]"
                     : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
@@ -215,92 +216,96 @@ export default function InteractivePricePreview() {
         </div>
       </div>
 
-      {/* Preview surface */}
-      <div
-        role="tabpanel"
-        id={`preview-panel-${active.id}`}
-        aria-labelledby={`preview-tab-${active.id}`}
-        key={active.id}
-        className={`${styles.previewPanel} mt-8 overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]`}
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)] px-5 py-3.5 sm:px-7">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="text-sm font-semibold text-[var(--text-primary)]">
-              {active.label}
-            </span>
-            <span className="text-xs text-[var(--text-tertiary)]">
-              {active.subtitle}
+      {/* Featured GlimmerCard preview surface */}
+      <GlimmerCard featured className="mt-5 sm:mt-7">
+        <div
+          role="tabpanel"
+          id={`preview-panel-${active.id}`}
+          aria-labelledby={`preview-tab-${active.id}`}
+          key={active.id}
+          className={`${styles.previewPanel} overflow-hidden rounded-[inherit]`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)] px-4 py-3 sm:px-7 sm:py-3.5">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+              <span className="text-sm font-semibold text-[var(--text-primary)]">
+                {active.label}
+              </span>
+              <span className="text-xs text-[var(--text-tertiary)]">
+                {active.subtitle}
+              </span>
+            </div>
+            <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-tertiary)] sm:text-xs">
+              Illustrative sample
             </span>
           </div>
-          <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-tertiary)]">
-            Illustrative sample
-          </span>
-        </div>
 
-        <ul className="divide-y divide-[var(--border-subtle)]">
-          {active.listings.map((item) => (
-            <li
-              key={item.pharmacy}
-              className="flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-[var(--bg-panel)]/55 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-7 sm:py-5"
-            >
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-[15px] font-semibold text-[var(--text-primary)] sm:text-base">
-                    {item.pharmacy}
+          <ul className="divide-y divide-[var(--border-subtle)]">
+            {active.listings.map((item) => (
+              <li
+                key={item.pharmacy}
+                className="flex flex-col gap-2 px-4 py-3.5 transition-colors hover:bg-[var(--bg-panel)]/55 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-7 sm:py-4"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <p className="text-[15px] font-semibold text-[var(--text-primary)] sm:text-base">
+                      {item.pharmacy}
+                    </p>
+                    <ShieldCheck
+                      className="h-4 w-4 shrink-0 text-[var(--accent-warm-icon)]"
+                      aria-label="PPB-licensed pharmacy"
+                    />
+                  </div>
+                  <p className="mt-0.5 text-xs text-[var(--text-tertiary)] sm:text-[13px]">
+                    {item.area}
                   </p>
-                  <ShieldCheck
-                    className="h-4 w-4 shrink-0 text-[var(--accent-warm-icon)]"
-                    aria-label="PPB-licensed pharmacy"
-                  />
                 </div>
-                <p className="mt-0.5 text-xs text-[var(--text-tertiary)] sm:text-[13px]">
-                  {item.area}
-                </p>
-              </div>
 
-              <div className="flex flex-wrap items-center gap-3 sm:shrink-0 sm:gap-5">
-                <span
-                  className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${statusClasses(item.status)}`}
-                >
-                  {item.status}
-                </span>
+                <div className="flex flex-wrap items-center justify-between gap-2.5 sm:shrink-0 sm:justify-end sm:gap-5">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold sm:py-1 ${statusClasses(item.status)}`}
+                    >
+                      {item.status}
+                    </span>
 
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)]">
-                  {item.fulfillment.includes("M-Pesa") ? (
-                    <Smartphone
-                      className="h-3.5 w-3.5 text-[var(--brand-primary)]"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <Clock
-                      className="h-3.5 w-3.5 text-[var(--brand-primary)]"
-                      aria-hidden="true"
-                    />
-                  )}
-                  {item.fulfillment}
-                </span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)]">
+                      {item.fulfillment.includes("M-Pesa") ? (
+                        <Smartphone
+                          className="h-3.5 w-3.5 text-[var(--brand-primary)]"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <Clock
+                          className="h-3.5 w-3.5 text-[var(--brand-primary)]"
+                          aria-hidden="true"
+                        />
+                      )}
+                      {item.fulfillment}
+                    </span>
+                  </div>
 
-                <span className="clinical-num min-w-[5.25rem] text-left text-base font-semibold text-[var(--text-primary)] sm:text-right sm:text-lg">
-                  KES {item.priceKes}
-                </span>
-              </div>
-            </li>
-          ))}
-        </ul>
+                  <span className="clinical-num min-w-[4.75rem] text-right text-[15px] font-semibold text-[var(--text-primary)] sm:min-w-[5.25rem] sm:text-lg">
+                    KES {item.priceKes}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-5 py-4 sm:px-7">
-          <p className="text-xs text-[var(--text-tertiary)]">
-            Illustrative sample prices. Real stock updates from licensed branches.
-          </p>
-          <Link
-            href={active.ctaHref}
-            className="afyvia-focus-ring inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline"
-          >
-            {active.ctaLabel}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-4 py-3 sm:px-7 sm:py-3.5">
+            <p className="text-xs text-[var(--text-tertiary)]">
+              Illustrative sample prices. Real stock updates from licensed branches.
+            </p>
+            <Link
+              href={active.ctaHref}
+              className="afyvia-focus-ring inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline"
+            >
+              {active.ctaLabel}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-      </div>
+      </GlimmerCard>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ShieldCheck, Syringe } from "lucide-react";
 import PageHero from "../components/PageHero";
 import CtaBanner from "../components/CtaBanner";
-import { EditorialReveal } from "../components/motion";
+import { AtmosphericCanvas, EditorialReveal, GlimmerCard } from "../components/motion";
 import { VaccinationHub } from "../components/vaccination/VaccinationHub";
 import { platform } from "../lib/data";
 import {
@@ -68,49 +68,52 @@ export default async function VaccinationsPage() {
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               href={pharmacy ? `/p/${pharmacy.slug}/vaccinations/book` : "/pharmacies"}
-              className="btn-primary min-h-12 px-5 text-sm"
+              className="btn-primary min-h-10 px-4 text-sm sm:min-h-11 sm:px-5"
             >
               <Syringe className="h-4 w-4" aria-hidden="true" />
               {pharmacy ? "Book a vaccination" : "Find a pharmacy to vaccinate"}
             </Link>
             <Link
               href={pharmacy ? `/p/${pharmacy.slug}/vaccinations/schedule` : "/vaccinations/schedule"}
-              className="btn-ghost min-h-12 px-5 text-sm"
+              className="btn-ghost min-h-10 w-auto px-4 text-sm sm:min-h-11 sm:px-5"
             >
               See walk-in days
             </Link>
           </div>
         }
       />
-      <section className="px-4 pb-16 pt-8 sm:px-6">
-        <div className="mx-auto max-w-6xl space-y-8">
+      <section className="relative isolate overflow-clip px-4 py-6 sm:px-6 sm:py-10">
+        <AtmosphericCanvas variant="subtle" />
+        <div className="relative z-10 mx-auto max-w-6xl space-y-6 sm:space-y-8">
           <EditorialReveal immediate offsetY={10}>
-            <figure className="grid overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)] md:grid-cols-[1.15fr_1fr]">
-              <div className="afyvia-media-plate relative aspect-[4/3] w-full overflow-hidden md:aspect-auto md:min-h-[240px]">
-                <Image
-                  src="/images/studio/care-preventive.webp"
-                  alt="Calm preventive care still life with stethoscope, glass carafe, amber dropper, and porcelain cup"
-                  fill
-                  priority
-                  sizes="(max-width: 767px) 100vw, 48vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="flex flex-col justify-center gap-3 p-5 sm:p-8">
-                <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent-warm)]">
-                  <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Certified immunisers
-                </p>
-                <h2
-                  className="text-xl font-medium leading-snug text-[var(--text-primary)] sm:text-2xl"
-                  style={{ fontFamily: "var(--font-display), serif" }}
-                >
-                  Screened, consented, and recorded digitally.
-                </h2>
-                <p className="max-w-[46ch] text-sm leading-relaxed text-[var(--text-secondary)]">
-                  Every dose includes pre-vaccine screening, cold-chain lot tracking, and follow-up reminders.
-                </p>
-              </figcaption>
-            </figure>
+            <GlimmerCard className="overflow-hidden rounded-2xl">
+              <figure className="grid overflow-hidden md:grid-cols-[1.15fr_1fr]">
+                <div className="afyvia-media-plate relative aspect-[4/3] w-full overflow-hidden md:aspect-auto md:min-h-[240px]">
+                  <Image
+                    src="/images/studio/care-preventive.webp"
+                    alt="Calm preventive care still life with stethoscope, glass carafe, amber dropper, and porcelain cup"
+                    fill
+                    priority
+                    sizes="(max-width: 767px) 100vw, 48vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="flex flex-col justify-center gap-3 p-4 sm:p-8">
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent-warm)]">
+                    <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Certified immunisers
+                  </p>
+                  <h2
+                    className="text-xl font-medium leading-snug text-[var(--text-primary)] sm:text-2xl"
+                    style={{ fontFamily: "var(--font-display), serif" }}
+                  >
+                    Screened, consented, and recorded digitally.
+                  </h2>
+                  <p className="max-w-[46ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+                    Every dose includes pre-vaccine screening, cold-chain lot tracking, and follow-up reminders.
+                  </p>
+                </figcaption>
+              </figure>
+            </GlimmerCard>
           </EditorialReveal>
           <VaccinationHub
             vaccines={vaccineCards}

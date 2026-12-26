@@ -45,19 +45,19 @@ export default async function MedicationCounsellingSlugPage({ params }: Props) {
         ]}
       />
 
-      <div className="px-4 pb-16 sm:px-6">
-        <div className="mx-auto max-w-5xl space-y-8 sm:space-y-10">
-          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="px-4 py-6 sm:px-6 sm:py-10">
+        <div className="mx-auto max-w-5xl space-y-6 sm:space-y-10">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
             <Link
               href="/health/counselling"
-              className="inline-flex min-h-11 w-full items-center gap-1.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)] sm:w-auto sm:border-0 sm:bg-transparent sm:px-0 sm:hover:bg-transparent sm:hover:underline"
+              className="inline-flex min-h-10 w-auto items-center gap-1.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)] sm:min-h-11 sm:border-0 sm:bg-transparent sm:px-0 sm:hover:bg-transparent sm:hover:underline"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" /> Back to Counselling Hub
             </Link>
 
             <Link
               href={`/medicines/${profile.medicineKey}`}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-2 text-center text-xs font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)] sm:w-auto sm:border-0 sm:bg-transparent sm:px-0 sm:text-left sm:hover:bg-transparent sm:hover:underline"
+              className="inline-flex min-h-10 w-auto items-center justify-center rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2 text-center text-xs font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--brand-soft)] sm:min-h-11 sm:border-0 sm:bg-transparent sm:px-0 sm:text-left sm:hover:bg-transparent sm:hover:underline"
             >
               View Catalogue Stock &amp; Refills →
             </Link>

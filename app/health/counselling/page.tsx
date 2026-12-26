@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/app/components/PageHero";
 import CtaBanner from "@/app/components/CtaBanner";
+import { AtmosphericCanvas } from "@/app/components/motion";
 import CounsellingSearchClient from "@/app/components/health/CounsellingSearchClient";
 import MissedDoseCalculator from "@/app/components/health/MissedDoseCalculator";
 import DeviceDosageViewer from "@/app/components/health/DeviceDosageViewer";
@@ -48,8 +49,8 @@ export default async function DigitalCounsellingHubPage() {
         ]}
       />
 
-      <div className="px-4 pb-16 sm:px-6">
-        <div className="mx-auto max-w-6xl space-y-14">
+      <div className="px-4 py-6 sm:px-6 sm:py-10">
+        <div className="mx-auto max-w-6xl space-y-10 sm:space-y-14">
           {/* Top 12 Pillars Overview Grid */}
           <section>
             <div className="mb-6 text-center sm:text-left">
@@ -285,8 +286,9 @@ export default async function DigitalCounsellingHubPage() {
           </section>
 
           {/* Section 5: Direct 1-on-1 Counselling Booking */}
-          <section className="rounded-2xl border border-[#273140] bg-[var(--surface-dark-band)] p-6 text-[#f1f5f9] shadow-[var(--elev-2)] sm:p-8">
-            <div className="mx-auto max-w-4xl text-center">
+          <section className="relative isolate overflow-hidden rounded-2xl border border-[#273140] bg-[var(--surface-dark-band)] p-5 text-[#f1f5f9] shadow-[var(--elev-2)] sm:p-8">
+            <AtmosphericCanvas variant="vault" twinkle />
+            <div className="relative z-10 mx-auto max-w-4xl text-center">
               <span className="inline-flex rounded-full border border-[#273140] bg-[#16263b] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#96c6fc]">
                 Personalized Care
               </span>
@@ -300,16 +302,16 @@ export default async function DigitalCounsellingHubPage() {
                 Are you taking multiple chronic medicines, starting a new treatment, or experiencing unexplained side effects? Our licensed pharmacists provide confidential private counselling sessions in-store, by phone, or via video.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-6 sm:gap-3">
                 <Link
                   href="/services/medication-counselling"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#96c6fc] px-6 text-sm font-bold text-[#0b1524] transition hover:bg-[#b8d9fd]"
+                  className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#96c6fc] px-5 text-sm font-bold text-[#0b1524] transition hover:bg-[#b8d9fd] sm:min-h-11 sm:px-6"
                 >
                   Book In-Person / Virtual Counselling →
                 </Link>
                 <Link
                   href={platform.phoneHref}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#425066] bg-transparent px-5 text-sm font-semibold text-[#f1f5f9] transition hover:bg-[#1e3452]"
+                  className="inline-flex min-h-10 w-auto items-center gap-2 rounded-full border border-[#425066] bg-transparent px-4 text-sm font-semibold text-[#f1f5f9] transition hover:bg-[#1e3452] sm:min-h-11 sm:px-5"
                 >
                   <PhoneCall className="h-4 w-4" aria-hidden="true" />
                   Call network support ({platform.phone})

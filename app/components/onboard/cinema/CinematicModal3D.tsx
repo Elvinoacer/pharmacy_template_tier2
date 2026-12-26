@@ -47,8 +47,9 @@ export function CinematicModal3D({
       role="dialog"
       aria-modal="true"
       aria-label="3D Cinema Pharmacy Immersion"
+      data-lenis-prevent
     >
-      <div className={styles.cinemaModalContent}>
+      <div className={styles.cinemaModalContent} data-lenis-prevent>
         <button
           type="button"
           onClick={() => {

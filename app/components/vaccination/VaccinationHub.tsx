@@ -123,7 +123,12 @@ export function VaccinationHub({
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Vaccination sections">
+      <div
+        data-lenis-prevent-horizontal
+        className="flex flex-nowrap gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-x-visible"
+        role="tablist"
+        aria-label="Vaccination sections"
+      >
         {(
           [
             ["vaccines", "Vaccines", Syringe],
@@ -138,7 +143,7 @@ export function VaccinationHub({
             role="tab"
             aria-selected={tab === id}
             onClick={() => setTab(id)}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+            className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition sm:min-h-10 sm:gap-2 sm:px-4 sm:text-sm ${
               tab === id
                 ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
                 : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
@@ -152,7 +157,10 @@ export function VaccinationHub({
 
       {tab === "vaccines" && (
         <section>
-          <div className="mb-4 flex flex-wrap gap-2">
+          <div
+            data-lenis-prevent-horizontal
+            className="mb-4 flex flex-nowrap gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-x-visible"
+          >
             {(
               [
                 ["all", "All"],
@@ -166,7 +174,7 @@ export function VaccinationHub({
                 type="button"
                 aria-pressed={filter === id}
                 onClick={() => setFilter(id)}
-                className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition ${
+                className={`min-h-9 shrink-0 whitespace-nowrap rounded-full border px-3.5 text-xs font-semibold transition sm:min-h-10 sm:px-4 ${
                   filter === id
                     ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
                     : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
@@ -231,7 +239,7 @@ export function VaccinationHub({
                   {v.bookable && v.pharmacyAdministered && (
                     <Link
                       href={`/vaccinations/book?vaccine=${v.slug}`}
-                      className="btn-primary ml-auto min-h-11 px-4 text-xs"
+                      className="btn-primary ml-auto min-h-10 px-4 text-xs sm:min-h-11"
                     >
                       Book this vaccine
                     </Link>
@@ -396,11 +404,11 @@ export function VaccinationHub({
               );
             })
           )}
-          <div className="flex flex-wrap gap-3">
-            <TenantLink href="/preventive" className="btn-primary min-h-12 px-5 text-sm">
+          <div className="flex flex-wrap gap-2.5 sm:gap-3">
+            <TenantLink href="/preventive" className="btn-primary min-h-10 px-4 text-sm sm:min-h-11 sm:px-5">
               <HeartPulse className="h-4 w-4" aria-hidden="true" /> Preventive health &amp; education
             </TenantLink>
-            <TenantLink href="/vaccinations/book" className="btn-ghost min-h-12 px-5 text-sm">
+            <TenantLink href="/vaccinations/book" className="btn-ghost min-h-10 w-auto px-4 text-sm sm:min-h-11 sm:px-5">
               Book any vaccine
             </TenantLink>
           </div>

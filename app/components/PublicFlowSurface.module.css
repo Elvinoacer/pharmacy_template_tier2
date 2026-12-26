@@ -51,9 +51,16 @@
 
 .surface :global(.btn-primary),
 .surface :global(.btn-ghost) {
-  min-height: 48px;
+  min-height: 40px;
   max-width: 100%;
   justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .surface :global(.btn-primary),
+  .surface :global(.btn-ghost) {
+    min-height: 44px;
+  }
 }
 
 .surface :global(.btn-ghost) {
@@ -138,8 +145,7 @@
 }
 
 @media (max-width: 479px) {
-  .surface :global(.btn-primary),
-  .surface :global(.btn-ghost) {
+  .surface :global(.btn-primary) {
     width: 100%;
   }
 

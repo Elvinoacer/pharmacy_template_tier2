@@ -59,7 +59,7 @@ export default async function BookVaccinationPage({ searchParams }: Props) {
           { label: "Book" },
         ]}
       />
-      <section className="px-4 pb-20 sm:px-6">
+      <section className="px-4 py-6 sm:px-6 sm:py-10">
         <div className="mx-auto max-w-2xl">
           <VaccinationBookingForm
             vaccines={vaccines.map((v) => ({

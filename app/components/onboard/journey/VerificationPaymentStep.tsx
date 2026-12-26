@@ -14,6 +14,7 @@ import {
 import { pharmacyBillingAction } from "@/app/actions/pharmacy-billing";
 import { WaiverRequestForm } from "@/app/components/onboard/BillingForms";
 import PaymentStatusRefresh from "@/app/components/onboard/PaymentStatusRefresh";
+import { AtmosphericCanvas, GlimmerCard } from "@/app/components/motion";
 import type { PharmacyOnboardingSnapshot } from "@/app/lib/services/pharmacy-onboarding-journey";
 import styles from "@/app/components/onboard/OnboardSurface.module.css";
 import polish from "@/app/components/onboard/OnboardFormPolish.module.css";
@@ -132,13 +133,35 @@ export function VerificationPaymentStep({
         </p>
       ) : null}
 
-      <section className="mb-5 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
-        <h3 className="text-base font-semibold text-[var(--text-primary)]">
-          One-time verification · <span className="clinical-num">KES {currentCost}</span>
-        </h3>
-        <p className="mt-2 text-sm text-[var(--text-secondary)]">No monthly payment is required to join or launch. Your free plan includes 5 public medicine listings, 2 services, 10 direct Afyvia prescription referrals per month, reservations and bookings.</p>
-        <p className="mt-2 text-xs text-[var(--text-tertiary)]">Upgrade later to Premium for KES 500/month when you need unlimited direct Afyvia prescription referrals, more listings or premium tools.</p>
-      </section>
+      <GlimmerCard featured className="mb-4 rounded-[var(--radius-lg)] sm:mb-5">
+        <section className="overflow-hidden rounded-[calc(var(--radius-lg)-1px)]">
+          <div className="relative isolate flex items-center gap-3 overflow-hidden border-b border-[#273140] bg-[#0b0f14] px-4 py-3 text-[#f1f5f9]">
+            <AtmosphericCanvas variant="vault" twinkle className="z-0 opacity-85" />
+            <img
+              src="/images/studio/conduit-3d-beacon.webp"
+              alt=""
+              aria-hidden="true"
+              className="relative z-[1] h-11 w-16 shrink-0 rounded-md border border-[#96c6fc]/25 object-cover object-center sm:h-12 sm:w-20"
+            />
+            <div className="relative z-[1] min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#ebb387]">
+                Anti-clone verification
+              </p>
+              <h3 className="text-sm font-semibold leading-snug text-[#f1f5f9] sm:text-base">
+                One-time verification · <span className="clinical-num text-[#96c6fc]">KES {currentCost}</span>
+              </h3>
+            </div>
+          </div>
+          <div className="bg-[var(--bg-surface-subtle)] p-4">
+            <p className="text-sm text-[var(--text-secondary)]">
+              No monthly payment is required to join or launch. Your free plan includes 5 public medicine listings, 2 services, 10 direct Afyvia prescription referrals per month, reservations and bookings.
+            </p>
+            <p className="mt-2 text-xs text-[var(--text-tertiary)]">
+              Upgrade later to Premium for KES 500/month when you need unlimited direct Afyvia prescription referrals, more listings or premium tools.
+            </p>
+          </div>
+        </section>
+      </GlimmerCard>
 
       {/* Payment Action Form */}
       <form action={action}>

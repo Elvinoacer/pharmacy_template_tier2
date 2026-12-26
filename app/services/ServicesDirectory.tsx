@@ -264,7 +264,7 @@ export default function ServicesDirectory({ services, initialQuery, initialBooka
       ) : (
         <>
           <h2 className={styles.sr}>Available now</h2>
-          <div className={styles.posterRail}>
+          <div className={styles.posterRail} data-lenis-prevent-horizontal>
             {posters.map((service, index) => (
               <ServicePoster
                 key={service.id}

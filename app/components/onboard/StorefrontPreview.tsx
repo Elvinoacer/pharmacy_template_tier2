@@ -854,13 +854,14 @@ export default function StorefrontPreview({
               INTERACTIVE FLY-UP DRAWER (Refill review, Follow-up, Verified seal)
               ==================================================================== */}
           {drawer && (
-            <div className={styles.drawerOverlay} onClick={() => setDrawer(null)}>
+            <div className={styles.drawerOverlay} onClick={() => setDrawer(null)} data-lenis-prevent>
               <div
                 className={styles.drawerSheet}
                 onClick={(e) => e.stopPropagation()}
                 role="dialog"
                 aria-modal="true"
                 aria-label={drawer.title}
+                data-lenis-prevent
               >
                 <div className={styles.drawerPill} />
                 <h4 className={styles.drawerTitle}>{drawer.title}</h4>
@@ -907,13 +908,14 @@ export default function StorefrontPreview({
               AUTHENTIC SAFARICOM M-PESA STK PUSH PHONE SIMULATION MODAL
               ==================================================================== */}
           {stkPromptOpen && (
-            <div className={styles.stkModalOverlay} onClick={() => setStkPromptOpen(false)}>
+            <div className={styles.stkModalOverlay} onClick={() => setStkPromptOpen(false)} data-lenis-prevent>
               <div
                 className={styles.stkPromptCard}
                 onClick={(e) => e.stopPropagation()}
                 role="dialog"
                 aria-modal="true"
                 aria-label="Safaricom M-PESA STK Push prompt"
+                data-lenis-prevent
               >
                 <div className={styles.stkHeader}>
                   <span className={styles.stkHeaderTitle}>Safaricom M-PESA</span>

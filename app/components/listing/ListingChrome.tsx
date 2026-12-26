@@ -249,7 +249,12 @@ export default function ListingChrome({
         </label>
 
         {chips.length > 0 ? (
-          <div className={styles.chips} role="toolbar" aria-label="Categories">
+          <div
+            className={styles.chips}
+            role="toolbar"
+            aria-label="Categories"
+            data-lenis-prevent-horizontal
+          >
             {chips.map((chip) => (
               <button
                 key={chip.id}
@@ -294,6 +299,7 @@ export default function ListingChrome({
               <button
                 type="button"
                 className={styles.backdrop}
+                data-lenis-prevent
                 aria-label="Close refine"
                 onClick={() => setSheetOpen(false)}
               />
@@ -301,6 +307,7 @@ export default function ListingChrome({
               ref={sheetRef}
               id={sheetId}
               className={styles.sheet}
+              data-lenis-prevent
               style={
                 desktopLayout && desktopPosition
                   ? {

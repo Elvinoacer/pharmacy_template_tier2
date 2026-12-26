@@ -99,7 +99,7 @@ export default async function LocalPage({ params }: Props) {
     <section id="local-medicines">
       <Aisle title="Medicines" aside={<span className={listStyles.aisleCount}>{data.medicines.length}</span>}>
         {data.medicines.length ? (
-          <div className={listStyles.rail}>
+          <div className={listStyles.rail} data-lenis-prevent-horizontal>
             {data.medicines.map(({ medicationMaster: medicine }) => (
               <MedicineTile
                 key={medicine.slug}

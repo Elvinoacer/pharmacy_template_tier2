@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CtaBanner from "../../components/CtaBanner";
 import PageHero from "../../components/PageHero";
+import { AtmosphericCanvas } from "../../components/motion";
 import { articles, getArticle } from "../../lib/data";
 import styles from "../HealthSurface.module.css";
 
@@ -54,6 +55,7 @@ export default async function ArticlePage({ params }: Props) {
       </div>
 
       <article className={styles.articlePage}>
+        <AtmosphericCanvas variant="subtle" />
         <div className={styles.articleMain}>
           <div className={styles.leadImage}>
             <Image

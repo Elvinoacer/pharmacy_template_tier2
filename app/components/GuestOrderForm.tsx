@@ -510,7 +510,7 @@ export function GuestOrderForm({
                 role="radio"
                 aria-checked={active}
                 onClick={() => setReason(option.value)}
-                className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
+                className={`min-h-9 rounded-full border px-3.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] sm:min-h-10 sm:px-4 ${
                   active
                     ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
                     : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
@@ -569,7 +569,7 @@ export function GuestOrderForm({
       <button
         type="submit"
         disabled={pending || !selected || selected.stockQty <= 0 || !reason}
-        className="btn-primary min-h-12 w-full"
+        className="btn-primary min-h-[42px] w-full sm:min-h-11"
       >
         {pending ? (
           "Reserving…"

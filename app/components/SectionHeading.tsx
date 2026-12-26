@@ -22,14 +22,14 @@ export default function SectionHeading({
         </p>
       ) : null}
       <h2
-        className="mt-2.5 text-balance text-[clamp(1.75rem,3.5vw,2.6rem)] font-medium leading-[1.09] tracking-[-0.026em] text-[var(--text-primary)]"
+        className="mt-2 text-balance text-[clamp(1.6rem,3.4vw,2.6rem)] font-medium leading-[1.09] tracking-[-0.026em] text-[var(--text-primary)]"
         style={{ fontFamily: "var(--font-display), serif" }}
       >
         {title}
       </h2>
       {description ? (
         <p
-          className={`mt-3 max-w-[54ch] text-base leading-relaxed text-[var(--text-secondary)] ${
+          className={`mt-2.5 max-w-[54ch] text-[15px] leading-relaxed text-[var(--text-secondary)] sm:text-base ${
             align === "center" ? "mx-auto" : ""
           }`}
         >

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Mail, ShieldCheck } from "lucide-react";
-import { ScrollProgressRail } from "@/app/components/motion";
+import {
+  AtmosphericCanvas,
+  GlimmerCard,
+  ScrollProgressRail,
+} from "@/app/components/motion";
 import PageHero from "../components/PageHero";
 import { platform } from "../lib/data";
 
@@ -25,7 +29,7 @@ const sections = [
 ] as const;
 
 const sectionClass =
-  "scroll-mt-28 rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-7";
+  "scroll-mt-28 rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-7";
 const headingClass =
   "text-lg font-semibold leading-snug text-[var(--text-primary)]";
 const bodyClass =
@@ -33,8 +37,10 @@ const bodyClass =
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="relative isolate min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <AtmosphericCanvas variant="subtle" />
       <ScrollProgressRail />
+      <div className="relative z-10">
       <PageHero
         eyebrow="Legal"
         title="Privacy Policy"
@@ -42,10 +48,10 @@ export default function PrivacyPage() {
         crumbs={[{ label: "Privacy Policy" }]}
       />
 
-      <section className="px-4 pb-16 sm:px-6 sm:pb-20">
-        <div className="mx-auto w-full max-w-[72ch] space-y-6">
-          <div className="rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--elev-1)] sm:p-6">
-            <div className="flex items-start gap-3.5">
+      <section className="px-4 pb-10 sm:px-6 sm:pb-16">
+        <div className="mx-auto w-full max-w-[72ch] space-y-5">
+          <GlimmerCard>
+            <div className="flex items-start gap-3.5 p-4 sm:p-6">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-soft)] text-[var(--brand-primary)]">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </span>
@@ -62,18 +68,21 @@ export default function PrivacyPage() {
                 </p>
               </div>
             </div>
-          </div>
+          </GlimmerCard>
 
           <nav aria-label="Privacy policy sections">
-            <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">
               Jump to a section
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div
+              data-lenis-prevent-horizontal
+              className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:gap-2 sm:overflow-visible"
+            >
               {sections.map(([id, label], index) => (
                 <a
                   key={id}
                   href={`#${id}`}
-                  className="afyvia-focus-ring inline-flex min-h-10 items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)]"
+                  className="afyvia-focus-ring inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand-primary)] sm:px-3.5"
                 >
                   {index + 1}. {label}
                 </a>
@@ -81,7 +90,7 @@ export default function PrivacyPage() {
             </div>
           </nav>
 
-          <div className="space-y-4">
+          <div className="space-y-3.5 sm:space-y-4">
             <section id="responsibility" className={sectionClass}>
               <h2 className={headingClass}>1. Who is responsible for your information</h2>
               <p className={bodyClass}>
@@ -206,7 +215,7 @@ export default function PrivacyPage() {
                 </div>
                 <a
                   href={`mailto:${platform.email}`}
-                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--brand-primary)] px-5 text-sm font-semibold text-[var(--brand-on-primary)] transition-colors hover:bg-[var(--brand-primary-hover)] sm:w-auto"
+                  className="afyvia-focus-ring afyvia-tactile inline-flex min-h-10 w-auto shrink-0 items-center justify-center gap-2 self-start rounded-full bg-[var(--brand-primary)] px-5 text-sm font-semibold text-[var(--brand-on-primary)] transition-colors hover:bg-[var(--brand-primary-hover)] sm:self-center"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   Email privacy team
@@ -219,6 +228,7 @@ export default function PrivacyPage() {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

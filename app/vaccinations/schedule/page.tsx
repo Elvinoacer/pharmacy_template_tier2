@@ -24,8 +24,8 @@ export default function ImmunizationSchedulePage() {
           { label: "Schedules" },
         ]}
       />
-      <section className="px-4 pb-16 sm:px-6">
-        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
+      <section className="px-4 py-6 sm:px-6 sm:py-10">
+        <div className="mx-auto grid max-w-6xl gap-5 sm:gap-6 lg:grid-cols-2">
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--elev-1)]">
             <h2 className="text-xl font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display), serif" }}>
               Adult &amp; travel

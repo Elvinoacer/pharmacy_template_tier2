@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FileUp, HeartPulse, Pill, RotateCw, ShieldCheck } from "lucide-react";
+import { AtmosphericCanvas } from "@/app/components/motion";
 import styles from "./CarePages.module.css";
 
 export type CareSection = "medicines" | "services" | "prescription" | "refill";
@@ -49,6 +50,7 @@ export default function CareHero({
 
   return (
     <section className={styles.hero}>
+      <AtmosphericCanvas variant="hero" />
       <div className={styles.heroCopy}>
         <Link href="/" className={styles.crumb}>
           Afyvia / Care

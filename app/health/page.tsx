@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import CtaBanner from "../components/CtaBanner";
 import PageHero from "../components/PageHero";
-import { EditorialReveal } from "../components/motion";
+import { AtmosphericCanvas, EditorialReveal, GlimmerCard } from "../components/motion";
 import { articles, platform } from "../lib/data";
 import styles from "./HealthSurface.module.css";
 
@@ -39,7 +39,7 @@ export default async function HealthLibraryPage({
       </div>
 
       <section className={styles.categorySection} aria-label="Health topics">
-        <div className={styles.categoryRow}>
+        <div className={styles.categoryRow} data-lenis-prevent-horizontal>
           <Link
             href="/health"
             aria-current={!activeCategory ? "true" : undefined}
@@ -64,36 +64,39 @@ export default async function HealthLibraryPage({
       </section>
 
       <section className={styles.articleSection}>
+        <AtmosphericCanvas variant="subtle" />
         <div className={styles.articleWrap}>
           {leadArticle ? (
             <EditorialReveal immediate offsetY={12}>
-              <Link href={`/health/${leadArticle.slug}`} className={styles.leadCard}>
-                <div className={`${styles.leadCardImage} afyvia-media-plate`}>
-                  <Image
-                    src="/images/studio/care-preventive.webp"
-                    alt="Preventive wellness still life with stethoscope, glass carafe, amber dropper, and porcelain cup"
-                    fill
-                    priority
-                    className="object-cover"
-                    sizes="(max-width: 767px) 100vw, 56vw"
-                  />
-                </div>
-                <div className={styles.leadCardBody}>
-                  <p className={styles.leadKicker}>
-                    Featured guide · {leadArticle.category}
-                  </p>
-                  <h2 className={styles.leadCardTitle}>{leadArticle.title}</h2>
-                  <p className={styles.leadCardExcerpt}>{leadArticle.excerpt}</p>
-                  <div className={styles.leadCardFooter}>
-                    <span className={styles.leadCardMeta}>
-                      {leadArticle.readTime} · {leadArticle.date}
-                    </span>
-                    <span className={styles.articleLink}>
-                      Read guide <ArrowRight size={15} aria-hidden="true" />
-                    </span>
+              <GlimmerCard as="article" className={styles.leadCardGlimmer}>
+                <Link href={`/health/${leadArticle.slug}`} className={styles.leadCard}>
+                  <div className={`${styles.leadCardImage} afyvia-media-plate`}>
+                    <Image
+                      src="/images/studio/care-preventive.webp"
+                      alt="Preventive wellness still life with stethoscope, glass carafe, amber dropper, and porcelain cup"
+                      fill
+                      priority
+                      className="object-cover"
+                      sizes="(max-width: 767px) 100vw, 56vw"
+                    />
                   </div>
-                </div>
-              </Link>
+                  <div className={styles.leadCardBody}>
+                    <p className={styles.leadKicker}>
+                      Featured guide · {leadArticle.category}
+                    </p>
+                    <h2 className={styles.leadCardTitle}>{leadArticle.title}</h2>
+                    <p className={styles.leadCardExcerpt}>{leadArticle.excerpt}</p>
+                    <div className={styles.leadCardFooter}>
+                      <span className={styles.leadCardMeta}>
+                        {leadArticle.readTime} · {leadArticle.date}
+                      </span>
+                      <span className={styles.articleLink}>
+                        Read guide <ArrowRight size={15} aria-hidden="true" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </GlimmerCard>
             </EditorialReveal>
           ) : null}
 

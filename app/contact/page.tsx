@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone, Store } from "lucide-react";
-import { ScrollProgressRail } from "@/app/components/motion";
+import {
+  AtmosphericCanvas,
+  GlimmerCard,
+  ScrollProgressRail,
+} from "@/app/components/motion";
 import ContactForm from "../components/ContactForm";
 import PageHero from "../components/PageHero";
 import StorefrontUnavailable from "@/app/components/StorefrontUnavailable";
@@ -67,8 +71,10 @@ export default async function ContactPage() {
         };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="relative isolate min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <AtmosphericCanvas variant="subtle" />
       <ScrollProgressRail />
+      <div className="relative z-10">
       <PageHero
         eyebrow="Contact"
         title={isTenant ? `Contact ${pharmacy.name}` : "Get in touch with us"}
@@ -80,16 +86,16 @@ export default async function ContactPage() {
         crumbs={[{ label: "Contact" }]}
       />
 
-      <section className="px-4 pb-16 sm:px-6 sm:pb-20">
+      <section className="px-4 pb-10 sm:px-6 sm:pb-16">
         <div className="mx-auto w-full max-w-6xl">
           {!isTenant && (
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-sm shadow-[var(--elev-1)]">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2.5 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-sm shadow-[var(--elev-1)] sm:mb-6">
               <span className="text-[var(--text-secondary)]">
                 Looking for contact details and directions for a specific local pharmacy?
               </span>
               <Link
                 href="/pharmacies"
-                className="afyvia-focus-ring inline-flex min-h-10 items-center gap-1.5 font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline"
+                className="afyvia-focus-ring inline-flex min-h-9 items-center gap-1.5 font-semibold text-[var(--brand-primary)] underline-offset-4 hover:underline"
               >
                 <Store className="h-4 w-4" aria-hidden="true" />
                 Browse pharmacy directory
@@ -97,9 +103,10 @@ export default async function ContactPage() {
             </div>
           )}
 
-          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
-            <div className="min-w-0 space-y-5">
-              <div className={`${cardClass} p-5 sm:p-6`}>
+          <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
+            <div className="min-w-0 space-y-4 sm:space-y-5">
+              <GlimmerCard>
+                <div className="p-4 sm:p-6">
                 <h2
                   className="text-lg font-semibold text-[var(--text-primary)]"
                   style={{ fontFamily: "var(--font-display), Georgia, serif" }}
@@ -110,7 +117,7 @@ export default async function ContactPage() {
                   We typically respond within one business day.
                 </p>
 
-                <ul className="mt-4 grid gap-3 text-sm">
+                <ul className="mt-4 grid gap-2.5 text-sm sm:gap-3">
                   <li className="min-w-0">
                     <a
                       href={pharmacy.mapsDirections}
@@ -214,9 +221,10 @@ export default async function ContactPage() {
                     </a>
                   </li>
                 </ul>
-              </div>
+                </div>
+              </GlimmerCard>
 
-              <div className={`${cardClass} p-5 sm:p-6`}>
+              <div className={`${cardClass} p-4 sm:p-6`}>
                 <h2
                   className="text-lg font-semibold text-[var(--text-primary)]"
                   style={{ fontFamily: "var(--font-display), Georgia, serif" }}
@@ -253,19 +261,20 @@ export default async function ContactPage() {
                   href={pharmacy.mapsDirections}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="afyvia-focus-ring flex min-h-14 items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 transition-colors hover:bg-[var(--bg-surface-subtle)]"
+                  className="afyvia-focus-ring flex min-h-13 items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 transition-colors hover:bg-[var(--bg-surface-subtle)]"
                 >
                   <span className="text-xs text-[var(--text-secondary)]">
                     Find us on the map
                   </span>
-                  <span className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] px-4 text-xs font-semibold text-[var(--brand-on-primary)]">
+                  <span className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] px-4 text-xs font-semibold text-[var(--brand-on-primary)]">
                     Get directions
                   </span>
                 </a>
               </div>
             </div>
 
-            <div className={`${cardClass} min-w-0 p-5 sm:p-7 lg:p-8`}>
+            <GlimmerCard featured className="h-fit min-w-0">
+              <div className="p-4 sm:p-7 lg:p-8">
               <h2
                 className="text-xl font-semibold text-[var(--text-primary)] sm:text-2xl"
                 style={{ fontFamily: "var(--font-display), Georgia, serif" }}
@@ -287,16 +296,18 @@ export default async function ContactPage() {
                 </Link>
                 .
               </p>
-              <div className="relative mt-6 min-w-0">
+              <div className="relative mt-5 min-w-0 sm:mt-6">
                 <ContactForm
                   pharmacySlug={pharmacy.slug ?? undefined}
                   pharmacies={pharmacies}
                 />
               </div>
-            </div>
+              </div>
+            </GlimmerCard>
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

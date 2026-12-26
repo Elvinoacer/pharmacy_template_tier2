@@ -52,7 +52,7 @@ export default function MedicinesBrowseTools({
             <button
               type="button"
               onClick={openPhoto}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--line-2)] bg-[var(--card)] px-3.5 py-2.5 text-xs font-semibold text-[var(--brand)] shadow-sm transition hover:border-[var(--brand)] hover:bg-[var(--brand-soft)]"
+              className="inline-flex min-h-10 w-auto shrink-0 items-center gap-1.5 rounded-full border border-[var(--line-2)] bg-[var(--card)] px-3.5 py-2 text-xs font-semibold text-[var(--brand)] shadow-sm transition hover:border-[var(--brand)] hover:bg-[var(--brand-soft)]"
               title="Search this pharmacy by medicine photo"
             >
               <Camera size={15} aria-hidden />

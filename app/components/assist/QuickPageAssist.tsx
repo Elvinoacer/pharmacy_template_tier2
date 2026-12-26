@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, Bot, Loader2, MapPin, Search, X } from "lucide-react";
@@ -57,6 +58,8 @@ function availabilityLabel(value: LiveMedicine["availability"]) {
 }
 
 export default function QuickPageAssist() {
+  const pathname = usePathname() || "/";
+  const isHome = pathname === "/";
   const slug = useTenantSlug();
   const base = slug ? `/p/${slug}` : "";
   const titleId = useId();
@@ -65,6 +68,7 @@ export default function QuickPageAssist() {
 
   const [open, setOpen] = useState(false);
   const [footerNear, setFooterNear] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<AssistResult | null>(null);
@@ -75,6 +79,29 @@ export default function QuickPageAssist() {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+
+  // On "/", keep the floating pill tucked away over the hero visual until scrolled past the fold.
+  useEffect(() => {
+    if (!isHome) return;
+    let rafId: number | null = null;
+    const syncHeroVisibility = () => {
+      rafId = null;
+      const threshold = window.matchMedia("(max-width: 767px)").matches ? 320 : 380;
+      setPastHero(window.scrollY >= threshold);
+    };
+    const schedule = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(syncHeroVisibility);
+    };
+    syncHeroVisibility();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [isHome]);
 
   // Hide the FAB when the footer is visible so it never overlaps footer links or emergency numbers.
   useEffect(() => {
@@ -196,6 +223,7 @@ export default function QuickPageAssist() {
   const hasMedicineResults = Boolean(result?.live.medicines.length);
   const hasPharmacyResults = Boolean(result?.live.pharmacies.length);
   const suggestions = ["Find a pharmacy", "Find a medicine", "Refill a prescription", "Check delivery"];
+  const launcherHidden = (footerNear || (isHome && !pastHero)) && !open;
 
   return (
     <>
@@ -205,12 +233,12 @@ export default function QuickPageAssist() {
         onClick={() => (open ? close() : openPanel())}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-hidden={footerNear && !open ? true : undefined}
-        tabIndex={footerNear && !open ? -1 : undefined}
+        aria-hidden={launcherHidden ? true : undefined}
+        tabIndex={launcherHidden ? -1 : undefined}
         aria-label={open ? "Close Afyvia assistant" : "Open Afyvia assistant"}
         title={open ? "Close Afyvia assistant" : "Ask Afyvia"}
         data-state={open ? "open" : loading ? "thinking" : "idle"}
-        data-hidden={footerNear && !open ? "true" : "false"}
+        data-hidden={launcherHidden ? "true" : "false"}
         className={styles.robotLauncher}
       >
         <span className={styles.launcherIcon} aria-hidden="true">
@@ -222,6 +250,7 @@ export default function QuickPageAssist() {
       {open &&
         createPortal(
           <div
+            data-lenis-prevent
             className={`${styles.modalBackdrop} fixed inset-0 z-[150] flex items-end justify-center p-2 sm:items-center sm:p-6`}
             onMouseDown={(e) => {
               if (e.target === e.currentTarget) close();
@@ -229,6 +258,7 @@ export default function QuickPageAssist() {
           >
             <section
               ref={dialogRef}
+              data-lenis-prevent
               role="dialog"
               aria-modal="true"
               aria-labelledby={titleId}
@@ -268,7 +298,10 @@ export default function QuickPageAssist() {
                 </div>
               </div>
 
-              <div className={`${styles.dialogBody} relative min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5`}>
+              <div
+                data-lenis-prevent
+                className={`${styles.dialogBody} relative min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5`}
+              >
                 <p id={descriptionId} className="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
                   Type a medicine name, pharmacy, or care question. I will point you directly to live stock or the right page.
                 </p>

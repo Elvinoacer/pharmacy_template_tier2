@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "../components/PageHero";
+import { AtmosphericCanvas } from "../components/motion";
 import HowDoYouFeelStableClient from "../components/feel/HowDoYouFeelStableClient";
 import { platform } from "../lib/data";
 import { getTenant, listMarketplacePharmacies } from "../lib/tenant";
@@ -34,9 +35,10 @@ export default async function HowDoYouFeelPage(props: {
         crumbs={[{ label: "How do you feel?" }]}
       />
 
-      <section className="px-4 pb-16 pt-8 sm:px-6 sm:pb-24">
-        <div className="mx-auto max-w-6xl">
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--elev-1)] sm:p-6">
+      <section className="relative isolate overflow-clip px-4 py-6 sm:px-6 sm:py-10">
+        <AtmosphericCanvas variant="subtle" />
+        <div className="relative z-10 mx-auto max-w-6xl">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 shadow-[var(--elev-1)] sm:p-6">
             <HowDoYouFeelStableClient
               mode="public"
               pharmacySlug={initialSlug}

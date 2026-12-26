@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { AtmosphericCanvas } from "@/app/components/motion";
 import {
   SPECIAL_DOSAGE_FORM_GUIDES,
   MEDICAL_DEVICE_GUIDES,
@@ -58,8 +59,9 @@ export default function DeviceDosageViewer({
 
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--elev-1)]">
-      <div className="bg-[var(--surface-dark-band)] p-5 text-[#f1f5f9] sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="relative isolate overflow-hidden bg-[var(--surface-dark-band)] p-5 text-[#f1f5f9] sm:p-6">
+        <AtmosphericCanvas variant="vault" twinkle />
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="inline-flex rounded-full border border-[#273140] bg-[#16263b] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#96c6fc]">
               Technique Guides
@@ -75,7 +77,7 @@ export default function DeviceDosageViewer({
             </p>
           </div>
 
-          <div className="grid w-full grid-cols-1 gap-1.5 rounded-xl border border-[#273140] bg-[#16263b] p-1 sm:w-auto sm:grid-cols-2">
+          <div className="grid w-full grid-cols-2 gap-1.5 rounded-xl border border-[#273140] bg-[#16263b] p-1 sm:w-auto">
             <button
               type="button"
               aria-pressed={guideCategory === "dosage_forms"}
@@ -84,7 +86,7 @@ export default function DeviceDosageViewer({
                 setActiveStepIndex(0);
                 setCompletedSteps({});
               }}
-              className={`min-h-11 rounded-lg px-4 text-xs font-semibold transition ${
+              className={`min-h-9 rounded-lg px-3 text-xs font-semibold transition sm:min-h-10 sm:px-4 ${
                 guideCategory === "dosage_forms"
                   ? "bg-[#96c6fc] text-[#0b1524]"
                   : "text-[#f1f5f9] hover:bg-[#1e3452]"
@@ -100,7 +102,7 @@ export default function DeviceDosageViewer({
                 setActiveStepIndex(0);
                 setCompletedSteps({});
               }}
-              className={`min-h-11 rounded-lg px-4 text-xs font-semibold transition ${
+              className={`min-h-9 rounded-lg px-3 text-xs font-semibold transition sm:min-h-10 sm:px-4 ${
                 guideCategory === "devices"
                   ? "bg-[#96c6fc] text-[#0b1524]"
                   : "text-[#f1f5f9] hover:bg-[#1e3452]"
@@ -118,7 +120,7 @@ export default function DeviceDosageViewer({
             {guideCategory === "dosage_forms" ? "Select Dosage Formulation" : "Select Medical Device"}
           </p>
 
-          <div className="max-h-[520px] space-y-2 overflow-y-auto pr-1">
+          <div data-lenis-prevent className="max-h-[520px] space-y-2 overflow-y-auto overscroll-contain pr-1">
             {guideCategory === "dosage_forms"
               ? Object.entries(SPECIAL_DOSAGE_FORM_GUIDES).map(([id, guide]) => {
                   const isSelected = activeFormId === id;

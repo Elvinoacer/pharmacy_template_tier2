@@ -226,7 +226,7 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pro
       </div>
       <a href="#main-content" className="skip-link">Skip to content</a>
       <div className={styles.navWrap}>
-        <nav className={styles.nav} aria-label={`${p.name} pages`}>
+        <nav className={styles.nav} aria-label={`${p.name} pages`} data-lenis-prevent-horizontal>
           {sections.map(([part, label]) => (
             <Link key={part} href={`${base}${part ? `/${part}` : ""}`} aria-current={(part || "home") === section ? "page" : undefined}>
               {label}

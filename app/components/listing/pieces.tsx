@@ -13,7 +13,7 @@ import {
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
-import { EditorialReveal } from "@/app/components/motion";
+import { AtmosphericCanvas, EditorialReveal, GlimmerCard } from "@/app/components/motion";
 import {
   resolveMedicineImage,
   resolveServiceImage,
@@ -38,6 +38,7 @@ export function PageHead({
 }) {
   return (
     <EditorialReveal as="header" immediate className={styles.pageHead}>
+      <AtmosphericCanvas variant="subtle" />
       <div className={styles.pageHeadMain}>
         <p className={styles.kicker}>{kicker}</p>
         <h1>{title}</h1>
@@ -77,10 +78,10 @@ export function Aisle({ title, aside, children }: { title: string; aside?: React
 
 export function EmptyShelf({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className={styles.empty}>
+    <GlimmerCard className={styles.empty}>
       <p className={styles.emptyTitle}>{title}</p>
       {children}
-    </div>
+    </GlimmerCard>
   );
 }
 
@@ -213,7 +214,7 @@ export function MedicineFeature({
   const fallbackSrc = resolveMedicineImage(null, category || kicker, name);
 
   return (
-    <article className={styles.feature}>
+    <GlimmerCard as="article" featured className={styles.feature}>
       <Link href={href} className={styles.featureLink}>
         <div className={styles.featureFigure}>
           <Mark
@@ -259,7 +260,7 @@ export function MedicineFeature({
           Compare across network
         </Link>
       ) : null}
-    </article>
+    </GlimmerCard>
   );
 }
 

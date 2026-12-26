@@ -340,7 +340,7 @@ export function VaccinationBookingForm({
           type="button"
           onClick={() => setStep((s) => Math.max(0, s - 1))}
           disabled={step === 0 || pending}
-          className="inline-flex min-h-12 items-center gap-1 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--text-primary)] transition hover:bg-[var(--bg-surface-subtle)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)]"
+          className="inline-flex min-h-10 w-auto items-center gap-1 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-sm font-semibold text-[var(--text-primary)] transition hover:bg-[var(--bg-surface-subtle)] disabled:cursor-not-allowed disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] sm:min-h-11 sm:px-4"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" /> Back
         </button>
@@ -348,7 +348,7 @@ export function VaccinationBookingForm({
           <button
             type="button"
             onClick={() => setStep((s) => Math.min(3, s + 1))}
-            className="btn-primary min-h-12 px-6 text-sm"
+            className="btn-primary min-h-10 px-5 text-sm sm:min-h-11 sm:px-6"
           >
             Continue <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -356,7 +356,7 @@ export function VaccinationBookingForm({
           <button
             type="submit"
             disabled={pending}
-            className="btn-primary min-h-12 px-6 text-sm"
+            className="btn-primary min-h-10 px-5 text-sm sm:min-h-11 sm:px-6"
           >
             {pending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Syringe className="h-4 w-4" aria-hidden="true" />}
             {pending ? "Submitting…" : "Submit booking & consent"}

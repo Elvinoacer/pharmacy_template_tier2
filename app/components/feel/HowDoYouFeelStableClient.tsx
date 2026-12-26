@@ -365,13 +365,13 @@ export default function HowDoYouFeelStableClient({
           </div>
           <Link
             href={contactHref}
-            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
+            className="inline-flex min-h-10 w-auto items-center justify-center rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] sm:min-h-11 sm:px-4"
           >
             Talk to pharmacy
           </Link>
         </div>
 
-        <div className="flex flex-col gap-3 rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-4 py-3 text-sm text-[var(--text-primary)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2.5 rounded-xl border border-[var(--status-danger)] bg-[var(--status-danger-soft)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-4 sm:py-3">
           <div className="flex items-start gap-2.5 sm:items-center">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-danger)] sm:mt-0" aria-hidden="true" />
             <p className="leading-snug">
@@ -401,7 +401,7 @@ export default function HowDoYouFeelStableClient({
           </div>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3">
           {categories.map((category) => {
             const meta = SYMPTOM_ICON_MAP[category.id] ?? SYMPTOM_ICON_MAP.other;
             const SymptomIcon = meta.Icon;
@@ -411,13 +411,13 @@ export default function HowDoYouFeelStableClient({
                 type="button"
                 disabled={busy}
                 onClick={() => void startSession(category.id)}
-                className="group min-h-36 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-left shadow-[var(--elev-1)] transition hover:-translate-y-0.5 hover:border-[var(--brand-primary)] hover:shadow-[var(--elev-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] disabled:cursor-wait disabled:opacity-70"
+                className="group flex min-h-[112px] flex-col rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-left shadow-[var(--elev-1)] transition hover:-translate-y-0.5 hover:border-[var(--brand-primary)] hover:shadow-[var(--elev-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] disabled:cursor-wait disabled:opacity-70 sm:min-h-32 sm:p-5"
               >
-                <div className={`mb-3.5 flex h-10 w-10 items-center justify-center rounded-xl transition group-hover:scale-105 ${meta.badgeClass}`}>
-                  <SymptomIcon className="h-5 w-5" aria-hidden="true" />
+                <div className={`mb-2.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition group-hover:scale-105 sm:mb-3.5 sm:h-10 sm:w-10 ${meta.badgeClass}`}>
+                  <SymptomIcon className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
                 </div>
-                <p className="font-semibold text-[var(--text-primary)]">{category.label}</p>
-                <p className="mt-1.5 text-sm leading-5 text-[var(--text-secondary)]">{category.description}</p>
+                <p className="text-sm font-semibold leading-snug text-[var(--text-primary)] sm:text-base">{category.label}</p>
+                <p className="mt-1 line-clamp-2 text-xs leading-snug text-[var(--text-secondary)] sm:mt-1.5 sm:line-clamp-none sm:text-sm sm:leading-5">{category.description}</p>
               </button>
             );
           })}
@@ -493,7 +493,7 @@ export default function HowDoYouFeelStableClient({
               <button
                 type="button"
                 onClick={clearDeviceHistory}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--status-danger)] hover:text-[var(--status-danger)]"
+                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--status-danger)] hover:text-[var(--status-danger)] sm:min-h-11"
                 title="Clear check-in from this device"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Clear
@@ -502,7 +502,7 @@ export default function HowDoYouFeelStableClient({
             <button
               type="button"
               onClick={() => { setSession(null); setError(null); }}
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
+              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] sm:min-h-11"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> New
             </button>
@@ -516,7 +516,7 @@ export default function HowDoYouFeelStableClient({
           </div>
         )}
 
-        <div ref={listRef} role="log" aria-live="polite" className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-[var(--bg-surface-subtle)] px-4 py-4 sm:px-5">
+        <div ref={listRef} role="log" aria-live="polite" data-lenis-prevent className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-[var(--bg-surface-subtle)] px-4 py-4 sm:px-5">
           {session.messages.map((message) => {
             const isUser = message.role === "user";
             const isStaff = message.role === "staff";
@@ -561,12 +561,12 @@ export default function HowDoYouFeelStableClient({
               disabled={busy || session.status === "closed"}
               placeholder={escalated ? "Add details for the pharmacist…" : "Describe how you feel…"}
               aria-label={escalated ? "Add details for the pharmacist" : "Describe how you feel"}
-              className="max-h-32 min-h-12 flex-1 resize-none rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-3 text-base text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] md:text-sm"
+              className="max-h-32 min-h-11 flex-1 resize-none rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-base text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)] md:text-sm"
             />
             <button
               type="submit"
               disabled={busy || !input.trim() || session.status === "closed"}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] disabled:cursor-not-allowed disabled:border disabled:border-[var(--border-control)] disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)]"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)] transition hover:bg-[var(--brand-primary-hover)] disabled:cursor-not-allowed disabled:border disabled:border-[var(--border-control)] disabled:bg-[var(--bg-surface-subtle)] disabled:text-[var(--text-tertiary)]"
               aria-label="Send message"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
@@ -587,7 +587,7 @@ export default function HowDoYouFeelStableClient({
               type="button"
               disabled={busy}
               onClick={() => void escalate()}
-              className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition hover:opacity-90 disabled:opacity-60"
+              className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-[var(--status-warning)] bg-[var(--status-warning-soft)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] transition hover:opacity-90 disabled:opacity-60 sm:min-h-11"
             >
               <Stethoscope className="h-4 w-4 text-[var(--status-warning)]" aria-hidden="true" /> Talk to a pharmacist
             </button>
@@ -610,14 +610,23 @@ export default function HowDoYouFeelStableClient({
       </aside>
 
       {showEscalationModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-overlay)] p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-6 shadow-[var(--elev-3)]">
+        <div
+          data-lenis-prevent
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="escalate-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-overlay)] p-4"
+        >
+          <div
+            data-lenis-prevent
+            className="max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-5 shadow-[var(--elev-3)] sm:p-6"
+          >
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--status-warning-soft)] text-[var(--status-warning)]">
                 <Stethoscope className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-[var(--text-primary)]">Choose pharmacy branch</h3>
+                <h3 id="escalate-modal-title" className="text-base font-semibold text-[var(--text-primary)]">Choose pharmacy branch</h3>
                 <p className="text-xs text-[var(--text-secondary)]">Select which pharmacy team will review your case.</p>
               </div>
             </div>
@@ -630,7 +639,7 @@ export default function HowDoYouFeelStableClient({
                 id="escalate-pharmacy-select"
                 value={modalChoice}
                 onChange={(e) => setModalChoice(e.target.value)}
-                className="mt-1.5 min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-base text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] md:text-sm"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2 text-base text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-soft)] md:text-sm"
               >
                 {pharmacies.map((p) => (
                   <option key={p.slug} value={p.slug}>
@@ -640,11 +649,11 @@ export default function HowDoYouFeelStableClient({
               </select>
             </div>
 
-            <div className="mt-6 flex flex-wrap justify-end gap-2">
+            <div className="mt-5 flex flex-wrap justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowEscalationModal(false)}
-                className="min-h-11 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
+                className="min-h-10 w-auto rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] sm:min-h-11"
               >
                 Cancel
               </button>
@@ -652,7 +661,7 @@ export default function HowDoYouFeelStableClient({
                 type="button"
                 disabled={busy || !modalChoice}
                 onClick={() => void escalate(modalChoice)}
-                className="min-h-11 rounded-xl bg-[var(--brand-primary)] px-4 text-xs font-semibold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-60"
+                className="min-h-10 w-auto rounded-xl bg-[var(--brand-primary)] px-4 text-xs font-semibold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-60 sm:min-h-11"
               >
                 Connect with pharmacist
               </button>

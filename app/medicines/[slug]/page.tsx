@@ -269,6 +269,7 @@ export default async function CategoryOrMedicinePage({ params }: Props) {
           <div className="mx-auto max-w-6xl">
             <nav
               aria-label={`${cat.name} sections`}
+              data-lenis-prevent-horizontal
               className="mb-4 flex max-w-full gap-2 overflow-x-auto pb-1 text-xs font-semibold print:hidden"
             >
               <a href="#products" className="shrink-0 rounded-full bg-[var(--brand)] px-4 py-2 text-white shadow-sm transition hover:brightness-105">

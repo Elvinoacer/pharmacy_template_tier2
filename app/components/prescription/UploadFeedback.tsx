@@ -70,7 +70,7 @@ export function UploadFeedback({
           {feedback.actions.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2">
               {feedback.actions.map((action) => {
-                const className = `inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${BUTTON[action.variant || "secondary"]}`;
+                const className = `inline-flex min-h-9 w-auto items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] sm:min-h-10 sm:px-3.5 sm:py-2 ${BUTTON[action.variant || "secondary"]}`;
                 if (action.href) {
                   return (
                     <Link key={action.id} href={action.href} className={className}>
